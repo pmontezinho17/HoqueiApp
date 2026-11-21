@@ -230,7 +230,7 @@ describe('as idas à APL e as actualizações, em dois gráficos', () => {
 	});
 });
 
-/** O hp.fpp.pt, que é outro servidor (21/11/2026): gráfico seu, e fora das contas da APL. */
+/** O hp.fpp.pt, que é outro servidor (21/11/2026): ao lado da APL, e nunca somado a ela. */
 describe('os pedidos ao hp.fpp.pt', () => {
 	const comHp = {
 		...minimo,
@@ -247,17 +247,26 @@ describe('os pedidos ao hp.fpp.pt', () => {
 		}
 	};
 
-	it('têm o seu gráfico e a sua tabela, e não entram nos pedidos à APL', () => {
+	it('vão ao lado da APL, cada hora com duas barras, e não entram nos pedidos à APL', () => {
 		const html = pagina(comHp);
-		expect(html).toContain('pedidos ao hp.fpp.pt por hora');
+		expect(html).toContain('pedidos à APL e ao hp.fpp.pt por hora');
+		expect(html).toContain('<div class="grafico lado">');
+		// a barra da APL à esquerda, a do hp.fpp.pt à direita, na mesma hora
+		expect(html).toMatch(/18h: APL 4 \(ficha de um jogo 4\) · hp\.fpp\.pt 428/);
+		expect(html.indexOf('area apl')).toBeLessThan(html.indexOf('area hp'));
 		expect(html).toContain('<b>428</b> no total');
+		expect(html).toContain('e ao hp.fpp.pt</h3>');
 		expect(html).toContain('ao vivo do site de testes · FPP');
 		// o total das idas à APL continua a ser só a ficha
 		expect(html).toContain('<b>4</b> no total');
 		expect(html).not.toContain('<b>432</b>');
 	});
 
-	it('num dia sem nenhum, o bloco não aparece', () => {
-		expect(pagina({ ...comHp, horas: { 18: { ficha: 4 } } })).not.toContain('hp.fpp.pt por hora');
+	it('num dia sem nenhum, o gráfico é só o da APL, de uma barra por hora', () => {
+		const html = pagina({ ...comHp, horas: { 18: { ficha: 4 } } });
+		expect(html).toContain('pedidos à APL por hora');
+		expect(html).not.toContain('e ao hp.fpp.pt');
+		expect(html).not.toContain('area hp');
+		expect(html).not.toContain('grafico lado');
 	});
 });

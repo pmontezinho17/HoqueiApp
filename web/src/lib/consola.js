@@ -136,8 +136,8 @@ const TIPOS = [
  * **O `hp.fpp.pt`, que é outro servidor** (21/11/2026): o ciclo ao vivo nacional lê a "Jogos do
  * Dia" de 30 em 30 s e a timeline de cada jogo a decorrer. Num domingo de 15 jogos ao mesmo tempo
  * são ~6 000 pedidos, mais do que tudo o que vai ao servidor da APL — e somá-los aos gráficos de
- * cima fazia parecer que a carga sobre ele tinha triplicado. Por isso têm gráfico seu, por baixo,
- * e só aparecem nos dias em que houve algum.
+ * cima fazia parecer que a carga sobre ele tinha triplicado. Por isso nunca se somam: nos dias em
+ * que houve algum, cada hora leva duas barras lado a lado (ver `colunasLadoALado`).
  */
 /** @type {Tipo[]} os do servidor da APL, com outro nome para o `colunas` os poder escolher */
 const TIPOS_APL = TIPOS;
@@ -289,6 +289,78 @@ function colunas(horas, quais) {
 		alto,
 		total: Array.from({ length: 24 }, (_, h) => totalDe(h)).reduce((x, y) => x + y, 0)
 	};
+}
+
+/**
+ * **Os dois servidores no mesmo gráfico, uma barra ao lado da outra.** Pedido pelo dono a
+ * 21/11/2026: *"na mesma hora duas barras paralelas uma à outra, a da esquerda com o número de
+ * pedidos da APL e a da direita com o número de pedidos da FPP"*.
+ *
+ * **Lado a lado e nunca empilhadas.** A primeira versão (#219) deu ao `hp.fpp.pt` um gráfico seu
+ * porque somá-lo às idas à APL fazia parecer que a carga sobre o servidor partilhado tinha
+ * triplicado. Duas barras separadas dizem o mesmo sem somar nada: cada uma tem o seu número
+ * por cima.
+ *
+ * **O eixo é um só**, e isso tem um preço que se vê: num dia de ao vivo nacional o `hp.fpp.pt`
+ * leva ~1 000 pedidos numa hora e a APL uma dezena, e a barra da esquerda fica rente ao chão.
+ * O número escrito por cima é o que a lê; duas escalas no mesmo gráfico fariam uma barra de 10
+ * parecer do tamanho de uma de 1 000, que é pior.
+ *
+ * @param {Record<string, Record<string, number>>} horas
+ */
+function colunasLadoALado(horas) {
+	/** @param {number} h @param {Tipo[]} tipos */
+	const totalDe = (h, tipos) => tipos.reduce((t, x) => t + (horas[h]?.[x.chave] ?? 0), 0);
+	const todas = Array.from({ length: 24 }, (_, h) => h);
+	const maximo = Math.max(...todas.map((h) => totalDe(h, TIPOS_APL)), 0);
+	const maximoHp = Math.max(...todas.map((h) => totalDe(h, TIPOS_HP)), 0);
+	const alto = tecto(Math.max(maximo, maximoHp));
+	const agora = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Lisbon' }).slice(11, 13);
+
+	/** @param {number} h @param {Tipo[]} tipos @param {string} lado */
+	const barra = (h, tipos, lado) => {
+		const total = totalDe(h, tipos);
+		const segmentos = tipos
+			.filter((t) => (horas[h]?.[t.chave] ?? 0) > 0)
+			.map((t) => {
+				const n = horas[h][t.chave];
+				return `<i class="s" style="height:${(100 * n) / total}%;background:var(--t-${t.chave})" title="${esc(t.nome)}: ${n}"></i>`;
+			})
+			.join('');
+		const altura = total ? Math.max(1.5, (100 * total) / alto) : 0;
+		return `<span class="area ${lado}">${valorNoTopo(total, altura)}<span class="pilha" style="height:${altura}%">${segmentos}</span></span>`;
+	};
+	/** @param {number} h @param {Tipo[]} tipos @param {string} nome */
+	const linha = (h, tipos, nome) => {
+		const total = totalDe(h, tipos);
+		return total
+			? `${nome} ${total} (${tipos
+					.filter((t) => horas[h]?.[t.chave])
+					.map((t) => `${t.nome} ${horas[h][t.chave]}`)
+					.join(', ')})`
+			: `${nome} nenhum`;
+	};
+
+	const barras = todas
+		.map((h) => {
+			const titulo = `${h}h: ${linha(h, TIPOS_APL, 'APL')} · ${linha(h, TIPOS_HP, 'hp.fpp.pt')}`;
+			return `
+    <div class="col${Number(agora) === h ? ' agora' : ''}" title="${esc(titulo)}">
+      <span class="par">${barra(h, TIPOS_APL, 'apl')}${barra(h, TIPOS_HP, 'hp')}</span>
+      <span class="hh">${String(h).padStart(2, '0')}</span>
+    </div>`;
+		})
+		.join('');
+
+	const marcas = [1, 0.75, 0.5, 0.25, 0]
+		.map(
+			(f) =>
+				`<span class="marca" style="bottom:calc(${f * 100}% - .5em)">${Math.round(alto * f)}</span>`
+		)
+		.join('');
+	const linhas = [1, 0.75, 0.5, 0.25].map((f) => `<i style="bottom:${f * 100}%"></i>`).join('');
+	const soma = (/** @type {Tipo[]} */ tipos) => todas.reduce((t, h) => t + totalDe(h, tipos), 0);
+	return { barras, marcas, linhas, maximo, maximoHp, alto, total: soma(TIPOS_APL), totalHp: soma(TIPOS_HP) };
 }
 
 /**
@@ -688,8 +760,10 @@ export function pagina({
 		return `?${p.toString()}`;
 	};
 	const s = estado?.saude;
-	const graf = colunas(horas);
-	const grafHp = colunas(horas, TIPOS_HP);
+	// num dia em que houve pedidos ao hp.fpp.pt, as duas barras de cada hora lado a lado
+	const grafHp = colunasLadoALado(horas);
+	const comHp = grafHp.totalHp > 0;
+	const graf = comHp ? grafHp : colunas(horas);
 	const pub24 = colunasPublicacoes(rel.publicacoes_hora ?? {});
 	// **Rondas e publicações lado a lado, sem as subtrair.** A diferença é o desperdício, mas
 	// não é exactamente "rondas sem novidade": uma publicação de código (o `so_publicar`)
@@ -863,6 +937,11 @@ export function pagina({
       não colidem nunca, custam ~14 px de altura ao gráfico, e lêem-se de baixo para cima. */
    .grafico:not(.dias) .col .v { writing-mode:vertical-rl; transform:translateX(-50%) rotate(180deg);
      transform-origin:center; font-size:.56rem }
+   /* **Com duas barras por hora, o número da APL sai num telemóvel.** Medido a 21/11/2026 a
+      375 px: cada barra fica com 3,4 px, e o "11" deitado precisa de 8 — caía em cima da barra
+      do hp.fpp.pt ao lado. O da direita fica, porque vive no cimo de uma barra alta e não toca
+      em nada; o da APL lê-se na legenda e na tabela "quem foi à APL". */
+   .grafico.lado .col .area.apl .v { display:none }
    .comEixo { grid-template-columns:2rem 1fr; gap:4px }
    .eixo .marca { font-size:.6rem }
    /* a legenda em coluna: três pares lado a lado num telemóvel ficam com duas palavras por
@@ -968,6 +1047,16 @@ export function pagina({
  .col .hh { font-size:.62rem; color:var(--suave); font-variant-numeric:tabular-nums }
  .col.agora .hh { color:var(--texto); font-weight:700 }
  .col:hover .pilha { outline:2px solid var(--borda); outline-offset:1px }
+ /* As duas barras de cada hora, a APL à esquerda e o hp.fpp.pt à direita. Um píxel entre elas
+    e não mais: o que separa uma hora da outra é o intervalo entre colunas, que é maior, e é
+    isso que faz ler os dois como um par. Os números deitam-se sempre aqui, porque cada barra
+    tem metade da largura e "1086" de pé não cabe nela nem num monitor largo. */
+ .col .par { flex:1 1 0; min-height:0; width:100%; display:flex; gap:1px }
+ .col .par .area { width:auto; flex:1 1 0 }
+ .grafico.lado .col .v { writing-mode:vertical-rl; transform:translateX(-50%) rotate(180deg);
+   transform-origin:center }
+ .grafico.lado .col:hover .pilha { outline:none }
+ .grafico.lado .col:hover .par { outline:2px solid var(--borda); outline-offset:1px }
 
  /* O gráfico dos dias: colunas mais largas, com o total escrito, e cada uma é um link.
 
@@ -989,6 +1078,11 @@ export function pagina({
  .legenda .total { color:var(--texto); font-weight:600; padding-right:4px;
    border-right:1px solid var(--borda); margin-right:4px }
  .legenda .total b { font-size:1rem }
+ /* de que lado é cada linha da legenda, quando há duas */
+ .legenda .servidor { font-size:.68rem; letter-spacing:.06em; text-transform:uppercase;
+   color:var(--suave); font-weight:600; flex-basis:100% }
+ section > h3 { font-size:.66rem; letter-spacing:.07em; text-transform:uppercase;
+   color:var(--suave); margin:16px 0 8px; font-weight:600 }
 
  /* **Scroll em vez de crescer sem fim.** O dono gosta do tamanho actual das tabelas de
     registos e quer que elas o mantenham: uma lista de corridas de um sábado com 36 jogos
@@ -1163,15 +1257,16 @@ export function pagina({
 		sistema
 			? `
   <section class="l8">
-    <h2>pedidos à APL por hora — ${esc(ehHoje ? 'hoje' : dia)}</h2>
+    <h2>pedidos à APL${comHp ? ' e ao hp.fpp.pt' : ''} por hora — ${esc(ehHoje ? 'hoje' : dia)}</h2>
     <div class="comEixo">
       <div class="eixo">${graf.marcas}</div>
       <div class="area">
         <div class="guias">${graf.linhas}</div>
-        <div class="grafico">${graf.barras}</div>
+        <div class="grafico${comHp ? ' lado' : ''}">${graf.barras}</div>
       </div>
     </div>
     <div class="legenda">
+      ${comHp ? '<span class="servidor">APL · à esquerda</span>' : ''}
       <span class="total"><b>${graf.total}</b> no total</span>
       ${TIPOS.filter((t) => !t.raro || totaisPorTipo[t.chave]).map(
 			(t) =>
@@ -1180,12 +1275,34 @@ export function pagina({
 				}</b></span>`
 		).join('')}
     </div>
+    ${
+			comHp
+				? `<div class="legenda">
+      <span class="servidor">hp.fpp.pt · à direita</span>
+      <span class="total"><b>${grafHp.totalHp}</b> no total</span>
+      ${TIPOS_HP.map(
+				(t) =>
+					`<span><i style="background:var(--t-${t.chave})"></i>${esc(t.nome)} <b>${
+						totaisPorTipo[t.chave] ?? 0
+					}</b></span>`
+			).join('')}
+    </div>`
+				: ''
+		}
     <p class="vazio">
       ${graf.total ? `Pico de ${graf.maximo} numa hora.` : 'Nada registado neste dia.'}
       Retentativas incluídas. ${
 			contagem === 'rondas'
 				? '<strong>Todas as idas à APL</strong>, publicassem ou não.'
 				: '<strong>Só as rondas que publicaram</strong> — este dia é anterior ao registo de cada ronda (B9.31).'
+		}
+${
+			comHp
+				? ` À direita, o <strong>hp.fpp.pt</strong> — o site público da Federação, que é outro
+      servidor: pico de ${grafHp.maximoHp} numa hora, e nunca somado aos pedidos à APL. O eixo é
+      o mesmo, e por isso a barra da APL fica baixa: num ecrã largo leva o número por cima, e num
+      telemóvel lê-se na legenda.`
+				: ''
 		}
     </p>
   </section>
@@ -1232,36 +1349,10 @@ export function pagina({
     <p class="vazio">${rondasProducao} ${rondasProducao === 1 ? 'ronda' : 'rondas'} de produção, e os dados da app mudaram ${rel.publicacoes} ${rel.publicacoes === 1 ? 'vez' : 'vezes'}.</p>`
 			: '<p class="vazio">Sem registo de rondas neste dia — começou a 30/10/2026, e antes só se viam as que publicavam.</p>'
 	}
-  </section>
-${
-		grafHp.total
+    ${
+		comHp
 			? `
-  <section class="l8">
-    <h2>pedidos ao hp.fpp.pt por hora — ${esc(ehHoje ? 'hoje' : dia)}</h2>
-    <div class="comEixo">
-      <div class="eixo">${grafHp.marcas}</div>
-      <div class="area">
-        <div class="guias">${grafHp.linhas}</div>
-        <div class="grafico">${grafHp.barras}</div>
-      </div>
-    </div>
-    <div class="legenda">
-      <span class="total"><b>${grafHp.total}</b> no total</span>
-      ${TIPOS_HP.map(
-				(t) =>
-					`<span><i style="background:var(--t-${t.chave})"></i>${esc(t.nome)} <b>${
-						totaisPorTipo[t.chave] ?? 0
-					}</b></span>`
-			).join('')}
-    </div>
-    <p class="vazio">
-      Pico de ${grafHp.maximo} numa hora. <strong>Outro servidor</strong>: o site público da
-      Federação, e não o que ela partilha com a APL — por isso fica fora dos gráficos de cima.
-    </p>
-  </section>
-
-  <section class="l4">
-    <h2>quem foi ao hp.fpp.pt ${quando}</h2>
+    <h3>e ao hp.fpp.pt</h3>
     ${tabela(
 			Object.keys(ORIGENS_HP)
 				.map((o) => /** @type {const} */ ([o, idas?.por_origem[o]]))
@@ -1272,9 +1363,10 @@ ${
 				)
 		)}
     <p class="vazio">Um envio junta 10 minutos de pedidos: a ronda é de 30 em 30 segundos.</p>
-  </section>`
+`
 			: ''
 	}
+  </section>
 
   <section class="l6">
     <h2>golos ${quando === 'hoje' ? 'de hoje' : `de ${dia}`}, à hora a que apareceram${
