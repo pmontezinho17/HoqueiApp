@@ -10,6 +10,9 @@
 # **O que custa, por dia de jogos** (contado a 19/11/2026 com a agenda de 21 e 22/11):
 #   * a "Jogos do Dia", de 30 em 30 s, enquanto houver jogos — ~1 000 pedidos ao `hp.fpp.pt`,
 #     que é outro servidor;
+#   * a timeline de cada jogo a decorrer, de 30 em 30 s — no pico de domingo, 22/11, 15 jogos ao
+#     mesmo tempo e ~5 300 pedidos no dia, também ao `hp.fpp.pt` (decisão do dono a 21/11/2026,
+#     depois de medir que a ficha da mesa não traz eventos durante o jogo; ver `timeline.py`);
 #   * a ronda normal da FPP de 45 em 45 min, e 5 min depois de cada jogo acabar, de 2 em 2 s —
 #     ~130 pedidos ao servidor que a FPP partilha com a APL. Não corre enquanto uma ronda de
 #     produção estiver a pedir à APL, para os dois não se somarem.
@@ -32,6 +35,9 @@ agora() { date +%s; }
 # `direto` passou a ser sábado: os 18 jogos de sábado contavam como por acabar e a corrida não
 # saía — ia ler a página de 30 em 30 s pela noite fora e revezar-se até à tarde.
 HOJE=${HOJE:-$(TZ=Europe/Lisbon date +%F)}
+# os parâmetros do pedido da timeline de cada jogo, lidos uma vez da página dele (`timeline.py`)
+CHAVES=${RUNNER_TEMP:-/tmp}/hp-chaves.json
+pedidos_hp=0
 fim=$(( $(agora) + MINUTOS * 60 ))
 ultima_ronda=$(agora)                 # a leitura que abriu esta corrida acabou de ser feita
 ronda_marcada=0
@@ -73,11 +79,14 @@ ronda_normal() {
 echo "ao vivo nacional no site de testes: até $MINUTOS min, de $INTERVALO em $INTERVALO s"
 while [ "$(agora)" -lt "$fim" ]; do
   # `DIRETO_ARGS` só para ensaiar o ciclo à mão com a amostra (`--pagina …`, com `HOJE=` fora)
-  saida=$(cd scraper && uv run python -m hoquei.direto --destino "../$DESTINO" --hoje "$HOJE" ${DIRETO_ARGS:-} 2>&1)
+  saida=$(cd scraper && uv run python -m hoquei.direto --destino "../$DESTINO" --hoje "$HOJE" --chaves "$CHAVES" ${DIRETO_ARGS:-} 2>&1)
   paginas=$((paginas + 1))
   mudou=$(valor "$saida" mudou); acabaram=$(valor "$saida" acabaram)
   pendentes=$(valor "$saida" pendentes); vivos=$(valor "$saida" a_decorrer)
-  echo "$(TZ=Europe/Lisbon date +%H:%M:%S) a decorrer=${vivos:-?} pendentes=${pendentes:-?} mudou=${mudou:-0}"
+  fichas=$(valor "$saida" fichas); n_hp=$(valor "$saida" pedidos_hp)
+  pedidos_hp=$((pedidos_hp + ${n_hp:-0}))
+  echo "$(TZ=Europe/Lisbon date +%H:%M:%S) a decorrer=${vivos:-?} pendentes=${pendentes:-?} mudou=${mudou:-0} fichas=${fichas:-0} pedidos_hp=${n_hp:-0}"
+  echo "$saida" | grep -E "não respondeu|sem pedido da timeline" | sed 's/^/    /' || true
   echo "$saida" | grep "sem par" | sed 's/^/    /' || true
 
   # um jogo novo acabado marca uma ronda para daqui a uns minutos: a mesa anexa o boletim
@@ -92,7 +101,7 @@ while [ "$(agora)" -lt "$fim" ]; do
     if ronda_normal; then
       ronda_marcada=0
       # a ronda reescreve a agenda a partir dos calendários; volta-se a pôr o placar por cima
-      (cd scraper && uv run python -m hoquei.direto --destino "../$DESTINO" --hoje "$HOJE" >/dev/null 2>&1) || true
+      (cd scraper && uv run python -m hoquei.direto --destino "../$DESTINO" --hoje "$HOJE" --chaves "$CHAVES" >/dev/null 2>&1) || true
       paginas=$((paginas + 1))
       mudou=1
     fi
@@ -126,6 +135,7 @@ fi
   echo "### Ao vivo nacional no site de testes"
   echo ""
   echo "- leituras da Jogos do Dia (hp.fpp.pt): **$paginas**"
+  echo "- pedidos das timelines dos jogos (hp.fpp.pt): **$pedidos_hp**"
   echo "- rondas normais da FPP: **$rondas** (os pedidos de cada uma estão na consola)"
   echo "- publicações do site de testes: **$publicacoes**"
 } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
