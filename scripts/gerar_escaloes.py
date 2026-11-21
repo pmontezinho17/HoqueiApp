@@ -68,8 +68,10 @@ ESCALOES = {
     "SUB-15":               ("#203D81", "SUB-15", None),
     "SUB-17":               ("#B92126", "SUB-17", None),
     "SUB-19":               ("#7131CE", "SUB-19", None),
-    "SUB-23":               ("#D62E7A", "SUB-23", None),
-    "SENIORES FEMININOS":   ("#15A9CA", "SENIORES", "FEMININOS"),
+    # trocadas a pedido do dono a 21/11/2026, quando o Feminino e os Sub-23 da FPP ficaram lado
+    # a lado no bloco Nacional: o cor-de-rosa para o Feminino, o azul para os Sub-23
+    "SUB-23":               ("#15A9CA", "SUB-23", None),
+    "SENIORES FEMININOS":   ("#D62E7A", "SENIORES", "FEMININOS"),
     "SENIORES MASCULINOS":  ("#263441", "SENIORES", "MASCULINOS"),
     "TORNEIOS PARTICULARES":("#64748B", "TORNEIOS", "PARTICULARES"),
 }
