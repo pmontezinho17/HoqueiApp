@@ -135,7 +135,8 @@ ACABOU = re.compile(r"final|termin|fim|encerr", re.I)
 
 
 def aplicar(agenda: list[dict], diretos: list[dict], hoje: str,
-            mudados: list[dict] | None = None) -> dict[str, int]:
+            mudados: list[dict] | None = None,
+            vivos: list[tuple[dict, dict]] | None = None) -> dict[str, int]:
     """Escreve na agenda o que a página diz dos jogos de hoje. Devolve as contagens, e deixa em
     `mudados`, se vier, as entradas que mudaram.
 
@@ -169,6 +170,8 @@ def aplicar(agenda: list[dict], diretos: list[dict], hoje: str,
             j["ao_vivo"] = True
             if d.get("estado"):
                 j["situacao"] = d["estado"]
+            if vivos is not None:
+                vivos.append((j, d))
         if (j.get("gc"), j.get("gf"), j.get("ao_vivo"), j.get("situacao")) != antes:
             mudou += 1
             mudados.append(j)
@@ -212,11 +215,84 @@ def pendentes(de_hoje: list[dict], agora: datetime) -> int:
     return n
 
 
+def eventos_ao_vivo(destino: pathlib.Path, vivos: list[tuple[dict, dict]],
+                    chaves: pathlib.Path | None) -> tuple[int, int]:
+    """Os eventos de cada jogo a decorrer, da "Timeline" do `hp.fpp.pt` (ver `timeline.py`).
+
+    **O que custa**, por ronda de 30 s: um pedido por jogo nacional a decorrer, e mais um na
+    primeira vez que se vê cada jogo, para ler da página dele os parâmetros do pedido — que
+    ficam em `chaves` até ao fim da corrida. No pico de domingo, 22/11/2026, eram 15 jogos ao
+    mesmo tempo: 15 pedidos a cada 30 s, o mesmo que o ciclo da APL no pico dele, e **todos ao
+    `hp.fpp.pt`**, nenhum ao servidor que a federação partilha com a APL. A página da própria
+    federação faz este pedido de 15 em 15 s a cada pessoa que a tem aberta. Um por segundo,
+    como em tudo o resto.
+
+    Uma chave que deixou de servir — a resposta vem sem a marca da timeline — lê a página do
+    jogo outra vez, uma vez. Devolve (fichas escritas, pedidos feitos).
+    """
+    import time
+
+    from .timeline import (AJAX, JOGO, MARCA, eventos, ficha_com_eventos, parte_do_estado,
+                           pedido_da_timeline)
+    if not vivos:
+        return 0, 0
+    guardadas = json.loads(chaves.read_text()) if chaves and chaves.exists() else {}
+    cliente = httpx.Client(headers={"User-Agent": UA}, timeout=20, follow_redirects=True)
+    pedidos = escritas = 0
+
+    def pedir(url: str, **kw) -> httpx.Response | None:
+        nonlocal pedidos
+        time.sleep(1)
+        pedidos += 1
+        try:
+            return cliente.get(url, **kw)
+        except httpx.HTTPError as e:
+            print(f"  o hp.fpp.pt não respondeu: {e}", file=sys.stderr)
+            return None
+
+    for jogo, d in vivos:
+        id_hp = d.get("id_hp")
+        if not id_hp:
+            continue
+        cabecalhos = {"X-Requested-With": "XMLHttpRequest", "Referer": JOGO.format(id=id_hp)}
+        html = None
+        for tentativa in (1, 2):
+            pedido = guardadas.get(str(id_hp))
+            if not pedido or tentativa == 2:
+                r = pedir(JOGO.format(id=id_hp))
+                pedido = pedido_da_timeline(r.text) if r is not None and r.is_success else None
+                if not pedido:
+                    print(f"  sem pedido da timeline na página do jogo {id_hp}", file=sys.stderr)
+                    break
+                guardadas[str(id_hp)] = pedido
+            r = pedir(f"{AJAX}?{pedido}", headers=cabecalhos)
+            if r is not None and r.is_success and MARCA in r.text:
+                html = r.text
+                break
+        if html is None:
+            continue
+        alvo = destino / "match" / f"{jogo['id']}.json"
+        existente = json.loads(alvo.read_text()) if alvo.exists() else None
+        evs = eventos(html, (existente or jogo)["casa"], (existente or jogo)["fora"],
+                      parte_do_estado(d.get("estado")))
+        nova = ficha_com_eventos(existente, jogo, evs, d.get("estado"))
+        if nova is not None and nova != existente:
+            alvo.parent.mkdir(parents=True, exist_ok=True)
+            alvo.write_text(json.dumps(nova, ensure_ascii=False, indent=1), encoding="utf-8")
+            escritas += 1
+    cliente.close()
+    if chaves:
+        chaves.write_text(json.dumps(guardadas))
+    return escritas, pedidos
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--destino", required=True, help="a árvore da FPP: .../v1/fpp/2026-27")
     p.add_argument("--pagina", default=None, help="um HTML gravado em vez da página, para testar")
     p.add_argument("--hoje", default=None, help="a data a fingir, para testar")
+    p.add_argument("--chaves", default=None,
+                   help="onde guardar, entre rondas, o pedido da timeline de cada jogo")
     a = p.parse_args(argv)
 
     destino = pathlib.Path(a.destino)
@@ -233,8 +309,13 @@ def main(argv=None) -> int:
     ficheiro = destino / "agenda.json"
     dados = json.loads(ficheiro.read_text(encoding="utf-8"))
     mudados: list[dict] = []
-    contas = aplicar(dados["jogos"], jogos_do_dia(html), hoje, mudados)
-    if contas["mudou"]:
+    vivos: list[tuple[dict, dict]] = []
+    contas = aplicar(dados["jogos"], jogos_do_dia(html), hoje, mudados, vivos)
+    # com uma página gravada não se pede nada à rede: é o modo de ensaio
+    contas["fichas"], contas["pedidos_hp"] = (0, 0) if a.pagina else eventos_ao_vivo(
+        destino, vivos, pathlib.Path(a.chaves) if a.chaves else None)
+    contas["mudou"] += contas["fichas"]
+    if contas["mudou"] - contas["fichas"]:
         ficheiro.write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
         # o mesmo resultado no ficheiro da prova, que é o que a página da equipa lê — com a
         # marca de "a decorrer", para a tabela não o contar como final
