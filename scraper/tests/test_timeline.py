@@ -146,7 +146,10 @@ def test_o_ciclo_le_a_pagina_uma_vez_e_depois_so_a_timeline(tmp_path, rede):
     pedidos, _ = rede
     vivos = [(dict(JOGO), {"id_hp": 18747, "estado": "2ª P - 19:51"})]
     chaves = tmp_path / "chaves.json"
-    assert direto.eventos_ao_vivo(tmp_path, vivos, chaves) == (1, 2)
+    por_tipo: dict = {}
+    assert direto.eventos_ao_vivo(tmp_path, vivos, chaves, por_tipo) == (1, 2)
+    # o que vai para a consola, à parte das idas ao servidor da APL
+    assert por_tipo == {"pagina_jogo": 1, "timeline": 1}
     ficha = json.loads((tmp_path / "match" / "18282.json").read_text())
     assert sum(e["tipo"] == "golo" for e in ficha["cronologia"]) == 5
     # a ronda seguinte já não lê a página do jogo; e a ficha não mudou, não se escreve

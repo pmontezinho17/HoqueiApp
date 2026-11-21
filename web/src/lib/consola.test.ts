@@ -229,3 +229,35 @@ describe('as idas à APL e as actualizações, em dois gráficos', () => {
 		expect(html).toContain('<b>3</b> vezes que os dados da app mudaram.');
 	});
 });
+
+/** O hp.fpp.pt, que é outro servidor (21/11/2026): gráfico seu, e fora das contas da APL. */
+describe('os pedidos ao hp.fpp.pt', () => {
+	const comHp = {
+		...minimo,
+		vista: 'sistema' as const,
+		chave: 'abc',
+		horas: { 18: { ficha: 4, jogos_do_dia: 120, timeline: 300, pagina_jogo: 8 } },
+		contagem: 'rondas' as const,
+		idas: {
+			rondas: 8,
+			por_origem: {
+				testes_fpp: { rondas: 2, pedidos: 4 },
+				testes_hp: { rondas: 6, pedidos: 428 }
+			}
+		}
+	};
+
+	it('têm o seu gráfico e a sua tabela, e não entram nos pedidos à APL', () => {
+		const html = pagina(comHp);
+		expect(html).toContain('pedidos ao hp.fpp.pt por hora');
+		expect(html).toContain('<b>428</b> no total');
+		expect(html).toContain('ao vivo do site de testes · FPP');
+		// o total das idas à APL continua a ser só a ficha
+		expect(html).toContain('<b>4</b> no total');
+		expect(html).not.toContain('<b>432</b>');
+	});
+
+	it('num dia sem nenhum, o bloco não aparece', () => {
+		expect(pagina({ ...comHp, horas: { 18: { ficha: 4 } } })).not.toContain('hp.fpp.pt por hora');
+	});
+});

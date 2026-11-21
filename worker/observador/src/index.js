@@ -470,7 +470,14 @@ async function observar(env) {
 // As `_fpp` são as ligas nacionais (`docs/11-ligas-nacionais.md`): o mesmo servidor, contadas à
 // parte porque o dono quer ver quanto pede cada fonte.
 export const ORIGENS = ['producao', 'aovivo', 'testes', 'sonda', 'medicao',
-	'producao_fpp', 'aovivo_fpp', 'testes_fpp'];
+	'producao_fpp', 'aovivo_fpp', 'testes_fpp', 'aovivo_hp', 'testes_hp'];
+
+/**
+ * **As idas ao `hp.fpp.pt`**, que é outro servidor (21/11/2026): a "Jogos do Dia" e a timeline
+ * de cada jogo, do ciclo ao vivo nacional. Entram na mesma tabela, com tipos seus, e a consola
+ * desenha-as à parte; aqui só não podem passar por "a última ida à APL".
+ */
+export const ORIGENS_HP = ['aovivo_hp', 'testes_hp'];
 
 /**
  * Uma contagem de ronda, validada, ou `null`.
@@ -780,7 +787,9 @@ async function ultimaIda(env) {
 	try {
 		return (
 			(await env.DADOS?.prepare(
-				'SELECT dia, hora, origem, total, falhados FROM ronda_fonte ORDER BY id DESC LIMIT 1'
+				`SELECT dia, hora, origem, total, falhados FROM ronda_fonte
+				 WHERE origem NOT IN (${ORIGENS_HP.map((o) => `'${o}'`).join(', ')})
+				 ORDER BY id DESC LIMIT 1`
 			).first()) ?? null
 		);
 	} catch {
