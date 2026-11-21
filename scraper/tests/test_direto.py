@@ -118,3 +118,11 @@ def test_pendentes_nao_passa_a_meia_noite_para_o_dia_seguinte():
     # e um jogo das 23:30 continua a contar depois da meia-noite, enquanto está na janela
     assert pendentes([{"data": "2026-11-20", "hora": "23:30", "gc": 1, "gf": 1,
                        "ao_vivo": True}], agora) == 1
+
+
+def test_a_letra_da_equipa_com_aspas_curvas():
+    """A Académica C “B" – GD Estreito, 3.ª Sul A, 21/11/2026: uma aspa curva e uma direita."""
+    from hoquei.direto import _casa_com, _equipa_b
+    assert _equipa_b('A Académica C “B"') and _equipa_b("A Académica C “B”")
+    assert _casa_com({"casa": 'A Académica C “B"', "fora": "GD Estreito"},
+                     {"casa": "A ACADEMICA C B", "fora": "GD ESTREITO"})

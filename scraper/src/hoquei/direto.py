@@ -111,6 +111,10 @@ def _equipa_b(nome: str | None) -> bool:
     equipa B dele é a `S. ALENQUER B B` (ver `MESMO_CLUBE` no `web/src/lib/fontes.ts`).
     """
     t = re.sub(r"^S\.?\s*ALENQUER\s+B\b", "S. ALENQUER", (nome or "").upper().strip())
+    # **E as aspas curvas.** A 21/11/2026 a página escreveu `A Académica C “B"`, com a primeira
+    # aspa curva e a segunda direita, e o B não se via: o jogo nunca casou com o `A ACADEMICA C B`
+    # da agenda, e passou a tarde sem placar nem eventos, só com o que a ronda normal trazia.
+    t = re.sub(r"[“”„‟″]", '"', t)
     return bool(re.search(r'["\s]B"?\s*$', t))
 
 
