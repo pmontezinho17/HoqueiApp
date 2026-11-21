@@ -68,6 +68,7 @@
  *   contagem?: 'rondas' | 'publicado',
  *   idas?: { rondas: number, por_origem: Record<string, { rondas: number, pedidos: number }> } | null,
  *   ultima?: { dia: string, hora: string, origem: string, total: number, falhados: number } | null,
+ *   ultima_hp?: { dia: string, hora: string, origem: string, total: number, falhados: number } | null,
  *   chave?: string,
  *   vista?: string,
  *   periodo?: Periodo | null
@@ -148,6 +149,9 @@ const TIPOS_HP = [
 	{ chave: 'pagina_jogo', nome: 'página de um jogo', claro: '#64748b', escuro: '#8b95a5' },
 	{ chave: 'timeline', nome: 'timeline de um jogo', claro: '#d0266f', escuro: '#ec4f93' }
 ];
+
+/** O primeiro dia em que se contaram os pedidos ao `hp.fpp.pt`. */
+const HP_DESDE = '2026-11-21';
 
 /**
  * Quem vai ao `hp.fpp.pt`.
@@ -403,8 +407,12 @@ function colunasPublicacoes(porHora) {
  * @param {Record<string, Record<string, number>>} porDia
  * @param {string} actual
  * @param {(dia: string) => string} ligar o construtor de endereços da própria consola
+ * @param {Tipo[]} [quais] os tipos de um servidor — os da APL, ou os do `hp.fpp.pt`
+ * @param {string} [desde] o primeiro dia com contador; antes dele, travessão
  */
-function colunasPorDia(dias, porDia, actual, ligar) {
+function colunasPorDia(dias, porDia, actual, ligar, quais = TIPOS_APL, desde = '') {
+	/** @type {Tipo[]} */
+	const TIPOS = quais;
 	const totalDe = (/** @type {string} */ d) =>
 		TIPOS.reduce((t, x) => t + (porDia[d]?.[x.chave] ?? 0), 0);
 	const alto = tecto(Math.max(...dias.map(totalDe), 0));
@@ -412,7 +420,8 @@ function colunasPorDia(dias, porDia, actual, ligar) {
 	const barras = dias
 		.map((d) => {
 			const total = totalDe(d);
-			const semDados = !porDia[d];
+			// do lado FPP, um dia anterior ao contador do hp.fpp.pt também é "não estávamos a contar"
+			const semDados = !porDia[d] || d < desde;
 			const segmentos = TIPOS.filter((t) => (porDia[d]?.[t.chave] ?? 0) > 0)
 				.map(
 					(t) =>
@@ -462,6 +471,16 @@ const painelDuplo = (etiqueta, valor, valor2, nota2) => `
     <span class="segundo"><b>${esc(valor2)}</b><em>${esc(nota2)}</em></span>
   </div>
 </div>`;
+
+/**
+ * Um painel que só aparece de um dos lados do botão APL | FPP. **Fica no mesmo lugar da grelha
+ * que o seu par**, por isso trocar não mexe nos outros painéis.
+ *
+ * @param {'apl' | 'fpp'} lado
+ * @param {string} html um `painel(...)`
+ */
+const soDe = (lado, html) =>
+	html.replace('<div class="painel">', `<div class="painel" data-painel="${lado}"${lado === 'fpp' ? ' hidden' : ''}>`);
 
 /** Um número grande com a sua etiqueta. Não é um gráfico, e não se desenha como um. */
 /**
@@ -655,6 +674,7 @@ export function pagina({
 	contagem = 'publicado',
 	idas = null,
 	ultima = null,
+	ultima_hp: ultimaHp = null,
 	actualizado = null,
 	chave,
 	vista = 'utilizadores',
@@ -702,6 +722,7 @@ export function pagina({
 	// de utilizadores. O dono apanhou-o. Um segundo sítio a construir endereços é um sítio que
 	// fica atrás do primeiro na próxima coisa que se acrescentar ao endereço.
 	const diario7 = colunasPorDia(dias, porDia, dia, (d) => ligacao({ dia: d }));
+	const diario7Hp = colunasPorDia(dias, porDia, dia, (d) => ligacao({ dia: d }), TIPOS_HP, HP_DESDE);
 	// o título diz "hoje" só quando é hoje: a consola abre-se noutros dias pelos links
 	const ehHoje = ehHojeBase(dia);
 	// **Os rótulos têm de dizer a verdade quando se vê outro dia.** "aparelhos hoje: 14" com
@@ -1041,7 +1062,8 @@ export function pagina({
   </div>
   ${
 		sistema
-			? `<!-- De que servidor são os pedidos: troca o gráfico das horas e o "quem foi". -->
+			? `<!-- De que servidor são os pedidos: troca tudo o que conta pedidos — os painéis, os dois
+       gráficos e o "quem foi". O que é da app (publicações, cadência, golos) não muda. -->
   <div class="grupo" id="servidor" role="group" aria-label="De que servidor são os pedidos">
     <button type="button" data-servidor="apl" aria-pressed="true">APL</button>
     <button type="button" data-servidor="fpp" aria-pressed="false">FPP</button>
@@ -1112,7 +1134,7 @@ export function pagina({
 					// **A última ida à APL, e não a última que publicou.** Era o `meta.json`, e a
 					// 30/10/2026 ele dizia "40 na última ronda" de uma ronda de véspera, enquanto a
 					// dessa madrugada — que também pediu 40 — não aparecia em lado nenhum.
-					ultima
+					soDe('apl', ultima
 						? painel(
 								'pedidos à APL, agora',
 								ultima.total,
@@ -1128,7 +1150,17 @@ export function pagina({
 									? `<span class="pior">${estado.pedidos_falhados} falhados</span>`
 									: 'na última ronda que publicou',
 								estado?.pedidos_falhados ? 'mal' : ''
-							),
+							)),
+					soDe(
+						'fpp',
+						painel(
+							'pedidos ao hp.fpp.pt, agora',
+							ultimaHp?.total ?? '—',
+							ultimaHp
+								? `no último envio, ${ultimaHp.dia === dia ? '' : `${esc(diaCurto(ultimaHp.dia))} `}às ${esc(ultimaHp.hora.slice(0, 5))} · ${esc(ORIGENS_HP[ultimaHp.origem] ?? ultimaHp.origem)}`
+								: 'ainda nenhum envio'
+						)
+					),
 					painel(
 						'cadência',
 						rel.cadencia_s.mediana != null ? `${rel.cadencia_s.mediana}s` : '—',
@@ -1138,7 +1170,8 @@ export function pagina({
 						rel.buracos_acima_de_3min.length ? 'mal' : ''
 					),
 					painel('publicações', rel.publicacoes, `${rel.eventos} eventos observados`),
-					painel('pedidos à APL', graf.total, `no dia ${esc(dia)}`)
+					soDe('apl', painel('pedidos à APL', graf.total, `no dia ${esc(dia)}`)),
+					soDe('fpp', painel('pedidos ao hp.fpp.pt', grafHp.total, `no dia ${esc(dia)}`))
 				].join('\n')
 			: [
 					hoje.aparelhos
@@ -1232,11 +1265,18 @@ export function pagina({
 
   <section class="l4">
     <h2>e nos dias anteriores</h2>
-    <div class="comEixo">
+    <div class="comEixo" data-painel="apl">
       <div class="eixo">${diario7.marcas}</div>
       <div class="area">
         <div class="guias">${diario7.linhas}</div>
         <div class="grafico dias">${diario7.barras}</div>
+      </div>
+    </div>
+    <div class="comEixo" data-painel="fpp" hidden>
+      <div class="eixo">${diario7Hp.marcas}</div>
+      <div class="area">
+        <div class="guias">${diario7Hp.linhas}</div>
+        <div class="grafico dias">${diario7Hp.barras}</div>
       </div>
     </div>
     <p class="vazio">Cada dia é um link. Travessão = anterior a este contador.</p>
@@ -1457,7 +1497,7 @@ export function pagina({
    }
  })();
 
- // O botão APL | FPP da barra de cima: troca o gráfico dos pedidos por hora e o "quem foi". Sem
+ // O botão APL | FPP da barra de cima: troca tudo o que conta pedidos a um servidor. Sem
  // script fica a APL, que é o que a página sempre mostrou. **A escolha guarda-se neste browser, como o tema**, porque a página recarrega-se
  // sozinha de minuto a minuto (o "refresh" lá em cima): sem isto, quem estivesse a ver a FPP
  // voltava à APL sessenta segundos depois.
