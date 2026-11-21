@@ -508,20 +508,6 @@
     },
     {
      "posicao": 4,
-     "equipa": "APAC TOJAL",
-     "logo": "/intranet/logos/12.png",
-     "jogos": 10,
-     "vitorias": 3,
-     "empates": 0,
-     "derrotas": 7,
-     "golos_marcados": 32,
-     "golos_sofridos": 100,
-     "diferenca": -68,
-     "racio": 0.32,
-     "pontos": 9
-    },
-    {
-     "posicao": 5,
      "equipa": "SC TORRES",
      "logo": "/intranet/logos/25.png",
      "jogos": 10,
@@ -532,6 +518,20 @@
      "golos_sofridos": 115,
      "diferenca": -96,
      "racio": 0.17,
+     "pontos": 9
+    },
+    {
+     "posicao": 5,
+     "equipa": "APAC TOJAL",
+     "logo": "/intranet/logos/12.png",
+     "jogos": 10,
+     "vitorias": 3,
+     "empates": 0,
+     "derrotas": 7,
+     "golos_marcados": 32,
+     "golos_sofridos": 100,
+     "diferenca": -68,
+     "racio": 0.32,
      "pontos": 9
     },
     {
