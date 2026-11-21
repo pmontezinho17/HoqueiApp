@@ -68,6 +68,13 @@ def jogos_do_dia(html: str) -> list[dict]:
         resultado = li.css_first(".resultado span")
         estado = li.css_first(".resultado .estado-jogo")
         ligacao = li.css_first('a[href^="jogo/"]')
+        # **O que diz "a decorrer" é a página, e não a falta de estado.** Um jogo a decorrer tem
+        # o estado ("Intervalo", "2ª P - 3:14") e uma bolinha no sítio da hora; um jogo acabado
+        # tem só o resultado e a hora, sem estado nenhum. Medido a 21/11/2026 às 23:38 nos 19
+        # jogos nacionais do dia, todos acabados: nenhum tinha estado
+        # (`data-samples/paginas/fpp-direto-acabados-21-11.html`). Até aí, sem estado lia-se
+        # como a decorrer, e os jogos das 15:30 ficaram ao vivo na app até à noite.
+        bolinha = li.css_first(".data-hora .fa-circle")
         saida.append({
             "id_hp": int(ligacao.attributes["href"].split("/")[1]) if ligacao else None,
             "competicao": competicao,
@@ -75,6 +82,7 @@ def jogos_do_dia(html: str) -> list[dict]:
             "fora": fora.text(strip=True) if fora else None,
             "resultado": resultado.text(strip=True) if resultado else None,
             "estado": estado.text(strip=True) if estado else None,
+            "a_decorrer": bool(estado and estado.text(strip=True)) or bolinha is not None,
         })
     return saida
 
@@ -206,17 +214,34 @@ def emparelhar(diretos: list[dict], de_hoje: list[dict]) -> tuple[list[tuple[dic
     return pares, sem_par
 
 
+#: Quanto tempo depois da hora marcada um jogo sem estado na página passa a contar como acabado.
+#: Antes disto não se sabe: a página pode já ter o resultado e ainda não o estado de um jogo que
+#: está a começar, e escrever "acabou 0–0" num jogo a começar é pior do que esperar.
+ACABADO_DEPOIS_MIN = 60
+
+
+def _inicio(j: dict, tz) -> datetime | None:
+    if not j.get("hora") or not j.get("data"):
+        return None
+    h, m = map(int, j["hora"].split(":")[:2])
+    dia = datetime.fromisoformat(j["data"]).date()
+    return datetime(dia.year, dia.month, dia.day, h, m, tzinfo=tz)
+
+
 def aplicar(agenda: list[dict], diretos: list[dict], hoje: str,
             mudados: list[dict] | None = None,
-            vivos: list[tuple[dict, dict]] | None = None) -> dict[str, int]:
+            vivos: list[tuple[dict, dict]] | None = None,
+            acabados: list[dict] | None = None,
+            agora: datetime | None = None) -> dict[str, int]:
     """Escreve na agenda o que a página diz dos jogos de hoje. Devolve as contagens, e deixa em
     `mudados`, se vier, as entradas que mudaram.
 
     Só toca em jogos de hoje, da mesma divisão e zona, com as duas equipas a casar — **um só**
     candidato, senão nada: escrever o resultado de um jogo no jogo errado é pior do que não o
     escrever. Um jogo que acabou perde a marca de "a decorrer" e fica com o último resultado
-    lido, até a ronda normal trazer o da ficha.
+    lido, até a ronda normal trazer o da ficha; vai para `acabados`, para a ficha dele se fechar.
     """
+    agora = agora or datetime.now(LISBOA)
     de_hoje = [j for j in agenda if j.get("data") == hoje]
     mudou = acabaram = 0
     mudados = [] if mudados is None else mudados
@@ -229,10 +254,18 @@ def aplicar(agenda: list[dict], diretos: list[dict], hoje: str,
         placar = resultado(d.get("resultado"))
         if placar is None:
             continue
+        a_decorrer = d.get("a_decorrer", True) and not ACABOU.search(d.get("estado") or "")
+        if not a_decorrer and not ACABOU.search(d.get("estado") or ""):
+            # sem estado e sem bolinha: acabou — mas só depois de passar tempo bastante
+            inicio = _inicio(j, agora.tzinfo)
+            if inicio is None or (agora - inicio).total_seconds() < ACABADO_DEPOIS_MIN * 60:
+                continue
         antes = (j.get("gc"), j.get("gf"), j.get("ao_vivo"), j.get("situacao"))
         j["gc"], j["gf"] = placar
-        if ACABOU.search(d.get("estado") or ""):
+        if not a_decorrer:
             acabaram += 1
+            if acabados is not None:
+                acabados.append(j)
             for chave in ("ao_vivo", "periodo", "relogio", "situacao"):
                 j.pop(chave, None)
         else:
@@ -244,11 +277,11 @@ def aplicar(agenda: list[dict], diretos: list[dict], hoje: str,
         if (j.get("gc"), j.get("gf"), j.get("ao_vivo"), j.get("situacao")) != antes:
             mudou += 1
             mudados.append(j)
-    agora = datetime.now(LISBOA).strftime("%H:%M")
+    hhmm = agora.strftime("%H:%M")
     a_decorrer = sum(1 for j in de_hoje if j.get("ao_vivo"))
-    por_vir = sum(1 for j in de_hoje if j.get("gc") is None and (j.get("hora") or "99:99") > agora)
+    por_vir = sum(1 for j in de_hoje if j.get("gc") is None and (j.get("hora") or "99:99") > hhmm)
     return {"a_decorrer": a_decorrer, "por_vir": por_vir, "acabaram": acabaram, "mudou": mudou,
-            "pendentes": pendentes(de_hoje, datetime.now(LISBOA))}
+            "pendentes": pendentes(de_hoje, agora)}
 
 
 #: Quanto pode durar um jogo nacional, do apito inicial ao fim, com intervalos e descontos.
@@ -284,9 +317,71 @@ def pendentes(de_hoje: list[dict], agora: datetime) -> int:
     return n
 
 
+#: Quanto se espera por uma resposta do `hp.fpp.pt`. Eram 20 s, e a 21/11/2026 entre as 19:30 e as
+#: 19:47 houve 27 leituras sem resposta: com 12 jogos, uma volta chegou a levar seis minutos.
+ESPERA_S = 10
+
+#: Quantas falhas seguidas fazem parar a volta. As timelines que ficam por ler vão na seguinte, e o
+#: placar delas actualiza-se à mesma, a partir da "Jogos do Dia". Um servidor que não responde a
+#: duas não precisa de mais doze pedidos nossos.
+FALHAS_SEGUIDAS = 2
+
+
+def _cronologias(chaves: pathlib.Path | None) -> pathlib.Path | None:
+    """Onde fica a última cronologia lida de cada jogo, para a ficha a não perder quando fecha."""
+    return chaves.with_name("hp-cronologias.json") if chaves else None
+
+
+def _ficha(alvo: pathlib.Path) -> dict | None:
+    try:
+        return json.loads(alvo.read_text()) if alvo.exists() else None
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def _terminada(f: dict | None) -> bool:
+    return bool(f) and (f.get("estado") or f.get("situacao") or "").startswith("Jogo Terminado")
+
+
+def fechar_fichas(destino: pathlib.Path, acabados: list[dict], chaves: pathlib.Path | None) -> int:
+    """Fecha a ficha de cada jogo que a "Jogos do Dia" deu por acabado. Devolve quantas escreveu.
+
+    **Sem isto, a página do jogo ficava a dizer "2ª P - 4:39" horas depois do apito**: a ficha que o
+    ciclo escreve durante o jogo leva o estado da "Jogos do Dia", e só a ficha da mesa a substitui
+    — na ronda normal seguinte, se a mesa já a tiver fechado. A lista dizia o resultado final e a
+    página do jogo dizia que se jogava.
+
+    Escreve-se a `situacao` "Jogo Terminado" e **não** o `estado`: é o `estado` que diz à ronda
+    normal que a ficha da mesa já chegou (`cli.py`), e ela tem de continuar a ir buscá-la.
+
+    Se a ronda normal entretanto escreveu por cima a ficha do servidor partilhado — que durante e
+    logo depois do jogo vem sem incidências —, devolve-se a última cronologia lida da timeline.
+    """
+    caminho = _cronologias(chaves)
+    guardadas = json.loads(caminho.read_text()) if caminho and caminho.exists() else {}
+    escritas = 0
+    for j in acabados:
+        alvo = destino / "match" / f"{j['id']}.json"
+        f = _ficha(alvo)
+        if f is None or _terminada(f) or f.get("estado") == "Jogo Terminado":
+            continue
+        nova = dict(f)
+        nova["golos_casa"], nova["golos_fora"] = j.get("gc"), j.get("gf")
+        nova["situacao"], nova["periodo"], nova["relogio"] = "Jogo Terminado", None, None
+        reais = [e for e in nova.get("cronologia") or []
+                 if e.get("tipo") not in ("inicio_parte", "fim_parte", "fim_jogo", "por_iniciar")]
+        if not reais and guardadas.get(str(j["id"])):
+            nova["cronologia"] = guardadas[str(j["id"])]
+        if nova != f:
+            alvo.write_text(json.dumps(nova, ensure_ascii=False, indent=1), encoding="utf-8")
+            escritas += 1
+    return escritas
+
+
 def eventos_ao_vivo(destino: pathlib.Path, vivos: list[tuple[dict, dict]],
                     chaves: pathlib.Path | None,
-                    por_tipo: dict[str, int] | None = None) -> tuple[int, int]:
+                    por_tipo: dict[str, int] | None = None,
+                    mudados: list[dict] | None = None) -> tuple[int, int]:
     """Os eventos de cada jogo a decorrer, da "Timeline" do `hp.fpp.pt` (ver `timeline.py`).
 
     **O que custa**, por ronda de 30 s: um pedido por jogo nacional a decorrer, e mais um na
@@ -302,61 +397,117 @@ def eventos_ao_vivo(destino: pathlib.Path, vivos: list[tuple[dict, dict]],
     """
     import time
 
-    from .timeline import (AJAX, JOGO, MARCA, eventos, ficha_com_eventos, parte_do_estado,
-                           pedido_da_timeline)
+    from .timeline import eventos, ficha_com_eventos, parte_do_estado
     if not vivos:
         return 0, 0
     guardadas = json.loads(chaves.read_text()) if chaves and chaves.exists() else {}
-    cliente = httpx.Client(headers={"User-Agent": UA}, timeout=20, follow_redirects=True)
+    caminho_cron = _cronologias(chaves)
+    cronologias = (json.loads(caminho_cron.read_text())
+                   if caminho_cron and caminho_cron.exists() else {})
+    cliente = httpx.Client(headers={"User-Agent": UA}, timeout=ESPERA_S, follow_redirects=True)
     pedidos = escritas = 0
+    falhas = 0
 
     por_tipo = {} if por_tipo is None else por_tipo
 
     def pedir(url: str, tipo: str, **kw) -> httpx.Response | None:
-        nonlocal pedidos
+        nonlocal pedidos, falhas
         time.sleep(1)
         pedidos += 1
         por_tipo[tipo] = por_tipo.get(tipo, 0) + 1
         try:
-            return cliente.get(url, **kw)
+            r = cliente.get(url, **kw)
         except httpx.HTTPError as e:
             print(f"  o hp.fpp.pt não respondeu: {e}", file=sys.stderr)
+            falhas += 1
             return None
+        falhas = 0 if r.is_success else falhas + 1
+        return r
 
-    for jogo, d in vivos:
-        id_hp = d.get("id_hp")
-        if not id_hp:
-            continue
-        cabecalhos = {"X-Requested-With": "XMLHttpRequest", "Referer": JOGO.format(id=id_hp)}
-        html = None
-        for tentativa in (1, 2):
-            pedido = guardadas.get(str(id_hp))
-            if not pedido or tentativa == 2:
-                r = pedir(JOGO.format(id=id_hp), "pagina_jogo")
-                pedido = pedido_da_timeline(r.text) if r is not None and r.is_success else None
-                if not pedido:
-                    print(f"  sem pedido da timeline na página do jogo {id_hp}", file=sys.stderr)
-                    break
-                guardadas[str(id_hp)] = pedido
-            r = pedir(f"{AJAX}?{pedido}", "timeline", headers=cabecalhos)
-            if r is not None and r.is_success and MARCA in r.text:
-                html = r.text
-                break
-        if html is None:
-            continue
-        alvo = destino / "match" / f"{jogo['id']}.json"
-        existente = json.loads(alvo.read_text()) if alvo.exists() else None
-        evs = eventos(html, (existente or jogo)["casa"], (existente or jogo)["fora"],
-                      parte_do_estado(d.get("estado")))
-        nova = ficha_com_eventos(existente, jogo, evs, d.get("estado"))
+    def escrever(alvo: pathlib.Path, nova: dict | None, existente: dict | None) -> None:
+        nonlocal escritas
         if nova is not None and nova != existente:
             alvo.parent.mkdir(parents=True, exist_ok=True)
             alvo.write_text(json.dumps(nova, ensure_ascii=False, indent=1), encoding="utf-8")
             escritas += 1
+
+    parou = False
+    for jogo, d in vivos:
+        alvo = destino / "match" / f"{jogo['id']}.json"
+        existente = _ficha(alvo)
+        id_hp = d.get("id_hp")
+        html = None
+        if falhas >= FALHAS_SEGUIDAS and not parou:
+            print(f"  {falhas} falhas seguidas no hp.fpp.pt: as timelines que faltam ficam para "
+                  "a volta seguinte", file=sys.stderr)
+            parou = True
+        if id_hp and not parou:
+            html = _timeline(id_hp, guardadas, pedir)
+        if html is None:
+            # sem timeline nesta volta, o placar e o estado da ficha seguem à mesma a "Jogos do
+            # Dia": senão a página do jogo ficava com o resultado da última timeline que se leu,
+            # enquanto a lista já dizia outro
+            if existente is not None:
+                escrever(alvo, ficha_com_eventos(existente, jogo, None, d.get("estado")), existente)
+            continue
+        evs = eventos(html, (existente or jogo)["casa"], (existente or jogo)["fora"],
+                      parte_do_estado(d.get("estado")))
+        _placar_com_timeline(jogo, evs, mudados)
+        nova = ficha_com_eventos(existente, jogo, evs, d.get("estado"))
+        if nova is not None:
+            cronologias[str(jogo["id"])] = nova["cronologia"]
+        escrever(alvo, nova, existente)
     cliente.close()
     if chaves:
         chaves.write_text(json.dumps(guardadas))
+    if caminho_cron:
+        caminho_cron.write_text(json.dumps(cronologias, ensure_ascii=False))
     return escritas, pedidos
+
+
+def _placar_com_timeline(jogo: dict, evs: list, mudados: list[dict] | None) -> None:
+    """O resultado grande e a lista de eventos do mesmo jogo têm de dizer o mesmo.
+
+    O dono viu-os desencontrados a 21/11/2026, e eram as duas fontes a não andarem ao mesmo
+    ritmo: a "Jogos do Dia" chegou a ir um minuto atrás da timeline. **Fica o maior de cada
+    lado**, porque um golo não se desmarca sozinho entre duas leituras — e quando a mesa o
+    anula, as duas deixam de o ter. Vale também para a agenda, para a lista e a página do jogo
+    dizerem o mesmo. Cada desencontro fica escrito no registo da corrida, para se medir quanto
+    acontece; a ficha da mesa, no fim, escreve o resultado oficial por cima.
+    """
+    golos = [e for e in evs if e.tipo == "golo"]
+    linha = (golos[-1].golos_casa, golos[-1].golos_fora) if golos else (0, 0)
+    pagina = (jogo.get("gc") or 0, jogo.get("gf") or 0)
+    if linha == pagina:
+        return
+    print(f"  placar desencontrado: timeline {linha[0]}–{linha[1]}, Jogos do Dia "
+          f"{pagina[0]}–{pagina[1]} · {jogo.get('casa')} – {jogo.get('fora')}", file=sys.stderr)
+    maior = (max(linha[0], pagina[0]), max(linha[1], pagina[1]))
+    if maior != pagina:
+        jogo["gc"], jogo["gf"] = maior
+        if mudados is not None and jogo not in mudados:
+            mudados.append(jogo)
+
+
+def _timeline(id_hp: int, guardadas: dict, pedir) -> str | None:
+    """O HTML da timeline de um jogo, ou `None`. Lê a página do jogo só quando é preciso."""
+    from .timeline import AJAX, JOGO, MARCA, pedido_da_timeline
+    cabecalhos = {"X-Requested-With": "XMLHttpRequest", "Referer": JOGO.format(id=id_hp)}
+    for tentativa in (1, 2):
+        pedido = guardadas.get(str(id_hp))
+        if not pedido or tentativa == 2:
+            r = pedir(JOGO.format(id=id_hp), "pagina_jogo")
+            pedido = pedido_da_timeline(r.text) if r is not None and r.is_success else None
+            if not pedido:
+                print(f"  sem pedido da timeline na página do jogo {id_hp}", file=sys.stderr)
+                return None
+            guardadas[str(id_hp)] = pedido
+        r = pedir(f"{AJAX}?{pedido}", "timeline", headers=cabecalhos)
+        if r is None:
+            return None
+        if r.is_success and MARCA in r.text:
+            return r.text
+    return None
 
 
 def main(argv=None) -> int:
@@ -397,15 +548,18 @@ def main(argv=None) -> int:
     dados = json.loads(ficheiro.read_text(encoding="utf-8"))
     mudados: list[dict] = []
     vivos: list[tuple[dict, dict]] = []
-    contas = aplicar(dados["jogos"], jogos_do_dia(html), hoje, mudados, vivos)
+    acabados: list[dict] = []
+    contas = aplicar(dados["jogos"], jogos_do_dia(html), hoje, mudados, vivos, acabados)
+    chaves = pathlib.Path(a.chaves) if a.chaves else None
     # com uma página gravada não se pede nada à rede: é o modo de ensaio
     hp: dict[str, int] = {} if a.pagina else {"jogos_do_dia": 1}
     contas["fichas"], contas["pedidos_hp"] = (0, 0) if a.pagina else eventos_ao_vivo(
-        destino, vivos, pathlib.Path(a.chaves) if a.chaves else None, hp)
+        destino, vivos, chaves, hp, mudados)
+    contas["fichas"] += fechar_fichas(destino, acabados, chaves)
     if a.contas and hp:
         contar_hp(a.contas, hp, relogio.time())
     contas["mudou"] += contas["fichas"]
-    if contas["mudou"] - contas["fichas"]:
+    if mudados:
         ficheiro.write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
         # o mesmo resultado no ficheiro da prova, que é o que a página da equipa lê — com a
         # marca de "a decorrer", para a tabela não o contar como final

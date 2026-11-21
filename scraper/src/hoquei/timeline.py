@@ -32,7 +32,7 @@ escreve-a por cima, com a cronologia dela.
 from __future__ import annotations
 
 import re
-from dataclasses import asdict
+from dataclasses import asdict, replace
 
 from selectolax.parser import HTMLParser
 
@@ -151,7 +151,18 @@ def eventos(html: str, casa: str, fora: str, parte_actual: int = 1) -> list[Even
             # "08:44 Pósito" nos golos e nos penáltis; só "Horácio Ferreira" nos cartões
             jogador = re.sub(r"^\s*\d{1,2}:\d{2}\s*", "", paragrafos[1]).strip() or None
         if tipo == "golo":
-            if equipa == casa:
+            # **Dois golos da mesma equipa no mesmo segundo são um só, corrigido.** Depois de um
+            # golo o jogo recomeça ao centro, e o relógio não pára no mesmo segundo duas vezes.
+            # Medido a 21/11/2026 no AA Espinho – HA Cambra da 2.ª Norte: "20:42 Maia" e "20:42
+            # Tiago Oliveira", os dois do Cambra, e a timeline a dar 2–4 enquanto a "Jogos do
+            # Dia" dava o 2–3 final. Era a mesa a trocar o marcador. Fica o que ela lançou por
+            # último, que é o que vem depois na ordem do jogo; a ficha da mesa, no fim, decide.
+            anterior = next((e for e in reversed(saida) if e.tipo == "golo"), None)
+            if (anterior is not None and anterior.parte == parte and anterior.equipa == equipa
+                    and relogio is not None and anterior.relogio == relogio):
+                saida.remove(anterior)
+                saida[:] = [replace(e, ordem=i) for i, e in enumerate(saida)]
+            elif equipa == casa:
                 gc += 1
             else:
                 gf += 1
@@ -176,7 +187,7 @@ def parte_do_estado(estado: str | None) -> int:
     return int(m.group(1)) if m else 1
 
 
-def ficha_com_eventos(existente: dict | None, jogo: dict, evs: list[EventoJogo],
+def ficha_com_eventos(existente: dict | None, jogo: dict, evs: list[EventoJogo] | None,
                       estado: str | None) -> dict | None:
     """A ficha deste jogo com os eventos da timeline, ou `None` se não se deve tocar nela.
 
@@ -188,6 +199,9 @@ def ficha_com_eventos(existente: dict | None, jogo: dict, evs: list[EventoJogo],
     O resultado é o da agenda, que a "Jogos do Dia" acabou de escrever; o estado também, porque
     o da ficha tem até 45 minutos. O `periodo` e o `relogio` da ficha limpam-se pela mesma
     razão: a página do jogo prefere-os ao `situacao`, e eram os de há meia hora.
+
+    **Sem `evs`** — a timeline não respondeu nesta volta — ficam os eventos que a ficha já tem, e
+    mudam só o resultado e o estado.
     """
     if existente and (existente.get("estado") or existente.get("situacao") or "").startswith("Jogo Terminado"):
         return None
@@ -200,9 +214,12 @@ def ficha_com_eventos(existente: dict | None, jogo: dict, evs: list[EventoJogo],
         "jornada": jogo.get("jornada"), "grupo_id": jogo.get("grupo_id"),
         "grupo_nome": jogo.get("grupo_nome"), "serie": jogo.get("serie"),
     }
-    f["cronologia"] = para_lista(evs)
     f["golos_casa"], f["golos_fora"] = jogo.get("gc"), jogo.get("gf")
     f["situacao"], f["periodo"], f["relogio"] = estado, None, None
+    if evs is None:
+        f.setdefault("cronologia", [])
+        return f
+    f["cronologia"] = para_lista(evs)
     faltas = [None, None]
     for e in evs:
         if e.tipo == "falta_equipa" and e.numero is not None:

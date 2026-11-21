@@ -194,3 +194,77 @@ def test_so_os_jogos_a_decorrer_vao_buscar_a_timeline():
     vivos: list = []
     direto.aplicar(agenda, diretos, "2026-11-21", vivos=vivos)
     assert [d["id_hp"] for _, d in vivos] == [18747]
+
+
+# --- 21/11/2026: o resultado grande atrás da lista de eventos ------------------------------
+
+def _golo(lado: int, relogio: str, quem: str) -> str:
+    fim = " justify-content-end time-team2" if lado == 2 else " time-team1"
+    return (f"<div class='time d-flex align-items-center{fim}'><div class='ms-3'>"
+            f"<p><strong>Golo</strong></p><p>{relogio} {quem}</p></div></div>")
+
+
+#: A 2.ª parte do AA Espinho – HA Cambra como a mesa a deixou: o golo dos 20:42 lançado duas
+#: vezes, com dois marcadores. Do mais recente para o mais antigo, como a página escreve.
+ESPINHO = ('<div id="atualizar"></div><h3>2ª Parte</h3>'
+           + _golo(1, "01:05", "Rafael Duarte") + _golo(1, "07:20", "Bruno Moreno")
+           + _golo(2, "20:42", "Tiago Oliveira") + _golo(2, "20:42", "Maia")
+           + "<h3>1ª Parte</h3>" + _golo(2, "01:37", "Migas") + _golo(2, "02:03", "Migas"))
+
+
+def test_o_mesmo_golo_lancado_duas_vezes_conta_uma():
+    evs = eventos(ESPINHO, "AA ESPINHO", "HA CAMBRA", parte_actual=2)
+    golos = [(e.relogio, e.jogador) for e in evs if e.tipo == "golo"]
+    assert ("20:42", "Maia") not in golos and ("20:42", "Tiago Oliveira") in golos
+    assert (evs[-1].golos_casa, evs[-1].golos_fora) == (2, 3)
+    assert [e.ordem for e in evs] == list(range(len(evs)))
+
+
+def test_dois_golos_no_mesmo_segundo_de_equipas_diferentes_contam_os_dois():
+    html = '<div id="atualizar"></div>' + _golo(1, "10:00", "A") + _golo(2, "10:00", "B")
+    evs = eventos(html, "C", "F", 1)
+    assert (evs[-1].golos_casa, evs[-1].golos_fora) == (1, 1)
+
+
+def test_o_placar_e_a_lista_de_eventos_dizem_o_mesmo():
+    """A timeline à frente da "Jogos do Dia": fica o maior, também na agenda."""
+    from hoquei.direto import _placar_com_timeline
+    jogo = dict(JOGO, gc=2, gf=2)
+    mudados: list = []
+    _placar_com_timeline(jogo, eventos(BRAGA, JOGO["casa"], JOGO["fora"], 2), mudados)
+    assert (jogo["gc"], jogo["gf"]) == (2, 3) and mudados == [jogo]
+    # a "Jogos do Dia" à frente: fica a dela, e a agenda não muda
+    jogo = dict(JOGO, gc=3, gf=3)
+    mudados = []
+    _placar_com_timeline(jogo, eventos(BRAGA, JOGO["casa"], JOGO["fora"], 2), mudados)
+    assert (jogo["gc"], jogo["gf"]) == (3, 3) and mudados == []
+
+
+def test_um_servidor_que_falha_duas_vezes_para_a_volta_e_o_placar_segue(tmp_path, monkeypatch):
+    pedidos: list[str] = []
+
+    def responder(pedido: httpx.Request) -> httpx.Response:
+        pedidos.append(pedido.url.path)
+        raise httpx.ReadTimeout("The read operation timed out")
+
+    cliente_real = httpx.Client
+    monkeypatch.setattr(httpx, "Client",
+                        lambda **kw: cliente_real(transport=httpx.MockTransport(responder), **kw))
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    (tmp_path / "match").mkdir()
+    chaves = tmp_path / "chaves.json"
+    chaves.write_text(json.dumps({str(n): "epoca=136&token=x" for n in range(1, 6)}))
+    vivos = []
+    for n in range(1, 6):
+        j = dict(JOGO, id=n, gc=n, gf=0)
+        (tmp_path / "match" / f"{n}.json").write_text(json.dumps(
+            {"id": n, "casa": j["casa"], "fora": j["fora"], "estado": None, "golos_casa": 0,
+             "golos_fora": 0, "situacao": "1ª P - 20:00", "cronologia": [{"tipo": "golo"}]}))
+        vivos.append((j, {"id_hp": n, "estado": "2ª P - 5:00"}))
+    escritas, n_pedidos = direto.eventos_ao_vivo(tmp_path, vivos, chaves)
+    # dois pedidos sem resposta, e os outros três jogos não se pedem nesta volta
+    assert n_pedidos == 2 and len(pedidos) == 2
+    # mas as cinco fichas ficam com o resultado e o estado da "Jogos do Dia", e com os eventos
+    assert escritas == 5
+    f = json.loads((tmp_path / "match" / "5.json").read_text())
+    assert (f["golos_casa"], f["situacao"], f["cronologia"]) == (5, "2ª P - 5:00", [{"tipo": "golo"}])
