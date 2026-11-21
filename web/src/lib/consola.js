@@ -137,7 +137,7 @@ const TIPOS = [
  * Dia" de 30 em 30 s e a timeline de cada jogo a decorrer. Num domingo de 15 jogos ao mesmo tempo
  * são ~6 000 pedidos, mais do que tudo o que vai ao servidor da APL — e somá-los aos gráficos de
  * cima fazia parecer que a carga sobre ele tinha triplicado. Por isso nunca se somam: nos dias em
- * que houve algum, o gráfico das horas ganha um botão "APL | FPP" e mostra um servidor de cada vez.
+ * que houve algum, o botão "APL | FPP" da barra de cima mostra um servidor de cada vez.
  */
 /** @type {Tipo[]} os do servidor da APL, com outro nome para o `colunas` os poder escolher */
 const TIPOS_APL = TIPOS;
@@ -690,8 +690,6 @@ export function pagina({
 	const s = estado?.saude;
 	const graf = colunas(horas);
 	const grafHp = colunas(horas, TIPOS_HP);
-	// num dia em que houve pedidos ao hp.fpp.pt, o gráfico das horas ganha o botão APL | FPP
-	const comHp = grafHp.total > 0;
 	const pub24 = colunasPublicacoes(rel.publicacoes_hora ?? {});
 	// **Rondas e publicações lado a lado, sem as subtrair.** A diferença é o desperdício, mas
 	// não é exactamente "rondas sem novidade": uma publicação de código (o `so_publicar`)
@@ -991,17 +989,8 @@ export function pagina({
  .legenda .total { color:var(--texto); font-weight:600; padding-right:4px;
    border-right:1px solid var(--borda); margin-right:4px }
  .legenda .total b { font-size:1rem }
- /* **O título e o botão APL | FPP na mesma linha.** O botão é o mesmo "comprimido" dos filtros
-    lá de cima, em mais pequeno: o dono pediu-o a 21/11/2026 em vez de duas barras por hora. O
-    título tira a margem, porque quem a dá agora é a linha. */
- .cabeca { display:flex; align-items:center; justify-content:space-between; gap:8px;
-   flex-wrap:wrap; margin:0 0 12px }
- .cabeca > h2 { margin:0; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase;
-   color:var(--suave); font-weight:600 }
- .cabeca .grupo button { padding:3px 10px; font-size:.7rem }
+ /* o que o botão APL | FPP da barra de cima esconde */
  [data-painel][hidden] { display:none }
- section > h3 { font-size:.66rem; letter-spacing:.07em; text-transform:uppercase;
-   color:var(--suave); margin:16px 0 8px; font-weight:600 }
 
  /* **Scroll em vez de crescer sem fim.** O dono gosta do tamanho actual das tabelas de
     registos e quer que elas o mantenham: uma lista de corridas de um sábado com 36 jogos
@@ -1050,6 +1039,15 @@ export function pagina({
 		)
 		.join('')}
   </div>
+  ${
+		sistema
+			? `<!-- De que servidor são os pedidos: troca o gráfico das horas e o "quem foi". -->
+  <div class="grupo" id="servidor" role="group" aria-label="De que servidor são os pedidos">
+    <button type="button" data-servidor="apl" aria-pressed="true">APL</button>
+    <button type="button" data-servidor="fpp" aria-pressed="false">FPP</button>
+  </div>`
+			: ''
+	}
   <span class="espaco"></span>
   <!-- As acções: o que o dono pode fazer sozinho sem pedir a ninguém. -->
   <div class="grupo" id="acoes" data-chave="${esc(chave ?? '')}">
@@ -1176,21 +1174,7 @@ export function pagina({
 		sistema
 			? `
   <section class="l8" id="pedidos">
-    <div class="cabeca">
-      <h2><span data-painel="apl">pedidos à APL por hora — ${esc(ehHoje ? 'hoje' : dia)}</span>${
-				comHp
-					? `<span data-painel="fpp" hidden>pedidos ao hp.fpp.pt por hora — ${esc(ehHoje ? 'hoje' : dia)}</span>`
-					: ''
-			}</h2>
-      ${
-				comHp
-					? `<div class="grupo" id="servidor" role="group" aria-label="De que servidor">
-        <button type="button" data-servidor="apl" aria-pressed="true">APL</button>
-        <button type="button" data-servidor="fpp" aria-pressed="false">FPP</button>
-      </div>`
-					: ''
-			}
-    </div>
+    <h2><span data-painel="apl">pedidos à APL por hora — ${esc(ehHoje ? 'hoje' : dia)}</span><span data-painel="fpp" hidden>pedidos ao hp.fpp.pt por hora — ${esc(ehHoje ? 'hoje' : dia)}</span></h2>
     <div data-painel="apl">
     <div class="comEixo">
       <div class="eixo">${graf.marcas}</div>
@@ -1217,9 +1201,7 @@ export function pagina({
 		}
     </p>
     </div>
-    ${
-			comHp
-				? `<div data-painel="fpp" hidden>
+    <div data-painel="fpp" hidden>
     <div class="comEixo">
       <div class="eixo">${grafHp.marcas}</div>
       <div class="area">
@@ -1227,7 +1209,9 @@ export function pagina({
         <div class="grafico">${grafHp.barras}</div>
       </div>
     </div>
-    <div class="legenda">
+    ${
+			grafHp.total
+				? `<div class="legenda">
       <span class="total"><b>${grafHp.total}</b> no total</span>
       ${TIPOS_HP.map(
 				(t) =>
@@ -1235,15 +1219,15 @@ export function pagina({
 						totaisPorTipo[t.chave] ?? 0
 					}</b></span>`
 			).join('')}
-    </div>
-    <p class="vazio">
-      Pico de ${grafHp.maximo} numa hora. O <strong>hp.fpp.pt</strong> é o site público da
-      Federação, e outro servidor: nunca se soma ao da APL. As rondas da FPP ao servidor que ela
-      partilha com a APL estão no botão APL.
-    </p>
     </div>`
 				: ''
 		}
+    <p class="vazio">
+      ${grafHp.total ? `Pico de ${grafHp.maximo} numa hora.` : 'Nenhum pedido ao hp.fpp.pt neste dia.'} O <strong>hp.fpp.pt</strong> é o site público da
+      Federação, e outro servidor: nunca se soma ao da APL. As rondas da FPP ao servidor que ela
+      partilha com a APL estão no botão APL.
+    </p>
+    </div>
   </section>
 
   <section class="l4">
@@ -1274,7 +1258,8 @@ export function pagina({
   </section>
 
   <section class="l4">
-    <h2>quem foi à APL ${quando}</h2>
+    <h2><span data-painel="apl">quem foi à APL ${quando}</span><span data-painel="fpp" hidden>quem foi ao hp.fpp.pt ${quando}</span></h2>
+    <div data-painel="apl">
     ${
 		idas
 			? `${tabela(
@@ -1288,10 +1273,8 @@ export function pagina({
     <p class="vazio">${rondasProducao} ${rondasProducao === 1 ? 'ronda' : 'rondas'} de produção, e os dados da app mudaram ${rel.publicacoes} ${rel.publicacoes === 1 ? 'vez' : 'vezes'}.</p>`
 			: '<p class="vazio">Sem registo de rondas neste dia — começou a 30/10/2026, e antes só se viam as que publicavam.</p>'
 	}
-    ${
-		comHp
-			? `
-    <h3>e ao hp.fpp.pt</h3>
+    </div>
+    <div data-painel="fpp" hidden>
     ${tabela(
 			Object.keys(ORIGENS_HP)
 				.map((o) => /** @type {const} */ ([o, idas?.por_origem[o]]))
@@ -1299,12 +1282,11 @@ export function pagina({
 				.map(
 					([o, n]) =>
 						`<tr><th>${esc(ORIGENS_HP[o])}</th><td class="n">${n?.rondas} ${n?.rondas === 1 ? 'envio' : 'envios'} · <b>${n?.pedidos}</b> pedidos</td></tr>`
-				)
+				),
+			`ninguém foi ao hp.fpp.pt ${quando}`
 		)}
     <p class="vazio">Um envio junta 10 minutos de pedidos: a ronda é de 30 em 30 segundos.</p>
-`
-			: ''
-	}
+    </div>
   </section>
 
   <section class="l6">
@@ -1475,20 +1457,19 @@ export function pagina({
    }
  })();
 
- // O botão APL | FPP do gráfico das horas. Sem script fica a APL, que é o que a página sempre
- // mostrou. **A escolha guarda-se neste browser, como o tema**, porque a página recarrega-se
+ // O botão APL | FPP da barra de cima: troca o gráfico dos pedidos por hora e o "quem foi". Sem
+ // script fica a APL, que é o que a página sempre mostrou. **A escolha guarda-se neste browser, como o tema**, porque a página recarrega-se
  // sozinha de minuto a minuto (o "refresh" lá em cima): sem isto, quem estivesse a ver a FPP
  // voltava à APL sessenta segundos depois.
  (function () {
    var caixa = document.getElementById('servidor');
    if (!caixa) return;
-   var seccao = document.getElementById('pedidos');
    var C = 'ok4sticks:consola:servidor';
    function mostrar(v) {
      var bs = caixa.querySelectorAll('button');
      for (var i = 0; i < bs.length; i++)
        bs[i].setAttribute('aria-pressed', String(bs[i].dataset.servidor === v));
-     var ps = seccao.querySelectorAll('[data-painel]');
+     var ps = document.querySelectorAll('[data-painel]');
      for (var j = 0; j < ps.length; j++) ps[j].hidden = ps[j].dataset.painel !== v;
    }
    try { if (localStorage.getItem(C) === 'fpp') mostrar('fpp'); } catch (e) {}

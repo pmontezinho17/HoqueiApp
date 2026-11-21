@@ -230,7 +230,7 @@ describe('as idas à APL e as actualizações, em dois gráficos', () => {
 	});
 });
 
-/** O hp.fpp.pt, que é outro servidor (21/11/2026): um botão APL | FPP, e nunca somado à APL. */
+/** O hp.fpp.pt, que é outro servidor (21/11/2026): um botão APL | FPP na barra de cima, e nunca somado à APL. */
 describe('os pedidos ao hp.fpp.pt', () => {
 	const comHp = {
 		...minimo,
@@ -247,25 +247,31 @@ describe('os pedidos ao hp.fpp.pt', () => {
 		}
 	};
 
-	it('ganham um botão APL | FPP, com a APL à vista, e não entram nos pedidos à APL', () => {
+	it('o botão APL | FPP está nos filtros, com a APL à vista, e não entram nos pedidos à APL', () => {
 		const html = pagina(comHp);
+		const filtros = html.slice(html.indexOf('<nav class="filtros">'), html.indexOf('</nav>'));
+		expect(filtros).toContain('id="servidor"');
 		expect(html).toContain('data-servidor="apl" aria-pressed="true"');
 		expect(html).toContain('data-servidor="fpp" aria-pressed="false"');
 		// o painel da FPP nasce escondido, e é ele que tem os pedidos ao hp.fpp.pt
 		const fpp = html.slice(html.indexOf('<div data-painel="fpp" hidden>'));
 		expect(fpp).toContain('<b>428</b> no total');
 		expect(fpp).toContain('18h: 428 pedidos');
-		expect(html).toContain('e ao hp.fpp.pt</h3>');
+		expect(html).toContain('quem foi ao hp.fpp.pt hoje');
 		expect(html).toContain('ao vivo do site de testes · FPP');
 		// o total das idas à APL continua a ser só a ficha
 		expect(html).toContain('<b>4</b> no total');
 		expect(html).not.toContain('<b>432</b>');
 	});
 
-	it('num dia sem nenhum, não há botão nem painel da FPP', () => {
-		const html = pagina({ ...comHp, horas: { 18: { ficha: 4 } } });
-		expect(html).not.toContain('id="servidor"');
-		expect(html).not.toContain('<div data-painel="fpp"');
-		expect(html).not.toContain('e ao hp.fpp.pt</h3>');
+	it('num dia sem nenhum, o botão fica e o lado da FPP diz que não houve', () => {
+		const html = pagina({ ...comHp, horas: { 18: { ficha: 4 } }, idas: undefined });
+		expect(html).toContain('id="servidor"');
+		expect(html).toContain('Nenhum pedido ao hp.fpp.pt neste dia.');
+		expect(html).toContain('ninguém foi ao hp.fpp.pt hoje');
+	});
+
+	it('na vista de utilizadores não há botão', () => {
+		expect(pagina({ ...comHp, vista: 'utilizadores' })).not.toContain('id="servidor"');
 	});
 });
