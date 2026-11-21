@@ -38,6 +38,8 @@ HOJE=${HOJE:-$(TZ=Europe/Lisbon date +%F)}
 # os parâmetros do pedido da timeline de cada jogo, lidos uma vez da página dele (`timeline.py`)
 CHAVES=${RUNNER_TEMP:-/tmp}/hp-chaves.json
 pedidos_hp=0
+SEM_PAR=${RUNNER_TEMP:-/tmp}/sem-par.txt
+: > "$SEM_PAR"
 fim=$(( $(agora) + MINUTOS * 60 ))
 ultima_ronda=$(agora)                 # a leitura que abriu esta corrida acabou de ser feita
 ronda_marcada=0
@@ -87,7 +89,15 @@ while [ "$(agora)" -lt "$fim" ]; do
   pedidos_hp=$((pedidos_hp + ${n_hp:-0}))
   echo "$(TZ=Europe/Lisbon date +%H:%M:%S) a decorrer=${vivos:-?} pendentes=${pendentes:-?} mudou=${mudou:-0} fichas=${fichas:-0} pedidos_hp=${n_hp:-0}"
   echo "$saida" | grep -E "não respondeu|sem pedido da timeline" | sed 's/^/    /' || true
-  echo "$saida" | grep "sem par" | sed 's/^/    /' || true
+  # Um jogo sem par fica sem placar e sem eventos, e isso não pode ficar escondido no meio de
+  # 600 linhas de registo: cada um sai **uma vez** como aviso no resumo da corrida.
+  while IFS= read -r linha; do
+    [ -z "$linha" ] && continue
+    if ! grep -qxF "$linha" "$SEM_PAR" 2>/dev/null; then
+      echo "$linha" >> "$SEM_PAR"
+      echo "::warning::Jogo nacional sem par na agenda, sem ao vivo:${linha#*sem par na agenda:}"
+    fi
+  done <<< "$(echo "$saida" | grep "sem par" | sed 's/^ *//')"
 
   # um jogo novo acabado marca uma ronda para daqui a uns minutos: a mesa anexa o boletim
   # ~6 min depois do apito (medido a 02/10/2026), e a ficha antes disso vem incompleta
@@ -136,6 +146,12 @@ fi
   echo ""
   echo "- leituras da Jogos do Dia (hp.fpp.pt): **$paginas**"
   echo "- pedidos das timelines dos jogos (hp.fpp.pt): **$pedidos_hp**"
+  if [ -s "$SEM_PAR" ]; then
+    echo "- **jogos sem par na agenda, sem ao vivo: $(wc -l < "$SEM_PAR" | tr -d ' ')**"
+    sed 's/^/  - /' "$SEM_PAR"
+  else
+    echo "- jogos sem par na agenda: nenhum"
+  fi
   echo "- rondas normais da FPP: **$rondas** (os pedidos de cada uma estão na consola)"
   echo "- publicações do site de testes: **$publicacoes**"
 } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"

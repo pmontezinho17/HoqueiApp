@@ -111,13 +111,36 @@ def _equipa_b(nome: str | None) -> bool:
     equipa B dele é a `S. ALENQUER B B` (ver `MESMO_CLUBE` no `web/src/lib/fontes.ts`).
     """
     t = re.sub(r"^S\.?\s*ALENQUER\s+B\b", "S. ALENQUER", (nome or "").upper().strip())
+    # **E as aspas curvas.** A 21/11/2026 a página escreveu `A Académica C “B"`, com a primeira
+    # aspa curva e a segunda direita, e o B não se via: o jogo nunca casou com o `A ACADEMICA C B`
+    # da agenda, e passou a tarde sem placar nem eventos, só com o que a ronda normal trazia.
+    t = re.sub(r"[“”„‟″]", '"', t)
     return bool(re.search(r'["\s]B"?\s*$', t))
 
 
+def _junto(nome: str | None) -> str:
+    sem = unicodedata.normalize("NFKD", nome or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "", sem)
+
+
+def _mesmo_nome(a: str | None, b: str | None) -> bool:
+    """Uma palavra em comum — ou uma palavra de um nome escrita colada no outro.
+
+    A 21/11/2026 a página escreveu `VizelaSkating` e a agenda tem `VIZELA SKATING CP`: nenhuma
+    palavra em comum, e o único jogo da 3.ª Norte A desse dia não casava. Só palavras de quatro
+    letras ou mais, para um "ave" não casar dentro de um "Cavaleiros".
+    """
+    pa, pb = _palavras(a), _palavras(b)
+    if pa & pb:
+        return True
+    ja, jb = _junto(a), _junto(b)
+    return any(len(p) >= 4 and p in jb for p in pa) or any(len(p) >= 4 and p in ja for p in pb)
+
+
 def _casa_com(direto: dict, jogo: dict) -> bool:
-    """O mesmo jogo, se cada lado tiver uma palavra em comum e a mesma letra de equipa."""
+    """O mesmo jogo, se cada lado tiver o mesmo nome (`_mesmo_nome`) e a mesma letra de equipa."""
     for lado_d, lado_j in (("casa", "casa"), ("fora", "fora")):
-        if not (_palavras(direto.get(lado_d)) & _palavras(jogo.get(lado_j))):
+        if not _mesmo_nome(direto.get(lado_d), jogo.get(lado_j)):
             return False
         if _equipa_b(direto.get(lado_d)) != _equipa_b(jogo.get(lado_j)):
             return False
@@ -134,6 +157,55 @@ def resultado(texto: str | None) -> tuple[int, int] | None:
 ACABOU = re.compile(r"final|termin|fim|encerr", re.I)
 
 
+def emparelhar(diretos: list[dict], de_hoje: list[dict]) -> tuple[list[tuple[dict, dict]], list[dict]]:
+    """Cada jogo nacional da página com o seu jogo na agenda de hoje: (pares, sem par).
+
+    **Primeiro pelos nomes**, dentro da mesma divisão e zona, e só com um candidato. Um jogo da
+    agenda que dois da página reclamem não fica com nenhum: escrever o resultado de um jogo no
+    jogo errado é pior do que não o escrever.
+
+    **Depois por exclusão**, e só quando a conta é certa: se a página e
+    a agenda têm o mesmo número de jogos nessa zona hoje e sobra exactamente um de cada lado, são
+    o mesmo jogo — desde que uma das equipas tenha o nome em comum. A página lista os jogos todos do dia, também os por começar — 20 às 16:26 de
+    21/11/2026 —, por isso a conta fecha num dia normal e só não fecha se um jogo tiver mudado de
+    dia sem a agenda saber, que é quando não se deve adivinhar. Medido nesse dia contra a agenda:
+    17 dos 18 jogos casavam pelos nomes, e o 18.º — `VizelaSkating`, o único da sua zona — casava
+    por exclusão.
+
+    Os nomes só decidem quando há escolha. A grafia da federação muda com os patrocínios
+    (`Riba d' Ave HC / CSJ Group`, `SCT / UP TOMAR`) e não se pode pôr alguém a acrescentar
+    equivalências à mão antes de cada jornada.
+    """
+    zona_de = lambda j: (j.get("cat"), j.get("serie") or None)  # noqa: E731
+    nacionais = [(d, divisao(d.get("competicao"))) for d in diretos]
+    nacionais = [(d, z) for d, z in nacionais if z is not None]
+
+    escolhas: dict[int, list[int]] = {}           # índice na agenda -> índices na página
+    for i, (d, z) in enumerate(nacionais):
+        cands = [k for k, j in enumerate(de_hoje) if zona_de(j) == z and _casa_com(d, j)]
+        if len(cands) == 1:
+            escolhas.setdefault(cands[0], []).append(i)
+    par_de = {lista[0]: k for k, lista in escolhas.items() if len(lista) == 1}
+
+    for z in {z for _, z in nacionais}:
+        da_pagina = [i for i, (_, zz) in enumerate(nacionais) if zz == z]
+        da_agenda = [k for k, j in enumerate(de_hoje) if zona_de(j) == z]
+        if len(da_pagina) != len(da_agenda):
+            continue
+        sobra_p = [i for i in da_pagina if i not in par_de]
+        sobra_a = [k for k in da_agenda if k not in par_de.values()]
+        if len(sobra_p) == 1 and len(sobra_a) == 1:
+            d, j = nacionais[sobra_p[0]][0], de_hoje[sobra_a[0]]
+            # e pelo menos uma das equipas com o nome em comum: um patrocínio muda um nome, não
+            # os dois, e dois jogos sem nada em comum não são o mesmo por a conta fechar
+            if _mesmo_nome(d.get("casa"), j.get("casa")) or _mesmo_nome(d.get("fora"), j.get("fora")):
+                par_de[sobra_p[0]] = sobra_a[0]
+
+    pares = [(nacionais[i][0], de_hoje[k]) for i, k in sorted(par_de.items())]
+    sem_par = [d for i, (d, _) in enumerate(nacionais) if i not in par_de]
+    return pares, sem_par
+
+
 def aplicar(agenda: list[dict], diretos: list[dict], hoje: str,
             mudados: list[dict] | None = None,
             vivos: list[tuple[dict, dict]] | None = None) -> dict[str, int]:
@@ -148,18 +220,15 @@ def aplicar(agenda: list[dict], diretos: list[dict], hoje: str,
     de_hoje = [j for j in agenda if j.get("data") == hoje]
     mudou = acabaram = 0
     mudados = [] if mudados is None else mudados
-    for d in diretos:
-        div = divisao(d.get("competicao"))
+    pares, sem_par = emparelhar(diretos, de_hoje)
+    for d in sem_par:
+        if resultado(d.get("resultado")) is not None:      # só conta o que já devia ter placar
+            print(f"  sem par na agenda: {d.get('competicao')} · {d.get('casa')} – "
+                  f"{d.get('fora')}", file=sys.stderr)
+    for d, j in pares:
         placar = resultado(d.get("resultado"))
-        if div is None or placar is None:
+        if placar is None:
             continue
-        cands = [j for j in de_hoje if j.get("cat") == div[0] and (j.get("serie") or None) == div[1]
-                 and _casa_com(d, j)]
-        if len(cands) != 1:
-            print(f"  sem par único na agenda ({len(cands)}): {d.get('competicao')} · "
-                  f"{d.get('casa')} – {d.get('fora')}", file=sys.stderr)
-            continue
-        j = cands[0]
         antes = (j.get("gc"), j.get("gf"), j.get("ao_vivo"), j.get("situacao"))
         j["gc"], j["gf"] = placar
         if ACABOU.search(d.get("estado") or ""):
