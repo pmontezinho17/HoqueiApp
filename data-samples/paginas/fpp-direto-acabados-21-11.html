@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta http-equiv="Content-Type" content="text/html; charset=gb18030">
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-73287306-2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-73287306-2');
+</script>
+
+<script type='text/javascript'>
+  window.smartlook||(function(d) {
+    var o=smartlook=function(){ o.api.push(arguments)},h=d.getElementsByTagName('head')[0];
+    var c=d.createElement('script');o.api=new Array();c.async=true;c.type='text/javascript';
+    c.charset='utf-8';c.src='https://rec.smartlook.com/recorder.js';h.appendChild(c);
+    })(document);
+    smartlook('init', '5cd90e0b4955fda323d2e2d3f1f7445b9114ee07');
+</script>
+
+
+  <meta name="viewport" content="width=min/max-width, initial-scale=1">
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <title>FPP HP | Jogos em Direto</title>
+
+    <link rel="icon" href="/img/favicon/cropped-cropped-banner-txt-small-32x32.png" sizes="32x32" />
+    <link rel="icon" href="/img/favicon/cropped-cropped-banner-txt-small-192x192.png" sizes="192x192" />
+    <link rel="apple-touch-icon-precomposed" href="/img/favicon/cropped-cropped-banner-txt-small-180x180.png" />
+    <meta name="msapplication-TileImage" content="/img/favicon/cropped-cropped-banner-txt-small-270x270.png" />
+
+  <!-- Bootstrap core CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous">  
+<link href="/vendor/css/styles.css?v=11" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.css">
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.bundle.min.js" integrity="sha384-S+4cHBklvY6Uj7mjc4Tp3knXVRj+/MQo6RrcxJNJzrhHGh8oyEV3mOsOHfiIHsOg" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body> 
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark static-top">
+    <div class="container headers">
+      <a class="navbar-brand" href="https://fpp.pt"><img src="/vendor/images/logowhite.png"></a>
+
+	  <a href="http://fpp.pt">www.fpp.pt</a>
+      
+    </div>
+  </nav>
+    <nav class="navbar sub-menu navbar-expand-lg navbar-dark bg-dark static-top">
+
+            <a href="#" class="navbar-brand font-weight-bold"></a>
+            <button type="button" data-toggle="collapse" data-target="#navbarContent" aria-controls="navbars" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler">
+                <span class="navbar-toggler-icon"><i class='fas fa-bars'></i></span>
+            </button>
+
+        <div id="navbarContent" class="collapse navbar-collapse">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item"><a href="http://hp.fpp.pt/" class="nav-link sub-menu-titulo" style="color:white">Início</a></li>
+                <li class="nav-item dropdown">
+                    <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle" style="color: white;">Hóquei em Patins | Competições 2026/27</a>
+                    <ul class="dropdown-menu border-0 shadow">
+                                                
+
+
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="http://hp.fpp.pt/epoca/54" class="nav-link sub-menu-titulo" style="color:white">Época 2025/26</a></li>
+                <li class="nav-item"><a href="http://hp.fpp.pt/epoca/52" class="nav-link sub-menu-titulo" style="color:white">Época 2024/25</a></li>
+                <li class="nav-item"><a href="http://hp.fpp.pt/Historico" class="nav-link sub-menu-titulo" style="color:white">Épocas Anteriores</a></li>
+                
+            </ul>
+        </div>
+
+
+
+
+  </nav>
+
+  <!-- Page Content -->
+  <div class="container main col-md-12  col-lg-8 offset-lg-2">
+    <div class="row">
+      <div class="col-lg-10 offset-lg-1 col-md-12  text-center">
+
+<style>
+    /* Estilo da lista de jogos */
+    .lista-jogos {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .jogo-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+        border-bottom: 1px solid #ccc;
+        background-color: #f9f9f9;
+        transition: background-color 0.3s;
+    }
+
+    .jogo-item:hover {
+        background-color: #f1f1f1;
+    }
+
+    .team-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .team-name {
+        font-size: 1.1rem;
+        font-weight: bold;
+        margin-bottom: 0px;
+    }
+
+    .resultado {
+        font-size: 1.2rem;
+        color: #333;
+    }
+
+    .jogo-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .team-section {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .estado-jogo {
+        font-size: 0.9rem;
+        color: grey;
+    }
+
+    .link-icons {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .team-visitada {
+    text-align: right;
+    flex-direction: row-reverse;
+    }
+
+    .team-visitante {
+        text-align: left;
+        flex-direction: row;
+    }
+
+    .titulo-competicao{
+        background-color: #555;
+        color: white;
+        display: block;
+        margin-top: 10px;
+        margin-bottom: 0px;
+    }
+    
+    .resultado-info {
+        text-align: center;
+        width: 100px; /* largura para centrar resultado e data/hora */
+    }
+
+    .resultado {
+        font-size: 1.2rem;
+        color: #333;
+        font-weight: bold;
+    }
+
+    .data-hora {
+        font-size: 0.9rem;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    .mobile{
+        display:none;
+    }
+
+    /* Para mobile */
+    @media only screen and (max-width: 600px) {
+        .team-name {
+            font-size: 0.9rem;
+        }
+        .resultado {
+            font-size: 1rem;
+        }
+
+        .col-equipa{
+            text-align: left;
+        }
+
+        .team-logo {
+            width: 30px;
+            height: 30px;
+        }
+
+        .desktop{
+            display:none;
+        }
+
+        .mobile{
+            display: flex;
+        }
+
+        .jogo-item{
+            padding-left: 0px;
+        }
+    }
+
+    .fa-circle {
+        color: #b40000 !important;
+        animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+        0%, 100% { opacity: 1; }  /* Totalmente visível no início e no final */
+        50% { opacity: 0; }       /* Invisível no meio da animação */
+    }
+</style>
+<div id="principal">
+    <h4 style="margin-top:25px; margin-bottom:25px;">Jogos do Dia</h4>
+
+    <ul class="lista-jogos">
+        <li><h4 class='titulo-competicao'>Campeonato Placard HP - Fase Regular</h4></li>                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_127.png" class="team-logo">
+                            <p class="team-name">UD Oliveirense / Simoldes</p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>3-2</span>                            </div>
+                            <div class="data-hora">
+                                15:30                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_128.png" class="team-logo">
+                            <p class="team-name">AD Valongo / Colquímica</p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/18743"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_127.png" class="team-logo"> UD Oliveirense / Simoldes</p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_128.png" class="team-logo"> AD Valongo / Colquímica</p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>3-2</span>                        <div class="data-hora">
+                            15:30                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/18743"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+                                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_120.png" class="team-logo">
+                            <p class="team-name">HC Braga SAD/SPORMEX</p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>3-7</span>                            </div>
+                            <div class="data-hora">
+                                15:30                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_951.png" class="team-logo">
+                            <p class="team-name">OC Barcelos SAD </p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/18747"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_120.png" class="team-logo"> HC Braga SAD/SPORMEX</p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_951.png" class="team-logo"> OC Barcelos SAD </p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>3-7</span>                        <div class="data-hora">
+                            15:30                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/18747"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+                                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_123.png" class="team-logo">
+                            <p class="team-name">J. Pacense / Des Compagnons</p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>4-2</span>                            </div>
+                            <div class="data-hora">
+                                17:00                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_122.png" class="team-logo">
+                            <p class="team-name">Candelária SC</p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/18742"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_123.png" class="team-logo"> J. Pacense / Des Compagnons</p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_122.png" class="team-logo"> Candelária SC</p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>4-2</span>                        <div class="data-hora">
+                            17:00                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/18742"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+                                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_124.png" class="team-logo">
+                            <p class="team-name">Riba d&#039; Ave HC / CSJ Group</p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>5-1</span>                            </div>
+                            <div class="data-hora">
+                                18:30                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_117.png" class="team-logo">
+                            <p class="team-name">SCT / UP TOMAR</p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/18745"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_124.png" class="team-logo"> Riba d&#039; Ave HC / CSJ Group</p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_117.png" class="team-logo"> SCT / UP TOMAR</p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>5-1</span>                        <div class="data-hora">
+                            18:30                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/18745"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+                                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_129.png" class="team-logo">
+                            <p class="team-name">AJ Viana </p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>5-4</span>                            </div>
+                            <div class="data-hora">
+                                21:30                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_125.png" class="team-logo">
+                            <p class="team-name">AD Sanjoanense </p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/18741"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_129.png" class="team-logo"> AJ Viana </p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_125.png" class="team-logo"> AD Sanjoanense </p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>5-4</span>                        <div class="data-hora">
+                            21:30                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/18741"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+                <li><h4 class='titulo-competicao'>CN Feminino Norte</h4></li>                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_132.png" class="team-logo">
+                            <p class="team-name">CH Carvalhos </p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>5-3</span>                            </div>
+                            <div class="data-hora">
+                                18:00                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_175.png" class="team-logo">
+                            <p class="team-name">CI Sagres</p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/19097"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_132.png" class="team-logo"> CH Carvalhos </p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_175.png" class="team-logo"> CI Sagres</p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>5-3</span>                        <div class="data-hora">
+                            18:00                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/19097"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+                <li><h4 class='titulo-competicao'>CN 2ª Divisão Norte</h4></li>                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_133.png" class="team-logo">
+                            <p class="team-name">AA Espinho </p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>2-3</span>                            </div>
+                            <div class="data-hora">
+                                18:00                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_131.png" class="team-logo">
+                            <p class="team-name">HA Cambra </p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/18574"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_133.png" class="team-logo"> AA Espinho </p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_131.png" class="team-logo"> HA Cambra </p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>2-3</span>                        <div class="data-hora">
+                            18:00                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/18574"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+                                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_179.png" class="team-logo">
+                            <p class="team-name">Termas OC/Multisac</p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>1-4</span>                            </div>
+                            <div class="data-hora">
+                                18:00                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_132.png" class="team-logo">
+                            <p class="team-name">CH Carvalhos </p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/18575"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_179.png" class="team-logo"> Termas OC/Multisac</p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_132.png" class="team-logo"> CH Carvalhos </p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>1-4</span>                        <div class="data-hora">
+                            18:00                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/18575"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+                                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_942.png" class="team-logo">
+                            <p class="team-name">CD Póvoa / AP Motors</p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>3-3</span>                            </div>
+                            <div class="data-hora">
+                                18:30                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_134.png" class="team-logo">
+                            <p class="team-name">Famalicense AC</p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/18573"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_942.png" class="team-logo"> CD Póvoa / AP Motors</p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_134.png" class="team-logo"> Famalicense AC</p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>3-3</span>                        <div class="data-hora">
+                            18:30                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/18573"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+                                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_75.jpg" class="team-logo">
+                            <p class="team-name">CRPF Lavra</p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>4-0</span>                            </div>
+                            <div class="data-hora">
+                                19:30                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_169.png" class="team-logo">
+                            <p class="team-name">ADJ Vila Praia </p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/18577"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_75.jpg" class="team-logo"> CRPF Lavra</p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_169.png" class="team-logo"> ADJ Vila Praia </p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>4-0</span>                        <div class="data-hora">
+                            19:30                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/18577"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+                <li><h4 class='titulo-competicao'>CN 2ª Divisão Sul</h4></li>                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_121.png" class="team-logo">
+                            <p class="team-name">GRF Murches </p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>3-2</span>                            </div>
+                            <div class="data-hora">
+                                16:00                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_209.png" class="team-logo">
+                            <p class="team-name">CD Paço de Arcos </p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/18397"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_121.png" class="team-logo"> GRF Murches </p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_209.png" class="team-logo"> CD Paço de Arcos </p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>3-2</span>                        <div class="data-hora">
+                            16:00                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/18397"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+                                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_144.png" class="team-logo">
+                            <p class="team-name">S. Alenquer B</p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>7-7</span>                            </div>
+                            <div class="data-hora">
+                                18:00                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_157.png" class="team-logo">
+                            <p class="team-name">Parede FC</p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/18392"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_144.png" class="team-logo"> S. Alenquer B</p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_157.png" class="team-logo"> Parede FC</p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>7-7</span>                        <div class="data-hora">
+                            18:00                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/18392"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+                                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_188.png" class="team-logo">
+                            <p class="team-name">APAC Tojal</p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>0-2</span>                            </div>
+                            <div class="data-hora">
+                                21:00                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_143.png" class="team-logo">
+                            <p class="team-name">AACD / Remax mosteiro</p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/18393"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_188.png" class="team-logo"> APAC Tojal</p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_143.png" class="team-logo"> AACD / Remax mosteiro</p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>0-2</span>                        <div class="data-hora">
+                            21:00                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/18393"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+                                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_950.png" class="team-logo">
+                            <p class="team-name">HC Turquel </p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>9-0</span>                            </div>
+                            <div class="data-hora">
+                                21:00                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_893.png" class="team-logo">
+                            <p class="team-name">F. Salesianos/AJ Salesiana</p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/18395"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_950.png" class="team-logo"> HC Turquel </p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_893.png" class="team-logo"> F. Salesianos/AJ Salesiana</p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>9-0</span>                        <div class="data-hora">
+                            21:00                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/18395"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+                                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_147.png" class="team-logo">
+                            <p class="team-name">AE Física D </p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>3-0</span>                            </div>
+                            <div class="data-hora">
+                                21:00                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_1333.png" class="team-logo">
+                            <p class="team-name">SL Benfica &quot;B&quot;</p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/18396"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_147.png" class="team-logo"> AE Física D </p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_1333.png" class="team-logo"> SL Benfica &quot;B&quot;</p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>3-0</span>                        <div class="data-hora">
+                            21:00                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/18396"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                                    <a target="_blank" href="https://tv.fpp.pt/live?l=RETIRADO"><i class="fa fa-tv" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+                <li><h4 class='titulo-competicao'>CN 3ª Divisão Norte A</h4></li>                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_1254.png" class="team-logo">
+                            <p class="team-name">VizelaSkating</p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>3-5</span>                            </div>
+                            <div class="data-hora">
+                                19:30                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_886.png" class="team-logo">
+                            <p class="team-name">Valença HC</p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/18942"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_1254.png" class="team-logo"> VizelaSkating</p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_886.png" class="team-logo"> Valença HC</p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>3-5</span>                        <div class="data-hora">
+                            19:30                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/18942"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                            </div>
+                </li>
+                <li><h4 class='titulo-competicao'>CN 3ª Divisão Norte B</h4></li>                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_141.png" class="team-logo">
+                            <p class="team-name">CP Sobreira</p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>6-1</span>                            </div>
+                            <div class="data-hora">
+                                21:15                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_172.png" class="team-logo">
+                            <p class="team-name">CENAP</p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/19532"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_141.png" class="team-logo"> CP Sobreira</p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_172.png" class="team-logo"> CENAP</p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>6-1</span>                        <div class="data-hora">
+                            21:15                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/19532"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                            </div>
+                </li>
+                <li><h4 class='titulo-competicao'>CN 3ª Divisão Sul A</h4></li>                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_130.png" class="team-logo">
+                            <p class="team-name">A Académica C “B&quot;</p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>1-2</span>                            </div>
+                            <div class="data-hora">
+                                16:00                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_202.png" class="team-logo">
+                            <p class="team-name">GD Estreito</p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/19917"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_130.png" class="team-logo"> A Académica C “B&quot;</p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_202.png" class="team-logo"> GD Estreito</p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>1-2</span>                        <div class="data-hora">
+                            16:00                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/19917"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                            </div>
+                </li>
+                <li><h4 class='titulo-competicao'>CN Sub 23 Norte</h4></li>                <li class="jogo-item desktop">
+                    <div class="jogo-info col-11">
+                        <!-- Equipa Visitada -->
+                        <div class="team-section team-visitada col-5" style="text-align: right;">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_138.png" class="team-logo">
+                            <p class="team-name">USC Paredes </p>
+                        </div>
+
+                        <!-- Resultado -->
+                        <div class="resultado-info col-2">
+                            <div class="resultado">
+                                <span class='provisorio sc'>6-3</span>                            </div>
+                            <div class="data-hora">
+                                19:30                            </div>
+                        </div>
+
+                        <!-- Equipa Visitante -->
+                        <div class="team-section team-visitante col-5">
+                            <img src="https://plataforma.fpp.pt/Files/CLUBE_168.png" class="team-logo">
+                            <p class="team-name">HC Maia </p>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="link-icons col-1">
+                        <a href="jogo/19135"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                            </div>
+                </li>
+
+
+                <li class="jogo-item mobile">
+                    <!-- Seção de Equipes -->
+                    <div class="col-equipa col-8">
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_138.png" class="team-logo"> USC Paredes </p>
+                        <p class="team-name"><img src="https://plataforma.fpp.pt/Files/CLUBE_168.png" class="team-logo"> HC Maia </p>
+                    </div>
+                    <!-- Seção do Resultado -->
+                    <div class="resultado-info col-2">
+                    <span class='provisorio sc'>6-3</span>                        <div class="data-hora">
+                            19:30                        </div>
+                    </div>
+                    <!-- Ícone da Lupa -->
+                    <div class="link-icons col-2">
+                        <a href="jogo/19135"><i class="fa fa-search" aria-hidden="true"></i></a>
+                        </a>
+                                            </div>
+                </li>
+                    </ul>
+</div>
+
+
+      <p style="margin-top: 20px; text-align:center; width:100%;">Resultados divulgados de acordo com o RGHP</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap core JavaScript -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ho+j7jyWK8fNQe+A12Hb8AhRq26LrZ/JpcUGGOn+Y7RsweNrtN/tE3MoK7ZeZDyx" crossorigin="anonymous"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script src="//rum-static.pingdom.net/pa-6028194a7c174600130000ed.js" async></script>
+
+
+<div class="floating-button" id="back-button" onclick="goBack()" style="display: none;">
+    &#8592; Voltar
+</div>
+
+<script>
+// Obter o domínio atual
+const currentDomain = window.location.hostname;
+
+// Verificar se o referrer pertence ao mesmo domínio
+if (document.referrer && new URL(document.referrer).hostname === currentDomain) {
+    document.getElementById('back-button').style.display = 'block'; // Mostrar o botão
+}
+
+function goBack() {
+    window.history.back();
+}
+
+
+</script>
+</body>
+
+</html>
+
+<script type="text/javascript">
+window.setTimeout(function(){ document.location.reload(true); }, 15000);
+</script>

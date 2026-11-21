@@ -158,3 +158,75 @@ def test_a_letra_da_equipa_com_aspas_curvas():
     assert _equipa_b('A Académica C “B"') and _equipa_b("A Académica C “B”")
     assert _casa_com({"casa": 'A Académica C “B"', "fora": "GD Estreito"},
                      {"casa": "A ACADEMICA C B", "fora": "GD ESTREITO"})
+
+
+# --- 21/11/2026: os jogos acabados ficavam ao vivo -----------------------------------------
+
+ACABADOS = pathlib.Path(__file__).parents[2] / "data-samples/paginas/fpp-direto-acabados-21-11.html"
+PRESA = pathlib.Path(__file__).parents[2] / "data-samples/paginas/fpp-agenda-21-11-presa.json"
+
+
+def _agora(hhmm: str):
+    from datetime import datetime
+    from hoquei.direto import LISBOA
+    h, m = map(int, hhmm.split(":"))
+    return datetime(2026, 11, 21, h, m, tzinfo=LISBOA)
+
+
+def test_um_jogo_acabado_nao_tem_estado_e_um_a_decorrer_tem():
+    """A página às 23:38: os 19 jogos acabados, nenhum com estado nem bolinha."""
+    jogos = jogos_do_dia(ACABADOS.read_text(encoding="utf-8"))
+    assert len(jogos) == 19 and not any(j["a_decorrer"] for j in jogos)
+    assert all(j["resultado"] for j in jogos)
+    # e o intervalo de 09/11, com estado, está a decorrer
+    assert [j["a_decorrer"] for j in jogos_do_dia(AMOSTRA.read_text(encoding="utf-8"))] == [True]
+
+
+def test_a_agenda_presa_destrava_e_nenhum_jogo_fica_ao_vivo():
+    """A agenda do site de testes como ficou: 12 jogos com a marca de ao vivo horas depois."""
+    agenda = json.loads(PRESA.read_text(encoding="utf-8"))["jogos"]
+    assert sum(1 for j in agenda if j.get("ao_vivo")) == 12
+    vivos: list = []
+    acabados: list = []
+    contas = aplicar(agenda, jogos_do_dia(ACABADOS.read_text(encoding="utf-8")), "2026-11-21",
+                     vivos=vivos, acabados=acabados, agora=_agora("23:38"))
+    assert contas["a_decorrer"] == 0 and vivos == []
+    assert not [j["casa"] for j in agenda if j.get("ao_vivo")]
+    # e já não há nada por acabar: a corrida sai
+    assert contas["pendentes"] == 0
+    # o AA Espinho fica com o 2–3 da página, e é dos que vão fechar a ficha
+    espinho = next(j for j in agenda if j["id"] == 18473)
+    assert (espinho["gc"], espinho["gf"]) == (2, 3) and espinho in acabados
+    # os jogos das 21:00 que a agenda tinha sem resultado ganham-no
+    assert next(j for j in agenda if j["id"] == 18659)["gc"] == 3
+
+
+def test_sem_estado_logo_a_seguir_a_hora_marcada_nao_se_decide():
+    """Um jogo das 21:00 sem estado às 21:20 pode estar a começar: nem ao vivo nem acabado."""
+    agenda = [dict(j) for j in json.loads(PRESA.read_text(encoding="utf-8"))["jogos"]]
+    acabados: list = []
+    aplicar(agenda, jogos_do_dia(ACABADOS.read_text(encoding="utf-8")), "2026-11-21",
+            acabados=acabados, agora=_agora("21:20"))
+    tojal = next(j for j in agenda if j["id"] == 18656)
+    assert tojal["gc"] is None and not tojal.get("ao_vivo") and tojal not in acabados
+
+
+def test_a_ficha_de_um_jogo_acabado_fecha_e_nao_perde_os_eventos(tmp_path):
+    from hoquei.direto import fechar_fichas
+    (tmp_path / "match").mkdir()
+    chaves = tmp_path / "hp-chaves.json"
+    evento = {"tipo": "golo", "parte": 2, "relogio": "1:05"}
+    # a ronda normal escreveu por cima a ficha do servidor partilhado, ainda sem incidências
+    (tmp_path / "match" / "18473.json").write_text(json.dumps({
+        "id": 18473, "estado": None, "situacao": "2ª P - 3:14", "periodo": "2ª Parte",
+        "relogio": "3:14", "golos_casa": 2, "golos_fora": 2, "cronologia": []}))
+    (tmp_path / "hp-cronologias.json").write_text(json.dumps({"18473": [evento]}))
+    jogo = {"id": 18473, "gc": 2, "gf": 3}
+    assert fechar_fichas(tmp_path, [jogo], chaves) == 1
+    f = json.loads((tmp_path / "match" / "18473.json").read_text())
+    assert (f["golos_casa"], f["golos_fora"], f["situacao"]) == (2, 3, "Jogo Terminado")
+    # o `estado` fica: é ele que diz à ronda normal que ainda falta a ficha da mesa
+    assert f["estado"] is None and f["cronologia"] == [evento]
+    # e a ficha da mesa, quando chega, nunca se toca
+    (tmp_path / "match" / "18473.json").write_text(json.dumps({"id": 18473, "estado": "Jogo Terminado"}))
+    assert fechar_fichas(tmp_path, [jogo], chaves) == 0

@@ -85,6 +85,7 @@ ronda_normal() {
 
 echo "ao vivo nacional no site de testes: até $MINUTOS min, de $INTERVALO em $INTERVALO s"
 while [ "$(agora)" -lt "$fim" ]; do
+  volta=$(agora)
   # `DIRETO_ARGS` só para ensaiar o ciclo à mão com a amostra (`--pagina …`, com `HOJE=` fora)
   saida=$(cd scraper && uv run python -m hoquei.direto --destino "../$DESTINO" --hoje "$HOJE" --chaves "$CHAVES" --contas "$CONTAS_HP" ${DIRETO_ARGS:-} 2>&1)
   paginas=$((paginas + 1))
@@ -93,7 +94,7 @@ while [ "$(agora)" -lt "$fim" ]; do
   fichas=$(valor "$saida" fichas); n_hp=$(valor "$saida" pedidos_hp)
   pedidos_hp=$((pedidos_hp + ${n_hp:-0}))
   echo "$(TZ=Europe/Lisbon date +%H:%M:%S) a decorrer=${vivos:-?} pendentes=${pendentes:-?} mudou=${mudou:-0} fichas=${fichas:-0} pedidos_hp=${n_hp:-0}"
-  echo "$saida" | grep -E "não respondeu|sem pedido da timeline" | sed 's/^/    /' || true
+  echo "$saida" | grep -E "não respondeu|sem pedido da timeline|falhas seguidas|placar desencontrado" | sed 's/^/    /' || true
   # Um jogo sem par fica sem placar e sem eventos, e isso não pode ficar escondido no meio de
   # 600 linhas de registo: cada um sai **uma vez** como aviso no resumo da corrida.
   while IFS= read -r linha; do
@@ -134,7 +135,12 @@ while [ "$(agora)" -lt "$fim" ]; do
     fi
     break
   fi
-  sleep "$INTERVALO"
+  # **Espera-se o que falta para os 30 s, e não 30 s depois do trabalho.** Medido a 21/11/2026: com
+  # o sono inteiro no fim, as voltas iam de 53 s com 4 jogos a 76–90 s com 12 — a publicação
+  # leva ~17 s e cada timeline um a dois. O custo aprovado foi o de uma leitura de 30 em 30 s, e
+  # é esse que isto repõe; com mais trabalho do que 30 s, a volta seguinte começa logo.
+  resto=$(( INTERVALO - ($(agora) - volta) ))
+  [ "$resto" -gt 0 ] && sleep "$resto"
 done
 
 # **O revezamento.** Um job da GitHub não passa das 6 h e um sábado de jogos nacionais vai das
