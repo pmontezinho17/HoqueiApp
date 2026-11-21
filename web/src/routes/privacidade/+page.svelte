@@ -103,13 +103,13 @@
 		</dd>
 		<dt>A consola de manutenção — só se fores tu a abri-la</dt>
 		<dd>
-			Em duas chaves, <code>ok4sticks:consola:chave</code> e
-			<code>ok4sticks:consola:tema</code>. Existem <strong>apenas</strong>
+			Em três chaves, <code>ok4sticks:consola:chave</code>,
+			<code>ok4sticks:consola:tema</code> e <code>ok4sticks:consola:servidor</code>. Existem <strong>apenas</strong>
 			em quem abra a consola de manutenção em <code>/consola</code> e lá cole a chave de
 			acesso — uma página que não faz parte da aplicação e a que ninguém chega a usá-la
 			normalmente. Se nunca abriste essa página, estas chaves não existem no teu aparelho.
-			Guardam a chave de acesso, para não ter de ser escrita outra vez, e o tema escolhido
-			nessa página. Nada mais.
+			Guardam a chave de acesso, para não ter de ser escrita outra vez, o tema escolhido
+			nessa página e o servidor que o gráfico dos pedidos mostra. Nada mais.
 		</dd>
 		<dt>Uma cópia dos jogos, para funcionar sem rede</dt>
 		<dd>

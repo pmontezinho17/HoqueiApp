@@ -230,7 +230,7 @@ describe('as idas à APL e as actualizações, em dois gráficos', () => {
 	});
 });
 
-/** O hp.fpp.pt, que é outro servidor (21/11/2026): ao lado da APL, e nunca somado a ela. */
+/** O hp.fpp.pt, que é outro servidor (21/11/2026): um botão APL | FPP, e nunca somado à APL. */
 describe('os pedidos ao hp.fpp.pt', () => {
 	const comHp = {
 		...minimo,
@@ -247,14 +247,14 @@ describe('os pedidos ao hp.fpp.pt', () => {
 		}
 	};
 
-	it('vão ao lado da APL, cada hora com duas barras, e não entram nos pedidos à APL', () => {
+	it('ganham um botão APL | FPP, com a APL à vista, e não entram nos pedidos à APL', () => {
 		const html = pagina(comHp);
-		expect(html).toContain('pedidos à APL e ao hp.fpp.pt por hora');
-		expect(html).toContain('<div class="grafico lado">');
-		// a barra da APL à esquerda, a do hp.fpp.pt à direita, na mesma hora
-		expect(html).toMatch(/18h: APL 4 \(ficha de um jogo 4\) · hp\.fpp\.pt 428/);
-		expect(html.indexOf('area apl')).toBeLessThan(html.indexOf('area hp'));
-		expect(html).toContain('<b>428</b> no total');
+		expect(html).toContain('data-servidor="apl" aria-pressed="true"');
+		expect(html).toContain('data-servidor="fpp" aria-pressed="false"');
+		// o painel da FPP nasce escondido, e é ele que tem os pedidos ao hp.fpp.pt
+		const fpp = html.slice(html.indexOf('<div data-painel="fpp" hidden>'));
+		expect(fpp).toContain('<b>428</b> no total');
+		expect(fpp).toContain('18h: 428 pedidos');
 		expect(html).toContain('e ao hp.fpp.pt</h3>');
 		expect(html).toContain('ao vivo do site de testes · FPP');
 		// o total das idas à APL continua a ser só a ficha
@@ -262,11 +262,10 @@ describe('os pedidos ao hp.fpp.pt', () => {
 		expect(html).not.toContain('<b>432</b>');
 	});
 
-	it('num dia sem nenhum, o gráfico é só o da APL, de uma barra por hora', () => {
+	it('num dia sem nenhum, não há botão nem painel da FPP', () => {
 		const html = pagina({ ...comHp, horas: { 18: { ficha: 4 } } });
-		expect(html).toContain('pedidos à APL por hora');
-		expect(html).not.toContain('e ao hp.fpp.pt');
-		expect(html).not.toContain('area hp');
-		expect(html).not.toContain('grafico lado');
+		expect(html).not.toContain('id="servidor"');
+		expect(html).not.toContain('<div data-painel="fpp"');
+		expect(html).not.toContain('e ao hp.fpp.pt</h3>');
 	});
 });
