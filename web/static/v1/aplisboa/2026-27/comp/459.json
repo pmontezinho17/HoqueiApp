@@ -259,7 +259,7 @@
    "casa": "A STUART HCM",
    "fora": "UF ENTRONCAMENTO",
    "golos_casa": 0,
-   "golos_fora": 1,
+   "golos_fora": 6,
    "recinto": "PAV.PROF.JOÃO CAMPELO",
    "ao_vivo": false
   },
@@ -486,10 +486,10 @@
      "vitorias": 4,
      "empates": 1,
      "derrotas": 1,
-     "golos_marcados": 41,
+     "golos_marcados": 46,
      "golos_sofridos": 16,
-     "diferenca": 25,
-     "racio": 2.56,
+     "diferenca": 30,
+     "racio": 2.88,
      "pontos": 13
     },
     {
@@ -515,9 +515,9 @@
      "empates": 0,
      "derrotas": 4,
      "golos_marcados": 11,
-     "golos_sofridos": 30,
-     "diferenca": -19,
-     "racio": 0.37,
+     "golos_sofridos": 35,
+     "diferenca": -24,
+     "racio": 0.31,
      "pontos": 6
     },
     {
