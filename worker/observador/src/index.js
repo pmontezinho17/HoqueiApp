@@ -782,13 +782,19 @@ async function idasDoDia(env, dia) {
 	}
 }
 
-/** A última ida à APL, seja de que dia e de quem for: é o "agora" da consola. */
-async function ultimaIda(env) {
+/**
+ * A última ida à APL, seja de que dia e de quem for: é o "agora" da consola. Com `hp`, a última
+ * ida ao `hp.fpp.pt` — o "agora" do lado FPP do botão da consola (21/11/2026). Ali cada linha é
+ * um envio, que junta 10 minutos de pedidos, e não uma ronda.
+ *
+ * @param {boolean} [hp]
+ */
+async function ultimaIda(env, hp = false) {
 	try {
 		return (
 			(await env.DADOS?.prepare(
 				`SELECT dia, hora, origem, total, falhados FROM ronda_fonte
-				 WHERE origem NOT IN (${ORIGENS_HP.map((o) => `'${o}'`).join(', ')})
+				 WHERE origem ${hp ? 'IN' : 'NOT IN'} (${ORIGENS_HP.map((o) => `'${o}'`).join(', ')})
 				 ORDER BY id DESC LIMIT 1`
 			).first()) ?? null
 		);
@@ -1080,7 +1086,7 @@ export default {
 			estado = null;
 		}
 
-		const [rel, runs, diario, ent, horasPublicadas, porDia, sempre, entradasHora, idas, ultima] =
+		const [rel, runs, diario, ent, horasPublicadas, porDia, sempre, entradasHora, idas, ultima, ultimaHp] =
 			await Promise.all([
 				relatorio(env, dia),
 				corridas(env),
@@ -1091,7 +1097,8 @@ export default {
 				desdeSempre(env),
 				entradasPorHora(env, dias),
 				idasDoDia(env, dia),
-				ultimaIda(env)
+				ultimaIda(env),
+				ultimaIda(env, true)
 			]);
 		// o gráfico das idas usa o registo de rondas quando o dia o tem, e diz qual usou
 		const horas = idas?.horas ?? horasPublicadas;
@@ -1101,7 +1108,8 @@ export default {
 			{
 				dia, dias, estado, actualizado, rel, runs, diario, ent, horas, porDia, sempre,
 				entradasHora, contagem, idas: idas && { rondas: idas.rondas, por_origem: idas.por_origem },
-				ultima
+				ultima,
+				ultima_hp: ultimaHp
 			},
 			{
 				headers: {

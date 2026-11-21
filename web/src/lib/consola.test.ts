@@ -271,6 +271,27 @@ describe('os pedidos ao hp.fpp.pt', () => {
 		expect(html).toContain('ninguém foi ao hp.fpp.pt hoje');
 	});
 
+	it('o botão troca também os painéis e os dias anteriores, e não o que é da app', () => {
+		const html = pagina({
+			...comHp,
+			dias: ['2026-11-20', '2026-11-21'],
+			dia: '2026-11-21',
+			porDia: { '2026-11-20': { ficha: 9 }, '2026-11-21': { ficha: 4, timeline: 300 } },
+			ultima_hp: { dia: '2026-11-21', hora: '18:40:00', origem: 'testes_hp', total: 214, falhados: 0 }
+		});
+		// cada painel de pedidos tem o seu par, escondido, no lugar seguinte da grelha
+		expect(html).toMatch(/data-painel="apl">\s*<span class="etiqueta">pedidos à APL, agora/);
+		expect(html).toMatch(/data-painel="fpp" hidden>\s*<span class="etiqueta">pedidos ao hp\.fpp\.pt, agora<\/span>\s*<strong class="">214<\/strong>/);
+		expect(html).toContain('às 18:40 · ao vivo do site de testes · FPP');
+		expect(html).toMatch(/data-painel="fpp" hidden>\s*<span class="etiqueta">pedidos ao hp\.fpp\.pt<\/span>\s*<strong class="">428<\/strong>/);
+		// os dias anteriores: do lado FPP, o dia 20 é anterior ao contador do hp.fpp.pt
+		const dias = html.slice(html.indexOf('<div class="comEixo" data-painel="fpp" hidden>'));
+		expect(dias).toContain('timeline de um jogo: 300');
+		expect(dias.slice(0, dias.indexOf('</section>'))).not.toContain('ficha de um jogo: 9');
+		// a cadência e as publicações são da app, e não têm par
+		expect(html).not.toMatch(/data-painel="[a-z]+"( hidden)?>\s*<span class="etiqueta">cadência/);
+	});
+
 	it('na vista de utilizadores não há botão', () => {
 		expect(pagina({ ...comHp, vista: 'utilizadores' })).not.toContain('id="servidor"');
 	});
