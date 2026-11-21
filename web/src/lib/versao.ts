@@ -168,7 +168,7 @@ export const NOVIDADES: Novidade[] = [
 				tipo: 'novo',
 				titulo: '🔘 Os jogos do dia por liga',
 				texto:
-					'Por baixo dos dias há agora um botão por liga — Todos, APL, Placard, 2.ª e 3.ª Divisão, Feminino e Sub-23 —, cada um com quantos jogos tem nesse dia. Ao lado escolhes o escalão na APL, ou a zona numa liga nacional.'
+					'Por baixo dos dias há agora um botão por liga — Todos, APL, Placard, Feminino, 2.ª e 3.ª Divisão e Sub-23 —, cada um com quantos jogos tem nesse dia. Ao lado escolhes o escalão na APL, ou a zona numa liga nacional.'
 			}
 		]
 	},

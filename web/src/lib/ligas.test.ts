@@ -109,15 +109,26 @@ describe('o Feminino e os Sub-23', () => {
 		j({ inq: 'fpp', cat: '3.ª DIVISÃO', serie: 'SUL A' })
 	];
 
-	it('vêm depois das divisões, e o feminino da APL fica na APL', () => {
+	it('o Feminino logo a seguir ao Placard, o Sub-23 no fim, e o feminino da APL fica na APL', () => {
 		expect(opcoesDeLiga(DIA).map((o) => `${o.rotulo} ${o.n}`)).toEqual([
-			'Todos 5', 'APL 1', '3.ª Divisão 1', 'Feminino 2', 'Sub-23 1'
+			'Todos 5', 'APL 1', 'Feminino 2', '3.ª Divisão 1', 'Sub-23 1'
 		]);
 	});
 
-	it('escolhem-se pela zona, e o Centro escreve-se como as outras', () => {
+	it('escolhem-se pela zona, de norte para sul (pedido do dono a 21/11/2026)', () => {
 		expect(escolhasDaLiga(DIA, 'SENIORES FEMININOS')?.opcoes.map((o) => o.rotulo)).toEqual([
-			'Zona Centro', 'Zona Norte'
+			'Zona Norte', 'Zona Centro'
 		]);
+	});
+});
+
+describe('as séries de norte para sul', () => {
+	it('as zonas pela geografia, e as séries da APL pela letra', async () => {
+		const { porSerie } = await import('./escaloes');
+		expect(['SUL', 'CENTRO', 'NORTE'].sort(porSerie)).toEqual(['NORTE', 'CENTRO', 'SUL']);
+		expect(['SUL B', 'NORTE B', 'SUL A', 'NORTE A'].sort(porSerie)).toEqual([
+			'NORTE A', 'NORTE B', 'SUL A', 'SUL B'
+		]);
+		expect(['C', 'A', 'B'].sort(porSerie)).toEqual(['A', 'B', 'C']);
 	});
 });

@@ -1,4 +1,4 @@
-import { porEscalao } from './escaloes';
+import { porEscalao, porSerie } from './escaloes';
 import type { JogoAgenda } from './tipos';
 
 /**
@@ -35,7 +35,8 @@ const ROTULOS: Record<string, string> = {
 };
 export const rotuloDaLiga = (l: string) => ROTULOS[l] ?? l;
 
-const ORDEM = ['APL', '1.ª DIVISÃO', '2.ª DIVISÃO', '3.ª DIVISÃO', 'SENIORES FEMININOS', 'SUB-23'];
+// o Feminino logo a seguir ao Placard, pedido do dono a 21/11/2026 (ver `escaloes.ts`)
+const ORDEM = ['APL', '1.ª DIVISÃO', 'SENIORES FEMININOS', '2.ª DIVISÃO', '3.ª DIVISÃO', 'SUB-23'];
 const posicao = (l: string) => {
 	const i = ORDEM.indexOf(l);
 	return i < 0 ? ORDEM.length : i;
@@ -85,7 +86,7 @@ export function escolhasDaLiga(
 		return {
 			todos: 'Todas as zonas',
 			rotulo: 'Filtrar por zona',
-			opcoes: valores.sort().map((v) => ({ valor: v, rotulo: nomeDaZona(v) }))
+			opcoes: valores.sort(porSerie).map((v) => ({ valor: v, rotulo: nomeDaZona(v) }))
 		};
 	return {
 		todos: 'Todos os escalões',

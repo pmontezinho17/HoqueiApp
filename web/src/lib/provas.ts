@@ -1,5 +1,6 @@
 import { disputado, type Competicao, type Jogo } from './tipos';
 import { diaDeLisboa } from './dia';
+import { porSerie } from './escaloes';
 
 /**
  * A prova onde a equipa está **agora** — o que se quer ver por defeito na classificação e
@@ -76,10 +77,11 @@ export const ORDEM_ESCALOES = [
 	// as divisões nacionais primeiro, de cima para baixo: são seniores, e vêm antes dos
 	// seniores da APL pela mesma razão que estes vêm antes dos sub-23
 	'1.ª DIVISÃO',
+	// o Feminino logo a seguir ao Placard (pedido do dono a 21/11/2026, ver `escaloes.ts`)
+	'SENIORES FEMININOS',
 	'2.ª DIVISÃO',
 	'3.ª DIVISÃO',
 	'SENIORES MASCULINOS',
-	'SENIORES FEMININOS',
 	'SUB-23',
 	'SUB-19',
 	'SUB-17',
@@ -120,7 +122,7 @@ export function agruparProvas(
 		g.viva = g.viva || vivas.has(c.id);
 	}
 
-	const lista = [...m.values()].map((g) => ({ ...g, series: g.series.sort() }));
+	const lista = [...m.values()].map((g) => ({ ...g, series: g.series.sort(porSerie) }));
 	const porEscalao = new Map<string, Prova[]>();
 	for (const g of lista) {
 		(porEscalao.get(g.categoria) ?? porEscalao.set(g.categoria, []).get(g.categoria)!).push(g);

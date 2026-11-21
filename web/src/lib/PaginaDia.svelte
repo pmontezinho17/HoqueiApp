@@ -12,7 +12,7 @@
 	 */
 	import LinhaJogo from './LinhaJogo.svelte';
 	import { dataLonga, emCurso, nomeProva } from './formato';
-	import { porEscalao } from './escaloes';
+	import { porEscalao, porSerie } from './escaloes';
 	import { agruparPorLocal, ordenarPorHora, type Agrupamento } from './agrupar';
 	import type { JogoAgenda } from './tipos';
 
@@ -92,7 +92,7 @@
 					.map(([id, p]) => ({
 						id,
 						nome: p.nome,
-						series: [...p.series].sort((a, b) => a[0].localeCompare(b[0]))
+						series: [...p.series].sort((a, b) => porSerie(a[0], b[0]))
 					}))
 					.sort((a, b) => a.nome.localeCompare(b.nome, 'pt')),
 				total: [...provas.values()].reduce(
