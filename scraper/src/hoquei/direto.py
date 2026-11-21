@@ -285,7 +285,8 @@ def pendentes(de_hoje: list[dict], agora: datetime) -> int:
 
 
 def eventos_ao_vivo(destino: pathlib.Path, vivos: list[tuple[dict, dict]],
-                    chaves: pathlib.Path | None) -> tuple[int, int]:
+                    chaves: pathlib.Path | None,
+                    por_tipo: dict[str, int] | None = None) -> tuple[int, int]:
     """Os eventos de cada jogo a decorrer, da "Timeline" do `hp.fpp.pt` (ver `timeline.py`).
 
     **O que custa**, por ronda de 30 s: um pedido por jogo nacional a decorrer, e mais um na
@@ -309,10 +310,13 @@ def eventos_ao_vivo(destino: pathlib.Path, vivos: list[tuple[dict, dict]],
     cliente = httpx.Client(headers={"User-Agent": UA}, timeout=20, follow_redirects=True)
     pedidos = escritas = 0
 
-    def pedir(url: str, **kw) -> httpx.Response | None:
+    por_tipo = {} if por_tipo is None else por_tipo
+
+    def pedir(url: str, tipo: str, **kw) -> httpx.Response | None:
         nonlocal pedidos
         time.sleep(1)
         pedidos += 1
+        por_tipo[tipo] = por_tipo.get(tipo, 0) + 1
         try:
             return cliente.get(url, **kw)
         except httpx.HTTPError as e:
@@ -328,13 +332,13 @@ def eventos_ao_vivo(destino: pathlib.Path, vivos: list[tuple[dict, dict]],
         for tentativa in (1, 2):
             pedido = guardadas.get(str(id_hp))
             if not pedido or tentativa == 2:
-                r = pedir(JOGO.format(id=id_hp))
+                r = pedir(JOGO.format(id=id_hp), "pagina_jogo")
                 pedido = pedido_da_timeline(r.text) if r is not None and r.is_success else None
                 if not pedido:
                     print(f"  sem pedido da timeline na página do jogo {id_hp}", file=sys.stderr)
                     break
                 guardadas[str(id_hp)] = pedido
-            r = pedir(f"{AJAX}?{pedido}", headers=cabecalhos)
+            r = pedir(f"{AJAX}?{pedido}", "timeline", headers=cabecalhos)
             if r is not None and r.is_success and MARCA in r.text:
                 html = r.text
                 break
@@ -357,12 +361,24 @@ def eventos_ao_vivo(destino: pathlib.Path, vivos: list[tuple[dict, dict]],
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--destino", required=True, help="a árvore da FPP: .../v1/fpp/2026-27")
+    p.add_argument("--destino", default=None, help="a árvore da FPP: .../v1/fpp/2026-27")
     p.add_argument("--pagina", default=None, help="um HTML gravado em vez da página, para testar")
     p.add_argument("--hoje", default=None, help="a data a fingir, para testar")
     p.add_argument("--chaves", default=None,
                    help="onde guardar, entre rondas, o pedido da timeline de cada jogo")
+    p.add_argument("--contas", default=None,
+                   help="onde juntar os pedidos ao hp.fpp.pt até se mandarem à consola")
+    p.add_argument("--so-enviar", action="store_true",
+                   help="só mandar à consola o que está em --contas: o fim da corrida")
     a = p.parse_args(argv)
+    import time as relogio
+    from .registo import contar_hp
+    if a.so_enviar:
+        if a.contas:
+            contar_hp(a.contas, {}, relogio.time(), forcar=True)
+        return 0
+    if not a.destino:
+        p.error("falta o --destino")
 
     destino = pathlib.Path(a.destino)
     if a.pagina:
@@ -372,6 +388,8 @@ def main(argv=None) -> int:
             html = httpx.get(DIRETO, headers={"User-Agent": UA}, timeout=20).raise_for_status().text
         except Exception as e:                  # um soluço não pára o ciclo: a ronda seguinte tenta
             print(f"a Jogos do Dia não respondeu: {e}", file=sys.stderr)
+            if a.contas:                         # um pedido falhado também foi ao servidor
+                contar_hp(a.contas, {"jogos_do_dia": 1}, relogio.time())
             print("a_decorrer=0\npor_vir=0\nacabaram=0\nmudou=0\nfalhou=1")
             return 0
     hoje = a.hoje or datetime.now(LISBOA).date().isoformat()
@@ -381,8 +399,11 @@ def main(argv=None) -> int:
     vivos: list[tuple[dict, dict]] = []
     contas = aplicar(dados["jogos"], jogos_do_dia(html), hoje, mudados, vivos)
     # com uma página gravada não se pede nada à rede: é o modo de ensaio
+    hp: dict[str, int] = {} if a.pagina else {"jogos_do_dia": 1}
     contas["fichas"], contas["pedidos_hp"] = (0, 0) if a.pagina else eventos_ao_vivo(
-        destino, vivos, pathlib.Path(a.chaves) if a.chaves else None)
+        destino, vivos, pathlib.Path(a.chaves) if a.chaves else None, hp)
+    if a.contas and hp:
+        contar_hp(a.contas, hp, relogio.time())
     contas["mudou"] += contas["fichas"]
     if contas["mudou"] - contas["fichas"]:
         ficheiro.write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")

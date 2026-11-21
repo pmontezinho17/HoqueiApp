@@ -39,6 +39,9 @@ agora() { date +%s; }
 HOJE=${HOJE:-$(TZ=Europe/Lisbon date +%F)}
 # os parâmetros do pedido da timeline de cada jogo, lidos uma vez da página dele (`timeline.py`)
 CHAVES=${RUNNER_TEMP:-/tmp}/hp-chaves.json
+# os pedidos ao hp.fpp.pt por mandar à consola, de 10 em 10 minutos (`registo.contar_hp`)
+CONTAS_HP=${RUNNER_TEMP:-/tmp}/hp-contas.json
+rm -f "$CONTAS_HP"
 pedidos_hp=0
 SEM_PAR=${RUNNER_TEMP:-/tmp}/sem-par.txt
 : > "$SEM_PAR"
@@ -83,7 +86,7 @@ ronda_normal() {
 echo "ao vivo nacional no site de testes: até $MINUTOS min, de $INTERVALO em $INTERVALO s"
 while [ "$(agora)" -lt "$fim" ]; do
   # `DIRETO_ARGS` só para ensaiar o ciclo à mão com a amostra (`--pagina …`, com `HOJE=` fora)
-  saida=$(cd scraper && uv run python -m hoquei.direto --destino "../$DESTINO" --hoje "$HOJE" --chaves "$CHAVES" ${DIRETO_ARGS:-} 2>&1)
+  saida=$(cd scraper && uv run python -m hoquei.direto --destino "../$DESTINO" --hoje "$HOJE" --chaves "$CHAVES" --contas "$CONTAS_HP" ${DIRETO_ARGS:-} 2>&1)
   paginas=$((paginas + 1))
   mudou=$(valor "$saida" mudou); acabaram=$(valor "$saida" acabaram)
   pendentes=$(valor "$saida" pendentes); vivos=$(valor "$saida" a_decorrer)
@@ -113,7 +116,7 @@ while [ "$(agora)" -lt "$fim" ]; do
     if ronda_normal; then
       ronda_marcada=0
       # a ronda reescreve a agenda a partir dos calendários; volta-se a pôr o placar por cima
-      (cd scraper && uv run python -m hoquei.direto --destino "../$DESTINO" --hoje "$HOJE" --chaves "$CHAVES" >/dev/null 2>&1) || true
+      (cd scraper && uv run python -m hoquei.direto --destino "../$DESTINO" --hoje "$HOJE" --chaves "$CHAVES" --contas "$CONTAS_HP" >/dev/null 2>&1) || true
       paginas=$((paginas + 1))
       mudou=1
     fi
@@ -142,6 +145,9 @@ if [ "$(agora)" -ge "$fim" ] && [ "${pendentes:-0}" -gt 0 ]; then
   gh workflow run ramo.yml --repo "$GITHUB_REPOSITORY" --ref dev -f finalidade="$FINALIDADE" \
     || echo "::warning::não consegui pedir a corrida seguinte; carrega outra vez no botão"
 fi
+
+# o que ficou por mandar à consola desde o último envio
+(cd scraper && uv run python -m hoquei.direto --so-enviar --contas "$CONTAS_HP") || true
 
 {
   echo "### Ao vivo nacional no site de testes"

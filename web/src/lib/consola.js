@@ -133,6 +133,32 @@ const TIPOS = [
 ];
 
 /**
+ * **O `hp.fpp.pt`, que é outro servidor** (21/11/2026): o ciclo ao vivo nacional lê a "Jogos do
+ * Dia" de 30 em 30 s e a timeline de cada jogo a decorrer. Num domingo de 15 jogos ao mesmo tempo
+ * são ~6 000 pedidos, mais do que tudo o que vai ao servidor da APL — e somá-los aos gráficos de
+ * cima fazia parecer que a carga sobre ele tinha triplicado. Por isso nunca se somam: nos dias em
+ * que houve algum, o botão "APL | FPP" da barra de cima mostra um servidor de cada vez.
+ */
+/** @type {Tipo[]} os do servidor da APL, com outro nome para o `colunas` os poder escolher */
+const TIPOS_APL = TIPOS;
+
+/** @type {Tipo[]} */
+const TIPOS_HP = [
+	{ chave: 'jogos_do_dia', nome: 'Jogos do Dia', claro: '#0e8f9a', escuro: '#22b3bf' },
+	{ chave: 'pagina_jogo', nome: 'página de um jogo', claro: '#64748b', escuro: '#8b95a5' },
+	{ chave: 'timeline', nome: 'timeline de um jogo', claro: '#d0266f', escuro: '#ec4f93' }
+];
+
+/**
+ * Quem vai ao `hp.fpp.pt`.
+ * @type {Record<string, string>}
+ */
+const ORIGENS_HP = {
+	aovivo_hp: 'ciclo ao vivo · FPP',
+	testes_hp: 'ao vivo do site de testes · FPP'
+};
+
+/**
  * Quem vai à APL, como se lhe chama. A ordem é a da tabela: o que corre sempre primeiro.
  * @type {Record<string, string>}
  */
@@ -204,8 +230,15 @@ function tecto(maximo) {
 	return 10 * escala;
 }
 
-/** @param {Record<string, Record<string, number>>} horas */
-function colunas(horas) {
+/** @typedef {{ chave: string, nome: string, claro: string, escuro: string, raro?: boolean }} Tipo */
+
+/**
+ * @param {Record<string, Record<string, number>>} horas
+ * @param {Tipo[]} [quais] os tipos que contam — os do servidor da APL, ou os do `hp.fpp.pt`
+ */
+function colunas(horas, quais) {
+	/** @type {Tipo[]} */
+	const TIPOS = quais ?? TIPOS_APL;
 	const totalDe = (/** @type {number} */ h) =>
 		TIPOS.reduce((t, x) => t + (horas[h]?.[x.chave] ?? 0), 0);
 	const maximo = Math.max(...Array.from({ length: 24 }, (_, h) => totalDe(h)), 0);
@@ -656,6 +689,7 @@ export function pagina({
 	};
 	const s = estado?.saude;
 	const graf = colunas(horas);
+	const grafHp = colunas(horas, TIPOS_HP);
 	const pub24 = colunasPublicacoes(rel.publicacoes_hora ?? {});
 	// **Rondas e publicações lado a lado, sem as subtrair.** A diferença é o desperdício, mas
 	// não é exactamente "rondas sem novidade": uma publicação de código (o `so_publicar`)
@@ -740,6 +774,7 @@ export function pagina({
    --bem:#0a7d54; --mal:#c2410c; --barra:#0a7d54;
    --t-competiciones:#2a78d6; --t-calendario:#eb6834; --t-clasificacion:#1baf7a;
    --t-ficha:#eda100; --t-emblema:#8b5cf6;
+   --t-jogos_do_dia:#0e8f9a; --t-pagina_jogo:#64748b; --t-timeline:#d0266f;
    /* quem volta em tom calmo, quem é novo em destaque: o crescimento é o que se quer ver */
    --e-volta:#9fb3c8; --e-novos:#0a7d54;
  }
@@ -752,6 +787,7 @@ export function pagina({
         não é uma inversão automática */
      --t-competiciones:#3987e5; --t-calendario:#d95926; --t-clasificacion:#199e70;
      --t-ficha:#c98500; --t-emblema:#9d74f7;
+     --t-jogos_do_dia:#22b3bf; --t-pagina_jogo:#8b95a5; --t-timeline:#ec4f93;
      --e-volta:#53657a; --e-novos:#34d399;
    }
  }
@@ -761,6 +797,7 @@ export function pagina({
    --bem:#34d399; --mal:#fb923c; --barra:#34d399;
    --t-competiciones:#3987e5; --t-calendario:#d95926; --t-clasificacion:#199e70;
    --t-ficha:#c98500; --t-emblema:#9d74f7;
+   --t-jogos_do_dia:#22b3bf; --t-pagina_jogo:#8b95a5; --t-timeline:#ec4f93;
    --e-volta:#53657a; --e-novos:#34d399;
  }
  * { box-sizing:border-box }
@@ -952,6 +989,8 @@ export function pagina({
  .legenda .total { color:var(--texto); font-weight:600; padding-right:4px;
    border-right:1px solid var(--borda); margin-right:4px }
  .legenda .total b { font-size:1rem }
+ /* o que o botão APL | FPP da barra de cima esconde */
+ [data-painel][hidden] { display:none }
 
  /* **Scroll em vez de crescer sem fim.** O dono gosta do tamanho actual das tabelas de
     registos e quer que elas o mantenham: uma lista de corridas de um sábado com 36 jogos
@@ -1000,6 +1039,15 @@ export function pagina({
 		)
 		.join('')}
   </div>
+  ${
+		sistema
+			? `<!-- De que servidor são os pedidos: troca o gráfico das horas e o "quem foi". -->
+  <div class="grupo" id="servidor" role="group" aria-label="De que servidor são os pedidos">
+    <button type="button" data-servidor="apl" aria-pressed="true">APL</button>
+    <button type="button" data-servidor="fpp" aria-pressed="false">FPP</button>
+  </div>`
+			: ''
+	}
   <span class="espaco"></span>
   <!-- As acções: o que o dono pode fazer sozinho sem pedir a ninguém. -->
   <div class="grupo" id="acoes" data-chave="${esc(chave ?? '')}">
@@ -1125,8 +1173,9 @@ export function pagina({
   ${
 		sistema
 			? `
-  <section class="l8">
-    <h2>pedidos à APL por hora — ${esc(ehHoje ? 'hoje' : dia)}</h2>
+  <section class="l8" id="pedidos">
+    <h2><span data-painel="apl">pedidos à APL por hora — ${esc(ehHoje ? 'hoje' : dia)}</span><span data-painel="fpp" hidden>pedidos ao hp.fpp.pt por hora — ${esc(ehHoje ? 'hoje' : dia)}</span></h2>
+    <div data-painel="apl">
     <div class="comEixo">
       <div class="eixo">${graf.marcas}</div>
       <div class="area">
@@ -1151,6 +1200,34 @@ export function pagina({
 				: '<strong>Só as rondas que publicaram</strong> — este dia é anterior ao registo de cada ronda (B9.31).'
 		}
     </p>
+    </div>
+    <div data-painel="fpp" hidden>
+    <div class="comEixo">
+      <div class="eixo">${grafHp.marcas}</div>
+      <div class="area">
+        <div class="guias">${grafHp.linhas}</div>
+        <div class="grafico">${grafHp.barras}</div>
+      </div>
+    </div>
+    ${
+			grafHp.total
+				? `<div class="legenda">
+      <span class="total"><b>${grafHp.total}</b> no total</span>
+      ${TIPOS_HP.map(
+				(t) =>
+					`<span><i style="background:var(--t-${t.chave})"></i>${esc(t.nome)} <b>${
+						totaisPorTipo[t.chave] ?? 0
+					}</b></span>`
+			).join('')}
+    </div>`
+				: ''
+		}
+    <p class="vazio">
+      ${grafHp.total ? `Pico de ${grafHp.maximo} numa hora.` : 'Nenhum pedido ao hp.fpp.pt neste dia.'} O <strong>hp.fpp.pt</strong> é o site público da
+      Federação, e outro servidor: nunca se soma ao da APL. As rondas da FPP ao servidor que ela
+      partilha com a APL estão no botão APL.
+    </p>
+    </div>
   </section>
 
   <section class="l4">
@@ -1181,7 +1258,8 @@ export function pagina({
   </section>
 
   <section class="l4">
-    <h2>quem foi à APL ${quando}</h2>
+    <h2><span data-painel="apl">quem foi à APL ${quando}</span><span data-painel="fpp" hidden>quem foi ao hp.fpp.pt ${quando}</span></h2>
+    <div data-painel="apl">
     ${
 		idas
 			? `${tabela(
@@ -1195,6 +1273,20 @@ export function pagina({
     <p class="vazio">${rondasProducao} ${rondasProducao === 1 ? 'ronda' : 'rondas'} de produção, e os dados da app mudaram ${rel.publicacoes} ${rel.publicacoes === 1 ? 'vez' : 'vezes'}.</p>`
 			: '<p class="vazio">Sem registo de rondas neste dia — começou a 30/10/2026, e antes só se viam as que publicavam.</p>'
 	}
+    </div>
+    <div data-painel="fpp" hidden>
+    ${tabela(
+			Object.keys(ORIGENS_HP)
+				.map((o) => /** @type {const} */ ([o, idas?.por_origem[o]]))
+				.filter(([, n]) => n)
+				.map(
+					([o, n]) =>
+						`<tr><th>${esc(ORIGENS_HP[o])}</th><td class="n">${n?.rondas} ${n?.rondas === 1 ? 'envio' : 'envios'} · <b>${n?.pedidos}</b> pedidos</td></tr>`
+				),
+			`ninguém foi ao hp.fpp.pt ${quando}`
+		)}
+    <p class="vazio">Um envio junta 10 minutos de pedidos: a ronda é de 30 em 30 segundos.</p>
+    </div>
   </section>
 
   <section class="l6">
@@ -1363,6 +1455,30 @@ export function pagina({
          actual.offsetLeft - grupos[i].clientWidth / 2 + actual.offsetWidth / 2;
      }
    }
+ })();
+
+ // O botão APL | FPP da barra de cima: troca o gráfico dos pedidos por hora e o "quem foi". Sem
+ // script fica a APL, que é o que a página sempre mostrou. **A escolha guarda-se neste browser, como o tema**, porque a página recarrega-se
+ // sozinha de minuto a minuto (o "refresh" lá em cima): sem isto, quem estivesse a ver a FPP
+ // voltava à APL sessenta segundos depois.
+ (function () {
+   var caixa = document.getElementById('servidor');
+   if (!caixa) return;
+   var C = 'ok4sticks:consola:servidor';
+   function mostrar(v) {
+     var bs = caixa.querySelectorAll('button');
+     for (var i = 0; i < bs.length; i++)
+       bs[i].setAttribute('aria-pressed', String(bs[i].dataset.servidor === v));
+     var ps = document.querySelectorAll('[data-painel]');
+     for (var j = 0; j < ps.length; j++) ps[j].hidden = ps[j].dataset.painel !== v;
+   }
+   try { if (localStorage.getItem(C) === 'fpp') mostrar('fpp'); } catch (e) {}
+   caixa.addEventListener('click', function (e) {
+     var v = e.target && e.target.dataset && e.target.dataset.servidor;
+     if (!v) return;
+     mostrar(v);
+     try { localStorage.setItem(C, v); } catch (e) {}
+   });
  })();
 
  (function () {
