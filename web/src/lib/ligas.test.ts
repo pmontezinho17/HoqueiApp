@@ -98,3 +98,37 @@ describe('nos dados publicados', () => {
 		expect(vistas).toBeGreaterThan(10);
 	});
 });
+
+/** O Feminino e os Sub-23, a 21/11/2026: com os escalões da APL, mas cada um a sua liga. */
+describe('o Feminino e os Sub-23', () => {
+	const DIA = [
+		j({ cat: 'SENIORES FEMININOS' }),
+		j({ inq: 'fpp', cat: 'SENIORES FEMININOS', serie: 'NORTE' }),
+		j({ inq: 'fpp', cat: 'SENIORES FEMININOS', serie: 'CENTRO' }),
+		j({ inq: 'fpp', cat: 'SUB-23', serie: 'SUL' }),
+		j({ inq: 'fpp', cat: '3.ª DIVISÃO', serie: 'SUL A' })
+	];
+
+	it('o Feminino logo a seguir ao Placard, o Sub-23 no fim, e o feminino da APL fica na APL', () => {
+		expect(opcoesDeLiga(DIA).map((o) => `${o.rotulo} ${o.n}`)).toEqual([
+			'Todos 5', 'APL 1', 'Feminino 2', '3.ª Divisão 1', 'Sub-23 1'
+		]);
+	});
+
+	it('escolhem-se pela zona, de norte para sul (pedido do dono a 21/11/2026)', () => {
+		expect(escolhasDaLiga(DIA, 'SENIORES FEMININOS')?.opcoes.map((o) => o.rotulo)).toEqual([
+			'Zona Norte', 'Zona Centro'
+		]);
+	});
+});
+
+describe('as séries de norte para sul', () => {
+	it('as zonas pela geografia, e as séries da APL pela letra', async () => {
+		const { porSerie } = await import('./escaloes');
+		expect(['SUL', 'CENTRO', 'NORTE'].sort(porSerie)).toEqual(['NORTE', 'CENTRO', 'SUL']);
+		expect(['SUL B', 'NORTE B', 'SUL A', 'NORTE A'].sort(porSerie)).toEqual([
+			'NORTE A', 'NORTE B', 'SUL A', 'SUL B'
+		]);
+		expect(['C', 'A', 'B'].sort(porSerie)).toEqual(['A', 'B', 'C']);
+	});
+});

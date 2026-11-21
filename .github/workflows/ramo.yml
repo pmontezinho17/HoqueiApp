@@ -264,6 +264,8 @@ jobs:
           --categorias "CAMPEONATO NACIONAL 1ª DIVISAO"
           --categorias "CAMPEONATO NACIONAL 2ª DIVISAO"
           --categorias "CAMPEONATO NACIONAL 3ª DIVISAO"
+          --categorias "CAMPEONATO NACIONAL SENIORES FEMININOS"
+          --categorias "CAMPEONATO NACIONAL SUB-23"
           --destino ../web/static/v1/fpp/2026-27
           --rondas "$RUNNER_TEMP/rondas-fpp.jsonl"
 

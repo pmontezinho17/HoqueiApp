@@ -112,6 +112,21 @@ describe('os clubes que a FPP escreve de outra maneira', () => {
 		expect(juntarFontes(apl, fpp).emblemas['HC SINTRA/PLANTA LIVRE']).toBe('/emblemas/8.webp');
 	});
 
+	/** O Feminino e os Sub-23 de 21/11/2026: o mesmo clube da FPP, com outro nome. */
+	it('as outras equipas do mesmo clube da FPP herdam o mesmo emblema', () => {
+		const apl = { competicoes: [], agenda: [], equipas: [],
+			emblemas: { 'FSE/AJ SALESIANA': '/emblemas/40.webp', 'HC TURQUEL': '/emblemas/9.webp' } };
+		const fpp = { competicoes: [], agenda: [], equipas: [], emblemas: {
+			'F. SALESIANOS/AJ SALESIANA': '/emblemas/fpp-31.webp',
+			'FUNDAÇAO SALESIANA/AJ SALESIANOS': '/emblemas/fpp-31.webp',
+			// um clube só da FPP, sem ninguém em MESMO_CLUBE: fica com o seu
+			'AF ARAZEDE': '/emblemas/fpp-116.webp'
+		} };
+		const { emblemas } = juntarFontes(apl, fpp);
+		expect(emblemas['FUNDAÇAO SALESIANA/AJ SALESIANOS']).toBe('/emblemas/40.webp');
+		expect(emblemas['AF ARAZEDE']).toBe('/emblemas/fpp-116.webp');
+	});
+
 	it.skipIf(!ler('aplisboa'))('o clube da APL de cada um existe e tem emblema', () => {
 		const apl = ler('aplisboa')!;
 		for (const [fpp, nome] of Object.entries(MESMO_CLUBE)) expect(apl[nome], `${fpp} → ${nome}`).toBeTruthy();

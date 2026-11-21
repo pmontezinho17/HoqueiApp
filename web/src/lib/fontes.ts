@@ -60,13 +60,33 @@ export function juntarFontes(apl: IndicesDeUmaFonte, fpp: IndicesDeUmaFonte | nu
 		competicoes: [...apl.competicoes, ...marcar(fpp.competicoes)],
 		agenda: [...apl.agenda, ...marcar(fpp.agenda)],
 		equipas: [...apl.equipas, ...marcar(fpp.equipas)],
-		emblemas: { ...fpp.emblemas, ...doMesmoClube(apl.emblemas), ...apl.emblemas }
+		emblemas: { ...fpp.emblemas, ...doMesmoClube(apl.emblemas, fpp.emblemas), ...apl.emblemas }
 	};
 }
 
-/** Os emblemas da APL com o nome que a FPP usa, para as equipas de `MESMO_CLUBE`. */
-function doMesmoClube(emblemasDaApl: Record<string, string>): Record<string, string> {
+/**
+ * Os emblemas da APL com o nome que a FPP usa, para as equipas de `MESMO_CLUBE` — **e para as
+ * outras equipas do mesmo clube da FPP**.
+ *
+ * O emblema da FPP traz o número do clube no registo da federação (`/emblemas/fpp-31.webp`), e
+ * todas as equipas de um clube o partilham, escrevam-se como se escreverem. A 21/11/2026 o
+ * Feminino e os Sub-23 trouxeram a `FUNDAÇAO SALESIANA/AJ SALESIANOS` (o clube 31, o mesmo da
+ * `F. SALESIANOS/AJ SALESIANA`) e a `GD CRIAR T` (o 207, o da `GD CRIAR - T`): sem isto, cada
+ * uma ficava com o emblema da FPP e o "O Meu Clube" partia o clube em dois. Assim um clube que o
+ * dono confirmou uma vez fica confirmado para as equipas que vierem, sem uma linha nova aqui.
+ */
+function doMesmoClube(
+	emblemasDaApl: Record<string, string>,
+	emblemasDaFpp: Record<string, string>
+): Record<string, string> {
 	const r: Record<string, string> = {};
-	for (const [fpp, apl] of Object.entries(MESMO_CLUBE)) if (emblemasDaApl[apl]) r[fpp] = emblemasDaApl[apl];
+	const porClube = new Map<string, string>();
+	for (const [fpp, apl] of Object.entries(MESMO_CLUBE)) {
+		if (!emblemasDaApl[apl]) continue;
+		r[fpp] = emblemasDaApl[apl];
+		if (emblemasDaFpp[fpp]) porClube.set(emblemasDaFpp[fpp], emblemasDaApl[apl]);
+	}
+	for (const [nome, emblema] of Object.entries(emblemasDaFpp))
+		if (!(nome in r) && porClube.has(emblema)) r[nome] = porClube.get(emblema)!;
 	return r;
 }

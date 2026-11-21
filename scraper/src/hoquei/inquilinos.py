@@ -29,6 +29,10 @@ CATEGORIAS: dict[str, dict[str, str]] = {
         "CAMPEONATO NACIONAL 1ª DIVISAO": "1.ª DIVISÃO",
         "CAMPEONATO NACIONAL 2ª DIVISAO": "2.ª DIVISÃO",
         "CAMPEONATO NACIONAL 3ª DIVISAO": "3.ª DIVISÃO",
+        # Os escalões que a APL já usa, por decisão do dono a 21/11/2026: na lista de escalões e
+        # no filtro de ligas ficam ao lado dos da APL, e não com um nome só para a FPP.
+        "CAMPEONATO NACIONAL SENIORES FEMININOS": "SENIORES FEMININOS",
+        "CAMPEONATO NACIONAL SUB-23": "SUB-23",
     },
 }
 
