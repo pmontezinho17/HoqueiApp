@@ -58,8 +58,13 @@ def test_um_jogo_acabado_perde_a_marca_e_guarda_o_resultado():
 
 
 def test_sem_par_unico_nao_escreve_nada():
-    """Escrever o resultado de um jogo noutro é pior do que não o escrever."""
-    agenda = _agenda()
+    """Escrever o resultado de um jogo noutro é pior do que não o escrever.
+
+    Com dois jogos da zona na agenda e um só na página, a conta não fecha e a exclusão não
+    decide: só os nomes, e os nomes não chegam."""
+    outro = {"id": 18925, "data": DIA, "hora": "18:00", "comp": 354, "cat": "3.ª DIVISÃO",
+             "serie": "NORTE A", "casa": "AD VALONGO B", "fora": "CD POVOA", "gc": None, "gf": None}
+    agenda = _agenda() + [outro]
     d = {"competicao": "CN 3ª Divisão Norte A", "casa": "Outro Clube", "fora": 'HC Braga "B"',
          "resultado": "1-0", "estado": "1ª Parte"}
     assert aplicar(agenda, [d], DIA)["mudou"] == 0
@@ -67,6 +72,33 @@ def test_sem_par_unico_nao_escreve_nada():
     # e a equipa A não casa com a B, nem a B com a A
     d = {**d, "casa": "Riba D`Ave HC", "fora": "HC Braga"}
     assert aplicar(agenda, [d], DIA)["mudou"] == 0
+
+
+def test_por_exclusao_quando_sobra_um_de_cada_lado():
+    """O Vizela – Valença de 21/11/2026, sem a correcção dos nomes colados: era o único jogo da
+    zona, e casa por exclusão. Mas não se nenhuma das equipas tiver nada em comum."""
+    from hoquei.direto import emparelhar
+    agenda = [{"id": 1, "data": DIA, "cat": "3.ª DIVISÃO", "serie": "NORTE A",
+               "casa": "VIZELA SKATING CP", "fora": "VALENÇA HC"}]
+    d = {"competicao": "CN 3ª Divisão Norte A", "casa": "VSCP / Patrocinador", "fora": "Valença HC"}
+    pares, sem_par = emparelhar([d], agenda)
+    assert [(x["casa"], j["id"]) for x, j in pares] == [("VSCP / Patrocinador", 1)] and not sem_par
+    d = {**d, "fora": "Outro"}
+    assert emparelhar([d], agenda) == ([], [d])
+
+
+def test_os_nomes_colados_casam():
+    from hoquei.direto import _mesmo_nome
+    assert _mesmo_nome("VizelaSkating", "VIZELA SKATING CP")
+    assert not _mesmo_nome("HC Ave", "Cavaleiros HC")
+
+
+def test_dois_da_pagina_para_o_mesmo_jogo_nao_ficam_com_nenhum():
+    from hoquei.direto import emparelhar
+    d1 = {"competicao": "CN 3ª Divisão Norte A", "casa": 'Riba D`Ave HC "B"', "fora": 'HC Braga "B"'}
+    d2 = {**d1, "fora": 'Braga "B"'}
+    pares, sem_par = emparelhar([d1, d2], _agenda())
+    assert pares == [] and sem_par == [d1, d2]
 
 
 def test_o_benfica_de_alenquer_nao_e_uma_equipa_b():
