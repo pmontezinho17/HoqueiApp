@@ -28,7 +28,9 @@ DEPOIS_DO_FIM=${DEPOIS_DO_FIM:-5}    # minutos entre a página dizer "acabou" e 
 DESTINO=web/static/v1/fpp/2026-27
 CATEGORIAS=(--categorias "CAMPEONATO NACIONAL 1ª DIVISAO"
             --categorias "CAMPEONATO NACIONAL 2ª DIVISAO"
-            --categorias "CAMPEONATO NACIONAL 3ª DIVISAO")
+            --categorias "CAMPEONATO NACIONAL 3ª DIVISAO"
+            --categorias "CAMPEONATO NACIONAL SENIORES FEMININOS"
+            --categorias "CAMPEONATO NACIONAL SUB-23")
 
 agora() { date +%s; }
 # **O dia fica o da corrida.** A 20/11/2026 a primeira corrida passou a meia-noite e o "hoje" do

@@ -50,3 +50,13 @@ def test_grupo_id_e_estavel_e_sem_acentos():
     g = identificar("SENIORES MASCULINOS", "TAÇA JESUS CORREIA - SENIORES MASCULINOS")
     assert g["grupo_id"] == "seniores-masculinos--taca-jesus-correia-seniores-masculinos"
     assert g["serie"] is None
+
+
+def test_zona_com_um_traco_solto_no_fim():
+    """O Feminino da FPP, como a lista de competições o escreve a 21/11/2026."""
+    assert separar("CAMPEONATO NACIONAL SENIORES FEMININOS - ZONA NORTE -") == (
+        "CAMPEONATO NACIONAL SENIORES FEMININOS", "NORTE")
+    # e as três zonas ficam séries de uma só prova
+    ids = {identificar("SENIORES FEMININOS", f"CAMPEONATO NACIONAL SENIORES FEMININOS - ZONA {z} -")["grupo_id"]
+           for z in ("NORTE", "CENTRO", "SUL")}
+    assert len(ids) == 1

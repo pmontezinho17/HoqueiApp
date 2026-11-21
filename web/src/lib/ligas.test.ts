@@ -98,3 +98,26 @@ describe('nos dados publicados', () => {
 		expect(vistas).toBeGreaterThan(10);
 	});
 });
+
+/** O Feminino e os Sub-23, a 21/11/2026: com os escalões da APL, mas cada um a sua liga. */
+describe('o Feminino e os Sub-23', () => {
+	const DIA = [
+		j({ cat: 'SENIORES FEMININOS' }),
+		j({ inq: 'fpp', cat: 'SENIORES FEMININOS', serie: 'NORTE' }),
+		j({ inq: 'fpp', cat: 'SENIORES FEMININOS', serie: 'CENTRO' }),
+		j({ inq: 'fpp', cat: 'SUB-23', serie: 'SUL' }),
+		j({ inq: 'fpp', cat: '3.ª DIVISÃO', serie: 'SUL A' })
+	];
+
+	it('vêm depois das divisões, e o feminino da APL fica na APL', () => {
+		expect(opcoesDeLiga(DIA).map((o) => `${o.rotulo} ${o.n}`)).toEqual([
+			'Todos 5', 'APL 1', '3.ª Divisão 1', 'Feminino 2', 'Sub-23 1'
+		]);
+	});
+
+	it('escolhem-se pela zona, e o Centro escreve-se como as outras', () => {
+		expect(escolhasDaLiga(DIA, 'SENIORES FEMININOS')?.opcoes.map((o) => o.rotulo)).toEqual([
+			'Zona Centro', 'Zona Norte'
+		]);
+	});
+});

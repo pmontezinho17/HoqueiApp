@@ -28,11 +28,14 @@ const ROTULOS: Record<string, string> = {
 	APL: 'APL',
 	'1.ª DIVISÃO': 'Placard',
 	'2.ª DIVISÃO': '2.ª Divisão',
-	'3.ª DIVISÃO': '3.ª Divisão'
+	'3.ª DIVISÃO': '3.ª Divisão',
+	// os escalões da APL com o mesmo nome (21/11/2026); aqui são as ligas nacionais deles
+	'SENIORES FEMININOS': 'Feminino',
+	'SUB-23': 'Sub-23'
 };
 export const rotuloDaLiga = (l: string) => ROTULOS[l] ?? l;
 
-const ORDEM = ['APL', '1.ª DIVISÃO', '2.ª DIVISÃO', '3.ª DIVISÃO'];
+const ORDEM = ['APL', '1.ª DIVISÃO', '2.ª DIVISÃO', '3.ª DIVISÃO', 'SENIORES FEMININOS', 'SUB-23'];
 const posicao = (l: string) => {
 	const i = ORDEM.indexOf(l);
 	return i < 0 ? ORDEM.length : i;

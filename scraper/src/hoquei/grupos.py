@@ -23,9 +23,12 @@ from __future__ import annotations
 import re
 import unicodedata
 
-# ancorado no fim da string: só o último segmento é sufixo de série
+# ancorado no fim da string: só o último segmento é sufixo de série. **Com um traço solto no
+# fim**, porque a FPP escreve o Feminino assim: `CAMPEONATO NACIONAL SENIORES FEMININOS - ZONA
+# NORTE -` (lista de competições de 21/11/2026, as três zonas). Sem ele, as três zonas ficavam
+# três provas soltas em vez de séries de uma.
 _SUFIXO = re.compile(
-    r"\s+-\s+(?:S[EÉ]RIE|ZONA|GRUPO)\s+([A-Z0-9]{1,6}(?:\s+[A-Z]{1,6})?)\s*$",
+    r"\s+-\s+(?:S[EÉ]RIE|ZONA|GRUPO)\s+([A-Z0-9]{1,6}(?:\s+[A-Z]{1,6})?)\s*(?:-\s*)?$",
     re.IGNORECASE,
 )
 

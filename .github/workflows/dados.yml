@@ -239,7 +239,7 @@ jobs:
 
       # ─────────────────────────────────────────────────────────────────────────────────────
       # **As ligas nacionais: o Placard, a 2.ª e a 3.ª divisão** — decisão do dono a 09/11 e
-      # 17/11/2026, ver `docs/11-ligas-nacionais.md`.
+      # 17/11/2026 —, **e o Feminino e os Sub-23**, a 21/11/2026; ver `docs/11-ligas-nacionais.md`.
       #
       # **Depois da APL e nunca ao mesmo tempo**, porque o servidor é o mesmo (85.152.58.11): o
       # limite de um pedido por segundo é dele, e não um por associação. **E de dois em dois
@@ -251,6 +251,9 @@ jobs:
       # competições, os 7 calendários e as classificações que a regra das tabelas pedir — 8 a
       # 15 pedidos —, mais uma ficha por jogo acabado, lida uma vez: ~49 por fim-de-semana. A
       # primeira ronda lê tudo o que já se jogou: ~180 fichas, ~300 pedidos, ~10 minutos.
+      # O Feminino e os Sub-23 juntam 6 calendários (3 zonas cada) e ~22 fichas por
+      # fim-de-semana (9 jogos femininos e 13 de Sub-23 por jornada, calendários de 09/11); a
+      # primeira ronda depois deles lê o que já se jogou desde 06–07/11: ~60 pedidos, uma vez.
       #
       # **Uma falha aqui não leva a APL com ela.** `continue-on-error`, e o passo seguinte
       # devolve a árvore da FPP ao último commit: dados a meio ou suspeitos (a guarda das
@@ -269,6 +272,8 @@ jobs:
           --categorias "CAMPEONATO NACIONAL 1ª DIVISAO"
           --categorias "CAMPEONATO NACIONAL 2ª DIVISAO"
           --categorias "CAMPEONATO NACIONAL 3ª DIVISAO"
+          --categorias "CAMPEONATO NACIONAL SENIORES FEMININOS"
+          --categorias "CAMPEONATO NACIONAL SUB-23"
           --destino ../web/static/v1/fpp/2026-27
           ${{ github.event.schedule == '30 23 * * *' && '--rever-boletins' || '' }}
 
