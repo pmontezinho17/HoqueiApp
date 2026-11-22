@@ -9,19 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10083@hoquei.pages.dev
-DTSTAMP:20261121T000000Z
-DTSTART:20261121T090000Z
-DTEND:20261121T103000Z
-SUMMARY:🏑 Benjamins 🏑 UD Vilafranquense vs Caco B
-LOCATION:Pavilhão José Mário Cerejo
-DESCRIPTION:UD Vilafranquense 14–0 Caco B\nENCONTROS DISTRITAIS BENJAMINS
-  - 1ª FASE NIVEL II · Série C · BENJAMINS\nPAV. VILAFRANQUENSE\nhttps:
- //hoquei.pages.dev/jogo/10083\nDados da Associação de Patinagem de Lisbo
- a. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10083
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10086@hoquei.pages.dev
 DTSTAMP:20261205T000000Z
 DTSTART:20261205T143000Z
