@@ -207,6 +207,31 @@ class TestOrdem:
         assert [porEquipa[e].diferenca for e in "ABC"] == [6, 0, -6]
         assert [l.equipa for l in linhas if l.equipa in "ABC"] == ["C", "B", "A"]
 
+    def test_com_os_confrontos_jogados_mas_a_fase_por_acabar_nao_se_aplica(self):
+        """"No final de qualquer fase" é a fase, e não os jogos entre as empatadas.
+
+        O caso real é o PAREDE FC e a UD VILAFRANQUENSE A, sub-15 série B, a 21/11/2026:
+        empatados a 10 pontos, as duas mãos jogadas entre eles (o Vilafranquense ganhou o
+        confronto) e a última jornada por jogar. A fonte deixou à frente quem tinha melhor
+        diferença geral — e nós, que só exigíamos os pares jogados, púnhamos o outro.
+
+        Aqui: B ganhou o confronto a A, A tem muito melhor diferença, e falta um jogo que
+        não é de nenhum dos dois.
+        """
+        jogos = [
+            jogo("A", "B", 0, 1), jogo("B", "A", 2, 2),   # confronto: 4 pontos a 1 para B
+            jogo("A", "C", 9, 0), jogo("B", "C", 0, 1),
+            jogo("C", "D"),                                # por jogar: a fase não acabou
+        ]
+        linhas = {l.equipa: l for l in so(calcular(jogos))}
+        assert linhas["A"].pontos == linhas["B"].pontos == 4
+        assert linhas["A"].diferenca > linhas["B"].diferenca
+        assert [l.equipa for l in so(calcular(jogos))][:2] == ["A", "B"]
+        # e com o último jogo feito, o confronto directo passa a mandar
+        # (o C perde-o; com um empate chegava aos 4 pontos e eram três empatadas)
+        jogos[-1] = jogo("C", "D", 0, 1)
+        assert [l.equipa for l in so(calcular(jogos))][:2] == ["B", "A"]
+
     def test_por_fim_pelo_nome_e_nao_pela_ordem_de_entrada(self):
         """O regulamento manda jogar um jogo de desempate (7.6); nós temos de ordenar."""
         linhas = so(calcular([jogo("Z", "M", 1, 1), jogo("M", "Z", 1, 1)]))
@@ -220,6 +245,51 @@ class TestOrdem:
         ]))
         porEquipa = {l.equipa: l for l in linhas}
         assert porEquipa["A"].diferenca == porEquipa["B"].diferenca
+        assert [l.equipa for l in linhas][:2] == ["A", "B"]
+
+
+class TestComoAFonte:
+    """A ordem da fonte, fixada à mão — o teste de reprodução mede-a, mas muda a cada jornada.
+
+    Até 21/11/2026 esta ordem era `pontos → diferença → golos marcados` e dizíamos, por
+    escrito, que a fonte não via o confronto directo. Vê, com a fase acabada: a série A de
+    sub-13 fechou nesse dia e mostrou-o.
+    """
+
+    def test_com_a_fase_acabada_o_confronto_directo_passa_a_frente_da_diferenca(self):
+        """O caso real: SC TORRES e APAC TOJAL, 9 pontos cada, -96 e -68 de diferença.
+
+        Confronto 4-5 e 3-1: três pontos para cada um e +1 para o Torres, que a fonte põe
+        à frente. Aqui A faz de Torres.
+        """
+        linhas = so(calcular([
+            jogo("A", "B", 4, 5), jogo("B", "A", 1, 3),
+            jogo("A", "X", 0, 9), jogo("B", "X", 0, 1),
+        ], como_a_fonte=True))
+        porEquipa = {l.equipa: l for l in linhas}
+        assert porEquipa["A"].pontos == porEquipa["B"].pontos
+        assert porEquipa["B"].diferenca > porEquipa["A"].diferenca
+        assert [l.equipa for l in linhas if l.equipa in "AB"] == ["A", "B"]
+
+    def test_a_meio_da_fase_manda_a_diferenca_mesmo_com_o_confronto_jogado(self):
+        """O PAREDE FC e a UD VILAFRANQUENSE A, sub-15 série B: a mesma resposta da fonte."""
+        linhas = so(calcular([
+            jogo("A", "B", 0, 1), jogo("B", "A", 2, 2),
+            jogo("A", "C", 9, 0), jogo("B", "C", 0, 1),
+            jogo("C", "D"),
+        ], como_a_fonte=True))
+        assert [l.equipa for l in linhas][:2] == ["A", "B"]
+
+    def test_empatado_o_confronto_decidem_os_golos_marcados(self):
+        """É aqui, e só aqui, que a fonte se afasta do regulamento — ver `TestOrdem`.
+
+        Torneio de Abertura de sub-17, série C: 4-4 entre elas, +6 para as duas, e a fonte
+        põe à frente o 12-6 e não o 10-4, que tem melhor quociente.
+        """
+        linhas = so(calcular([
+            jogo("A", "B", 4, 4),
+            jogo("A", "X", 8, 2), jogo("B", "X", 6, 0),
+        ], como_a_fonte=True))
         assert [l.equipa for l in linhas][:2] == ["A", "B"]
 
 
@@ -320,6 +390,8 @@ class TestEliminatoriaNumaProvaDeSerieUnica:
 def _provas_publicadas():
     for caminho in sorted(glob.glob(str(PUBLICADO / "*" / "*" / "comp" / "*.json"))):
         d = json.loads(pathlib.Path(caminho).read_text(encoding="utf-8"))
+        # a origem (`aplisboa`, `fpp`) só vive no caminho, e o regulamento depende dela
+        d["_origem"] = pathlib.Path(caminho).relative_to(PUBLICADO).parts[0]
         if any(g["linhas"] for g in d["classificacao"]):
             yield d
 
@@ -426,9 +498,19 @@ def test_a_fonte_ordena_por_golos_marcados_e_o_regulamento_nao(provas):
     Se este número crescer, não é um bug: é a fonte a aplicar a sua regra mais vezes. Se
     cair a zero, vale a pena perguntar se a fonte mudou — e aí talvez já não sejam precisas
     duas ordens.
+
+    **A 21/11/2026 eram seis, e quatro não eram isto.** Duas da APL eram o confronto
+    directo aplicado em momentos diferentes — nós com os pares jogados, a fonte com a fase
+    acabada (ver `_entre`) — e ficaram resolvidas. As outras eram tabelas da **FPP**, e
+    saíram da conta: o `_ordenar` é o Artigo 7.º do regulamento da **APL**, e medir contra
+    ele a tabela de outra federação é medir um regulamento que não é o dela. As da FPP
+    continuam no teste de reprodução, que é o que valida a nossa contagem. Ficou uma, a
+    série C de sub-17, que é a diferença real: golos marcados contra quociente.
     """
     divergentes = []
     for d in provas:
+        if d["_origem"] != "aplisboa":
+            continue
         pela_fonte = _emparelhar(calcular(_jogos_de(d), como_a_fonte=True), d["classificacao"])
         pelo_regulamento = _emparelhar(calcular(_jogos_de(d)), d["classificacao"])
         for (f, g), (r, _) in zip(pela_fonte, pelo_regulamento):

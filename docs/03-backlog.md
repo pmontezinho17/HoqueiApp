@@ -2356,7 +2356,9 @@ de ordenação: num par, se o confronto directo empata em pontos *e* em diferen�
 diferença é zero dos dois lados, logo marcaram o mesmo e o quociente entre ambas é 1. O 7.5.4
 é vazio num par, e por isso há uma função e não duas.
 
-**A fonte não aplica o Artigo 7.º — medido.** Das 42 tabelas que a APL publica, duas ordenam
+**A fonte não aplica o Artigo 7.º — medido.** *(Errado na metade de cima — ver "Correcção a
+21/11/2026" mais abaixo: ela aplica o confronto directo, com a fase acabada.)* Das 42 tabelas
+que a APL publica, duas ordenam
 ao contrário do regulamento, e as duas pelo mesmo motivo:
 
 * Torneio de Abertura sub-17, série C: AD OEIRAS B (12-6, racio 2.00) à frente de CD PAÇO
@@ -2385,6 +2387,31 @@ entre si. Enquanto faltar um jogo, o critério não é determinável e a ordem c
 diferença de golos na fase — que é também o que a fonte mostra. Com a condição, as
 divergências passaram de quatro para duas, e as duas que ficaram são a diferença real entre
 golos marcados e quociente.
+
+### Correcção a 21/11/2026: a fonte aplica o confronto directo, e nós aplicávamo-lo cedo
+
+O teste de reprodução partiu-se com a série A de sub-13, que acabou a 21/11: o SC TORRES e a
+APAC TOJAL com 9 pontos, -96 e -68 de diferença, e a APL com o Torres à frente. O confronto
+directo foi 4-5 e 3-1 — três pontos para cada um e +1 para o Torres. **A fonte aplicou o
+confronto directo**, coisa que esta secção dizia que ela não fazia. As contagens das 49
+tabelas (42 da APL e, na cópia local, 7 da FPP) batiam todas; só a posição divergia, por isso
+o parser estava inocente.
+
+E a nossa condição para o aplicar estava errada. "Todos os pares jogados" era um atalho para
+"no final de qualquer fase", e a série B de sub-15 separou-os no mesmo dia: o PAREDE FC e a
+UD VILAFRANQUENSE A empatados a 10 pontos, as duas mãos jogadas entre eles (vantagem do
+Vilafranquense), a última jornada por jogar — e a fonte com o Parede à frente, pela diferença
+geral. Medido nas 49 tabelas, a ordem da fonte com cada condição: nunca, falha 1; pares
+jogados uma vez, falha 3; todos os jogos entre elas jogados, falha 1; **fase acabada, falha
+0** — que é o texto do 7.4.
+
+Mudou no `tabela.py`: o confronto directo só conta com a fase acabada, nas duas ordens, e a
+`_como_a_fonte` passou a tê-lo. A diferença entre a APL e o regulamento ficou reduzida ao
+último critério, golos marcados contra quociente. O teste que conta as tabelas onde as duas
+regras discordam passou a contar só as da APL: medir as da FPP contra o regulamento da APL não
+mede nada, e o da FPP não foi lido. **Sobra por medir:** um empate de três ou mais numa fase
+acabada, e o que a fonte faz entre diferença de golos e golos marcados *dentro* do confronto
+(o caso de sub-13 não os separa — +1 e 7 contra 6).
 
 ### 2. O Mérito da Formação é computável — eu disse que não era, e enganei-me
 
