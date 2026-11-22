@@ -267,8 +267,8 @@
    "hora": "15:00:00",
    "casa": "UD VILAFRANQUENSE B",
    "fora": "CACO B",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 7,
+   "golos_fora": 3,
    "recinto": "PAV. VILAFRANQUENSE",
    "ao_vivo": false
   },
@@ -281,8 +281,8 @@
    "hora": "10:00:00",
    "casa": "AE FISICA D B",
    "fora": "FSE/AJ SALESIANA B",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 5,
+   "golos_fora": 1,
    "recinto": "PAV. FÍSICA TORRES VEDRAS",
    "ao_vivo": false
   },

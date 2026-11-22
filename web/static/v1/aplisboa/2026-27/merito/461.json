@@ -1,7 +1,7 @@
 {
  "competicao_id": 461,
  "nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I - SERIE B",
- "jogos_lidos": 16,
+ "jogos_lidos": 17,
  "jogos_sem_boletim": 0,
  "linhas": [
   {
@@ -18,12 +18,12 @@
   {
    "posicao": 2,
    "equipa": "AE FISICA D A",
-   "jogos": 6,
-   "participantes": 60,
-   "bonificacao": 78,
+   "jogos": 7,
+   "participantes": 70,
+   "bonificacao": 92,
    "penalizacao": -3,
-   "pontos": 75,
-   "media": 12.5,
+   "pontos": 89,
+   "media": 12.71,
    "por_confirmar": 0
   },
   {
@@ -51,12 +51,12 @@
   {
    "posicao": 5,
    "equipa": "CD PAÇO ARCOS A",
-   "jogos": 6,
-   "participantes": 42,
-   "bonificacao": 45,
-   "penalizacao": -25,
-   "pontos": 20,
-   "media": 3.33,
+   "jogos": 7,
+   "participantes": 49,
+   "bonificacao": 52,
+   "penalizacao": -27,
+   "pontos": 25,
+   "media": 3.57,
    "por_confirmar": 0
   }
  ]

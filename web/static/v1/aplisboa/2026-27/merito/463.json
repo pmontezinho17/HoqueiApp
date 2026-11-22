@@ -1,18 +1,18 @@
 {
  "competicao_id": 463,
  "nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL II - SERIE D",
- "jogos_lidos": 16,
+ "jogos_lidos": 18,
  "jogos_sem_boletim": 0,
  "linhas": [
   {
    "posicao": 1,
    "equipa": "AD OEIRAS B",
-   "jogos": 7,
-   "participantes": 70,
-   "bonificacao": 96,
+   "jogos": 8,
+   "participantes": 80,
+   "bonificacao": 110,
    "penalizacao": 0,
-   "pontos": 96,
-   "media": 13.71,
+   "pontos": 110,
+   "media": 13.75,
    "por_confirmar": 0
   },
   {
@@ -28,35 +28,35 @@
   },
   {
    "posicao": 3,
-   "equipa": "A STUART HCM B",
-   "jogos": 6,
-   "participantes": 56,
-   "bonificacao": 61,
+   "equipa": "SPORTING CP B",
+   "jogos": 7,
+   "participantes": 58,
+   "bonificacao": 70,
    "penalizacao": -5,
-   "pontos": 56,
-   "media": 9.33,
+   "pontos": 65,
+   "media": 9.29,
    "por_confirmar": 0
   },
   {
    "posicao": 4,
-   "equipa": "SPORTING CP B",
-   "jogos": 6,
-   "participantes": 50,
-   "bonificacao": 59,
-   "penalizacao": -5,
-   "pontos": 54,
+   "equipa": "A STUART HCM B",
+   "jogos": 7,
+   "participantes": 65,
+   "bonificacao": 70,
+   "penalizacao": -7,
+   "pontos": 63,
    "media": 9.0,
    "por_confirmar": 0
   },
   {
    "posicao": 5,
    "equipa": "CD PAÇO ARCOS B",
-   "jogos": 6,
-   "participantes": 52,
-   "bonificacao": 52,
-   "penalizacao": -14,
-   "pontos": 38,
-   "media": 6.33,
+   "jogos": 7,
+   "participantes": 60,
+   "bonificacao": 60,
+   "penalizacao": -15,
+   "pontos": 45,
+   "media": 6.43,
    "por_confirmar": 0
   }
  ]
