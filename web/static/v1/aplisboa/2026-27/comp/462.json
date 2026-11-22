@@ -267,8 +267,8 @@
    "hora": "11:00:00",
    "casa": "HC LOURINHÃ",
    "fora": "CRIAR-T GD",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 9,
+   "golos_fora": 3,
    "recinto": "PAV.MUNI.LEONEL FERNANDES-G.D.CRIAR-T",
    "ao_vivo": false
   },
@@ -281,8 +281,8 @@
    "hora": "11:15:00",
    "casa": "PAREDE FC A",
    "fora": "APAC TOJAL",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 7,
+   "golos_fora": 2,
    "recinto": "PAV. PAREDE",
    "ao_vivo": false
   },

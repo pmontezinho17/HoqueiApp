@@ -1,6 +1,6 @@
 {
  "competicao_id": 459,
- "jogos_considerados": 18,
+ "jogos_considerados": 19,
  "jogadores": [
   {
    "nome": "JOÃO FERNANDES",
@@ -55,6 +55,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "MIGUEL JOÃO",
+   "equipa": "UF ENTRONCAMENTO",
+   "jogos": 6,
+   "numero": "5",
+   "golos": 8,
+   "assistencias": 2,
+   "defesas": 0,
+   "pontos": 10,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "LOURENÇO SANTOS",
    "equipa": "UF ENTRONCAMENTO",
    "jogos": 6,
@@ -81,36 +94,23 @@
    "vermelhos": 0
   },
   {
-   "nome": "MIGUEL JOÃO",
-   "equipa": "UF ENTRONCAMENTO",
-   "jogos": 5,
-   "numero": "10",
-   "golos": 7,
-   "assistencias": 2,
-   "defesas": 0,
-   "pontos": 9,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "AFONSO SOARES",
    "equipa": "PAREDE FC",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "9",
    "golos": 6,
    "assistencias": 4,
    "defesas": 0,
    "pontos": 10,
-   "amarelos": 0,
-   "azuis": 1,
+   "amarelos": 1,
+   "azuis": 2,
    "vermelhos": 0
   },
   {
    "nome": "MARTIM LOPES",
    "equipa": "UF ENTRONCAMENTO",
-   "jogos": 6,
-   "numero": "76",
+   "jogos": 7,
+   "numero": "6",
    "golos": 6,
    "assistencias": 1,
    "defesas": 0,
@@ -120,10 +120,23 @@
    "vermelhos": 0
   },
   {
+   "nome": "PEDRO TORRES",
+   "equipa": "UF ENTRONCAMENTO",
+   "jogos": 7,
+   "numero": "27",
+   "golos": 6,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 7,
+   "amarelos": 1,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "MARTIM ALBINO",
    "equipa": "UF ENTRONCAMENTO",
-   "jogos": 6,
-   "numero": "21",
+   "jogos": 7,
+   "numero": "2",
    "golos": 5,
    "assistencias": 3,
    "defesas": 0,
@@ -148,7 +161,7 @@
   {
    "nome": "MIGUEL EUSEBIO",
    "equipa": "PAREDE FC",
-   "jogos": 5,
+   "jogos": 6,
    "numero": "6",
    "golos": 4,
    "assistencias": 1,
@@ -156,19 +169,6 @@
    "pontos": 5,
    "amarelos": 0,
    "azuis": 2,
-   "vermelhos": 0
-  },
-  {
-   "nome": "HENRIQUE PILÃO",
-   "equipa": "PAREDE FC",
-   "jogos": 6,
-   "numero": "5",
-   "golos": 4,
-   "assistencias": 1,
-   "defesas": 0,
-   "pontos": 5,
-   "amarelos": 0,
-   "azuis": 1,
    "vermelhos": 0
   },
   {
@@ -185,6 +185,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "HENRIQUE PILÃO",
+   "equipa": "PAREDE FC",
+   "jogos": 7,
+   "numero": "5",
+   "golos": 4,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 5,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "DANIEL AFONSO",
    "equipa": "FSE/AJ SALESIANA",
    "jogos": 6,
@@ -195,19 +208,6 @@
    "pontos": 4,
    "amarelos": 2,
    "azuis": 2,
-   "vermelhos": 0
-  },
-  {
-   "nome": "PEDRO TORRES",
-   "equipa": "UF ENTRONCAMENTO",
-   "jogos": 6,
-   "numero": "57",
-   "golos": 4,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 4,
-   "amarelos": 1,
-   "azuis": 0,
    "vermelhos": 0
   },
   {
@@ -252,8 +252,8 @@
   {
    "nome": "HUGO MATOS",
    "equipa": "UF ENTRONCAMENTO",
-   "jogos": 5,
-   "numero": "08",
+   "jogos": 6,
+   "numero": "8",
    "golos": 3,
    "assistencias": 1,
    "defesas": 0,
@@ -276,19 +276,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "NUNO REIS",
-   "equipa": "PAREDE FC",
-   "jogos": 5,
-   "numero": "7",
-   "golos": 3,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 3,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "ANDRÉ CARREIRO",
    "equipa": "FSE/AJ SALESIANA",
    "jogos": 6,
@@ -306,6 +293,19 @@
    "equipa": "A STUART HCM",
    "jogos": 6,
    "numero": "17",
+   "golos": 3,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "NUNO REIS",
+   "equipa": "PAREDE FC",
+   "jogos": 6,
+   "numero": "7",
    "golos": 3,
    "assistencias": 0,
    "defesas": 0,
@@ -341,19 +341,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "DUARTE MIGUEL",
-   "equipa": "PAREDE FC",
-   "jogos": 6,
-   "numero": "8",
-   "golos": 2,
-   "assistencias": 2,
-   "defesas": 0,
-   "pontos": 4,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "GONÇALO HELFRICH",
    "equipa": "A STUART HCM",
    "jogos": 6,
@@ -377,6 +364,19 @@
    "pontos": 4,
    "amarelos": 0,
    "azuis": 1,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DUARTE MIGUEL",
+   "equipa": "PAREDE FC",
+   "jogos": 7,
+   "numero": "8",
+   "golos": 2,
+   "assistencias": 2,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 0,
+   "azuis": 0,
    "vermelhos": 0
   },
   {
@@ -458,6 +458,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "TOMÁS SILVA",
+   "equipa": "UF ENTRONCAMENTO",
+   "jogos": 2,
+   "numero": "9",
+   "golos": 1,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "AFONSO VIEIRA",
    "equipa": "A STUART HCM",
    "jogos": 5,
@@ -471,10 +484,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "ALEXANDRE FERNANDES",
-   "equipa": "UF ENTRONCAMENTO",
+   "nome": "GONÇALO PIRES",
+   "equipa": "CACO",
    "jogos": 5,
-   "numero": "55",
+   "numero": "2",
    "golos": 1,
    "assistencias": 1,
    "defesas": 0,
@@ -484,10 +497,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "GONÇALO PIRES",
-   "equipa": "CACO",
-   "jogos": 5,
-   "numero": "2",
+   "nome": "ALEXANDRE FERNANDES",
+   "equipa": "UF ENTRONCAMENTO",
+   "jogos": 6,
+   "numero": "3",
    "golos": 1,
    "assistencias": 1,
    "defesas": 0,
@@ -549,19 +562,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "MATEUS PALMEIRIM",
-   "equipa": "PAREDE FC",
-   "jogos": 6,
-   "numero": "3",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 1,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "SANTIAGO MORAIS",
    "equipa": "A STUART HCM",
    "jogos": 6,
@@ -571,6 +571,19 @@
    "defesas": 0,
    "pontos": 1,
    "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MATEUS PALMEIRIM",
+   "equipa": "PAREDE FC",
+   "jogos": 7,
+   "numero": "3",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 1,
    "azuis": 0,
    "vermelhos": 0
   },
@@ -588,19 +601,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "TOMÁS SILVA",
-   "equipa": "UF ENTRONCAMENTO",
-   "jogos": 1,
-   "numero": "09",
-   "golos": 0,
-   "assistencias": 1,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "DANIEL ALMEIDA",
    "equipa": "FSE/AJ SALESIANA",
    "jogos": 4,
@@ -614,10 +614,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "GONÇALO RODRIGUES",
+   "nome": "FELIPE RODRIGUES",
    "equipa": "UF ENTRONCAMENTO",
    "jogos": 1,
-   "numero": "64",
+   "numero": "19",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -679,13 +679,13 @@
    "vermelhos": 0
   },
   {
-   "nome": "ANTÓNIO OLIVEIRA",
-   "equipa": "PAREDE FC",
-   "jogos": 3,
-   "numero": "12",
+   "nome": "GONÇALO RODRIGUES",
+   "equipa": "UF ENTRONCAMENTO",
+   "jogos": 2,
+   "numero": "7",
    "golos": 0,
    "assistencias": 0,
-   "defesas": 1,
+   "defesas": 0,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -757,13 +757,13 @@
    "vermelhos": 0
   },
   {
-   "nome": "ALEXANDRE PILÃO",
+   "nome": "ANTÓNIO OLIVEIRA",
    "equipa": "PAREDE FC",
    "jogos": 4,
-   "numero": "4",
+   "numero": "12",
    "golos": 0,
    "assistencias": 0,
-   "defesas": 0,
+   "defesas": 3,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -835,8 +835,8 @@
    "vermelhos": 0
   },
   {
-   "nome": "MATEUS MARQUES",
-   "equipa": "A STUART HCM",
+   "nome": "ALEXANDRE PILÃO",
+   "equipa": "PAREDE FC",
    "jogos": 5,
    "numero": "4",
    "golos": 0,
@@ -848,13 +848,13 @@
    "vermelhos": 0
   },
   {
-   "nome": "MIGUEL ROCHA",
-   "equipa": "PAREDE FC",
+   "nome": "MATEUS MARQUES",
+   "equipa": "A STUART HCM",
    "jogos": 5,
-   "numero": "66",
+   "numero": "4",
    "golos": 0,
    "assistencias": 0,
-   "defesas": 3,
+   "defesas": 0,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -887,36 +887,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "FRANCISCO CARDOSO",
-   "equipa": "UF ENTRONCAMENTO",
-   "jogos": 6,
-   "numero": "32",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 2,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
    "nome": "JOAQUIM RESINA",
    "equipa": "A STUART HCM",
    "jogos": 6,
    "numero": "92",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "JOÃO ESTEVES",
-   "equipa": "PAREDE FC",
-   "jogos": 6,
-   "numero": "2",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -933,6 +907,19 @@
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MIGUEL ROCHA",
+   "equipa": "PAREDE FC",
+   "jogos": 6,
+   "numero": "66",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 3,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -972,6 +959,32 @@
    "golos": 0,
    "assistencias": 0,
    "defesas": 3,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "FRANCISCO CARDOSO",
+   "equipa": "UF ENTRONCAMENTO",
+   "jogos": 7,
+   "numero": "99",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 2,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
+   "nome": "JOÃO ESTEVES",
+   "equipa": "PAREDE FC",
+   "jogos": 7,
+   "numero": "2",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,

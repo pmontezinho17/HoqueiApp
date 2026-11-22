@@ -1,44 +1,55 @@
 {
  "competicao_id": 462,
  "nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I - SERIE C",
- "jogos_lidos": 16,
+ "jogos_lidos": 18,
  "jogos_sem_boletim": 0,
  "linhas": [
   {
    "posicao": 1,
    "equipa": "PAREDE FC A",
-   "jogos": 6,
-   "participantes": 60,
-   "bonificacao": 80,
+   "jogos": 7,
+   "participantes": 70,
+   "bonificacao": 94,
    "penalizacao": 0,
-   "pontos": 80,
-   "media": 13.33,
+   "pontos": 94,
+   "media": 13.43,
    "por_confirmar": 0
   },
   {
    "posicao": 2,
    "equipa": "HC LOURINHÃ",
-   "jogos": 6,
-   "participantes": 60,
-   "bonificacao": 77,
+   "jogos": 7,
+   "participantes": 70,
+   "bonificacao": 91,
    "penalizacao": 0,
-   "pontos": 77,
-   "media": 12.83,
+   "pontos": 91,
+   "media": 13.0,
    "por_confirmar": 0
   },
   {
    "posicao": 3,
    "equipa": "CRIAR-T GD",
-   "jogos": 7,
-   "participantes": 67,
-   "bonificacao": 80,
+   "jogos": 8,
+   "participantes": 77,
+   "bonificacao": 91,
    "penalizacao": -3,
-   "pontos": 77,
+   "pontos": 88,
    "media": 11.0,
    "por_confirmar": 0
   },
   {
    "posicao": 4,
+   "equipa": "APAC TOJAL",
+   "jogos": 7,
+   "participantes": 68,
+   "bonificacao": 73,
+   "penalizacao": -2,
+   "pontos": 71,
+   "media": 10.14,
+   "por_confirmar": 0
+  },
+  {
+   "posicao": 5,
    "equipa": "A STUART HCM A",
    "jogos": 7,
    "participantes": 61,
@@ -46,17 +57,6 @@
    "penalizacao": -7,
    "pontos": 66,
    "media": 9.43,
-   "por_confirmar": 0
-  },
-  {
-   "posicao": 5,
-   "equipa": "APAC TOJAL",
-   "jogos": 6,
-   "participantes": 58,
-   "bonificacao": 62,
-   "penalizacao": -2,
-   "pontos": 60,
-   "media": 10.0,
    "por_confirmar": 0
   }
  ]
