@@ -1,17 +1,17 @@
 {
  "competicao_id": 461,
  "nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I - SERIE B",
- "jogos_lidos": 17,
+ "jogos_lidos": 18,
  "jogos_sem_boletim": 0,
  "linhas": [
   {
    "posicao": 1,
    "equipa": "CACO A",
-   "jogos": 7,
-   "participantes": 70,
-   "bonificacao": 98,
+   "jogos": 8,
+   "participantes": 80,
+   "bonificacao": 112,
    "penalizacao": 0,
-   "pontos": 98,
+   "pontos": 112,
    "media": 14.0,
    "por_confirmar": 0
   },
@@ -29,12 +29,12 @@
   {
    "posicao": 3,
    "equipa": "UD VILAFRANQUENSE A",
-   "jogos": 6,
-   "participantes": 59,
-   "bonificacao": 76,
+   "jogos": 7,
+   "participantes": 69,
+   "bonificacao": 87,
    "penalizacao": -1,
-   "pontos": 75,
-   "media": 12.5,
+   "pontos": 86,
+   "media": 12.29,
    "por_confirmar": 0
   },
   {
