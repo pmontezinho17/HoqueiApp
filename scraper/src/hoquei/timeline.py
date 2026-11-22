@@ -61,6 +61,92 @@ def pedido_da_timeline(pagina_do_jogo: str) -> str | None:
     return m.group(1) if m else None
 
 
+#: Os cargos da equipa técnica como a página os escreve, com o `papel` que a ficha da mesa lhes dá.
+#: A página escreve "Outro" onde a mesa distingue o massagista (MAS) do mecânico (MEC); como não
+#: se sabe qual é, fica de fora até a ficha da mesa chegar.
+PAPEIS = {"delegado": "D", "treinador": "T", "treinador adjunto": "T2", "massagista": "MAS",
+          "mecânico": "MEC", "mecanico": "MEC"}
+
+
+def formacoes(pagina_do_jogo: str) -> list[dict] | None:
+    """Os jogadores e a equipa técnica de cada lado, da secção "Equipas" da página do jogo.
+
+    **Durante o jogo a app não tinha formações nas ligas nacionais**: a ficha que o ciclo monta
+    vem da agenda e da timeline, e a do servidor partilhado só chega na ronda normal, de 45 em 45
+    minutos, ou no fim. O dono deu pela falta a 22/11/2026. A página do jogo no `hp.fpp.pt`, que
+    o ciclo já lê uma vez por jogo para tirar dela o pedido da timeline, tem-nas: "N.º 3 - Afonso
+    Ribeiro (5i)", e `(5i)` é o cinco inicial — o `titular` da ficha da mesa, que dava o Afonso
+    Ribeiro como titular nesse jogo. **Zero pedidos a mais.**
+
+    Devolve duas equipas, a da casa primeiro, como a página as escreve; `None` se a página não as
+    tiver.
+    """
+    sec = HTMLParser(pagina_do_jogo).css_first("#Equipas")
+    if sec is None:
+        return None
+    equipas = []
+    for t in sec.css("div.team"):
+        jogadores = []
+        for p in t.css(".players .player p"):
+            texto = " ".join(p.text(separator=" ").split())
+            m = re.match(r"N\.?\s*º?\s*(\d+)\s*-\s*(.+?)\s*(?:\((\w+)\))?$", texto)
+            if m:
+                jogadores.append({"numero": m.group(1), "nome": m.group(2),
+                                  "titular": (m.group(3) or "").lower() == "5i"})
+        tecnicos = []
+        for p in t.css(".staff .staff-member p"):
+            cargo, _, nome = " ".join(p.text(separator=" ").split()).partition(" - ")
+            papel = PAPEIS.get(cargo.strip().lower())
+            if papel and nome.strip():
+                tecnicos.append({"nome": nome.strip(), "papel": papel})
+        equipas.append({"jogadores": jogadores, "tecnicos": tecnicos})
+    if len(equipas) != 2 or not any(e["jogadores"] for e in equipas):
+        return None
+    return equipas
+
+
+def equipas_com_eventos(formacao: list[dict], casa: str, fora: str,
+                        evs: list[EventoJogo] | None) -> list[dict]:
+    """As duas equipas no formato da ficha da mesa, com os golos e os cartões contados da timeline.
+
+    O nome do jogador na timeline é o mesmo da secção "Equipas" — é a mesma página —, por isso
+    contam-se pelo nome. As assistências e as defesas a timeline não as dá: ficam `None`, que a
+    página do jogo mostra como "–". A ficha da mesa, no fim, escreve as dela por cima.
+    """
+    conta: dict[tuple[str, str], dict[str, int]] = {}
+    for e in evs or []:
+        if not e.jogador:
+            continue
+        c = conta.setdefault((e.equipa or "", e.jogador), {})
+        chave = {"golo": "golos", "penalti_falhado": "pen_falhado",
+                 "livre_direto_falhado": "livre_falhado"}.get(e.tipo)
+        if e.tipo == "cartao":
+            chave = f"cartoes_{'amarelos' if e.variante == 'amarelo' else 'azuis' if e.variante == 'azul' else 'vermelhos'}"
+        if chave:
+            c[chave] = c.get(chave, 0) + 1
+        if e.tipo == "golo" and e.variante in ("penalti", "livre_direto"):
+            c[e.variante] = c.get(e.variante, 0) + 1
+
+    def linha(equipa: str, nome: str, numero, titular: bool, papel) -> dict:
+        c = conta.get((equipa, nome), {})
+        pen, liv = c.get("penalti", 0), c.get("livre_direto", 0)
+        return {"numero": numero, "nome": nome, "titular": titular,
+                "golos": c.get("golos", 0) if papel is None else None,
+                "assistencias": None, "defesas": None,
+                "penalidades": f"{pen}/{pen + c.get('pen_falhado', 0)}" if papel is None else None,
+                "livres_diretos": f"{liv}/{liv + c.get('livre_falhado', 0)}" if papel is None else None,
+                "cartoes_amarelos": c.get("cartoes_amarelos", 0),
+                "cartoes_azuis": c.get("cartoes_azuis", 0),
+                "cartoes_vermelhos": c.get("cartoes_vermelhos", 0), "papel": papel}
+
+    saida = []
+    for nome, lado in zip((casa, fora), formacao):
+        saida.append({"nome": nome, "jogadores":
+                      [linha(nome, j["nome"], j["numero"], j["titular"], None) for j in lado["jogadores"]]
+                      + [linha(nome, t["nome"], None, False, t["papel"]) for t in lado["tecnicos"]]})
+    return saida
+
+
 def _relogio(texto: str) -> str | None:
     """`02:20` → `2:20`: a ficha da APL escreve o relógio sem o zero à esquerda."""
     m = re.search(r"\b(\d{1,2}):(\d{2})\b", texto)
@@ -189,7 +275,7 @@ def parte_do_estado(estado: str | None) -> int:
 
 
 def ficha_com_eventos(existente: dict | None, jogo: dict, evs: list[EventoJogo] | None,
-                      estado: str | None) -> dict | None:
+                      estado: str | None, formacao: list[dict] | None = None) -> dict | None:
     """A ficha deste jogo com os eventos da timeline, ou `None` se não se deve tocar nela.
 
     **Uma ficha terminada nunca se reescreve**: é a da mesa, que a ronda normal trouxe no fim, e
@@ -203,6 +289,11 @@ def ficha_com_eventos(existente: dict | None, jogo: dict, evs: list[EventoJogo] 
 
     **Sem `evs`** — a timeline não respondeu nesta volta — ficam os eventos que a ficha já tem, e
     mudam só o resultado e o estado.
+
+    **Com a `formacao`** da página do jogo, as equipas da ficha passam a ser essas, com os golos e
+    os cartões da timeline — mas só se a ficha não tiver jogadores de outra fonte: os do servidor
+    partilhado, que a ronda normal traz, ficam. A marca `equipas_do_hp` diz que as equipas vieram
+    daqui, e é por ela que se recontam a cada volta.
     """
     if existente and (existente.get("estado") or existente.get("situacao") or "").startswith("Jogo Terminado"):
         return None
@@ -217,6 +308,12 @@ def ficha_com_eventos(existente: dict | None, jogo: dict, evs: list[EventoJogo] 
     }
     f["golos_casa"], f["golos_fora"] = jogo.get("gc"), jogo.get("gf")
     f["situacao"], f["periodo"], f["relogio"] = estado, None, None
+    sem_jogadores = not any(j.get("papel") is None for e in f.get("equipas") or []
+                            for j in e.get("jogadores") or [])
+    # sem timeline nesta volta, umas equipas que já vieram daqui ficam com as contas da anterior
+    if formacao and (sem_jogadores or (f.get("equipas_do_hp") and evs is not None)):
+        f["equipas"] = equipas_com_eventos(formacao, f["casa"], f["fora"], evs)
+        f["equipas_do_hp"] = True
     if evs is None:
         f.setdefault("cronologia", [])
         return f

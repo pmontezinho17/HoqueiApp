@@ -268,3 +268,59 @@ def test_um_servidor_que_falha_duas_vezes_para_a_volta_e_o_placar_segue(tmp_path
     assert escritas == 5
     f = json.loads((tmp_path / "match" / "5.json").read_text())
     assert (f["golos_casa"], f["situacao"], f["cronologia"]) == (5, "2ª P - 5:00", [{"tipo": "golo"}])
+
+
+# --- 22/11/2026: as formações dos jogos a decorrer ------------------------------------------
+
+def test_as_formacoes_leem_se_da_pagina_do_jogo():
+    from hoquei.timeline import formacoes
+    casa, fora = formacoes(PAGINA_DO_JOGO)
+    nomes = {j["nome"]: j for j in casa["jogadores"]}
+    assert len(casa["jogadores"]) == 10 and len(fora["jogadores"]) == 10
+    # o (5i) é o titular: a ficha da mesa dava o Afonso Ribeiro titular e o António Trabulo não
+    assert nomes["Afonso Ribeiro"]["titular"] and not nomes["António Trabulo"]["titular"]
+    assert nomes["Pedro Mendes"]["numero"] == "49"
+    assert {"nome": "Jorge Silva", "papel": "T"} in casa["tecnicos"]
+    assert {"nome": "Bruno Abreu", "papel": "T2"} in casa["tecnicos"]
+    # o "Outro" não se sabe se é massagista ou mecânico: fica de fora
+    assert all(t["papel"] in ("D", "T", "T2") for t in casa["tecnicos"] + fora["tecnicos"])
+
+
+def test_os_golos_de_cada_jogador_saem_da_timeline():
+    from hoquei.timeline import equipas_com_eventos, formacoes
+    evs = eventos(BRAGA, JOGO["casa"], JOGO["fora"], 2)
+    casa, fora = equipas_com_eventos(formacoes(PAGINA_DO_JOGO), JOGO["casa"], JOGO["fora"], evs)
+    assert casa["nome"] == "HC BRAGA SAD" and fora["nome"] == "OC BARCELOS SAD"
+    golos = {j["nome"]: j["golos"] for e in (casa, fora) for j in e["jogadores"] if j["golos"]}
+    assert golos == {"Pedro Mendes": 1, "Tomás Santos": 1, "Lucas Santos": 2, "Carlos Ramos": 1}
+    treinador = next(j for j in casa["jogadores"] if j["papel"] == "T")
+    assert treinador["golos"] is None and treinador["numero"] is None
+    assert all(j["assistencias"] is None for j in casa["jogadores"])
+
+
+def test_sem_ficha_a_ficha_ao_vivo_ganha_as_formacoes(tmp_path, rede):
+    pedidos, _ = rede
+    vivos = [(dict(JOGO), {"id_hp": 18747, "estado": "2ª P - 19:51"})]
+    chaves = tmp_path / "chaves.json"
+    direto.eventos_ao_vivo(tmp_path, vivos, chaves)
+    f = json.loads((tmp_path / "match" / "18282.json").read_text())
+    assert f["equipas_do_hp"] and [e["nome"] for e in f["equipas"]] == ["HC BRAGA SAD", "OC BARCELOS SAD"]
+    assert sum(j["papel"] is None for j in f["equipas"][0]["jogadores"]) == 10
+    # e sem pedido nenhum a mais: a página do jogo leu-se uma vez, para a timeline
+    assert pedidos.count("/jogo/18747") == 1
+    # na volta seguinte as formações vêm do que ficou guardado, sem voltar à página
+    pedidos.clear()
+    (tmp_path / "match" / "18282.json").unlink()
+    direto.eventos_ao_vivo(tmp_path, vivos, chaves)
+    assert pedidos == ["/Views/ajax_jogo.php"]
+    assert json.loads((tmp_path / "match" / "18282.json").read_text())["equipas_do_hp"]
+
+
+def test_os_jogadores_do_servidor_partilhado_nao_se_trocam():
+    from hoquei.timeline import formacoes
+    existente = {"id": 18282, "casa": "HC BRAGA SAD", "fora": "OC BARCELOS SAD", "estado": None,
+                 "equipas": [{"nome": "HC BRAGA SAD", "jogadores": [{"nome": "X", "papel": None}]}],
+                 "cronologia": []}
+    f = ficha_com_eventos(existente, JOGO, eventos(BRAGA, JOGO["casa"], JOGO["fora"], 2),
+                          "2ª P - 19:51", formacoes(PAGINA_DO_JOGO))
+    assert f["equipas"] == existente["equipas"] and "equipas_do_hp" not in f
