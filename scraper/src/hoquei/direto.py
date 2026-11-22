@@ -90,13 +90,22 @@ def jogos_do_dia(html: str) -> list[dict]:
 def divisao(competicao: str | None) -> tuple[str, str | None] | None:
     """`CN 3ª Divisão Norte A` → `("3.ª DIVISÃO", "NORTE A")`. O Placard não tem zonas.
 
-    Só as três divisões que a app tem (decisão do dono a 17/11/2026); o Feminino, os Sub-23 e
-    as taças dão `None` e ficam de fora.
+    **Os campeonatos que a app tem, todos** — as três divisões, o Feminino e os Sub-23. O Feminino
+    e os Sub-23 entraram na app a 21/11/2026 e ficaram de fora do ao vivo por prudência minha; o
+    dono, no dia seguinte: *"não faz sentido estar a colocar esta funcionalidade para umas
+    divisões e para outras não"*. A página escreve-os `CN Feminino Norte` e `CN Sub 23 Norte`
+    (`data-samples/paginas/fpp-direto-acabados-21-11.html`), e a agenda tem as mesmas três zonas,
+    Norte, Centro e Sul. As taças continuam fora: a app não as tem.
     """
     if not competicao:
         return None
     t = competicao.upper()
-    if "FEMIN" in t or "SUB" in t or "TAÇA" in t or "TACA" in t or "CUP" in t:
+    if "TAÇA" in t or "TACA" in t or "CUP" in t:
+        return None
+    if "FEMIN" in t or re.search(r"\bSUB\W*23\b", t):
+        z = re.search(r"\b(NORTE|CENTRO|SUL)\b", t)
+        return ("SENIORES FEMININOS" if "FEMIN" in t else "SUB-23"), (z.group(1) if z else None)
+    if "SUB" in t:
         return None
     if "PLACARD" in t or re.search(r"\b1\s*[ªA.]?\s*DIVIS", t):
         return "1.ª DIVISÃO", None

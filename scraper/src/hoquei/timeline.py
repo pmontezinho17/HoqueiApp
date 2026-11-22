@@ -41,8 +41,9 @@ from .modelos import EventoJogo
 AJAX = "https://hp.fpp.pt/Views/ajax_jogo.php"
 JOGO = "https://hp.fpp.pt/jogo/{id}"
 
-#: As três divisões nacionais são de seniores, com partes de 25 minutos. Só serve para o
-#: `minuto`, que já não se mostra mas continua no contrato `/v1` para os builds antigos.
+#: Partes de 25 minutos, as das divisões e do Feminino. Só serve para o `minuto`, que já não se
+#: mostra mas continua no contrato `/v1` para os builds antigos — por isso um Sub-23 com partes
+#: mais curtas dá um minuto aproximado e mais nada.
 DURACAO_PARTE_S = 25 * 60
 
 #: A marca que só a resposta verdadeira traz. Sem ela, o pedido foi recusado ou mudou de forma

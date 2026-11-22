@@ -13,6 +13,9 @@
 #   * a timeline de cada jogo a decorrer, de 30 em 30 s — no pico de domingo, 22/11, 15 jogos ao
 #     mesmo tempo e ~5 300 pedidos no dia, também ao `hp.fpp.pt` (decisão do dono a 21/11/2026,
 #     depois de medir que a ficha da mesa não traz eventos durante o jogo; ver `timeline.py`);
+#     **desde 22/11/2026 também o Feminino e os Sub-23**, a pedido do dono: nesse domingo 31 jogos
+#     (21 da 3.ª, 8 do Feminino, 2 do Placard), ~16 ao mesmo tempo por volta das 18:15 — cerca de
+#     +1 700 timelines no dia por causa do Feminino, todas ao `hp.fpp.pt`;
 #   * a ronda normal da FPP de 45 em 45 min, e 5 min depois de cada jogo acabar, de 2 em 2 s —
 #     ~130 pedidos ao servidor que a FPP partilha com a APL. Não corre enquanto uma ronda de
 #     produção estiver a pedir à APL, para os dois não se somarem.
