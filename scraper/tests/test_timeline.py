@@ -324,3 +324,73 @@ def test_os_jogadores_do_servidor_partilhado_nao_se_trocam():
     f = ficha_com_eventos(existente, JOGO, eventos(BRAGA, JOGO["casa"], JOGO["fora"], 2),
                           "2ª P - 19:51", formacoes(PAGINA_DO_JOGO))
     assert f["equipas"] == existente["equipas"] and "equipas_do_hp" not in f
+
+
+# --- 22/11/2026: a ronda normal apagava os eventos dos jogos a decorrer ----------------------
+
+@pytest.fixture
+def servidor_em_baixo(monkeypatch):
+    """O `hp.fpp.pt` sem responder a nada: guarda o pedido de cada vez."""
+    pedidos: list[str] = []
+
+    def responder(pedido: httpx.Request) -> httpx.Response:
+        pedidos.append(str(pedido.url))
+        raise httpx.ReadTimeout("The read operation timed out")
+
+    cliente_real = httpx.Client
+    monkeypatch.setattr(httpx, "Client",
+                        lambda **kw: cliente_real(transport=httpx.MockTransport(responder), **kw))
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    return pedidos
+
+
+def test_a_lista_da_timeline_volta_depois_da_ronda_normal(tmp_path, servidor_em_baixo):
+    # às 19:08 de 22/11/2026 a ronda normal escreveu as fichas da mesa por cima, sem incidências, e
+    # os 16 jogos a decorrer ficaram com 0 eventos e o placar certo
+    (tmp_path / "match").mkdir()
+    chaves = tmp_path / "chaves.json"
+    lista = [{"tipo": "golo", "golos_casa": 1, "golos_fora": 0}]
+    (tmp_path / "hp-cronologias.json").write_text(json.dumps({"18282": lista}))
+    alvo = tmp_path / "match" / "18282.json"
+    alvo.write_text(json.dumps({"id": 18282, "casa": JOGO["casa"], "fora": JOGO["fora"],
+                                "estado": None, "cronologia": [{"tipo": "inicio_parte"}]}))
+    vivos = [(dict(JOGO, gc=2, gf=0), {"id_hp": 18747, "estado": "2ª P - 5:00"})]
+    direto.eventos_ao_vivo(tmp_path, vivos, chaves)
+    f = json.loads(alvo.read_text())
+    assert f["cronologia"] == lista and f["golos_casa"] == 2
+
+
+def test_uma_lista_da_mesa_com_eventos_nao_se_troca_pela_guardada(tmp_path, servidor_em_baixo):
+    (tmp_path / "match").mkdir()
+    chaves = tmp_path / "chaves.json"
+    (tmp_path / "hp-cronologias.json").write_text(json.dumps({"18282": [{"tipo": "golo"}]}))
+    da_mesa = [{"tipo": "golo"}, {"tipo": "cartao_azul"}]
+    alvo = tmp_path / "match" / "18282.json"
+    alvo.write_text(json.dumps({"id": 18282, "casa": JOGO["casa"], "fora": JOGO["fora"],
+                                "estado": None, "cronologia": da_mesa}))
+    direto.eventos_ao_vivo(tmp_path, [(dict(JOGO), {"id_hp": 18747, "estado": "2ª P - 5:00"})],
+                           chaves)
+    assert json.loads(alvo.read_text())["cronologia"] == da_mesa
+
+
+def test_um_jogo_a_decorrer_sem_timeline_ganha_ficha_da_agenda(tmp_path, servidor_em_baixo):
+    # os jogos das 18:30 e das 19:00 de 22/11/2026 passaram meia hora sem página de jogo
+    vivos = [(dict(JOGO, gc=1, gf=1), {"id_hp": 18747, "estado": "1ª P - 10:00"})]
+    direto.eventos_ao_vivo(tmp_path, vivos, tmp_path / "chaves.json")
+    f = json.loads((tmp_path / "match" / "18282.json").read_text())
+    assert (f["golos_casa"], f["golos_fora"], f["situacao"]) == (1, 1, "1ª P - 10:00")
+    assert f["cronologia"] == [] and f["casa"] == JOGO["casa"]
+
+
+def test_cada_volta_comeca_num_jogo_diferente(tmp_path, servidor_em_baixo, monkeypatch):
+    # com o travão das duas falhas e a ordem fixa, eram sempre os mesmos jogos a ficar sem timeline
+    chaves = tmp_path / "chaves.json"
+    chaves.write_text(json.dumps({str(n): f"epoca=136&token={n}" for n in range(1, 6)}))
+    vivos = [(dict(JOGO, id=n), {"id_hp": n, "estado": "2ª P - 5:00"}) for n in range(1, 6)]
+    primeiros = set()
+    for volta in range(5):
+        servidor_em_baixo.clear()
+        monkeypatch.setattr("time.time", lambda v=volta: 1_000_000_020 + 30 * v)
+        direto.eventos_ao_vivo(tmp_path, vivos, chaves)
+        primeiros.add(servidor_em_baixo[0].rsplit("token=", 1)[1])
+    assert primeiros == {"1", "2", "3", "4", "5"}

@@ -346,6 +346,12 @@ def _cronologias(chaves: pathlib.Path | None) -> pathlib.Path | None:
     return chaves.with_name("hp-cronologias.json") if chaves else None
 
 
+def _com_eventos(f: dict) -> bool:
+    """Se a cronologia da ficha tem algum evento de jogo, e não só as marcas das partes."""
+    return any(e.get("tipo") not in ("inicio_parte", "fim_parte", "fim_jogo", "por_iniciar")
+               for e in f.get("cronologia") or [])
+
+
 def _ficha(alvo: pathlib.Path) -> dict | None:
     try:
         return json.loads(alvo.read_text()) if alvo.exists() else None
@@ -382,9 +388,7 @@ def fechar_fichas(destino: pathlib.Path, acabados: list[dict], chaves: pathlib.P
         nova = dict(f)
         nova["golos_casa"], nova["golos_fora"] = j.get("gc"), j.get("gf")
         nova["situacao"], nova["periodo"], nova["relogio"] = "Jogo Terminado", None, None
-        reais = [e for e in nova.get("cronologia") or []
-                 if e.get("tipo") not in ("inicio_parte", "fim_parte", "fim_jogo", "por_iniciar")]
-        if not reais and guardadas.get(str(j["id"])):
+        if not _com_eventos(nova) and guardadas.get(str(j["id"])):
             nova["cronologia"] = guardadas[str(j["id"])]
         if nova != f:
             alvo.write_text(json.dumps(nova, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -439,6 +443,10 @@ def eventos_ao_vivo(destino: pathlib.Path, vivos: list[tuple[dict, dict]],
             falhas += 1
             return None
         falhas = 0 if r.is_success else falhas + 1
+        if not r.is_success:
+            # o código diz o que foi: um 429 ou um 403 é o servidor a pedir-nos menos, e a resposta
+            # a isso é outra — sem ele no registo, a 22/11/2026 não se soube qual era
+            print(f"  o hp.fpp.pt respondeu {r.status_code} a {tipo}", file=sys.stderr)
         return r
 
     def escrever(alvo: pathlib.Path, nova: dict | None, existente: dict | None) -> None:
@@ -449,9 +457,21 @@ def eventos_ao_vivo(destino: pathlib.Path, vivos: list[tuple[dict, dict]],
             escritas += 1
 
     parou = False
-    for jogo, d in vivos:
+    # **Cada volta começa num jogo diferente.** Com o travão de falhas, a ordem fixa deixava sem
+    # timeline sempre os mesmos jogos, os do fim da lista: medido a 22/11/2026, com 17 jogos ao
+    # mesmo tempo, houve blocos de 20 minutos sem um evento novo em jogo nenhum.
+    inicio = int(time.time() // 30) % len(vivos)
+    for jogo, d in vivos[inicio:] + vivos[:inicio]:
         alvo = destino / "match" / f"{jogo['id']}.json"
         existente = _ficha(alvo)
+        # **A ronda normal apaga os eventos de um jogo a decorrer**: escreve por cima a ficha do
+        # servidor partilhado, que durante o jogo vem sem incidências. Medido a 22/11/2026: às 19:08
+        # os 16 jogos a decorrer ficaram com 0 eventos e o placar certo. A última lista lida da
+        # timeline volta para a ficha, como o `fechar_fichas` já fazia aos jogos acabados.
+        guardada = cronologias.get(str(jogo["id"]))
+        base = existente
+        if existente is not None and guardada and not _com_eventos(existente):
+            base = {**existente, "cronologia": guardada}
         id_hp = d.get("id_hp")
         html = None
         if falhas >= FALHAS_SEGUIDAS and not parou:
@@ -465,14 +485,14 @@ def eventos_ao_vivo(destino: pathlib.Path, vivos: list[tuple[dict, dict]],
             # sem timeline nesta volta, o placar e o estado da ficha seguem à mesma a "Jogos do
             # Dia": senão a página do jogo ficava com o resultado da última timeline que se leu,
             # enquanto a lista já dizia outro
-            if existente is not None:
-                escrever(alvo, ficha_com_eventos(existente, jogo, None, d.get("estado"), formacao),
-                         existente)
+            # e **um jogo sem ficha ganha uma**, da agenda: os das 18:30 e das 19:00 de 22/11/2026
+            # passaram meia hora sem página de jogo porque a primeira timeline não chegava
+            escrever(alvo, ficha_com_eventos(base, jogo, None, d.get("estado"), formacao), existente)
             continue
         evs = eventos(html, (existente or jogo)["casa"], (existente or jogo)["fora"],
                       parte_do_estado(d.get("estado")))
         _placar_com_timeline(jogo, evs, mudados)
-        nova = ficha_com_eventos(existente, jogo, evs, d.get("estado"), formacao)
+        nova = ficha_com_eventos(base, jogo, evs, d.get("estado"), formacao)
         if nova is not None:
             cronologias[str(jogo["id"])] = nova["cronologia"]
         escrever(alvo, nova, existente)
