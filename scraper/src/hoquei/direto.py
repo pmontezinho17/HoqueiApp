@@ -336,6 +336,11 @@ ESPERA_S = 10
 FALHAS_SEGUIDAS = 2
 
 
+def _formacoes(chaves: pathlib.Path | None) -> pathlib.Path | None:
+    """Onde ficam as formações lidas da página de cada jogo, para as voltas seguintes."""
+    return chaves.with_name("hp-formacoes.json") if chaves else None
+
+
 def _cronologias(chaves: pathlib.Path | None) -> pathlib.Path | None:
     """Onde fica a última cronologia lida de cada jogo, para a ficha a não perder quando fecha."""
     return chaves.with_name("hp-cronologias.json") if chaves else None
@@ -410,6 +415,9 @@ def eventos_ao_vivo(destino: pathlib.Path, vivos: list[tuple[dict, dict]],
     if not vivos:
         return 0, 0
     guardadas = json.loads(chaves.read_text()) if chaves and chaves.exists() else {}
+    caminho_form = _formacoes(chaves)
+    formacoes_lidas = (json.loads(caminho_form.read_text())
+                       if caminho_form and caminho_form.exists() else {})
     caminho_cron = _cronologias(chaves)
     cronologias = (json.loads(caminho_cron.read_text())
                    if caminho_cron and caminho_cron.exists() else {})
@@ -451,18 +459,20 @@ def eventos_ao_vivo(destino: pathlib.Path, vivos: list[tuple[dict, dict]],
                   "a volta seguinte", file=sys.stderr)
             parou = True
         if id_hp and not parou:
-            html = _timeline(id_hp, guardadas, pedir)
+            html = _timeline(id_hp, guardadas, pedir, formacoes_lidas)
+        formacao = formacoes_lidas.get(str(id_hp)) if id_hp else None
         if html is None:
             # sem timeline nesta volta, o placar e o estado da ficha seguem à mesma a "Jogos do
             # Dia": senão a página do jogo ficava com o resultado da última timeline que se leu,
             # enquanto a lista já dizia outro
             if existente is not None:
-                escrever(alvo, ficha_com_eventos(existente, jogo, None, d.get("estado")), existente)
+                escrever(alvo, ficha_com_eventos(existente, jogo, None, d.get("estado"), formacao),
+                         existente)
             continue
         evs = eventos(html, (existente or jogo)["casa"], (existente or jogo)["fora"],
                       parte_do_estado(d.get("estado")))
         _placar_com_timeline(jogo, evs, mudados)
-        nova = ficha_com_eventos(existente, jogo, evs, d.get("estado"))
+        nova = ficha_com_eventos(existente, jogo, evs, d.get("estado"), formacao)
         if nova is not None:
             cronologias[str(jogo["id"])] = nova["cronologia"]
         escrever(alvo, nova, existente)
@@ -471,6 +481,8 @@ def eventos_ao_vivo(destino: pathlib.Path, vivos: list[tuple[dict, dict]],
         chaves.write_text(json.dumps(guardadas))
     if caminho_cron:
         caminho_cron.write_text(json.dumps(cronologias, ensure_ascii=False))
+    if caminho_form:
+        caminho_form.write_text(json.dumps(formacoes_lidas, ensure_ascii=False))
     return escritas, pedidos
 
 
@@ -498,15 +510,20 @@ def _placar_com_timeline(jogo: dict, evs: list, mudados: list[dict] | None) -> N
             mudados.append(jogo)
 
 
-def _timeline(id_hp: int, guardadas: dict, pedir) -> str | None:
-    """O HTML da timeline de um jogo, ou `None`. Lê a página do jogo só quando é preciso."""
-    from .timeline import AJAX, JOGO, MARCA, pedido_da_timeline
+def _timeline(id_hp: int, guardadas: dict, pedir, formacoes_lidas: dict | None = None) -> str | None:
+    """O HTML da timeline de um jogo, ou `None`. Lê a página do jogo só quando é preciso — e,
+    quando a lê, guarda também as formações dela (`timeline.formacoes`), sem pedido nenhum a mais.
+    """
+    from .timeline import AJAX, JOGO, MARCA, formacoes, pedido_da_timeline
     cabecalhos = {"X-Requested-With": "XMLHttpRequest", "Referer": JOGO.format(id=id_hp)}
     for tentativa in (1, 2):
         pedido = guardadas.get(str(id_hp))
         if not pedido or tentativa == 2:
             r = pedir(JOGO.format(id=id_hp), "pagina_jogo")
             pedido = pedido_da_timeline(r.text) if r is not None and r.is_success else None
+            if r is not None and r.is_success and formacoes_lidas is not None:
+                if (lida := formacoes(r.text)) is not None:
+                    formacoes_lidas[str(id_hp)] = lida
             if not pedido:
                 print(f"  sem pedido da timeline na página do jogo {id_hp}", file=sys.stderr)
                 return None
