@@ -309,8 +309,8 @@
    "hora": "16:15:00",
    "casa": "FSE/AJ SALESIANA",
    "fora": "A STUART HCM A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 1,
+   "golos_fora": 4,
    "recinto": "PAV. SALESIANA",
    "ao_vivo": false
   }
@@ -363,31 +363,31 @@
     },
     {
      "posicao": 4,
-     "equipa": "FSE/AJ SALESIANA",
-     "logo": "/intranet/logos/9.png",
-     "jogos": 7,
-     "vitorias": 1,
-     "empates": 1,
-     "derrotas": 5,
-     "golos_marcados": 18,
-     "golos_sofridos": 32,
-     "diferenca": -14,
+     "equipa": "A STUART HCM A",
+     "logo": "/intranet/logos/10.png",
+     "jogos": 8,
+     "vitorias": 2,
+     "empates": 0,
+     "derrotas": 6,
+     "golos_marcados": 22,
+     "golos_sofridos": 39,
+     "diferenca": -17,
      "racio": 0.56,
-     "pontos": 4
+     "pontos": 6
     },
     {
      "posicao": 5,
-     "equipa": "A STUART HCM A",
-     "logo": "/intranet/logos/10.png",
-     "jogos": 7,
+     "equipa": "FSE/AJ SALESIANA",
+     "logo": "/intranet/logos/9.png",
+     "jogos": 8,
      "vitorias": 1,
-     "empates": 0,
+     "empates": 1,
      "derrotas": 6,
-     "golos_marcados": 18,
-     "golos_sofridos": 38,
-     "diferenca": -20,
-     "racio": 0.47,
-     "pontos": 3
+     "golos_marcados": 19,
+     "golos_sofridos": 36,
+     "diferenca": -17,
+     "racio": 0.53,
+     "pontos": 4
     }
    ]
   }

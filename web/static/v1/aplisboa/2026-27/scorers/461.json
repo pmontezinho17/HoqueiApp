@@ -1,16 +1,29 @@
 {
  "competicao_id": 461,
- "jogos_considerados": 17,
+ "jogos_considerados": 18,
  "jogadores": [
   {
    "nome": "RICARDO HENRIQUES",
    "equipa": "UD VILAFRANQUENSE A",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "23",
    "golos": 16,
-   "assistencias": 4,
+   "assistencias": 6,
    "defesas": 0,
-   "pontos": 20,
+   "pontos": 22,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "HENRIQUE VILELA",
+   "equipa": "CACO A",
+   "jogos": 8,
+   "numero": "24",
+   "golos": 13,
+   "assistencias": 9,
+   "defesas": 0,
+   "pontos": 22,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -29,27 +42,14 @@
    "vermelhos": 0
   },
   {
-   "nome": "HENRIQUE VILELA",
-   "equipa": "CACO A",
-   "jogos": 7,
-   "numero": "24",
-   "golos": 12,
-   "assistencias": 8,
-   "defesas": 0,
-   "pontos": 20,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "GUSTAVO ZURGA",
    "equipa": "CACO A",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "76",
-   "golos": 10,
+   "golos": 11,
    "assistencias": 4,
    "defesas": 0,
-   "pontos": 14,
+   "pontos": 15,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -57,12 +57,12 @@
   {
    "nome": "ANTÓNIO CABRAL",
    "equipa": "CACO A",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "9",
-   "golos": 10,
+   "golos": 11,
    "assistencias": 3,
    "defesas": 0,
-   "pontos": 13,
+   "pontos": 14,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -96,12 +96,12 @@
   {
    "nome": "MATEUS XAVIER",
    "equipa": "UD VILAFRANQUENSE A",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "81",
-   "golos": 7,
+   "golos": 8,
    "assistencias": 0,
    "defesas": 0,
-   "pontos": 7,
+   "pontos": 8,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -122,7 +122,7 @@
   {
    "nome": "DANIEL SIMÕES",
    "equipa": "CACO A",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "49",
    "golos": 5,
    "assistencias": 3,
@@ -148,7 +148,7 @@
   {
    "nome": "MATIAS MOREIRA",
    "equipa": "UD VILAFRANQUENSE A",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "77",
    "golos": 5,
    "assistencias": 1,
@@ -161,7 +161,7 @@
   {
    "nome": "VASCO MALHEIRO",
    "equipa": "CACO A",
-   "jogos": 5,
+   "jogos": 6,
    "numero": "79",
    "golos": 5,
    "assistencias": 0,
@@ -174,7 +174,7 @@
   {
    "nome": "TOMÁS LEITÃO",
    "equipa": "UD VILAFRANQUENSE A",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "93",
    "golos": 4,
    "assistencias": 2,
@@ -189,6 +189,19 @@
    "equipa": "AE FISICA D A",
    "jogos": 6,
    "numero": "7",
+   "golos": 4,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 5,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "JOANA ANDRADE",
+   "equipa": "UD VILAFRANQUENSE A",
+   "jogos": 7,
+   "numero": "17",
    "golos": 4,
    "assistencias": 1,
    "defesas": 0,
@@ -237,19 +250,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "JOANA ANDRADE",
-   "equipa": "UD VILAFRANQUENSE A",
-   "jogos": 6,
-   "numero": "17",
-   "golos": 3,
-   "assistencias": 1,
-   "defesas": 0,
-   "pontos": 4,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "TIAGO NOGUEIRA",
    "equipa": "AE FISICA D A",
    "jogos": 5,
@@ -265,7 +265,7 @@
   {
    "nome": "GABRIEL JOLIVET",
    "equipa": "CACO A",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "12",
    "golos": 2,
    "assistencias": 3,
@@ -291,7 +291,7 @@
   {
    "nome": "HENRIQUE MARIANO",
    "equipa": "CACO A",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "27",
    "golos": 2,
    "assistencias": 1,
@@ -306,19 +306,6 @@
    "equipa": "AE FISICA D A",
    "jogos": 5,
    "numero": "6",
-   "golos": 2,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MARGARIDA MONTEIRO",
-   "equipa": "UD VILAFRANQUENSE A",
-   "jogos": 6,
-   "numero": "24",
    "golos": 2,
    "assistencias": 0,
    "defesas": 0,
@@ -354,6 +341,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "MARGARIDA MONTEIRO",
+   "equipa": "UD VILAFRANQUENSE A",
+   "jogos": 7,
+   "numero": "24",
+   "golos": 2,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "ANTÓNIO CORREIA",
    "equipa": "CD PAÇO ARCOS A",
    "jogos": 5,
@@ -369,7 +369,7 @@
   {
    "nome": "FRANCISCO CARVALHO",
    "equipa": "UD VILAFRANQUENSE A",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "6",
    "golos": 1,
    "assistencias": 0,
@@ -484,19 +484,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "DIOGO LOPES",
-   "equipa": "CACO A",
-   "jogos": 5,
-   "numero": "17",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "RAFAEL MIRANDA",
    "equipa": "AE FISICA D A",
    "jogos": 5,
@@ -523,10 +510,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "XAVIER CAEIRO",
-   "equipa": "UD VILAFRANQUENSE A",
-   "jogos": 5,
-   "numero": "55",
+   "nome": "DIOGO LOPES",
+   "equipa": "CACO A",
+   "jogos": 6,
+   "numero": "17",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -549,36 +536,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "MARIA MORGADO",
-   "equipa": "UD VILAFRANQUENSE A",
-   "jogos": 6,
-   "numero": "3",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "RAPHAEL SILVA",
    "equipa": "CD PAÇO ARCOS A",
    "jogos": 6,
    "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "RODRIGO VENTURA",
-   "equipa": "UD VILAFRANQUENSE A",
-   "jogos": 6,
-   "numero": "61",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -601,10 +562,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "BERNARDO OLIVAL",
-   "equipa": "CACO A",
-   "jogos": 7,
-   "numero": "1",
+   "nome": "XAVIER CAEIRO",
+   "equipa": "UD VILAFRANQUENSE A",
+   "jogos": 6,
+   "numero": "55",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -666,10 +627,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "MARIA FERREIRA",
-   "equipa": "CACO A",
+   "nome": "MARIA MORGADO",
+   "equipa": "UD VILAFRANQUENSE A",
    "jogos": 7,
-   "numero": "82",
+   "numero": "3",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -683,6 +644,45 @@
    "equipa": "CD PAÇO ARCOS A",
    "jogos": 7,
    "numero": "5",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "RODRIGO VENTURA",
+   "equipa": "UD VILAFRANQUENSE A",
+   "jogos": 7,
+   "numero": "61",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "BERNARDO OLIVAL",
+   "equipa": "CACO A",
+   "jogos": 8,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARIA FERREIRA",
+   "equipa": "CACO A",
+   "jogos": 8,
+   "numero": "82",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
