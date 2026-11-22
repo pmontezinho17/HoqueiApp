@@ -33,7 +33,12 @@ def test_as_divisoes_e_as_zonas():
     assert divisao("CN 3ª Divisão Norte A") == ("3.ª DIVISÃO", "NORTE A")
     assert divisao("CN 2ª Divisão Sul") == ("2.ª DIVISÃO", "SUL")
     assert divisao("Campeonato Placard") == ("1.ª DIVISÃO", None)
-    for fora in ("CN Seniores Femininos Norte", "CN Sub-23 Sul", "Taça de Portugal", "Elite Cup"):
+    # o Feminino e os Sub-23 também, desde 22/11/2026, com as três zonas
+    assert divisao("CN Feminino Norte") == ("SENIORES FEMININOS", "NORTE")
+    assert divisao("CN Feminino Centro") == ("SENIORES FEMININOS", "CENTRO")
+    assert divisao("CN Sub 23 Norte") == ("SUB-23", "NORTE")
+    assert divisao("CN Sub-23 Sul") == ("SUB-23", "SUL")
+    for fora in ("Taça de Portugal", "Elite Cup", "Taça de Portugal Feminina", "CN Sub 19 Norte"):
         assert divisao(fora) is None, fora
 
 
@@ -199,6 +204,10 @@ def test_a_agenda_presa_destrava_e_nenhum_jogo_fica_ao_vivo():
     assert (espinho["gc"], espinho["gf"]) == (2, 3) and espinho in acabados
     # os jogos das 21:00 que a agenda tinha sem resultado ganham-no
     assert next(j for j in agenda if j["id"] == 18659)["gc"] == 3
+    # e o Feminino e os Sub-23 também casam: o CH Carvalhos – CI Sagres e o USC Paredes – HC Maia
+    assert next(j for j in agenda if j["id"] == 18814) in acabados
+    paredes = next(j for j in agenda if j["id"] == 19632)
+    assert (paredes["gc"], paredes["gf"]) == (6, 3) and paredes in acabados
 
 
 def test_sem_estado_logo_a_seguir_a_hora_marcada_nao_se_decide():
