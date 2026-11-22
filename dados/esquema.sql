@@ -134,6 +134,35 @@ CREATE TABLE IF NOT EXISTS ronda_fonte (
   corrida  TEXT                          -- o id da corrida das Actions, para se poder ir ver
 );
 CREATE INDEX IF NOT EXISTS idx_ronda_fonte_dia ON ronda_fonte (dia);
+-- a "última ida ao hp.fpp.pt" numa linha; sem isto percorria a tabela toda (22/11/2026)
+CREATE INDEX IF NOT EXISTS idx_ronda_fonte_origem ON ronda_fonte (origem, id);
+
+-- Os totais da `ronda_fonte`, somados quando cada ronda chega (22/11/2026). São o que a consola
+-- lê em vez de percorrer as rondas: medido nesse dia num SQLite com 20 800 rondas, uma carga da
+-- consola passava por ~28 000 linhas e passa por ~400. O D1 não tem vistas materializadas, e uma
+-- `VIEW` lê as linhas de base de cada vez — por isso são tabelas, e a soma faz-se na mesma
+-- transacção que guarda a ronda. A primeira ronda depois de publicar reconstrói-as a partir da
+-- `ronda_fonte` e deixa a `marca`; até lá a consola lê como antes. Ver `SQL_TOTAIS` no
+-- `worker/observador/src/index.js`. Também as cria o Worker.
+CREATE TABLE IF NOT EXISTS ronda_hora (
+  dia    TEXT NOT NULL,
+  hora   INTEGER NOT NULL,               -- 0–23, de Lisboa
+  origem TEXT NOT NULL,
+  tipo   TEXT NOT NULL,
+  n      INTEGER NOT NULL,
+  PRIMARY KEY (dia, hora, origem, tipo)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS ronda_dia (
+  dia     TEXT NOT NULL,
+  origem  TEXT NOT NULL,
+  rondas  INTEGER NOT NULL,
+  pedidos INTEGER NOT NULL,
+  PRIMARY KEY (dia, origem)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS marca (
+  nome   TEXT PRIMARY KEY,               -- 'totais_ronda': os totais já foram reconstruídos
+  quando TEXT NOT NULL
+);
 
 -- O estado mais recente do observador: um registo só, para a consola saber "agora" sem
 -- varrer a tabela de observações.

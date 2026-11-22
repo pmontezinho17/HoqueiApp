@@ -515,8 +515,8 @@ const painel = (etiqueta, valor, nota = '', classe = '') => `
  * O filtro do período: os atalhos e, ao lado, duas datas.
  *
  * **Um formulário `GET` e não JavaScript**, pela mesma razão dos outros filtros: o `meta
- * refresh` recarrega o endereço actual, e com as datas no endereço a escolha sobrevive à
- * actualização de 60 em 60 s. A chave, o dia e a vista vão em campos escondidos, senão
+ * refresh` recarregava o endereço actual, e com as datas no endereço a escolha sobrevive a
+ * recarregar a página. A chave, o dia e a vista vão em campos escondidos, senão
  * escolher datas tirava a pessoa da consola.
  *
  * @param {Periodo} periodo
@@ -782,7 +782,10 @@ export function pagina({
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Consola — OK4Sticks</title>
-<meta http-equiv="refresh" content="60">
+<!-- **Sem recarregar sozinha, desde 22/11/2026.** Recarregava-se a cada 60 s, e cada carga é um
+     pedido ao /api do observador, que lê o D1: com a consola aberta uma tarde inteira eram
+     milhões de linhas lidas, perto do tecto diário do plano grátis (5 M). O dono só a quer
+     actualizada quando carrega para recarregar. -->
 <style>
  /* Os tokens claros são a base; o escuro redefine-os. **Três sítios e não um**, de
     propósito: o media serve quem nunca escolheu, e o atributo serve quem escolheu — nos dois
@@ -826,8 +829,8 @@ export function pagina({
    font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:24px 28px 56px }
  header { display:flex; align-items:baseline; gap:12px; margin-bottom:12px; flex-wrap:wrap }
 
- /* A barra de filtros. Links e não JavaScript: o meta refresh recarrega o endereço actual,
-    logo a escolha sobrevive à actualização de 60 em 60 s sem estado nenhum. */
+ /* A barra de filtros. Links e não JavaScript: recarregar a página recarrega o endereço actual,
+    logo a escolha sobrevive sem estado nenhum. */
  .filtros { display:flex; align-items:center; gap:8px; flex-wrap:wrap;
    max-width:1760px; margin:0 auto 16px }
  .grupo { display:flex; background:var(--cartao); border:1px solid var(--borda);
@@ -1041,7 +1044,7 @@ export function pagina({
   <h1>Consola OK4Sticks</h1>
   <span class="meta">${
 		ehHoje
-			? 'actualiza-se a cada 60 s'
+			? 'actualiza-se quando recarregas a página'
 			: `a ver <b>${esc(dia)}</b> — o farol e os «pedidos agora» são deste momento`
 	}</span>
 </header>
@@ -1498,9 +1501,8 @@ export function pagina({
  })();
 
  // O botão APL | FPP da barra de cima: troca tudo o que conta pedidos a um servidor. Sem
- // script fica a APL, que é o que a página sempre mostrou. **A escolha guarda-se neste browser, como o tema**, porque a página recarrega-se
- // sozinha de minuto a minuto (o "refresh" lá em cima): sem isto, quem estivesse a ver a FPP
- // voltava à APL sessenta segundos depois.
+ // script fica a APL, que é o que a página sempre mostrou. **A escolha guarda-se neste browser, como o tema**: sem isto,
+ // quem estivesse a ver a FPP voltava à APL a cada vez que recarregasse a página.
  (function () {
    var caixa = document.getElementById('servidor');
    if (!caixa) return;
