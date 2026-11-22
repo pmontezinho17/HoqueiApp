@@ -851,7 +851,50 @@
    "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "MIGUEL SOARES",
+   "Árbitro Auxiliar": "Joana Balola",
+   "Cronometrista": "José Vilela",
+   "Diretor de campo": "CAIO PRADO",
+   "Gestor de segurança": "MARCO POVOA"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 3,
+    "fora": 2
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 1,
+    "fora": 2
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 4,
+    "fora": 4
+   }
+  ],
+  "faltas_casa": [
+   2,
+   7
+  ],
+  "faltas_fora": [
+   5,
+   1
+  ],
+  "inicio": [
+   "14:45",
+   "15:27"
+  ],
+  "termo": [
+   "15:17",
+   "15:56"
+  ],
+  "capitao_casa": "RODRIGO VALLE",
+  "capitao_fora": "FRANCISCO FATELA"
+ },
  "competicao_id": 443,
  "categoria": "SUB-13",
  "jornada": "10ª JORNADA",
