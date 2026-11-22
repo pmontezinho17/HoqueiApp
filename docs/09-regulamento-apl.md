@@ -32,6 +32,17 @@ que não é regra nenhuma, é só determinismo.
 **Golos marcados não é critério.** Era o nosso terceiro critério antes de 10/10/2026, por
 palpite, e não existe no artigo.
 
+**"No final de qualquer fase" quer dizer a fase acabada**, e não "as empatadas já jogaram
+entre si". Enquanto houver um jogo da fase por disputar, o confronto directo não se aplica e
+a ordem segue pela diferença geral. É também o que a APL faz nas tabelas que publica — medido
+a 21/11/2026, depois de termos dito o contrário a 10/10: na série A de sub-13, que acabou
+nesse dia, ela pôs o SC TORRES à frente da APAC TOJAL pelo confronto directo (+1) contra a
+diferença geral (-96 contra -68); e na série B de sub-15, com uma jornada por jogar, deixou o
+PAREDE FC à frente da UD VILAFRANQUENSE A pela diferença geral, embora o Vilafranquense
+tivesse ganho o confronto com as duas mãos jogadas. A única diferença que sobra entre a APL e
+este artigo é o último critério: ela desempata por golos marcados, o artigo pelo quociente.
+O `_entre` do `tabela.py` tem a medição inteira.
+
 **O critério 4 é vazio num par**, e é por isso que uma só chave de ordenação serve os pontos 4
 e 5: se duas equipas empatam no confronto directo em pontos e em diferença, a diferença entre
 ambas é zero dos dois lados, logo marcaram o mesmo e o quociente entre elas é 1 para as duas.

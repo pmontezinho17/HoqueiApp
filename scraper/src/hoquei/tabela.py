@@ -32,6 +32,11 @@ treinador — e manda mesmo: o confronto directo é o primeiro critério e **gol
 o regulamento; o `_como_a_fonte` guarda a regra da fonte, que só o teste de reprodução usa, e
 mede em quantas tabelas publicadas as duas discordam (duas, a 10/10).
 
+**A 21/11/2026 corrigiu-se o que se dizia da fonte.** Escrevemos a 10/10 que ela não aplicava
+o Artigo 7.º; aplica o confronto directo, mas só **com a fase acabada** — e nós aplicávamos
+cedo de mais, assim que as empatadas tinham jogado entre si. As duas regras discordam agora
+só no fim: a fonte desempata por golos marcados, o regulamento pelo quociente. Ver `_entre`.
+
 O desempate final por **nome** continua a não ser regra: o Artigo 7.º 6 manda jogar um jogo
 de desempate, e uma tabela tem de sair ordenada de qualquer maneira.
 """
@@ -105,30 +110,65 @@ def _quociente(a: _Acumulador) -> float:
     return a.marcados / a.sofridos
 
 
+def _disputado(j: Jogo) -> bool:
+    return (j.golos_casa is not None and j.golos_fora is not None
+            and not getattr(j, "ao_vivo", False))
+
+
+def _fase_acabada(jogos: list[Jogo]) -> bool:
+    """Se todos os jogos da fase — os do grupo, com as duas equipas definidas — têm resultado.
+
+    Um jogo adiado sem data deixa a fase por acabar, e com ela o confronto directo por aplicar.
+    É o preço de seguir a fonte, e ela paga-o igual.
+    """
+    reais = [j for j in jogos if _real(j.casa) and _real(j.fora)]
+    return bool(reais) and all(_disputado(j) for j in reais)
+
+
 def _entre(equipas: set[str], jogos: list[Jogo]) -> dict[str, _Acumulador] | None:
     """A mini-tabela dos jogos **realizados entre** estas equipas — ou `None`.
 
     É o que o Artigo 7.º 4.1 e 5.1 pedem: no desempate "só serão considerados os resultados
-    obtidos nessa fase" e, dentro dela, os jogos entre as empatadas.
+    obtidos nessa fase" e, dentro dela, os jogos entre as empatadas. `jogos` são os da fase
+    — os do grupo, que é o que o `_linhas` recebe.
 
-    O `None` é a parte que custou a aprender. O Artigo 7.º 4 abre com "no caso de empate
-    pontual entre duas equipas **no final de qualquer fase**": o confronto directo é um
-    critério de fim de fase, e a meio da fase as equipas empatadas ainda não jogaram todas
-    entre si. Medido a 10/10/2026 contra as tabelas publicadas, com a época em duas jornadas:
+    O `None` é a parte que custou a aprender, e custou duas vezes. O Artigo 7.º 4 abre com
+    "no caso de empate pontual entre duas equipas **no final de qualquer fase**": o confronto
+    directo é um critério de fim de fase.
+
+    **A 10/10/2026** ignorei essa frase, e os dados apanharam-me com a época em duas jornadas:
     na série F do campeonato regional de sub-17, aplicar a mini-tabela a meio **tirava o CD
     BOLIQUEIME do 1.º para o 3.º lugar com 12-0 de diferença**, só porque ainda não tinha
-    jogado com os outros três empatados, enquanto o HC VASCO GAMA subia a 1.º por ter ganho
-    a um deles. Não é o regulamento a dizer isso — é o critério a ser usado onde ele não se
-    aplica.
-    
-    Por isso: só devolve mini-tabela quando **todos os pares** do grupo empatado já jogaram
-    entre si. Enquanto faltar um jogo, o critério não é determinável e a ordem cai para o
-    seguinte (a diferença de golos na fase, 4.3/5.3), que é também o que a fonte mostra.
+    jogado com os outros três empatados. A correcção foi um atalho: exigir que **todos os
+    pares** das empatadas já tivessem jogado entre si.
+
+    **A 21/11/2026** o atalho partiu-se, e foi a fonte que o mostrou. No campeonato regional
+    de sub-15, série B, o PAREDE FC e a UD VILAFRANQUENSE A estavam empatados a 10 pontos com
+    as duas mãos jogadas entre eles (0-2 e 4-4: quatro pontos a um para o Vilafranquense) e
+    com a última jornada por jogar. A fonte pôs o Parede à frente, pela diferença geral (-1
+    contra -7); nós, pelo atalho, púnhamos o Vilafranquense. No mesmo dia, na série A de
+    sub-13, a **fase acabou** com o SC TORRES e a APAC TOJAL a 9 pontos — e aí a fonte
+    aplicou o confronto directo (4-5 e 3-1, +1 para o Torres) contra a diferença geral, que
+    dava o Tojal (-68 contra -96).
+
+    Medido nas 49 tabelas publicadas a 21/11/2026 (42 da APL, 7 da FPP), a ordem da fonte
+    com cada condição para o confronto directo: **nunca** falha uma (a de sub-13); **todos os
+    pares jogados uma vez** falha três; **todos os jogos entre elas jogados** falha uma (a de
+    sub-15); **fase acabada** falha zero. É também, palavra por palavra, o que o 7.4 diz.
+
+    O que ainda não se mediu: com três ou mais empatadas numa fase acabada, a fonte nunca
+    teve de escolher; e o caso de sub-13 não separa a diferença de golos entre elas (+1) dos
+    golos marcados entre elas (7 contra 6). Seguimos o regulamento nos dois.
+
+    Os pares continuam a ser exigidos além da fase acabada: numa fase que não seja uma volta
+    completa, duas empatadas podem não se ter cruzado, e aí não há confronto para ver.
     """
+    if not _fase_acabada(jogos):
+        return None
     acc = {e: _Acumulador() for e in equipas}
     disputados: set[frozenset[str]] = set()
     for j in jogos:
-        if j.golos_casa is None or j.golos_fora is None or getattr(j, "ao_vivo", False):
+        if not _disputado(j):
             continue
         if j.casa in equipas and j.fora in equipas:
             acc[j.casa].somar(j.golos_casa, j.golos_fora)
@@ -138,20 +178,47 @@ def _entre(equipas: set[str], jogos: list[Jogo]) -> dict[str, _Acumulador] | Non
     return acc if len(disputados) == pares else None
 
 
-def _como_a_fonte(acc: dict[str, _Acumulador]) -> list[tuple[str, _Acumulador]]:
-    """A ordem que a **fonte** usa: pontos → diferença → golos marcados → nome.
+def _por_pontos(acc: dict[str, _Acumulador], jogos: list[Jogo],
+                chave) -> list[tuple[str, _Acumulador]]:
+    """Ordena por pontos e desempata cada patamar com `chave(equipa, acumulador, mini)`.
+
+    `mini` é o acumulador da equipa na mini-tabela das empatadas, ou `None` quando o
+    confronto directo não se aplica — ver `_entre`.
+    """
+    patamares: dict[int, list[str]] = {}
+    for equipa, a in acc.items():
+        patamares.setdefault(a.pontos, []).append(equipa)
+
+    saida: list[tuple[str, _Acumulador]] = []
+    for pontos in sorted(patamares, reverse=True):
+        empatadas = patamares[pontos]
+        mini = _entre(set(empatadas), jogos) if len(empatadas) > 1 else None
+        for equipa in sorted(empatadas, key=lambda e: chave(
+                e, acc[e], mini[e] if mini else None)):
+            saida.append((equipa, acc[equipa]))
+    return saida
+
+
+def _como_a_fonte(acc: dict[str, _Acumulador],
+                  jogos: list[Jogo]) -> list[tuple[str, _Acumulador]]:
+    """A ordem que a **fonte** usa: pontos → confronto directo (com a fase acabada) →
+    diferença → golos marcados → nome.
 
     Não é a do regulamento, e isso foi medido: ver `_ordenar`. Existe por uma razão só —
-    o `test_reproduz_as_tabelas_publicadas` recalcula as 42 tabelas que a fonte publica e
+    o `test_reproduz_as_tabelas_publicadas` recalcula as tabelas que a fonte publica e
     exige igualdade linha a linha, e é esse teste que nos dá o direito de publicar as que
     ela não publica. Se ele passasse a usar a ordem do regulamento, deixava de validar a
     nossa contagem e passava a medir a diferença entre dois regulamentos.
+
+    O confronto directo entrou aqui a 21/11/2026 — até lá esta função dizia que a fonte não
+    o via, e via: ver `_entre` para a tabela de sub-13 que o mostrou.
     """
-    return sorted(acc.items(), key=lambda par: (
-        -par[1].pontos,
-        -(par[1].marcados - par[1].sofridos),
-        -par[1].marcados,
-        par[0],
+    return _por_pontos(acc, jogos, lambda e, a, h: (
+        -(h.pontos if h else 0),
+        -((h.marcados - h.sofridos) if h else 0),
+        -(a.marcados - a.sofridos),
+        -a.marcados,
+        e,
     ))
 
 
@@ -181,7 +248,7 @@ def _ordenar(acc: dict[str, _Acumulador], jogos: list[Jogo]) -> list[tuple[str, 
     desempate. Como a tabela tem de sair ordenada de qualquer maneira, o último critério
     continua a ser o nome — e continua a não ser regra, é só determinismo.
 
-    ### A fonte não faz isto, e medi-o
+    ### Onde a fonte se afasta, e medi-o
 
     Das 42 tabelas que a fonte publica há **uma** onde as duas regras discordam, e ela
     resolve a dúvida toda. TORNEIO ABERTURA APL SUB-17, série C, a 10/10/2026:
@@ -199,25 +266,19 @@ def _ordenar(acc: dict[str, _Acumulador], jogos: list[Jogo]) -> list[tuple[str, 
     Por isso há duas ordens neste módulo e não uma: a do regulamento, para as tabelas que
     **nós** publicamos — onde a fonte não publica nenhuma, e a regra que vale é a escrita —
     e a `_como_a_fonte`, que só o teste de reprodução usa.
-    """
-    por_pontos: dict[int, list[str]] = {}
-    for equipa, a in acc.items():
-        por_pontos.setdefault(a.pontos, []).append(equipa)
 
-    saida: list[tuple[str, _Acumulador]] = []
-    for pontos in sorted(por_pontos, reverse=True):
-        empatadas = por_pontos[pontos]
-        mini = _entre(set(empatadas), jogos) if len(empatadas) > 1 else None
-        for equipa in sorted(empatadas, key=lambda e: (
-            -(mini[e].pontos if mini else 0),
-            -((mini[e].marcados - mini[e].sofridos) if mini else 0),
-            -(acc[e].marcados - acc[e].sofridos),
-            -(_quociente(mini[e]) if mini else 0.0),
-            -_quociente(acc[e]),
-            e,
-        )):
-            saida.append((equipa, acc[equipa]))
-    return saida
+    Até 21/11/2026 este título dizia "a fonte não faz isto", e estava errado na metade de
+    cima: a fonte **aplica** o confronto directo, só que com a fase acabada (ver `_entre`).
+    Onde ela se afasta do regulamento é só no fim, golos marcados em vez de quociente.
+    """
+    return _por_pontos(acc, jogos, lambda e, a, h: (
+        -(h.pontos if h else 0),
+        -((h.marcados - h.sofridos) if h else 0),
+        -(a.marcados - a.sofridos),
+        -(_quociente(h) if h else 0.0),
+        -_quociente(a),
+        e,
+    ))
 
 
 def _linhas(jogos: list[Jogo], como_a_fonte: bool = False) -> list[LinhaClassificacao]:
@@ -243,7 +304,7 @@ def _linhas(jogos: list[Jogo], como_a_fonte: bool = False) -> list[LinhaClassifi
         acc[j.casa].somar(j.golos_casa, j.golos_fora)
         acc[j.fora].somar(j.golos_fora, j.golos_casa)
 
-    ordenadas = _como_a_fonte(acc) if como_a_fonte else _ordenar(acc, jogos)
+    ordenadas = _como_a_fonte(acc, jogos) if como_a_fonte else _ordenar(acc, jogos)
     return [
         LinhaClassificacao(
             posicao=i,
