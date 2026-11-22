@@ -9,19 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10056@hoquei.pages.dev
-DTSTAMP:20261121T000000Z
-DTSTART:20261121T120000Z
-DTEND:20261121T133000Z
-SUMMARY:🏑 Benjamins 🏑 AE Fisica D B vs S Alenquer Benfica
-LOCATION:Fisica Torres Vedras
-DESCRIPTION:AE Fisica D B 0–21 S Alenquer Benfica\nENCONTROS DISTRITAIS B
- ENJAMINS - 1ª FASE NIVEL II · Série B · BENJAMINS\nPAV. FÍSICA TORRES
-  VEDRAS\nhttps://hoquei.pages.dev/jogo/10056\nDados da Associação de Pat
- inagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10056
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10058@hoquei.pages.dev
 DTSTAMP:20261205T000000Z
 DTSTART:20261205T100000Z

@@ -8,16 +8,4 @@ X-WR-CALDESC:Jogos de CD Paço Arcos B (Sub-17)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:jogo-9731@hoquei.pages.dev
-DTSTAMP:20261121T000000Z
-DTSTART:20261121T150000Z
-DTEND:20261121T163000Z
-SUMMARY:🏑 Sub-17 🏑 CD Paço Arcos B vs APAC Tojal
-LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
-DESCRIPTION:CD Paço Arcos B 4–3 APAC Tojal\nCAMP. REG. SUB-17 - 1ª FASE
-  · Série C · SUB-17\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo
- /9731\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9731
-END:VEVENT
 END:VCALENDAR

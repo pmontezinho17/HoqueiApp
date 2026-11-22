@@ -8,16 +8,4 @@ X-WR-CALDESC:Jogos de AD Oeiras A (Sub-13)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:jogo-9480@hoquei.pages.dev
-DTSTAMP:20261121T000000Z
-DTSTART:20261121T144500Z
-DTEND:20261121T161500Z
-SUMMARY:🏑 Sub-13 🏑 HC Sintra vs AD Oeiras A
-LOCATION:Hockey Club de Sintra
-DESCRIPTION:HC Sintra 0–23 AD Oeiras A\nCAMP. REG. SUB-13 - 1ª FASE · S
- érie A · SUB-13\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/9480\nDad
- os da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9480
-END:VEVENT
 END:VCALENDAR
