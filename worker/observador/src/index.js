@@ -524,6 +524,66 @@ async function chaveCerta(dada, certa) {
 }
 
 /**
+ * **Os totais das rondas, somados quando cada ronda chega** (22/11/2026).
+ *
+ * A consola lia a `ronda_fonte` inteira de cada dia, e a semana toda por `json_each` para o
+ * gráfico dos dias anteriores: milhares de linhas por carga, e a tabela não se apaga, por isso o
+ * custo crescia com a época. Com a consola a recarregar de minuto a minuto, uma tarde aberta
+ * chegava perto das 5 000 000 de linhas lidas por dia do plano grátis. O dono perguntou por uma
+ * vista materializada; o D1 é SQLite e não as tem, e uma `VIEW` lê as linhas de base de cada vez.
+ * **O equivalente é isto**: duas tabelas pequenas, por dia, hora, origem e tipo, a que cada ronda
+ * soma o que pediu na mesma transacção em que é guardada. Ficam sempre certas, sem atraso, e
+ * sem gastar um dos cinco cron triggers da conta.
+ *
+ * **A primeira ronda depois de publicar isto reconstrói os totais** a partir da `ronda_fonte`, na
+ * mesma transacção, e deixa a marca. Duas rondas a fazê-lo ao mesmo tempo reconstroem as duas a
+ * partir de tudo o que está guardado, e dão o mesmo — é por isso que a reconstrução apaga antes
+ * de somar, em vez de somar por cima. Enquanto não houver marca, a consola lê como antes.
+ */
+export const SQL_TOTAIS = {
+	criar: [
+		`CREATE TABLE IF NOT EXISTS ronda_hora (
+		   dia TEXT NOT NULL, hora INTEGER NOT NULL, origem TEXT NOT NULL, tipo TEXT NOT NULL,
+		   n INTEGER NOT NULL, PRIMARY KEY (dia, hora, origem, tipo)) WITHOUT ROWID`,
+		`CREATE TABLE IF NOT EXISTS ronda_dia (
+		   dia TEXT NOT NULL, origem TEXT NOT NULL, rondas INTEGER NOT NULL,
+		   pedidos INTEGER NOT NULL, PRIMARY KEY (dia, origem)) WITHOUT ROWID`,
+		'CREATE TABLE IF NOT EXISTS marca (nome TEXT PRIMARY KEY, quando TEXT NOT NULL)',
+		// a "última ida ao hp.fpp.pt" é uma linha só com isto; sem ele percorria a tabela toda
+		'CREATE INDEX IF NOT EXISTS idx_ronda_fonte_origem ON ronda_fonte (origem, id)'
+	],
+	marca: "SELECT 1 AS ok FROM marca WHERE nome = 'totais_ronda'",
+	reconstruir: [
+		'DELETE FROM ronda_hora',
+		'DELETE FROM ronda_dia',
+		`INSERT INTO ronda_hora (dia, hora, origem, tipo, n)
+		 SELECT r.dia, CAST(substr(r.hora, 1, 2) AS INTEGER), r.origem, j.key, SUM(j.value)
+		 FROM ronda_fonte r, json_each(r.por_tipo) j GROUP BY 1, 2, 3, 4`,
+		`INSERT INTO ronda_dia (dia, origem, rondas, pedidos)
+		 SELECT dia, origem, COUNT(*), SUM(total) FROM ronda_fonte GROUP BY dia, origem`,
+		"INSERT OR REPLACE INTO marca (nome, quando) VALUES ('totais_ronda', ?)"
+	],
+	somarHora: `INSERT INTO ronda_hora (dia, hora, origem, tipo, n) VALUES (?, ?, ?, ?, ?)
+	            ON CONFLICT (dia, hora, origem, tipo) DO UPDATE SET n = n + excluded.n`,
+	somarDia: `INSERT INTO ronda_dia (dia, origem, rondas, pedidos) VALUES (?, ?, 1, ?)
+	           ON CONFLICT (dia, origem) DO UPDATE SET rondas = rondas + 1,
+	           pedidos = pedidos + excluded.pedidos`,
+	horasDoDia: 'SELECT hora, tipo, SUM(n) AS n FROM ronda_hora WHERE dia = ? GROUP BY hora, tipo',
+	origensDoDia: 'SELECT origem, rondas, pedidos FROM ronda_dia WHERE dia = ?',
+	porDia: (marcas) =>
+		`SELECT dia, tipo, SUM(n) AS n FROM ronda_hora WHERE dia IN (${marcas}) GROUP BY dia, tipo`
+};
+
+/** Os totais já foram reconstruídos? Uma linha lida; sem a tabela, ainda não. */
+async function totaisProntos(env) {
+	try {
+		return !!(await env.DADOS?.prepare(SQL_TOTAIS.marca).first());
+	} catch {
+		return false;
+	}
+}
+
+/**
  * `POST /ronda` — uma ronda diz o que pediu à APL, tenha ou não publicado (B9.31).
  *
  * **Porque é que isto existe.** O observador só sabia dos pedidos pelo `meta.json` publicado,
@@ -560,15 +620,18 @@ async function receberRonda(pedido, env) {
 	// **A tabela cria-se aqui**, como a `sugestao` no site: criar tabelas de fora exige um token
 	// da Cloudflare com âmbito de D1, e a ligação do Worker é o único caminho garantido. Está
 	// escrita no `dados/esquema.sql`, que é onde se vem ver o que existe.
-	await env.DADOS.batch([
-		env.DADOS.prepare(
+	const prontos = await totaisProntos(env);
+	const hora = Number(ronda.hora.slice(0, 2));
+	const bd = env.DADOS;
+	await bd.batch([
+		bd.prepare(
 			`CREATE TABLE IF NOT EXISTS ronda_fonte (
 			   id INTEGER PRIMARY KEY AUTOINCREMENT, dia TEXT NOT NULL, hora TEXT NOT NULL,
 			   origem TEXT NOT NULL, total INTEGER NOT NULL, falhados INTEGER NOT NULL DEFAULT 0,
 			   por_tipo TEXT NOT NULL, corrida TEXT)`
 		),
-		env.DADOS.prepare('CREATE INDEX IF NOT EXISTS idx_ronda_fonte_dia ON ronda_fonte (dia)'),
-		env.DADOS.prepare(
+		bd.prepare('CREATE INDEX IF NOT EXISTS idx_ronda_fonte_dia ON ronda_fonte (dia)'),
+		bd.prepare(
 			`INSERT INTO ronda_fonte (dia, hora, origem, total, falhados, por_tipo, corrida)
 			 VALUES (?, ?, ?, ?, ?, ?, ?)`
 		).bind(
@@ -579,7 +642,20 @@ async function receberRonda(pedido, env) {
 			ronda.falhados,
 			JSON.stringify(ronda.por_tipo),
 			ronda.corrida
-		)
+		),
+		...SQL_TOTAIS.criar.map((q) => bd.prepare(q)),
+		...(prontos
+			? [
+					...Object.entries(ronda.por_tipo).map(([tipo, n]) =>
+						bd.prepare(SQL_TOTAIS.somarHora).bind(ronda.dia, hora, ronda.origem, tipo, n)
+					),
+					bd.prepare(SQL_TOTAIS.somarDia).bind(ronda.dia, ronda.origem, ronda.total)
+				]
+			: SQL_TOTAIS.reconstruir.map((q, i, todas) =>
+					i === todas.length - 1
+						? bd.prepare(q).bind(new Date().toISOString())
+						: bd.prepare(q)
+				))
 	]);
 	return new Response(null, { status: 204 });
 }
@@ -761,14 +837,46 @@ export function agruparIdas(linhas) {
 }
 
 /**
+ * As idas de um dia a partir dos totais, com a mesma forma do `agruparIdas`. Função pura.
+ *
+ * @param {{ hora: number, tipo: string, n: number }[]} horasLidas
+ * @param {{ origem: string, rondas: number, pedidos: number }[]} origens
+ */
+export function dosTotais(horasLidas, origens) {
+	if (!origens.length) return null;
+	/** @type {Record<number, Record<string, number>>} */
+	const horas = {};
+	for (const l of horasLidas) (horas[l.hora] ??= {})[l.tipo] = l.n;
+	/** @type {Record<string, { rondas: number, pedidos: number }>} */
+	const por_origem = {};
+	let rondas = 0;
+	for (const o of origens) {
+		por_origem[o.origem] = { rondas: o.rondas, pedidos: o.pedidos };
+		rondas += o.rondas;
+	}
+	return { horas, rondas, por_origem };
+}
+
+/**
  * As idas à APL de um dia, contadas por quem as fez — ver `receberRonda`.
  *
  * **`null` quer dizer "não estávamos a contar assim"**, e não zero: o registo nasceu a
  * 30/10/2026, e um dia anterior continua a desenhar-se com o `pedido_fonte`, que só via as
  * rondas que publicaram. Quem desenha diz qual das duas contas está a mostrar.
  */
-async function idasDoDia(env, dia) {
+async function idasDoDia(env, dia, prontos = false) {
 	if (!env.DADOS) return null;
+	if (prontos) {
+		try {
+			const [h, o] = await env.DADOS.batch([
+				env.DADOS.prepare(SQL_TOTAIS.horasDoDia).bind(dia),
+				env.DADOS.prepare(SQL_TOTAIS.origensDoDia).bind(dia)
+			]);
+			return dosTotais(h.results ?? [], o.results ?? []);
+		} catch {
+			// sem as tabelas, lê-se como antes
+		}
+	}
 	try {
 		const { results } = await env.DADOS.prepare(
 			'SELECT hora, origem, total, por_tipo FROM ronda_fonte WHERE dia = ?'
@@ -790,11 +898,34 @@ async function idasDoDia(env, dia) {
  * @param {boolean} [hp]
  */
 async function ultimaIda(env, hp = false) {
+	if (hp) {
+		// **Uma consulta por origem, e não um `IN` com `ORDER BY id`.** Com o `IN`, numa base sem
+		// nenhuma ida ao hp.fpp.pt — todas até 23/11/2026 —, o SQLite percorria a tabela inteira de
+		// trás para a frente à procura de uma, a cada carga da consola. Assim é uma linha do índice.
+		try {
+			const linhas = await Promise.all(
+				ORIGENS_HP.map((o) =>
+					env.DADOS?.prepare(
+						`SELECT id, dia, hora, origem, total, falhados FROM ronda_fonte
+						 WHERE origem = ? ORDER BY id DESC LIMIT 1`
+					)
+						.bind(o)
+						.first()
+				)
+			);
+			const [ultima] = linhas.filter(Boolean).sort((a, b) => b.id - a.id);
+			if (!ultima) return null;
+			const { id, ...resto } = ultima;
+			return resto;
+		} catch {
+			return null;
+		}
+	}
 	try {
 		return (
 			(await env.DADOS?.prepare(
 				`SELECT dia, hora, origem, total, falhados FROM ronda_fonte
-				 WHERE origem ${hp ? 'IN' : 'NOT IN'} (${ORIGENS_HP.map((o) => `'${o}'`).join(', ')})
+				 WHERE origem NOT IN (${ORIGENS_HP.map((o) => `'${o}'`).join(', ')})
 				 ORDER BY id DESC LIMIT 1`
 			).first()) ?? null
 		);
@@ -920,7 +1051,7 @@ async function desdeSempre(env) {
  * quando a verdade é "não estávamos a contar". Devolve-se só o que existe, e quem desenha
  * distingue.
  */
-async function pedidosPorDia(env, dias) {
+async function pedidosPorDia(env, dias, prontos = false) {
 	if (!env.DADOS) return {};
 	const marcas = dias.map(() => '?').join(',');
 	/** @type {Record<string, Record<string, number>>} */
@@ -943,7 +1074,9 @@ async function pedidosPorDia(env, dias) {
 	// vezes cada ronda que publicou.
 	try {
 		const { results } = await env.DADOS.prepare(
-			`SELECT r.dia AS dia, j.key AS tipo, SUM(j.value) AS n
+			prontos
+				? SQL_TOTAIS.porDia(marcas)
+				: `SELECT r.dia AS dia, j.key AS tipo, SUM(j.value) AS n
 			 FROM ronda_fonte r, json_each(r.por_tipo) j
 			 WHERE r.dia IN (${marcas}) GROUP BY r.dia, j.key`
 		)
@@ -1086,6 +1219,7 @@ export default {
 			estado = null;
 		}
 
+		const prontos = await totaisProntos(env);
 		const [rel, runs, diario, ent, horasPublicadas, porDia, sempre, entradasHora, idas, ultima, ultimaHp] =
 			await Promise.all([
 				relatorio(env, dia),
@@ -1093,10 +1227,10 @@ export default {
 				rondas(env),
 				entradas(env, dias, dia),
 				horasDoDia(env, dia),
-				pedidosPorDia(env, dias),
+				pedidosPorDia(env, dias, prontos),
 				desdeSempre(env),
 				entradasPorHora(env, dias),
-				idasDoDia(env, dia),
+				idasDoDia(env, dia, prontos),
 				ultimaIda(env),
 				ultimaIda(env, true)
 			]);

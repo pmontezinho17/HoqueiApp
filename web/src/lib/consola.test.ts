@@ -61,6 +61,11 @@ describe('a consola desenha-se', () => {
 		});
 	}
 
+	it('não se recarrega sozinha: cada carga lê o D1 (22/11/2026)', () => {
+		for (const vista of ['sistema', 'utilizadores'] as const)
+			expect(pagina({ ...minimo, vista })).not.toMatch(/http-equiv="refresh"/);
+	});
+
 	it('a vista escolhida é a que desenha, e a outra não', () => {
 		expect(pagina({ ...minimo, vista: 'sistema' })).toContain('pedidos à APL por hora');
 		expect(pagina({ ...minimo, vista: 'utilizadores' })).not.toContain('pedidos à APL por hora');

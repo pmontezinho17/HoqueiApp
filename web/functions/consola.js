@@ -209,13 +209,12 @@ export async function onRequestGet({ request, env }) {
 		);
 	}
 
-	// O `<meta http-equiv="refresh">` da página não leva endereço, logo recarrega o actual
-	// com a chave incluída — é por isso que a actualização de 60 em 60 s continua a passar a
-	// porta. Verificado a 09/10/2026.
+	// Recarregar a página recarrega o endereço actual, com a chave incluída, e por isso continua
+	// a passar a porta. (Era o `meta refresh` de 60 s que o fazia, até 22/11/2026.)
 	//
 	// A chave vai também para a página, porque os links dos dias anteriores têm de a levar: um
 	// link sem ela dava 404 a quem já estava dentro.
-	// A vista vem do endereço e não de estado no cliente, para o `meta refresh` a preservar
+	// A vista vem do endereço e não de estado no cliente, para recarregar a página a preservar
 	const pedida = url.searchParams.get('vista');
 	return new Response(
 		pagina({
