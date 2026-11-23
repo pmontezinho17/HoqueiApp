@@ -9,19 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9901@hoquei.pages.dev
-DTSTAMP:20261122T000000Z
-DTSTART:20261122T110000Z
-DTEND:20261122T123000Z
-SUMMARY:🏑 Escolares 🏑 S Alenquer Benfica vs AD Oeiras A
-LOCATION:Sport Alenquer e Benfica
-DESCRIPTION:S Alenquer Benfica 2–13 AD Oeiras A\nENCONTROS DISTRITAIS ESC
- OLARES - 1ª FASE NIVEL I · Série A · ESCOLARES\nPAV.S.ALENQUER E BENFI
- CA\nhttps://hoquei.pages.dev/jogo/9901\nDados da Associação de Patinagem
-  de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9901
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-9904@hoquei.pages.dev
 DTSTAMP:20261129T000000Z
 DTSTART:20261129T163000Z
