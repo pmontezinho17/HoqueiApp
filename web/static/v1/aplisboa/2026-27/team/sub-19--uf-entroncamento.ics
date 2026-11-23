@@ -9,19 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9882@hoquei.pages.dev
-DTSTAMP:20261122T000000Z
-DTSTART:20261122T150000Z
-DTEND:20261122T163000Z
-SUMMARY:🏑 Sub-19 🏑 UF Entroncamento vs Parede FC
-LOCATION:Pavilhão Albano Mateus
-DESCRIPTION:UF Entroncamento 5–0 Parede FC\nCAMP. REG. SUB-19 - 1ª FASE 
- · Série C · SUB-19\nPAV. A. MATEUS- ENTRONCAMENTO\nhttps://hoquei.pages
- .dev/jogo/9882\nDados da Associação de Patinagem de Lisboa. Site não of
- icial.
-URL:https://hoquei.pages.dev/jogo/9882
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-9885@hoquei.pages.dev
 DTSTAMP:20261129T000000Z
 DTSTART:20261129T163000Z

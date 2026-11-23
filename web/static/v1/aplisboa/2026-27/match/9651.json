@@ -776,7 +776,50 @@
    "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "RUI MATOSO",
+   "Árbitro Auxiliar": "SARA REIS",
+   "Cronometrista": "RUI GOMES",
+   "Diretor de campo": "JOSE SILVA",
+   "Gestor de segurança": "ANDRE FRAZAO"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 3,
+    "fora": 1
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 4,
+    "fora": 0
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 7,
+    "fora": 1
+   }
+  ],
+  "faltas_casa": [
+   4,
+   3
+  ],
+  "faltas_fora": [
+   2,
+   1
+  ],
+  "inicio": [
+   "14:45",
+   "15:27"
+  ],
+  "termo": [
+   "15:17",
+   "15:54"
+  ],
+  "capitao_casa": "FRANCISCO PIÇARRA",
+  "capitao_fora": "GABRIEL SANTOS"
+ },
  "competicao_id": 450,
  "categoria": "SUB-15",
  "jornada": "10ª JORNADA",

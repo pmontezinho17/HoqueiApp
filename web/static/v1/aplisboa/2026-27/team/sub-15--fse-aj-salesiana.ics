@@ -8,16 +8,4 @@ X-WR-CALDESC:Jogos de FSE/AJ Salesiana (Sub-15)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:jogo-9652@hoquei.pages.dev
-DTSTAMP:20261122T000000Z
-DTSTART:20261122T161500Z
-DTEND:20261122T174500Z
-SUMMARY:🏑 Sub-15 🏑 FSE/AJ Salesiana vs A Stuart HCM A
-LOCATION:Salesianos do Estoril
-DESCRIPTION:FSE/AJ Salesiana 1–4 A Stuart HCM A\nCAMP. REG. SUB-15 - 1ª 
- FASE · Série D · SUB-15\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/
- 9652\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9652
-END:VEVENT
 END:VCALENDAR
