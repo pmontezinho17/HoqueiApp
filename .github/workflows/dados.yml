@@ -10,17 +10,11 @@ name: PRODUÇÃO · Dados e publicação
 # Estes `cron` disparam todos os dias, mas a ronda sai sem tocar na APL quando a agenda diz
 # que hoje não há jogos. Medido a 08/10/2026: eram 28% de tudo o que pediríamos até dezembro.
 on:
-  schedule:
-    # **Fecho do dia, 00:30 WEST.** É a ronda canónica: às 00:30 o dia que acabou está
-    # fechado — todos os jogos jogados, todas as fichas disponíveis — e a mesma corrida
-    # republica a agenda, que é o que estabelece os jogos de hoje para a ronda ao vivo
-    # trabalhar em cima. Um jogo antecipado ou adiado entra por aqui.
-    - cron: '30 23 * * *'
-    - cron: '0 8-22/2 * * 6,0'   # fins-de-semana, de 2 em 2 horas (UTC)
-    - cron: '0 */6 * * 1-5'      # dias úteis, de 6 em 6 horas
-    # sexta ao serão: há jornadas às 19:30 e, só com o cron de 6h, o resultado
-    # ficava por publicar até às 00:06 — quase cinco horas depois do apito final
-    - cron: '0 21 * * 5'
+  # **Sem `schedule`, desde 24/11/2026.** As rondas agendadas são lançadas pelo Worker `relogio`
+  # (`worker/relogio/src/index.js`, `RONDAS`), às mesmas horas que estavam aqui, porque a GitHub
+  # não as cumpria: num sábado de 15 a 22/11 correram 3 de 8, e a ronda das 00:30 arrancou em
+  # mediana 4h40 depois da hora. O relógio manda o texto do `cron` na entrada `agendamento`, e é
+  # por ele que este workflow continua a reconhecer o fecho do dia (`30 23 * * *`).
   # **Uma entrada no `main` publica, e isso é de propósito.**
   #
   # O dono ligou a integração Git do Cloudflare Pages a 14/10/2026 para não depender de mim
@@ -64,6 +58,10 @@ on:
         description: Só publicar o que está commitado — não pede nada à fonte
         type: boolean
         default: false
+      agendamento:
+        description: Só para o relógio — o agendamento que esta ronda cumpre. À mão, deixar vazio
+        type: string
+        default: ''
 
 concurrency:
   group: dados
@@ -83,6 +81,9 @@ jobs:
       # pedir nada à fonte. Antes isto estava escrito em quatro sítios como `inputs.so_publicar`
       # e acrescentar o gatilho novo obrigava a mexer nos quatro — que é como se esquece um.
       SO_PUBLICAR: ${{ inputs.so_publicar || github.event_name == 'push' }}
+      # O agendamento que esta corrida cumpre, venha de onde vier. Era `github.event.schedule`
+      # em quatro sítios; desde 24/11/2026 quem agenda é o relógio, pela entrada `agendamento`.
+      AGENDAMENTO: ${{ github.event.schedule || inputs.agendamento }}
     steps:
       # `fetch-depth: 0`, e isto é o que faz a nova tentativa de `push` funcionar (P11.12).
       #
@@ -142,7 +143,11 @@ jobs:
           case "${{ github.event_name }}" in
             push)     porque="entrou algo no \`main\` (${{ github.event.head_commit.id }})" ;;
             schedule) porque="agendamento \`${{ github.event.schedule }}\`" ;;
-            *)        porque="pedido à mão por @${{ github.actor }}" ;;
+            *)        if [ -n "${{ inputs.agendamento }}" ]; then
+                        porque="agendamento \`${{ inputs.agendamento }}\`, lançado pelo relógio"
+                      else
+                        porque="pedido à mão por @${{ github.actor }}"
+                      fi ;;
           esac
           echo "### $porque" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
@@ -153,7 +158,7 @@ jobs:
         working-directory: scraper
         run: |
           uv run python -m hoquei.vale_pedir \
-            --cron "${{ github.event.schedule }}" \
+            --cron "${{ env.AGENDAMENTO }}" \
             ${{ inputs.publicar_sempre && '--forcar' || '' }} \
             ${{ (inputs.so_fotografia || env.SO_PUBLICAR == 'true') && '--nao-pedir' || '' }} >> "$GITHUB_OUTPUT"
 
@@ -211,7 +216,7 @@ jobs:
         run: >-
           uv run python -m hoquei.cli publicar --tenant aplisboa
           --destino ../web/static/v1/aplisboa/2026-27
-          ${{ github.event.schedule == '30 23 * * *' && '--rever-boletins --rever-merito' || '' }}
+          ${{ env.AGENDAMENTO == '30 23 * * *' && '--rever-boletins --rever-merito' || '' }}
 
       - name: Comitar se houver novidade
         id: commit
@@ -398,7 +403,7 @@ jobs:
       # ~506 KB por dia dão ~185 MB ao ano, contra os 10 GB do plano gratuito do R2.
       - name: Preparar a fotografia do dia
         id: foto
-        if: github.event.schedule == '30 23 * * *' || inputs.fotografia || inputs.so_fotografia
+        if: env.AGENDAMENTO == '30 23 * * *' || inputs.fotografia || inputs.so_fotografia
         run: |
           set -euo pipefail
           # **O dia que a fotografia fecha, e não o dia em que foi tirada.** A ronda das 00:30

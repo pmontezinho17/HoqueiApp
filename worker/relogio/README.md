@@ -9,9 +9,11 @@ todas lançadas à mão. E não é atraso de fila — o tempo entre a criação 
 corrida agendada era de 0 segundos. A GitHub não atrasa as corridas agendadas; não as cria.
 Os `cron` da Cloudflare criam.
 
-Isto **não substitui** a rede de `cron` que está na `aovivo.yml`. São duas camadas sobre a
-mesma falha, de propósito: se o Worker morrer, a rede cobre o caso normal; se a rede falhar
-como falhou, o Worker acorda na mesma.
+**Desde 24/11/2026 é o único agendador.** Havia uma rede de `cron` na `aovivo.yml`, no
+`dados.yml` e no `saude.yml`, como segunda camada. Medido de 15 a 22/11/2026: no ao vivo, dos
+104 disparos previstos aconteceram 11 e nenhum apanhou um jogo; no `dados.yml`, um sábado teve 3
+das 8 rondas. A camada de segurança não segurava nada, e saiu. O preço é este Worker passar a ser
+uma peça de que tudo depende, e é por isso que tem testes e é publicado pelo `relogio.yml`.
 
 ## Isto é preciso fazer todos os dias?
 
@@ -30,9 +32,14 @@ prazo. O passo 1 explica a escolha.
    lançar a `aovivo.yml`.
 4. **Cão de guarda:** se há jogos que já deviam ter acabado e continuam sem resultado, e os
    nossos dados também já estão velhos, lança a ronda completa.
+5. **As rondas agendadas** do "PRODUÇÃO · Dados e publicação", às horas que estavam no
+   `dados.yml` (ver `RONDAS`): também nos tiques da noite, porque a das 23:30 UTC e a da
+   meia-noite dos dias úteis caem lá. Uma ronda já lançada à mão ou pelo socorro não se repete.
 
 Se já houver uma corrida a decorrer, a `concurrency` do workflow põe a nova **em espera** e
-ela arranca mal a primeira acabe. É esse revezamento que dá cobertura contínua.
+ela arranca mal a primeira acabe. É esse revezamento que dá cobertura contínua. **Com uma já em
+espera, o Worker não dispara outra**: cada disparo cancelava a anterior, e foram 137 corridas
+canceladas na fila numa semana.
 
 ### O cão de guarda não avisa: corrige
 
