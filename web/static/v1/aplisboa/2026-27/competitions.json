@@ -370,6 +370,14 @@
    "serie": "I"
   },
   {
+   "id": 487,
+   "nome": "CAMP. REG. SUB-13 - 2ª FASE - SERIE J",
+   "categoria": "SUB-13",
+   "grupo_id": "sub-13--camp-reg-sub-13-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-13 - 2ª FASE",
+   "serie": "J"
+  },
+  {
    "id": 460,
    "nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I - SERIE A",
    "categoria": "ESCOLARES",
