@@ -1,0 +1,265 @@
+{
+ "competicao": {
+  "id": 468,
+  "nome": "CAMP. REG. SUB-13 - 2ª FASE - SERIE E",
+  "categoria": "SUB-13"
+ },
+ "competicao_id": 468,
+ "temporada_id": 5,
+ "equipas": [
+  {
+   "id": 1924,
+   "nome": "CACO A",
+   "logo": "/emblemas/26.webp"
+  },
+  {
+   "id": 1929,
+   "nome": "CD PAÇO ARCOS A",
+   "logo": "/emblemas/7.webp"
+  },
+  {
+   "id": 1940,
+   "nome": "SPORTING CP A",
+   "logo": "/emblemas/2.webp"
+  },
+  {
+   "id": 1931,
+   "nome": "UD VILAFRANQUENSE",
+   "logo": "/emblemas/15.webp"
+  }
+ ],
+ "jogos": [
+  {
+   "id": 10095,
+   "numero": "795",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-11-28",
+   "hora": "15:00:00",
+   "casa": "SPORTING CP A",
+   "fora": "UD VILAFRANQUENSE",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.G.S.SACAVENENSE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10096,
+   "numero": "796",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-11-28",
+   "hora": "00:00:00",
+   "casa": "CD PAÇO ARCOS A",
+   "fora": "CACO A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. PAÇO DE ARCOS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10097,
+   "numero": "797",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "00:00:00",
+   "casa": "UD VILAFRANQUENSE",
+   "fora": "CD PAÇO ARCOS A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. VILAFRANQUENSE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10098,
+   "numero": "798",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "16:00:00",
+   "casa": "CACO A",
+   "fora": "SPORTING CP A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.C.A.C.OURIQUE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10099,
+   "numero": "799",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-05",
+   "hora": "00:00:00",
+   "casa": "UD VILAFRANQUENSE",
+   "fora": "CACO A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. VILAFRANQUENSE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10100,
+   "numero": "800",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-05",
+   "hora": "15:00:00",
+   "casa": "SPORTING CP A",
+   "fora": "CD PAÇO ARCOS A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.G.S.SACAVENENSE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10101,
+   "numero": "801",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "00:00:00",
+   "casa": "UD VILAFRANQUENSE",
+   "fora": "SPORTING CP A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. VILAFRANQUENSE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10102,
+   "numero": "802",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "00:00:00",
+   "casa": "CACO A",
+   "fora": "CD PAÇO ARCOS A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.C.A.C.OURIQUE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10103,
+   "numero": "803",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "00:00:00",
+   "casa": "CD PAÇO ARCOS A",
+   "fora": "UD VILAFRANQUENSE",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. PAÇO DE ARCOS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10104,
+   "numero": "804",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "19:30:00",
+   "casa": "SPORTING CP A",
+   "fora": "CACO A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.G.S.SACAVENENSE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10105,
+   "numero": "805",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "14:45:00",
+   "casa": "CACO A",
+   "fora": "UD VILAFRANQUENSE",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.C.A.C.OURIQUE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10106,
+   "numero": "806",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "14:45:00",
+   "casa": "CD PAÇO ARCOS A",
+   "fora": "SPORTING CP A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. PAÇO DE ARCOS",
+   "ao_vivo": false
+  }
+ ],
+ "classificacao": [
+  {
+   "nome": null,
+   "linhas": [
+    {
+     "posicao": 1,
+     "equipa": "CACO A",
+     "logo": "/intranet/logos/26.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 2,
+     "equipa": "CD PAÇO ARCOS A",
+     "logo": "/intranet/logos/7.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 3,
+     "equipa": "SPORTING CP A",
+     "logo": "/intranet/logos/2.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 4,
+     "equipa": "UD VILAFRANQUENSE",
+     "logo": "/intranet/logos/15.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    }
+   ]
+  }
+ ],
+ "classificacao_calculada": []
+}

@@ -1,0 +1,265 @@
+{
+ "competicao": {
+  "id": 477,
+  "nome": "CAMP. REG. SUB-17 - 2ª FASE - SERIE J",
+  "categoria": "SUB-17"
+ },
+ "competicao_id": 477,
+ "temporada_id": 5,
+ "equipas": [
+  {
+   "id": 1993,
+   "nome": "FSE/AJ SALESIANA A",
+   "logo": "/emblemas/9.webp"
+  },
+  {
+   "id": 1977,
+   "nome": "SL BENFICA B",
+   "logo": "/emblemas/1.webp"
+  },
+  {
+   "id": 1986,
+   "nome": "SPORTING CP B",
+   "logo": "/emblemas/2.webp"
+  },
+  {
+   "id": 1969,
+   "nome": "UF ENTRONCAMENTO",
+   "logo": "/emblemas/24.webp"
+  }
+ ],
+ "jogos": [
+  {
+   "id": 10198,
+   "numero": "898",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "00:00:00",
+   "casa": "UF ENTRONCAMENTO",
+   "fora": "SPORTING CP B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A. MATEUS- ENTRONCAMENTO",
+   "ao_vivo": false
+  },
+  {
+   "id": 10199,
+   "numero": "899",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "00:00:00",
+   "casa": "SL BENFICA B",
+   "fora": "FSE/AJ SALESIANA A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. MURCHES",
+   "ao_vivo": false
+  },
+  {
+   "id": 10200,
+   "numero": "900",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-05",
+   "hora": "17:00:00",
+   "casa": "SPORTING CP B",
+   "fora": "SL BENFICA B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.G.S.SACAVENENSE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10201,
+   "numero": "901",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-05",
+   "hora": "00:00:00",
+   "casa": "FSE/AJ SALESIANA A",
+   "fora": "UF ENTRONCAMENTO",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. SALESIANA",
+   "ao_vivo": false
+  },
+  {
+   "id": 10202,
+   "numero": "902",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "16:15:00",
+   "casa": "SPORTING CP B",
+   "fora": "FSE/AJ SALESIANA A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.G.S.SACAVENENSE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10203,
+   "numero": "903",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "00:00:00",
+   "casa": "UF ENTRONCAMENTO",
+   "fora": "SL BENFICA B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A. MATEUS- ENTRONCAMENTO",
+   "ao_vivo": false
+  },
+  {
+   "id": 10204,
+   "numero": "904",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "16:15:00",
+   "casa": "SPORTING CP B",
+   "fora": "UF ENTRONCAMENTO",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.G.S.SACAVENENSE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10205,
+   "numero": "905",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "00:00:00",
+   "casa": "FSE/AJ SALESIANA A",
+   "fora": "SL BENFICA B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. SALESIANA",
+   "ao_vivo": false
+  },
+  {
+   "id": 10206,
+   "numero": "906",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-19",
+   "hora": "00:00:00",
+   "casa": "SL BENFICA B",
+   "fora": "SPORTING CP B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. MURCHES",
+   "ao_vivo": false
+  },
+  {
+   "id": 10207,
+   "numero": "907",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-19",
+   "hora": "00:00:00",
+   "casa": "UF ENTRONCAMENTO",
+   "fora": "FSE/AJ SALESIANA A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A. MATEUS- ENTRONCAMENTO",
+   "ao_vivo": false
+  },
+  {
+   "id": 10208,
+   "numero": "908",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "16:30:00",
+   "casa": "FSE/AJ SALESIANA A",
+   "fora": "SPORTING CP B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. SALESIANA",
+   "ao_vivo": false
+  },
+  {
+   "id": 10209,
+   "numero": "909",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "16:30:00",
+   "casa": "SL BENFICA B",
+   "fora": "UF ENTRONCAMENTO",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. MURCHES",
+   "ao_vivo": false
+  }
+ ],
+ "classificacao": [
+  {
+   "nome": null,
+   "linhas": [
+    {
+     "posicao": 1,
+     "equipa": "FSE/AJ SALESIANA A",
+     "logo": "/intranet/logos/9.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 2,
+     "equipa": "SL BENFICA B",
+     "logo": "/intranet/logos/1.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 3,
+     "equipa": "SPORTING CP B",
+     "logo": "/intranet/logos/2.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 4,
+     "equipa": "UF ENTRONCAMENTO",
+     "logo": "/intranet/logos/24.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    }
+   ]
+  }
+ ],
+ "classificacao_calculada": []
+}

@@ -8,4 +8,76 @@ X-WR-CALDESC:Jogos de Sporting CP A (Sub-15)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10279@hoquei.pages.dev
+DTSTAMP:20261129T000000Z
+DTSTART:20261129T143000Z
+DTEND:20261129T160000Z
+SUMMARY:🏑 Sub-15 🏑 Caco vs Sporting CP A
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco vs Sporting CP A\nCAMP. REG. SUB-15 - 2ª FASE · Série F
+  · SUB-15\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/10279\nDados 
+ da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10279
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10281@hoquei.pages.dev
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T110000Z
+DTEND:20261201T123000Z
+SUMMARY:🏑 Sub-15 🏑 Sporting CP A vs AD Oeiras A
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP A vs AD Oeiras A\nCAMP. REG. SUB-15 - 2ª FASE · S
+ érie F · SUB-15\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/1028
+ 1\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10281
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10282@hoquei.pages.dev
+DTSTAMP:20261206T000000Z
+DTSTART:20261206T144500Z
+DTEND:20261206T161500Z
+SUMMARY:🏑 Sub-15 🏑 A Stuart HCM A vs Sporting CP A
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM A vs Sporting CP A\nCAMP. REG. SUB-15 - 2ª FASE 
+ · Série F · SUB-15\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jo
+ go/10282\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10282
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10285@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T144500Z
+DTEND:20261208T161500Z
+SUMMARY:🏑 Sub-15 🏑 Sporting CP A vs Caco
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP A vs Caco\nCAMP. REG. SUB-15 - 2ª FASE · Série F
+  · SUB-15\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/10285\nDado
+ s da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10285
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10287@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T013000Z
+SUMMARY:🏑 Sub-15 🏑 AD Oeiras A vs Sporting CP A
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras A vs Sporting CP A\nCAMP. REG. SUB-15 - 2ª FASE · S
+ érie F · SUB-15\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10287\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10287
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10288@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T144500Z
+DTEND:20270110T161500Z
+SUMMARY:🏑 Sub-15 🏑 Sporting CP A vs A Stuart HCM A
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP A vs A Stuart HCM A\nCAMP. REG. SUB-15 - 2ª FASE 
+ · Série F · SUB-15\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/
+ 10288\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10288
+END:VEVENT
 END:VCALENDAR

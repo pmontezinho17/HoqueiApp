@@ -122,6 +122,78 @@
    "serie": "F"
   },
   {
+   "id": 473,
+   "nome": "CAMP. REG. SUB-17 - PLAY OFF ACESSO",
+   "categoria": "SUB-17",
+   "grupo_id": "sub-17--camp-reg-sub-17-play-off-acesso",
+   "grupo_nome": "CAMP. REG. SUB-17 - PLAY OFF ACESSO",
+   "serie": null
+  },
+  {
+   "id": 474,
+   "nome": "CAMP. REG. SUB-17 - 2ª FASE - SERIE G",
+   "categoria": "SUB-17",
+   "grupo_id": "sub-17--camp-reg-sub-17-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-17 - 2ª FASE",
+   "serie": "G"
+  },
+  {
+   "id": 475,
+   "nome": "CAMP. REG. SUB-17 - 2ª FASE - SERIE H",
+   "categoria": "SUB-17",
+   "grupo_id": "sub-17--camp-reg-sub-17-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-17 - 2ª FASE",
+   "serie": "H"
+  },
+  {
+   "id": 476,
+   "nome": "CAMP. REG. SUB-17 - 2ª FASE - SERIE I",
+   "categoria": "SUB-17",
+   "grupo_id": "sub-17--camp-reg-sub-17-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-17 - 2ª FASE",
+   "serie": "I"
+  },
+  {
+   "id": 477,
+   "nome": "CAMP. REG. SUB-17 - 2ª FASE - SERIE J",
+   "categoria": "SUB-17",
+   "grupo_id": "sub-17--camp-reg-sub-17-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-17 - 2ª FASE",
+   "serie": "J"
+  },
+  {
+   "id": 478,
+   "nome": "CAMP. REG. SUB-17 - 2ª FASE - SERIE K",
+   "categoria": "SUB-17",
+   "grupo_id": "sub-17--camp-reg-sub-17-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-17 - 2ª FASE",
+   "serie": "K"
+  },
+  {
+   "id": 479,
+   "nome": "CAMP. REG. SUB-17 - 2ª FASE - SERIE L",
+   "categoria": "SUB-17",
+   "grupo_id": "sub-17--camp-reg-sub-17-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-17 - 2ª FASE",
+   "serie": "L"
+  },
+  {
+   "id": 480,
+   "nome": "CAMP. REG. SUB-17 - 2ª FASE - SERIE M",
+   "categoria": "SUB-17",
+   "grupo_id": "sub-17--camp-reg-sub-17-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-17 - 2ª FASE",
+   "serie": "M"
+  },
+  {
+   "id": 481,
+   "nome": "CAMP. REG. SUB-17 - 2ª FASE - SERIE N",
+   "categoria": "SUB-17",
+   "grupo_id": "sub-17--camp-reg-sub-17-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-17 - 2ª FASE",
+   "serie": "N"
+  },
+  {
    "id": 437,
    "nome": "SUPERTAÇA APL SUB-15",
    "categoria": "SUB-15",
@@ -170,6 +242,46 @@
    "serie": "D"
   },
   {
+   "id": 482,
+   "nome": "CAMP. REG. SUB-15 - 2ª FASE - SERIE E",
+   "categoria": "SUB-15",
+   "grupo_id": "sub-15--camp-reg-sub-15-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-15 - 2ª FASE",
+   "serie": "E"
+  },
+  {
+   "id": 483,
+   "nome": "CAMP. REG. SUB-15 - 2ª FASE - SERIE F",
+   "categoria": "SUB-15",
+   "grupo_id": "sub-15--camp-reg-sub-15-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-15 - 2ª FASE",
+   "serie": "F"
+  },
+  {
+   "id": 484,
+   "nome": "CAMP. REG. SUB-15 - 2ª FASE - SERIE G",
+   "categoria": "SUB-15",
+   "grupo_id": "sub-15--camp-reg-sub-15-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-15 - 2ª FASE",
+   "serie": "G"
+  },
+  {
+   "id": 485,
+   "nome": "CAMP. REG. SUB-15 - 2ª FASE - SERIE H",
+   "categoria": "SUB-15",
+   "grupo_id": "sub-15--camp-reg-sub-15-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-15 - 2ª FASE",
+   "serie": "H"
+  },
+  {
+   "id": 486,
+   "nome": "CAMP. REG. SUB-15 - 2ª FASE - SERIE I",
+   "categoria": "SUB-15",
+   "grupo_id": "sub-15--camp-reg-sub-15-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-15 - 2ª FASE",
+   "serie": "I"
+  },
+  {
    "id": 438,
    "nome": "SUPERTAÇA APL SUB-13",
    "categoria": "SUB-13",
@@ -216,6 +328,46 @@
    "grupo_id": "sub-13--camp-reg-sub-13-1-fase",
    "grupo_nome": "CAMP. REG. SUB-13 - 1ª FASE",
    "serie": "D"
+  },
+  {
+   "id": 468,
+   "nome": "CAMP. REG. SUB-13 - 2ª FASE - SERIE E",
+   "categoria": "SUB-13",
+   "grupo_id": "sub-13--camp-reg-sub-13-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-13 - 2ª FASE",
+   "serie": "E"
+  },
+  {
+   "id": 469,
+   "nome": "CAMP. REG. SUB-13 - 2ª FASE - SERIE F",
+   "categoria": "SUB-13",
+   "grupo_id": "sub-13--camp-reg-sub-13-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-13 - 2ª FASE",
+   "serie": "F"
+  },
+  {
+   "id": 470,
+   "nome": "CAMP. REG. SUB-13 - 2ª FASE - SERIE G",
+   "categoria": "SUB-13",
+   "grupo_id": "sub-13--camp-reg-sub-13-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-13 - 2ª FASE",
+   "serie": "G"
+  },
+  {
+   "id": 471,
+   "nome": "CAMP. REG. SUB-13 - 2ª FASE - SERIE H",
+   "categoria": "SUB-13",
+   "grupo_id": "sub-13--camp-reg-sub-13-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-13 - 2ª FASE",
+   "serie": "H"
+  },
+  {
+   "id": 472,
+   "nome": "CAMP. REG. SUB-13 - 2ª FASE - SERIE I",
+   "categoria": "SUB-13",
+   "grupo_id": "sub-13--camp-reg-sub-13-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-13 - 2ª FASE",
+   "serie": "I"
   },
   {
    "id": 460,

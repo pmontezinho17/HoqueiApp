@@ -8,4 +8,101 @@ X-WR-CALDESC:Jogos de Biblioteca IR A (Sub-17)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10234@hoquei.pages.dev
+DTSTAMP:20261205T000000Z
+DTSTART:20261205T000000Z
+DTEND:20261205T013000Z
+SUMMARY:🏑 Sub-17 🏑 Biblioteca IR A vs Criar-T GD
+LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
+DESCRIPTION:Biblioteca IR A vs Criar-T GD\nCAMP. REG. SUB-17 - 2ª FASE · 
+ Série M · SUB-17\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.dev/jogo/1
+ 0234\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10234
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10239@hoquei.pages.dev
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T161500Z
+DTEND:20261212T174500Z
+SUMMARY:🏑 Sub-17 🏑 A Stuart HCM vs Biblioteca IR A
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM vs Biblioteca IR A\nCAMP. REG. SUB-17 - 2ª FASE 
+ · Série M · SUB-17\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jo
+ go/10239\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10239
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10241@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T000000Z
+DTEND:20270109T013000Z
+SUMMARY:🏑 Sub-17 🏑 Biblioteca IR A vs CD Mafra
+LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
+DESCRIPTION:Biblioteca IR A vs CD Mafra\nCAMP. REG. SUB-17 - 2ª FASE · S
+ érie M · SUB-17\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.dev/jogo/10
+ 241\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10241
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10242@hoquei.pages.dev
+DTSTAMP:20270116T000000Z
+DTSTART:20270116T000000Z
+DTEND:20270116T013000Z
+SUMMARY:🏑 Sub-17 🏑 CF Estremoz vs Biblioteca IR A
+LOCATION:Pavilhão Municipal de Estremoz
+DESCRIPTION:CF Estremoz vs Biblioteca IR A\nCAMP. REG. SUB-17 - 2ª FASE ·
+  Série M · SUB-17\nPAV. ESTREMOZ\nhttps://hoquei.pages.dev/jogo/10242\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10242
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10244@hoquei.pages.dev
+DTSTAMP:20270123T000000Z
+DTSTART:20270123T000000Z
+DTEND:20270123T013000Z
+SUMMARY:🏑 Sub-17 🏑 Criar-T GD vs Biblioteca IR A
+LOCATION:Pavilhão de Hóquei do CRIAR-T
+DESCRIPTION:Criar-T GD vs Biblioteca IR A\nCAMP. REG. SUB-17 - 2ª FASE · 
+ Série M · SUB-17\nPAV.MUNI.LEONEL FERNANDES-G.D.CRIAR-T\nhttps://hoquei.
+ pages.dev/jogo/10244\nDados da Associação de Patinagem de Lisboa. Site n
+ ão oficial.
+URL:https://hoquei.pages.dev/jogo/10244
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10249@hoquei.pages.dev
+DTSTAMP:20270206T000000Z
+DTSTART:20270206T000000Z
+DTEND:20270206T013000Z
+SUMMARY:🏑 Sub-17 🏑 Biblioteca IR A vs A Stuart HCM
+LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
+DESCRIPTION:Biblioteca IR A vs A Stuart HCM\nCAMP. REG. SUB-17 - 2ª FASE 
+ · Série M · SUB-17\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.dev/jog
+ o/10249\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10249
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10251@hoquei.pages.dev
+DTSTAMP:20270213T000000Z
+DTSTART:20270213T123000Z
+DTEND:20270213T140000Z
+SUMMARY:🏑 Sub-17 🏑 CD Mafra vs Biblioteca IR A
+LOCATION:Pavilhão Clube Desportivo de Mafra
+DESCRIPTION:CD Mafra vs Biblioteca IR A\nCAMP. REG. SUB-17 - 2ª FASE · S
+ érie M · SUB-17\nPAV. MAFRA\nhttps://hoquei.pages.dev/jogo/10251\nDados 
+ da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10251
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10252@hoquei.pages.dev
+DTSTAMP:20270220T000000Z
+DTSTART:20270220T163000Z
+DTEND:20270220T180000Z
+SUMMARY:🏑 Sub-17 🏑 Biblioteca IR A vs CF Estremoz
+LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
+DESCRIPTION:Biblioteca IR A vs CF Estremoz\nCAMP. REG. SUB-17 - 2ª FASE ·
+  Série M · SUB-17\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.dev/jogo/
+ 10252\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10252
+END:VEVENT
 END:VCALENDAR

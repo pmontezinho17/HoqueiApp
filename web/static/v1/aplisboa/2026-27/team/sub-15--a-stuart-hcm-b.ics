@@ -8,4 +8,127 @@ X-WR-CALDESC:Jogos de A Stuart HCM B (Sub-15)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10314@hoquei.pages.dev
+DTSTAMP:20261206T000000Z
+DTSTART:20261206T161500Z
+DTEND:20261206T174500Z
+SUMMARY:🏑 Sub-15 🏑 A Stuart HCM B vs APAC Tojal
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM B vs APAC Tojal\nCAMP. REG. SUB-15 - 2ª FASE · S
+ érie I · SUB-15\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jogo/1
+ 0314\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10314
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10318@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T000000Z
+DTEND:20261208T013000Z
+SUMMARY:🏑 Sub-15 🏑 Caco B vs A Stuart HCM B
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco B vs A Stuart HCM B\nCAMP. REG. SUB-15 - 2ª FASE · Séri
+ e I · SUB-15\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/10318\nDad
+ os da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10318
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10321@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T013000Z
+SUMMARY:🏑 Sub-15 🏑 HC Sintra vs A Stuart HCM B
+LOCATION:Hockey Club de Sintra
+DESCRIPTION:HC Sintra vs A Stuart HCM B\nCAMP. REG. SUB-15 - 2ª FASE · S
+ érie I · SUB-15\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10321\nDa
+ dos da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10321
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10324@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T144500Z
+DTEND:20270110T161500Z
+SUMMARY:🏑 Sub-15 🏑 A Stuart HCM B vs UD Vilafranquense B
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM B vs UD Vilafranquense B\nCAMP. REG. SUB-15 - 2ª 
+ FASE · Série I · SUB-15\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.d
+ ev/jogo/10324\nDados da Associação de Patinagem de Lisboa. Site não ofi
+ cial.
+URL:https://hoquei.pages.dev/jogo/10324
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10327@hoquei.pages.dev
+DTSTAMP:20270117T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T013000Z
+SUMMARY:🏑 Sub-15 🏑 FSE/AJ Salesiana vs A Stuart HCM B
+LOCATION:Salesianos do Estoril
+DESCRIPTION:FSE/AJ Salesiana vs A Stuart HCM B\nCAMP. REG. SUB-15 - 2ª FAS
+ E · Série I · SUB-15\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/103
+ 27\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10327
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10329@hoquei.pages.dev
+DTSTAMP:20270124T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T013000Z
+SUMMARY:🏑 Sub-15 🏑 APAC Tojal vs A Stuart HCM B
+LOCATION:APAC Tojal - Associação de Patinagem Atlético Clube do Tojal
+DESCRIPTION:APAC Tojal vs A Stuart HCM B\nCAMP. REG. SUB-15 - 2ª FASE · S
+ érie I · SUB-15\nPAV. A.P.A.C.TOJAL\nhttps://hoquei.pages.dev/jogo/10329
+ \nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10329
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10333@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T144500Z
+DTEND:20270131T161500Z
+SUMMARY:🏑 Sub-15 🏑 A Stuart HCM B vs Caco B
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM B vs Caco B\nCAMP. REG. SUB-15 - 2ª FASE · Séri
+ e I · SUB-15\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jogo/10333
+ \nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10333
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10336@hoquei.pages.dev
+DTSTAMP:20270207T000000Z
+DTSTART:20270207T161500Z
+DTEND:20270207T174500Z
+SUMMARY:🏑 Sub-15 🏑 A Stuart HCM B vs HC Sintra
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM B vs HC Sintra\nCAMP. REG. SUB-15 - 2ª FASE · S
+ érie I · SUB-15\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jogo/1
+ 0336\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10336
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10339@hoquei.pages.dev
+DTSTAMP:20270214T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T013000Z
+SUMMARY:🏑 Sub-15 🏑 UD Vilafranquense B vs A Stuart HCM B
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense B vs A Stuart HCM B\nCAMP. REG. SUB-15 - 2ª 
+ FASE · Série I · SUB-15\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/
+ jogo/10339\nDados da Associação de Patinagem de Lisboa. Site não oficia
+ l.
+URL:https://hoquei.pages.dev/jogo/10339
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10342@hoquei.pages.dev
+DTSTAMP:20270221T000000Z
+DTSTART:20270221T144500Z
+DTEND:20270221T161500Z
+SUMMARY:🏑 Sub-15 🏑 A Stuart HCM B vs FSE/AJ Salesiana
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM B vs FSE/AJ Salesiana\nCAMP. REG. SUB-15 - 2ª FAS
+ E · Série I · SUB-15\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/
+ jogo/10342\nDados da Associação de Patinagem de Lisboa. Site não oficia
+ l.
+URL:https://hoquei.pages.dev/jogo/10342
+END:VEVENT
 END:VCALENDAR

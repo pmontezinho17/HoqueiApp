@@ -1,0 +1,265 @@
+{
+ "competicao": {
+  "id": 472,
+  "nome": "CAMP. REG. SUB-13 - 2ª FASE - SERIE I",
+  "categoria": "SUB-13"
+ },
+ "competicao_id": 472,
+ "temporada_id": 5,
+ "equipas": [
+  {
+   "id": 1945,
+   "nome": "AE FISICA D B",
+   "logo": "/emblemas/11.webp"
+  },
+  {
+   "id": 1925,
+   "nome": "APAC TOJAL",
+   "logo": "/emblemas/12.webp"
+  },
+  {
+   "id": 1942,
+   "nome": "CACO B",
+   "logo": "/emblemas/26.webp"
+  },
+  {
+   "id": 1927,
+   "nome": "HC SINTRA",
+   "logo": "/emblemas/8.webp"
+  }
+ ],
+ "jogos": [
+  {
+   "id": 10143,
+   "numero": "843",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-11-28",
+   "hora": "14:30:00",
+   "casa": "APAC TOJAL",
+   "fora": "AE FISICA D B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A.P.A.C.TOJAL",
+   "ao_vivo": false
+  },
+  {
+   "id": 10144,
+   "numero": "844",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-11-28",
+   "hora": "15:00:00",
+   "casa": "HC SINTRA",
+   "fora": "CACO B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. HC SINTRA",
+   "ao_vivo": false
+  },
+  {
+   "id": 10145,
+   "numero": "845",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "17:30:00",
+   "casa": "AE FISICA D B",
+   "fora": "HC SINTRA",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. HC SINTRA",
+   "ao_vivo": false
+  },
+  {
+   "id": 10146,
+   "numero": "846",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "14:30:00",
+   "casa": "CACO B",
+   "fora": "APAC TOJAL",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.C.A.C.OURIQUE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10147,
+   "numero": "847",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-05",
+   "hora": "00:00:00",
+   "casa": "AE FISICA D B",
+   "fora": "CACO B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10148,
+   "numero": "848",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-05",
+   "hora": "00:00:00",
+   "casa": "APAC TOJAL",
+   "fora": "HC SINTRA",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A.P.A.C.TOJAL",
+   "ao_vivo": false
+  },
+  {
+   "id": 10149,
+   "numero": "849",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "00:00:00",
+   "casa": "AE FISICA D B",
+   "fora": "APAC TOJAL",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10150,
+   "numero": "850",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "00:00:00",
+   "casa": "CACO B",
+   "fora": "HC SINTRA",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.C.A.C.OURIQUE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10151,
+   "numero": "851",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "00:00:00",
+   "casa": "HC SINTRA",
+   "fora": "AE FISICA D B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. HC SINTRA",
+   "ao_vivo": false
+  },
+  {
+   "id": 10152,
+   "numero": "852",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "00:00:00",
+   "casa": "APAC TOJAL",
+   "fora": "CACO B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A.P.A.C.TOJAL",
+   "ao_vivo": false
+  },
+  {
+   "id": 10153,
+   "numero": "853",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "14:45:00",
+   "casa": "CACO B",
+   "fora": "AE FISICA D B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.C.A.C.OURIQUE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10154,
+   "numero": "854",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "14:45:00",
+   "casa": "HC SINTRA",
+   "fora": "APAC TOJAL",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. HC SINTRA",
+   "ao_vivo": false
+  }
+ ],
+ "classificacao": [
+  {
+   "nome": null,
+   "linhas": [
+    {
+     "posicao": 1,
+     "equipa": "AE FISICA D B",
+     "logo": "/intranet/logos/11.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 2,
+     "equipa": "APAC TOJAL",
+     "logo": "/intranet/logos/12.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 3,
+     "equipa": "CACO B",
+     "logo": "/intranet/logos/26.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 4,
+     "equipa": "HC SINTRA",
+     "logo": "/intranet/logos/8.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    }
+   ]
+  }
+ ],
+ "classificacao_calculada": []
+}
