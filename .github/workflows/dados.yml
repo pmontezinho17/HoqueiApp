@@ -73,6 +73,8 @@ permissions:
   contents: write
   # para o aviso do fim deste ficheiro poder abrir e fechar a issue da ronda
   issues: write
+  # para ver se o ciclo ao vivo da APL está a correr, e abrandar se estiver
+  actions: read
 
 jobs:
   actualizar:
@@ -194,6 +196,27 @@ jobs:
       # B9.6: se as contagens caírem acima do limiar, este passo sai com 2 e os passos
       # seguintes não correm — nem comita, nem publica. O runner é descartável, por isso
       # os dados suspeitos morrem aqui. O diário fica em data-samples/rondas/.
+      # **Duas raspagens ao mesmo servidor não podem somar dois pedidos por segundo.** Medido a
+      # 15/11 e a 21/11/2026: esta ronda correu por cima do "PRODUÇÃO · Jogos ao vivo", cada um a
+      # um pedido por segundo, e o servidor da APL recebeu até ~2 por segundo. Com o ciclo a correr,
+      # esta ronda passa a um pedido a cada 2 s, como a da FPP já fazia. Demora mais, e não pede
+      # nem mais um pedido; aprovado pelo dono a 22/11/2026. **Na dúvida, abranda**: se não se
+      # conseguir perguntar à GitHub, conta como a correr.
+      - name: O ciclo ao vivo da APL está a pedir?
+        id: ritmo
+        if: steps.vale.outputs.correr == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow aovivo.yml --status in_progress \
+                --json databaseId --jq length 2>/dev/null || echo 1)
+          if [ "${n:-1}" != 0 ]; then
+            echo "intervalo=2" >> "$GITHUB_OUTPUT"
+            echo "O ciclo ao vivo está a correr: esta ronda pede a um pedido a cada 2 s." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "intervalo=1" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Regenerar /v1
         if: steps.vale.outputs.correr == 'true'
         working-directory: scraper
@@ -210,6 +233,7 @@ jobs:
         # correcção da APL — ver `_merito_por_rever`.
         run: >-
           uv run python -m hoquei.cli publicar --tenant aplisboa
+          --intervalo ${{ steps.ritmo.outputs.intervalo || '1' }}
           --destino ../web/static/v1/aplisboa/2026-27
           ${{ github.event.schedule == '30 23 * * *' && '--rever-boletins --rever-merito' || '' }}
 
