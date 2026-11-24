@@ -76,13 +76,13 @@
    "numero": "889",
    "grupo": null,
    "jornada": "2ª JORNADA",
-   "data": "2026-12-05",
-   "hora": "00:00:00",
+   "data": "2026-11-28",
+   "hora": "15:30:00",
    "casa": "HC LOURINHÃ",
    "fora": "HC VASCO GAMA",
    "golos_casa": null,
    "golos_fora": null,
-   "recinto": "PAV. GIMNO. DA LOURINHÃ",
+   "recinto": "PAV. SINES",
    "ao_vivo": false
   },
   {
@@ -166,7 +166,7 @@
    "fora": "HC LOURINHÃ",
    "golos_casa": null,
    "golos_fora": null,
-   "recinto": "PAV. SINES",
+   "recinto": "PAV. GIMNO. DA LOURINHÃ",
    "ao_vivo": false
   },
   {

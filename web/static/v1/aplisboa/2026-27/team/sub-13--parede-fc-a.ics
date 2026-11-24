@@ -46,18 +46,6 @@ DESCRIPTION:AD Oeiras A vs Parede FC A\nCAMP. REG. SUB-13 - 2ª FASE · Sé
 URL:https://hoquei.pages.dev/jogo/10112
 END:VEVENT
 BEGIN:VEVENT
-UID:jogo-10114@hoquei.pages.dev
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T000000Z
-DTEND:20261208T013000Z
-SUMMARY:🏑 Sub-13 🏑 SL Benfica vs Parede FC A
-LOCATION:Pavilhão Desportivo de Murches
-DESCRIPTION:SL Benfica vs Parede FC A\nCAMP. REG. SUB-13 - 2ª FASE · Sér
- ie F · SUB-13\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10114\nDados d
- a Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10114
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10115@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
 DTSTART:20261212T000000Z
@@ -68,6 +56,18 @@ DESCRIPTION:Parede FC A vs S Alenquer Benfica\nCAMP. REG. SUB-13 - 2ª FASE
   · Série F · SUB-13\nPAV. PAREDE\nhttps://hoquei.pages.dev/jogo/10115\n
  Dados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10115
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10114@hoquei.pages.dev
+DTSTAMP:20261217T000000Z
+DTSTART:20261217T194500Z
+DTEND:20261217T211500Z
+SUMMARY:🏑 Sub-13 🏑 SL Benfica vs Parede FC A
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica vs Parede FC A\nCAMP. REG. SUB-13 - 2ª FASE · Sér
+ ie F · SUB-13\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10114\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10114
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10118@hoquei.pages.dev
