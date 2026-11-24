@@ -932,7 +932,8 @@ def comando_publicar(args) -> int:
     for pasta in ("comp", "match", "merito", "scorers"):
         (destino / pasta).mkdir(parents=True, exist_ok=True)
 
-    with Fonte(args.tenant) as fonte:
+    intervalo = getattr(args, "intervalo", 1.0)
+    with Fonte(args.tenant, intervalo=intervalo) as fonte:
         id_temp = args.id_temp or _temporada_corrente(fonte)
         provas, total, buscadas, saltadas, restritas = [], 0, 0, 0, 0
         #: as releituras do Mérito desta ronda, e em quantas ele mudou — ver `_merito_por_rever`
@@ -1331,6 +1332,9 @@ def main(argv=None) -> int:
     b.add_argument("--reler", default=None, metavar="merito|ID,ID",
                    help="voltar a pedir estas fichas mesmo sem mudanças: `merito` para as das provas "
                         "com Mérito, ou ids separados por vírgulas — só no site de testes")
+    b.add_argument("--intervalo", type=float, default=1.0, metavar="SEGUNDOS",
+                   help="espera entre pedidos; 2 quando o ciclo ao vivo da APL está a pedir ao "
+                        "mesmo servidor, para os dois juntos não passarem de um pedido por segundo")
     b.add_argument("--anonimizar-formacao", action="store_true",
                    help="omitir nomes de atletas, árbitros e equipa técnica abaixo de sub-17")
     b.set_defaults(func=comando_publicar)
