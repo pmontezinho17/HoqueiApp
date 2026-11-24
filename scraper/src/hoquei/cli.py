@@ -754,6 +754,10 @@ def comando_aovivo(args) -> int:
                         para_dicionario(g) for g in calcular_de_json(d.get("jogos") or [])
                     ]
                 alvo.write_text(json.dumps(d, ensure_ascii=False, indent=1))
+                # e os marcadores, com a ficha final que acabou de chegar: zero pedidos
+                contados = _marcadores_do_disco(destino, comp, d.get("jogos") or [])
+                if contados is not None:
+                    print(f"  marcadores {comp}: {contados} jogos", file=sys.stderr)
 
     if mudou:
         agenda_f.write_text(json.dumps({"jogos": agenda}, ensure_ascii=False))
@@ -882,6 +886,37 @@ def _actualizar_calendario(destino: pathlib.Path, jogo: dict, gc: int, gf: int,
             else:
                 j.pop("ao_vivo", None)
     alvo.write_text(json.dumps(d, ensure_ascii=False, indent=1))
+
+
+def _marcadores_do_disco(destino: pathlib.Path, comp: int, jogos: list[dict]) -> int | None:
+    """Os marcadores de uma competição, refeitos com as fichas que já estão em disco.
+
+    **Existe por causa da sugestão #49 do arquivo privado, de 14/11/2026:** *"Os golos não estão
+    actualizados"*, nos marcadores da Sub-13 série B. Estava certa. O quadro só se fazia na ronda
+    completa, e nesse sábado ela só correu às 14:47 e às 20:26: o jogo das 14:45 ficou quatro
+    horas fora dos marcadores (16 jogos contados às 14:49, 18 às 20:28), com o resultado e a
+    ficha já certos na app.
+
+    O ciclo ao vivo acabou de guardar a ficha final, por isso isto custa **zero pedidos**. Contam
+    os jogos com resultado e sem a marca `ao_vivo`, que é a mesma regra da tabela: um jogo a
+    decorrer ainda não conta. É a mesma conta (`agregar`) da ronda completa, que continua a
+    refazer o quadro inteiro a partir da fonte; isto só o adianta.
+    """
+    fichas = []
+    for j in jogos:
+        if j.get("id") is None or j.get("golos_casa") is None or j.get("ao_vivo"):
+            continue
+        try:
+            fichas.append(json.loads((destino / "match" / f"{j['id']}.json").read_text()))
+        except (OSError, json.JSONDecodeError):
+            continue
+    if not fichas:
+        return None
+    quadro = agregar(fichas, comp)
+    (destino / "scorers").mkdir(parents=True, exist_ok=True)
+    (destino / "scorers" / f"{comp}.json").write_text(
+        json.dumps(para_dicionario(quadro), ensure_ascii=False, indent=1))
+    return quadro.jogos_considerados
 
 
 def comando_publicar(args) -> int:
