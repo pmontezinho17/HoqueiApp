@@ -5,6 +5,17 @@ on:
     # O `dev` também: é lá que as funcionalidades se acumulam durante a semana, e uma semana
     # inteira sem o CI a correr no ramo integrado era descobrir à segunda o que se parte.
     branches: [main, dev]
+    # **Os dados do robô não disparam isto**, desde 24/11/2026. Depois de cada commit de dados no
+    # `main`, o "PRODUÇÃO · Dados e publicação" funde o `main` no `dev`, e esse merge só traz
+    # `web/static/v1/**` e emblemas. Medido de 15 a 22/11/2026: eram ~47 corridas inúteis por
+    # semana entre o site de testes e os testes. O site de testes nem usa esses dados, porque os
+    # dele vêm do R2. Um merge que traga também código continua a disparar, porque basta um
+    # ficheiro fora desta lista.
+    #
+    # Os `pull_request` ficam como estavam: os testes obrigatórios do `main` contam por eles.
+    paths-ignore:
+      - 'web/static/v1/**'
+      - 'web/static/emblemas/**'
   pull_request:
 
 jobs:
