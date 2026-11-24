@@ -108,7 +108,11 @@ publicacoes=0
 publicar() {
   # `/.` copia o conteúdo: sem isso o `cp -R` aninha e cria build/v1/v1
   cp -R web/static/v1/. web/build/v1/ || return 1
-  (cd web && npx wrangler pages deploy build \
+  # **Versão fixada**, como nos outros publicadores. Sem ela, o `npx` ia buscar a mais recente:
+  # no sábado 21/11/2026 resolveu a 4.166.0, contra a 4.149.0 do `dados.yml` e do site de testes.
+  # Dois publicadores do mesmo site com versões diferentes do mesmo programa é pedir que um dia
+  # publiquem de maneira diferente, e numa janela de jogos não se quer descobrir qual.
+  (cd web && npx --yes wrangler@4.149.0 pages deploy build \
       --project-name hoquei --branch main >/dev/null 2>&1) || return 1
 
   # **O segundo publicador também verifica.** A avaria de 12/10/2026 — produção a servir só os
@@ -203,6 +207,13 @@ while [ "$(date +%s)" -lt "$fim" ]; do
     curl -fsS -m 5 -o /dev/null "$OBSERVADOR/observar" 2>/dev/null &
   fi
 
-  sleep "$INTERVALO"
+  # **Espera-se o que falta para os 30 s, e não 30 s depois do trabalho.** Como no ciclo das ligas
+  # nacionais desde 21/11/2026. Medido na semana de 15 a 22/11: com o sono inteiro no fim, um golo
+  # chegava de ~49 em ~49 s, porque a ronda e a publicação (~17 s) somavam-se aos 30. O custo
+  # aprovado sempre foi o de uma leitura de 30 em 30 s; isto repõe-no, e no pico são até +60% de
+  # pedidos face ao que corria de facto. Aprovado pelo dono a 22/11/2026. Com mais trabalho do
+  # que 30 s, a ronda seguinte começa logo.
+  resto=$(( INTERVALO - ($(date +%s) - t0) ))
+  [ "$resto" -gt 0 ] && sleep "$resto"
 done
 echo "fim da janela — se ainda houver jogos hoje, é a corrida em espera que continua"
