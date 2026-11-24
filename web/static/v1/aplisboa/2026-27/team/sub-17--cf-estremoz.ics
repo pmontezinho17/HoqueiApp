@@ -8,4 +8,101 @@ X-WR-CALDESC:Jogos de CF Estremoz (Sub-17)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10235@hoquei.pages.dev
+DTSTAMP:20261205T000000Z
+DTSTART:20261205T161500Z
+DTEND:20261205T174500Z
+SUMMARY:🏑 Sub-17 🏑 A Stuart HCM vs CF Estremoz
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM vs CF Estremoz\nCAMP. REG. SUB-17 - 2ª FASE · S
+ érie M · SUB-17\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jogo/1
+ 0235\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10235
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10237@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T000000Z
+DTEND:20261208T013000Z
+SUMMARY:🏑 Sub-17 🏑 CF Estremoz vs CD Mafra
+LOCATION:Pavilhão Municipal de Estremoz
+DESCRIPTION:CF Estremoz vs CD Mafra\nCAMP. REG. SUB-17 - 2ª FASE · Série
+  M · SUB-17\nPAV. ESTREMOZ\nhttps://hoquei.pages.dev/jogo/10237\nDados da
+  Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10237
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10240@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T000000Z
+DTEND:20270109T013000Z
+SUMMARY:🏑 Sub-17 🏑 Criar-T GD vs CF Estremoz
+LOCATION:Pavilhão de Hóquei do CRIAR-T
+DESCRIPTION:Criar-T GD vs CF Estremoz\nCAMP. REG. SUB-17 - 2ª FASE · Sér
+ ie M · SUB-17\nPAV.MUNI.LEONEL FERNANDES-G.D.CRIAR-T\nhttps://hoquei.page
+ s.dev/jogo/10240\nDados da Associação de Patinagem de Lisboa. Site não 
+ oficial.
+URL:https://hoquei.pages.dev/jogo/10240
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10242@hoquei.pages.dev
+DTSTAMP:20270116T000000Z
+DTSTART:20270116T000000Z
+DTEND:20270116T013000Z
+SUMMARY:🏑 Sub-17 🏑 CF Estremoz vs Biblioteca IR A
+LOCATION:Pavilhão Municipal de Estremoz
+DESCRIPTION:CF Estremoz vs Biblioteca IR A\nCAMP. REG. SUB-17 - 2ª FASE ·
+  Série M · SUB-17\nPAV. ESTREMOZ\nhttps://hoquei.pages.dev/jogo/10242\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10242
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10245@hoquei.pages.dev
+DTSTAMP:20270123T000000Z
+DTSTART:20270123T000000Z
+DTEND:20270123T013000Z
+SUMMARY:🏑 Sub-17 🏑 CF Estremoz vs A Stuart HCM
+LOCATION:Pavilhão Municipal de Estremoz
+DESCRIPTION:CF Estremoz vs A Stuart HCM\nCAMP. REG. SUB-17 - 2ª FASE · S
+ érie M · SUB-17\nPAV. ESTREMOZ\nhttps://hoquei.pages.dev/jogo/10245\nDad
+ os da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10245
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10247@hoquei.pages.dev
+DTSTAMP:20270130T000000Z
+DTSTART:20270130T123000Z
+DTEND:20270130T140000Z
+SUMMARY:🏑 Sub-17 🏑 CD Mafra vs CF Estremoz
+LOCATION:Pavilhão Clube Desportivo de Mafra
+DESCRIPTION:CD Mafra vs CF Estremoz\nCAMP. REG. SUB-17 - 2ª FASE · Série
+  M · SUB-17\nPAV. MAFRA\nhttps://hoquei.pages.dev/jogo/10247\nDados da As
+ sociação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10247
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10250@hoquei.pages.dev
+DTSTAMP:20270213T000000Z
+DTSTART:20270213T000000Z
+DTEND:20270213T013000Z
+SUMMARY:🏑 Sub-17 🏑 CF Estremoz vs Criar-T GD
+LOCATION:Pavilhão Municipal de Estremoz
+DESCRIPTION:CF Estremoz vs Criar-T GD\nCAMP. REG. SUB-17 - 2ª FASE · Sér
+ ie M · SUB-17\nPAV. ESTREMOZ\nhttps://hoquei.pages.dev/jogo/10250\nDados 
+ da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10250
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10252@hoquei.pages.dev
+DTSTAMP:20270220T000000Z
+DTSTART:20270220T163000Z
+DTEND:20270220T180000Z
+SUMMARY:🏑 Sub-17 🏑 Biblioteca IR A vs CF Estremoz
+LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
+DESCRIPTION:Biblioteca IR A vs CF Estremoz\nCAMP. REG. SUB-17 - 2ª FASE ·
+  Série M · SUB-17\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.dev/jogo/
+ 10252\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10252
+END:VEVENT
 END:VCALENDAR

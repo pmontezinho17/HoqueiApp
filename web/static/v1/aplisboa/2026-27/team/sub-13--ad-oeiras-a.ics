@@ -8,4 +8,77 @@ X-WR-CALDESC:Jogos de AD Oeiras A (Sub-13)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10107@hoquei.pages.dev
+DTSTAMP:20261128T000000Z
+DTSTART:20261128T000000Z
+DTEND:20261128T013000Z
+SUMMARY:🏑 Sub-13 🏑 AD Oeiras A vs S Alenquer Benfica
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras A vs S Alenquer Benfica\nCAMP. REG. SUB-13 - 2ª FASE
+  · Série F · SUB-13\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/101
+ 07\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10107
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10110@hoquei.pages.dev
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T000000Z
+DTEND:20261201T013000Z
+SUMMARY:🏑 Sub-13 🏑 SL Benfica vs AD Oeiras A
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica vs AD Oeiras A\nCAMP. REG. SUB-13 - 2ª FASE · Sér
+ ie F · SUB-13\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10110\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10110
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10112@hoquei.pages.dev
+DTSTAMP:20261205T000000Z
+DTSTART:20261205T000000Z
+DTEND:20261205T013000Z
+SUMMARY:🏑 Sub-13 🏑 AD Oeiras A vs Parede FC A
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras A vs Parede FC A\nCAMP. REG. SUB-13 - 2ª FASE · Sé
+ rie F · SUB-13\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10112\nDad
+ os da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10112
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10113@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T000000Z
+DTEND:20261208T013000Z
+SUMMARY:🏑 Sub-13 🏑 S Alenquer Benfica vs AD Oeiras A
+LOCATION:Sport Alenquer e Benfica
+DESCRIPTION:S Alenquer Benfica vs AD Oeiras A\nCAMP. REG. SUB-13 - 2ª FASE
+  · Série F · SUB-13\nPAV.S.ALENQUER E BENFICA\nhttps://hoquei.pages.dev
+ /jogo/10113\nDados da Associação de Patinagem de Lisboa. Site não ofici
+ al.
+URL:https://hoquei.pages.dev/jogo/10113
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10116@hoquei.pages.dev
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T000000Z
+DTEND:20261212T013000Z
+SUMMARY:🏑 Sub-13 🏑 AD Oeiras A vs SL Benfica
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras A vs SL Benfica\nCAMP. REG. SUB-13 - 2ª FASE · Sér
+ ie F · SUB-13\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10116\nDado
+ s da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10116
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10118@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T144500Z
+DTEND:20270109T161500Z
+SUMMARY:🏑 Sub-13 🏑 Parede FC A vs AD Oeiras A
+LOCATION:Pavilhão Parede F.C.
+DESCRIPTION:Parede FC A vs AD Oeiras A\nCAMP. REG. SUB-13 - 2ª FASE · Sé
+ rie F · SUB-13\nPAV. PAREDE\nhttps://hoquei.pages.dev/jogo/10118\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10118
+END:VEVENT
 END:VCALENDAR

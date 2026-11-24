@@ -8,4 +8,78 @@ X-WR-CALDESC:Jogos de FC Castrense (Sub-17)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10254@hoquei.pages.dev
+DTSTAMP:20261205T000000Z
+DTSTART:20261205T000000Z
+DTEND:20261205T013000Z
+SUMMARY:🏑 Sub-17 🏑 FC Castrense vs HC Sintra
+LOCATION:Pavilhão Desportivo Municipal de Castro Verde
+DESCRIPTION:FC Castrense vs HC Sintra\nCAMP. REG. SUB-17 - 2ª FASE · Sér
+ ie N · SUB-17\nPAV. MUN. ANTONIO DOS ANJOS\nhttps://hoquei.pages.dev/jogo
+ /10254\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10254
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10257@hoquei.pages.dev
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T000000Z
+DTEND:20261212T013000Z
+SUMMARY:🏑 Sub-17 🏑 FSE/AJ Salesiana B vs FC Castrense
+LOCATION:Salesianos do Estoril
+DESCRIPTION:FSE/AJ Salesiana B vs FC Castrense\nCAMP. REG. SUB-17 - 2ª FAS
+ E · Série N · SUB-17\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/102
+ 57\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10257
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10259@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T000000Z
+DTEND:20270109T013000Z
+SUMMARY:🏑 Sub-17 🏑 FC Castrense vs Biblioteca IR B
+LOCATION:Pavilhão Desportivo Municipal de Castro Verde
+DESCRIPTION:FC Castrense vs Biblioteca IR B\nCAMP. REG. SUB-17 - 2ª FASE 
+ · Série N · SUB-17\nPAV. MUN. ANTONIO DOS ANJOS\nhttps://hoquei.pages.d
+ ev/jogo/10259\nDados da Associação de Patinagem de Lisboa. Site não ofi
+ cial.
+URL:https://hoquei.pages.dev/jogo/10259
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10260@hoquei.pages.dev
+DTSTAMP:20270116T000000Z
+DTSTART:20270116T000000Z
+DTEND:20270116T013000Z
+SUMMARY:🏑 Sub-17 🏑 HC Sintra vs FC Castrense
+LOCATION:Hockey Club de Sintra
+DESCRIPTION:HC Sintra vs FC Castrense\nCAMP. REG. SUB-17 - 2ª FASE · Sér
+ ie N · SUB-17\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10260\nDados
+  da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10260
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10263@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T013000Z
+SUMMARY:🏑 Sub-17 🏑 FC Castrense vs FSE/AJ Salesiana B
+LOCATION:Pavilhão Desportivo Municipal de Castro Verde
+DESCRIPTION:FC Castrense vs FSE/AJ Salesiana B\nCAMP. REG. SUB-17 - 2ª FAS
+ E · Série N · SUB-17\nPAV. MUN. ANTONIO DOS ANJOS\nhttps://hoquei.pages
+ .dev/jogo/10263\nDados da Associação de Patinagem de Lisboa. Site não o
+ ficial.
+URL:https://hoquei.pages.dev/jogo/10263
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10265@hoquei.pages.dev
+DTSTAMP:20270213T000000Z
+DTSTART:20270213T163000Z
+DTEND:20270213T180000Z
+SUMMARY:🏑 Sub-17 🏑 Biblioteca IR B vs FC Castrense
+LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
+DESCRIPTION:Biblioteca IR B vs FC Castrense\nCAMP. REG. SUB-17 - 2ª FASE 
+ · Série N · SUB-17\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.dev/jog
+ o/10265\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10265
+END:VEVENT
 END:VCALENDAR

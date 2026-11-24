@@ -1,0 +1,265 @@
+{
+ "competicao": {
+  "id": 478,
+  "nome": "CAMP. REG. SUB-17 - 2ª FASE - SERIE K",
+  "categoria": "SUB-17"
+ },
+ "competicao_id": 478,
+ "temporada_id": 5,
+ "equipas": [
+  {
+   "id": 1981,
+   "nome": "AE FISICA D B",
+   "logo": "/emblemas/11.webp"
+  },
+  {
+   "id": 1980,
+   "nome": "CD PAÇO ARCOS B",
+   "logo": "/emblemas/7.webp"
+  },
+  {
+   "id": 1997,
+   "nome": "HC PORTIMÃO",
+   "logo": "/emblemas/62.webp"
+  },
+  {
+   "id": 1984,
+   "nome": "PAREDE FC",
+   "logo": "/emblemas/3.webp"
+  }
+ ],
+ "jogos": [
+  {
+   "id": 10210,
+   "numero": "910",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "00:00:00",
+   "casa": "PAREDE FC",
+   "fora": "CD PAÇO ARCOS B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. PAREDE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10211,
+   "numero": "911",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "00:00:00",
+   "casa": "AE FISICA D B",
+   "fora": "HC PORTIMÃO",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10212,
+   "numero": "912",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-05",
+   "hora": "00:00:00",
+   "casa": "CD PAÇO ARCOS B",
+   "fora": "AE FISICA D B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. PAÇO DE ARCOS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10213,
+   "numero": "913",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-05",
+   "hora": "00:00:00",
+   "casa": "HC PORTIMÃO",
+   "fora": "PAREDE FC",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. MONTES ALVOR",
+   "ao_vivo": false
+  },
+  {
+   "id": 10214,
+   "numero": "914",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "00:00:00",
+   "casa": "CD PAÇO ARCOS B",
+   "fora": "HC PORTIMÃO",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. PAÇO DE ARCOS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10215,
+   "numero": "915",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "00:00:00",
+   "casa": "PAREDE FC",
+   "fora": "AE FISICA D B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. PAREDE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10216,
+   "numero": "916",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "00:00:00",
+   "casa": "CD PAÇO ARCOS B",
+   "fora": "PAREDE FC",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. PAÇO DE ARCOS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10217,
+   "numero": "917",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "00:00:00",
+   "casa": "HC PORTIMÃO",
+   "fora": "AE FISICA D B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. MONTES ALVOR",
+   "ao_vivo": false
+  },
+  {
+   "id": 10218,
+   "numero": "918",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-19",
+   "hora": "00:00:00",
+   "casa": "AE FISICA D B",
+   "fora": "CD PAÇO ARCOS B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10219,
+   "numero": "919",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-19",
+   "hora": "00:00:00",
+   "casa": "PAREDE FC",
+   "fora": "HC PORTIMÃO",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. PAREDE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10220,
+   "numero": "920",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "16:30:00",
+   "casa": "HC PORTIMÃO",
+   "fora": "CD PAÇO ARCOS B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. MONTES ALVOR",
+   "ao_vivo": false
+  },
+  {
+   "id": 10221,
+   "numero": "921",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "16:30:00",
+   "casa": "AE FISICA D B",
+   "fora": "PAREDE FC",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "ao_vivo": false
+  }
+ ],
+ "classificacao": [
+  {
+   "nome": null,
+   "linhas": [
+    {
+     "posicao": 1,
+     "equipa": "AE FISICA D B",
+     "logo": "/intranet/logos/11.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 2,
+     "equipa": "CD PAÇO ARCOS B",
+     "logo": "/intranet/logos/7.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 3,
+     "equipa": "HC PORTIMÃO",
+     "logo": "/intranet/logos/62.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 4,
+     "equipa": "PAREDE FC",
+     "logo": "/intranet/logos/3.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    }
+   ]
+  }
+ ],
+ "classificacao_calculada": []
+}

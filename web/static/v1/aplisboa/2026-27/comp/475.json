@@ -1,0 +1,246 @@
+{
+ "competicao": {
+  "id": 475,
+  "nome": "CAMP. REG. SUB-17 - 2ª FASE - SERIE H",
+  "categoria": "SUB-17"
+ },
+ "competicao_id": 475,
+ "temporada_id": 5,
+ "equipas": [
+  {
+   "id": 1988,
+   "nome": "AD OEIRAS A",
+   "logo": "/emblemas/6.webp"
+  },
+  {
+   "id": 1992,
+   "nome": "AE FISICA D A",
+   "logo": "/emblemas/11.webp"
+  },
+  {
+   "id": 1983,
+   "nome": "SL BENFICA A",
+   "logo": "/emblemas/1.webp"
+  }
+ ],
+ "jogos": [
+  {
+   "id": 10174,
+   "numero": "874",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "00:00:00",
+   "casa": "AD OEIRAS A",
+   "fora": "SL BENFICA A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A.D.OEIRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10175,
+   "numero": "875",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "00:00:00",
+   "casa": "-",
+   "fora": "AE FISICA D A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": null,
+   "ao_vivo": false
+  },
+  {
+   "id": 10176,
+   "numero": "876",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-05",
+   "hora": "00:00:00",
+   "casa": "SL BENFICA A",
+   "fora": "-",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. MURCHES",
+   "ao_vivo": false
+  },
+  {
+   "id": 10177,
+   "numero": "877",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-05",
+   "hora": "00:00:00",
+   "casa": "AE FISICA D A",
+   "fora": "AD OEIRAS A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10178,
+   "numero": "878",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "00:00:00",
+   "casa": "SL BENFICA A",
+   "fora": "AE FISICA D A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. MURCHES",
+   "ao_vivo": false
+  },
+  {
+   "id": 10179,
+   "numero": "879",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "00:00:00",
+   "casa": "AD OEIRAS A",
+   "fora": "-",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A.D.OEIRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10180,
+   "numero": "880",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "00:00:00",
+   "casa": "SL BENFICA A",
+   "fora": "AD OEIRAS A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. MURCHES",
+   "ao_vivo": false
+  },
+  {
+   "id": 10181,
+   "numero": "881",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "00:00:00",
+   "casa": "AE FISICA D A",
+   "fora": "-",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10182,
+   "numero": "882",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-19",
+   "hora": "00:00:00",
+   "casa": "-",
+   "fora": "SL BENFICA A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": null,
+   "ao_vivo": false
+  },
+  {
+   "id": 10183,
+   "numero": "883",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-19",
+   "hora": "00:00:00",
+   "casa": "AD OEIRAS A",
+   "fora": "AE FISICA D A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A.D.OEIRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10184,
+   "numero": "884",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "16:30:00",
+   "casa": "AE FISICA D A",
+   "fora": "SL BENFICA A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10185,
+   "numero": "885",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "16:30:00",
+   "casa": "-",
+   "fora": "AD OEIRAS A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": null,
+   "ao_vivo": false
+  }
+ ],
+ "classificacao": [
+  {
+   "nome": null,
+   "linhas": [
+    {
+     "posicao": 1,
+     "equipa": "AD OEIRAS A",
+     "logo": "/intranet/logos/6.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 2,
+     "equipa": "AE FISICA D A",
+     "logo": "/intranet/logos/11.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 3,
+     "equipa": "SL BENFICA A",
+     "logo": "/intranet/logos/1.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    }
+   ]
+  }
+ ],
+ "classificacao_calculada": []
+}

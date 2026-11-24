@@ -1,0 +1,265 @@
+{
+ "competicao": {
+  "id": 470,
+  "nome": "CAMP. REG. SUB-13 - 2ª FASE - SERIE G",
+  "categoria": "SUB-13"
+ },
+ "competicao_id": 470,
+ "temporada_id": 5,
+ "equipas": [
+  {
+   "id": 1941,
+   "nome": "A STUART HCM",
+   "logo": "/emblemas/10.webp"
+  },
+  {
+   "id": 1946,
+   "nome": "AD OEIRAS B",
+   "logo": "/emblemas/6.webp"
+  },
+  {
+   "id": 1932,
+   "nome": "CRIAR-T GD",
+   "logo": "/emblemas/17.webp"
+  },
+  {
+   "id": 1926,
+   "nome": "SC TORRES",
+   "logo": "/emblemas/25.webp"
+  }
+ ],
+ "jogos": [
+  {
+   "id": 10119,
+   "numero": "819",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-11-28",
+   "hora": "14:45:00",
+   "casa": "A STUART HCM",
+   "fora": "CRIAR-T GD",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.PROF.JOÃO CAMPELO",
+   "ao_vivo": false
+  },
+  {
+   "id": 10120,
+   "numero": "820",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-11-28",
+   "hora": "11:30:00",
+   "casa": "SC TORRES",
+   "fora": "AD OEIRAS B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. SC TORRES",
+   "ao_vivo": false
+  },
+  {
+   "id": 10121,
+   "numero": "821",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "00:00:00",
+   "casa": "CRIAR-T GD",
+   "fora": "SC TORRES",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.MUNI.LEONEL FERNANDES-G.D.CRIAR-T",
+   "ao_vivo": false
+  },
+  {
+   "id": 10122,
+   "numero": "822",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "00:00:00",
+   "casa": "AD OEIRAS B",
+   "fora": "A STUART HCM",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A.D.OEIRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10123,
+   "numero": "823",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-05",
+   "hora": "00:00:00",
+   "casa": "CRIAR-T GD",
+   "fora": "AD OEIRAS B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.MUNI.LEONEL FERNANDES-G.D.CRIAR-T",
+   "ao_vivo": false
+  },
+  {
+   "id": 10124,
+   "numero": "824",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-05",
+   "hora": "00:00:00",
+   "casa": "A STUART HCM",
+   "fora": "SC TORRES",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.PROF.JOÃO CAMPELO",
+   "ao_vivo": false
+  },
+  {
+   "id": 10125,
+   "numero": "825",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "00:00:00",
+   "casa": "CRIAR-T GD",
+   "fora": "A STUART HCM",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.MUNI.LEONEL FERNANDES-G.D.CRIAR-T",
+   "ao_vivo": false
+  },
+  {
+   "id": 10126,
+   "numero": "826",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "00:00:00",
+   "casa": "AD OEIRAS B",
+   "fora": "SC TORRES",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A.D.OEIRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10127,
+   "numero": "827",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "00:00:00",
+   "casa": "SC TORRES",
+   "fora": "CRIAR-T GD",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. SC TORRES",
+   "ao_vivo": false
+  },
+  {
+   "id": 10128,
+   "numero": "828",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "14:45:00",
+   "casa": "A STUART HCM",
+   "fora": "AD OEIRAS B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.PROF.JOÃO CAMPELO",
+   "ao_vivo": false
+  },
+  {
+   "id": 10129,
+   "numero": "829",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "14:45:00",
+   "casa": "AD OEIRAS B",
+   "fora": "CRIAR-T GD",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A.D.OEIRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10130,
+   "numero": "830",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "14:45:00",
+   "casa": "SC TORRES",
+   "fora": "A STUART HCM",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. SC TORRES",
+   "ao_vivo": false
+  }
+ ],
+ "classificacao": [
+  {
+   "nome": null,
+   "linhas": [
+    {
+     "posicao": 1,
+     "equipa": "A STUART HCM",
+     "logo": "/intranet/logos/10.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 2,
+     "equipa": "AD OEIRAS B",
+     "logo": "/intranet/logos/6.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 3,
+     "equipa": "CRIAR-T GD",
+     "logo": "/intranet/logos/17.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 4,
+     "equipa": "SC TORRES",
+     "logo": "/intranet/logos/25.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    }
+   ]
+  }
+ ],
+ "classificacao_calculada": []
+}

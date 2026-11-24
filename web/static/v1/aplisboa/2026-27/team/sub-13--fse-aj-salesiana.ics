@@ -8,4 +8,77 @@ X-WR-CALDESC:Jogos de FSE/AJ Salesiana (Sub-13)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10132@hoquei.pages.dev
+DTSTAMP:20261128T000000Z
+DTSTART:20261128T000000Z
+DTEND:20261128T013000Z
+SUMMARY:🏑 Sub-13 🏑 FSE/AJ Salesiana vs AE Fisica D A
+LOCATION:Salesianos do Estoril
+DESCRIPTION:FSE/AJ Salesiana vs AE Fisica D A\nCAMP. REG. SUB-13 - 2ª FASE
+  · Série H · SUB-13\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/1013
+ 2\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10132
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10133@hoquei.pages.dev
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T150000Z
+DTEND:20261201T163000Z
+SUMMARY:🏑 Sub-13 🏑 Sporting CP B vs FSE/AJ Salesiana
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP B vs FSE/AJ Salesiana\nCAMP. REG. SUB-13 - 2ª FASE
+  · Série H · SUB-13\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo
+ /10133\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10133
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10136@hoquei.pages.dev
+DTSTAMP:20261205T000000Z
+DTSTART:20261205T000000Z
+DTEND:20261205T013000Z
+SUMMARY:🏑 Sub-13 🏑 Parede FC B vs FSE/AJ Salesiana
+LOCATION:Pavilhão Parede F.C.
+DESCRIPTION:Parede FC B vs FSE/AJ Salesiana\nCAMP. REG. SUB-13 - 2ª FASE 
+ · Série H · SUB-13\nPAV. PAREDE\nhttps://hoquei.pages.dev/jogo/10136\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10136
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10138@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T000000Z
+DTEND:20261208T013000Z
+SUMMARY:🏑 Sub-13 🏑 AE Fisica D A vs FSE/AJ Salesiana
+LOCATION:Fisica Torres Vedras
+DESCRIPTION:AE Fisica D A vs FSE/AJ Salesiana\nCAMP. REG. SUB-13 - 2ª FASE
+  · Série H · SUB-13\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.d
+ ev/jogo/10138\nDados da Associação de Patinagem de Lisboa. Site não ofi
+ cial.
+URL:https://hoquei.pages.dev/jogo/10138
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10139@hoquei.pages.dev
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T000000Z
+DTEND:20261212T013000Z
+SUMMARY:🏑 Sub-13 🏑 FSE/AJ Salesiana vs Sporting CP B
+LOCATION:Salesianos do Estoril
+DESCRIPTION:FSE/AJ Salesiana vs Sporting CP B\nCAMP. REG. SUB-13 - 2ª FASE
+  · Série H · SUB-13\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/1013
+ 9\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10139
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10142@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T144500Z
+DTEND:20270109T161500Z
+SUMMARY:🏑 Sub-13 🏑 FSE/AJ Salesiana vs Parede FC B
+LOCATION:Salesianos do Estoril
+DESCRIPTION:FSE/AJ Salesiana vs Parede FC B\nCAMP. REG. SUB-13 - 2ª FASE 
+ · Série H · SUB-13\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/10142
+ \nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10142
+END:VEVENT
 END:VCALENDAR
