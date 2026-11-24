@@ -109,8 +109,8 @@ do GitHub recusa-a num repositório pessoal:
 
 É uma opção só de organizações. O que ela aceita é **`DeployKey`**, e foi esse o caminho: uma chave
 de implantação com escrita, presa a este repositório e sem poderes de utilizador nenhum, guardada
-como segredo `CHAVE_ESCRITA`. O `dados.yml` e o `sonda.yml` fazem o checkout com ela e é por ela
-que empurram.
+como segredo `CHAVE_ESCRITA`. O `dados.yml` faz o checkout com ela e é por ela que empurra. (O `sonda.yml` também a
+usava, até ser apagado a 24/11/2026.)
 
 O que isto compra: **o robô tem uma porta e eu não tenho nenhuma**. Até aqui a diferença entre "uma
 ronda de dados" e "alguém a publicar à pressa sem revisão" era a boa-fé de quem estava ao teclado,
@@ -190,7 +190,6 @@ alfabética agrupa-os.
 | **PRODUÇÃO** · Vigiar o site | `saude.yml` | pergunta ao site no ar se está a servir bem |
 | **PRODUÇÃO** · Vigia do observador | `vigia.yml` | confirma que o observador do ciclo ao vivo continua vivo |
 | **PRODUÇÃO** · Aviso da cadeia | `aviso.yml` | abre e fecha a issue de aviso quando alguma coisa pára |
-| **PRODUÇÃO** · Sondar a fonte durante os jogos | `sonda.yml` | mede a APL durante os jogos |
 | **PRODUÇÃO** · Arquivar as sugestões | `sugestoes.yml` | arquiva as sugestões de produção; as do site de testes ficam de fora |
 
 O nome muda; o ficheiro não. É pelo ficheiro que os Workers e os outros workflows os chamam, e os
