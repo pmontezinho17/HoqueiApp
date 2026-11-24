@@ -265,18 +265,40 @@ describe('os prejogo publicados', () => {
 	});
 
 	/**
-	 * Só nos por disputar. Desde 07/11/2026 há também os disputados, com o confronto directo de
-	 * antes deles — e esse é quase sempre vazio, porque na maior parte das séries as equipas só
-	 * se encontram uma vez por volta.
+	 * **Quem não tem confronto directo nunca se defrontou esta época.** Só nos por disputar.
+	 *
+	 * Até 24/11/2026 este teste pedia que mais de metade já se tivesse defrontado (medido a
+	 * 06/11: 232 de 260). Era verdade na 1.ª fase, em que cada série joga a duas voltas, e deixou
+	 * de ser quando a APL publicou a 2.ª, que mistura equipas de séries diferentes. Medido a
+	 * 24/11: dos 307 jogos por disputar, 205 sem confronto directo, **e os 205 eram da 2.ª fase
+	 * da Sub-13, da Sub-15 e da Sub-17, entre equipas que nunca tinham jogado uma com a outra**
+	 * em jogo oficial. O número mudou com o calendário, e nada estava errado.
+	 *
+	 * Por isso o teste fixa a razão e não o número: um jogo sem confronto, cujas equipas já se
+	 * defrontaram antes num jogo oficial do mesmo escalão, é um defeito nosso. A folga de 2% é
+	 * para o `dev`, onde a agenda e o `prejogo/` podem vir de rondas diferentes.
 	 */
-	it('o "ainda não se defrontaram" não é a regra — medido a 06/11/2026: 232 de 260 já se defrontaram', () => {
+	it('quem não tem confronto directo nunca se defrontou esta época, em jogo oficial', () => {
 		const agenda = pasta ? new URL('../agenda.json', pasta) : null;
-		const jogos: { id: number; gc: number | null }[] =
+		const jogos: { id: number; gc: number | null; cat: string; casa: string; fora: string; data: string }[] =
 			agenda && existsSync(agenda) ? JSON.parse(readFileSync(agenda, 'utf-8')).jogos : [];
-		const porDisputar = new Set(jogos.filter((j) => j.gc === null).map((j) => j.id));
-		const deles = todos.filter((p) => porDisputar.has(p.id));
+		const porId = new Map(jogos.map((j) => [j.id, j]));
+		const par = (cat: string, a: string, b: string) => [cat, ...[a, b].sort()].join('|');
+		const primeiro = new Map<string, string>();
+		for (const j of jogos) {
+			if (j.gc === null || j.cat === 'TORNEIOS PARTICULARES') continue;
+			const k = par(j.cat, j.casa, j.fora);
+			if (!primeiro.has(k) || j.data < primeiro.get(k)!) primeiro.set(k, j.data);
+		}
+		const deles = todos.filter((p) => porId.get(p.id)?.gc === null);
 		if (!deles.length) return;
-		expect(deles.filter((p) => p.confrontos.length).length / deles.length).toBeGreaterThan(0.5);
+		const esquecidos = deles.filter((p) => {
+			const j = porId.get(p.id)!;
+			const antes = primeiro.get(par(j.cat, j.casa, j.fora));
+			return !p.confrontos.length && antes !== undefined && antes < j.data;
+		});
+		expect(esquecidos.length / deles.length, `sem confronto e já se defrontaram: ${esquecidos.map((p) => p.id).join(', ')}`)
+			.toBeLessThanOrEqual(0.02);
 	});
 
 	it('nenhum texto sai com NaN, undefined ou Infinity', () => {
