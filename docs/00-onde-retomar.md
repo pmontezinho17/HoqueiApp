@@ -75,14 +75,19 @@ python3 scripts/verificar_producao.py --base https://testes.hoquei.pages.dev
 ## As rondas de recolha
 
 O problema nunca foi a cadência, foi **ninguém acordar o processo**: medido num sábado inteiro,
-das 8 corridas agendadas do `dados.yml` saíram 2 e das 3 do `aovivo.yml` saíram **zero**. Três
-camadas, que se cobrem umas às outras:
+das 8 corridas agendadas do `dados.yml` saíram 2 e das 3 do `aovivo.yml` saíram **zero**.
 
-1. **Rede de `cron`** de 30 em 30 minutos nas horas de jogo, em vez de três disparos;
-2. **ciclo longo** (5 h, rondas de 30 s), que sai quando não há nada a decorrer e o próximo jogo
+**Desde 24/11/2026, quem acorda tudo é o relógio, e só ele.** Os `schedule` saíram do `dados.yml`,
+do `aovivo.yml` e do `saude.yml`, porque a segunda camada não segurava nada: de 15 a 22/11 a rede
+do ao vivo teve 11 de 104 disparos e nenhum apanhou um jogo, e o `dados.yml` teve 3 de 8 rondas
+num sábado. As rondas do publicador estão nas `RONDAS` do `worker/relogio/src/index.js`, às mesmas
+horas de antes. O que o ciclo tem de seu:
+
+1. **ciclo longo** (5 h, rondas de 30 s), que sai quando não há nada a decorrer e o próximo jogo
    está a mais de 40 minutos;
-3. **`concurrency` como revezamento**: uma corrida que dispare com outra a correr espera e
-   arranca a seguir. É a única forma de auto-encadeamento sem um token pessoal.
+2. **`concurrency` como revezamento**: uma corrida que dispare com outra a correr espera e
+   arranca a seguir. É a única forma de auto-encadeamento sem um token pessoal. O relógio não
+   dispara uma terceira com uma já à espera, porque cada disparo cancelava o anterior.
 
 E por cima, o **relógio** (`worker/relogio/`): um Worker que de 10 em 10 minutos lê a nossa
 própria agenda e lança a ronda ao vivo se houver jogo a decorrer ou a começar dentro de 45
@@ -103,8 +108,9 @@ dia em que alguém corrige uma só.
 Isto saiu da GitHub porque o agendador dela não serve para vigiar: medido a 15/10, a vigia de
 quinze em quinze minutos teve a última corrida às 07:01 e às 08:46 ainda não tinha havido
 outra — uma hora e três quartos, precisamente na manhã em que produção servia só ficheiros
-estáticos, e quem deu por isso foi o dono ao abrir a app. O `saude.yml` **fica** com o seu
-`cron`: duas camadas sobre a mesma falha custam nada e já salvaram este projecto antes.
+estáticos, e quem deu por isso foi o dono ao abrir a app. O `saude.yml` ficou com o seu `cron`
+até 24/11/2026, como segunda camada; saiu nesse dia com os outros, porque o relógio já sonda de 10
+em 10 minutos e os dois publicadores correm as verificações depois de cada publicação.
 
 **Fecho do dia às 00:30**: o dia que acabou fecha-se e a mesma corrida republica a agenda, que é
 o que estabelece os jogos de hoje — é por aqui que entra um jogo antecipado ou adiado. Essa ronda

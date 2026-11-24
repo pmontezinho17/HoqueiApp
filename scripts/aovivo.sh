@@ -10,7 +10,8 @@
 # não as cria. O cron dá só o arranque; o compasso é daqui.
 #
 # A cobertura é feita por três camadas que se cobrem umas às outras:
-#   1. uma rede de `cron` de 30 em 30 min, para haver muitas tentativas em vez de três;
+#   1. o Worker `relogio`, que o dispara de 10 em 10 min quando há jogos (a rede de `cron` da
+#      GitHub saiu a 24/11/2026: de 104 disparos previstos numa semana, aconteceram 11);
 #   2. este ciclo longo (5 h), para uma tentativa que acerte cobrir quase o dia todo;
 #   3. a `concurrency` da Action: uma corrida que dispare com outra a correr fica **em
 #      espera** e arranca mal a primeira acabe. É o revezamento, e sai de graça — sem
@@ -34,7 +35,7 @@ set -uo pipefail
 MINUTOS=${MINUTOS:-300}
 INTERVALO=${INTERVALO:-30}
 #: minutos de antecedência a partir dos quais vale a pena ficar acordado à espera do
-#: próximo jogo. Mais do que isto e saímos: a rede de `cron` de 30 em 30 minutos traz-nos
+#: próximo jogo. Mais do que isto e saímos: o relógio volta a disparar-nos 45 minutos antes, e traz-nos
 #: de volta a tempo, e ficar a sondar a vazio é bater num servidor de uma federação para
 #: não trazer nada.
 ESPERA_MAX=${ESPERA_MAX:-40}
@@ -164,7 +165,7 @@ while [ "$(date +%s)" -lt "$fim" ]; do
   fi
 
   # Nada a decorrer e o próximo jogo ainda longe: sair é mais barato e mais educado do que
-  # ficar a sondar. Quem nos traz de volta é a rede de `cron`, que dispara de 30 em 30 min —
+  # ficar a sondar. Quem nos traz de volta é o relógio, que dispara de 10 em 10 min com jogos —
   # e uma corrida que não tem nada para fazer custa ~40 s e sai.
   if [ "${vivos:-0}" -eq 0 ] && [[ "$proximo" =~ ^([0-9]{2}):([0-9]{2})$ ]]; then
     # minutos até ao próximo jogo, em aritmética de shell e não com `date`: o runner é
@@ -180,7 +181,7 @@ while [ "$(date +%s)" -lt "$fim" ]; do
     agora_min=$(( 10#$(TZ=Europe/Lisbon date +%H) * 60 + 10#$(TZ=Europe/Lisbon date +%M) ))
     faltam=$(( alvo - agora_min ))
     if [ "$faltam" -gt "$ESPERA_MAX" ]; then
-      echo "próximo jogo às $proximo (agora $(TZ=Europe/Lisbon date +%H:%M) em Lisboa), daqui a ${faltam} min — a sair, o cron traz-nos de volta"
+      echo "próximo jogo às $proximo (agora $(TZ=Europe/Lisbon date +%H:%M) em Lisboa), daqui a ${faltam} min — a sair, o relógio traz-nos de volta"
       exit 0
     fi
   fi
