@@ -8,4 +8,53 @@ X-WR-CALDESC:Jogos de HC Lourinhã (Sub-13)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10155@hoquei.pages.dev
+DTSTAMP:20261128T000000Z
+DTSTART:20261128T000000Z
+DTEND:20261128T013000Z
+SUMMARY:🏑 Sub-13 🏑 HC Lourinhã vs CD Paço Arcos B
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Lourinhã vs CD Paço Arcos B\nCAMP. REG. SUB-13 - 2ª FASE 
+ · Série J · SUB-13\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/
+ jogo/10155\nDados da Associação de Patinagem de Lisboa. Site não oficia
+ l.
+URL:https://hoquei.pages.dev/jogo/10155
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10157@hoquei.pages.dev
+DTSTAMP:20261205T000000Z
+DTSTART:20261205T000000Z
+DTEND:20261205T013000Z
+SUMMARY:🏑 Sub-13 🏑 HC Lourinhã vs CD Mafra
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Lourinhã vs CD Mafra\nCAMP. REG. SUB-13 - 2ª FASE · Séri
+ e J · SUB-13\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jogo/101
+ 57\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10157
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10158@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T000000Z
+DTEND:20261208T013000Z
+SUMMARY:🏑 Sub-13 🏑 CD Paço Arcos B vs HC Lourinhã
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+DESCRIPTION:CD Paço Arcos B vs HC Lourinhã\nCAMP. REG. SUB-13 - 2ª FASE 
+ · Série J · SUB-13\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/
+ 10158\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10158
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10160@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T144500Z
+DTEND:20270109T161500Z
+SUMMARY:🏑 Sub-13 🏑 CD Mafra vs HC Lourinhã
+LOCATION:Pavilhão Clube Desportivo de Mafra
+DESCRIPTION:CD Mafra vs HC Lourinhã\nCAMP. REG. SUB-13 - 2ª FASE · Séri
+ e J · SUB-13\nPAV. MAFRA\nhttps://hoquei.pages.dev/jogo/10160\nDados da A
+ ssociação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10160
+END:VEVENT
 END:VCALENDAR
