@@ -76,13 +76,13 @@
    "numero": "993",
    "grupo": null,
    "jornada": "2ª JORNADA",
-   "data": "2026-12-01",
-   "hora": "00:00:00",
+   "data": "2026-12-04",
+   "hora": "20:00:00",
    "casa": "AD OEIRAS B",
    "fora": "SPORTING CP B",
    "golos_casa": null,
    "golos_fora": null,
-   "recinto": "PAV. A.D.OEIRAS",
+   "recinto": "PAV.G.S.SACAVENENSE",
    "ao_vivo": false
   },
   {
@@ -160,13 +160,13 @@
    "numero": "999",
    "grupo": null,
    "jornada": "5ª JORNADA",
-   "data": "2026-12-13",
-   "hora": "14:45:00",
+   "data": "2026-12-16",
+   "hora": "21:45:00",
    "casa": "SPORTING CP B",
    "fora": "AD OEIRAS B",
    "golos_casa": null,
    "golos_fora": null,
-   "recinto": "PAV.G.S.SACAVENENSE",
+   "recinto": "PAV. A.D.OEIRAS",
    "ao_vivo": false
   },
   {
