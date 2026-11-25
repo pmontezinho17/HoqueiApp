@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9883@hoquei.pages.dev
-DTSTAMP:20261124T000000Z
-DTSTART:20261124T214500Z
-DTEND:20261124T231500Z
-SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos A vs Caco
-LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
-DESCRIPTION:CD Paço Arcos A 6–3 Caco\nCAMP. REG. SUB-19 - 1ª FASE · S
- érie C · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/9883
- \nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9883
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-9884@hoquei.pages.dev
 DTSTAMP:20261129T000000Z
 DTSTART:20261129T193000Z
