@@ -49,12 +49,12 @@
    "grupo": null,
    "jornada": "1ª JORNADA",
    "data": "2026-12-05",
-   "hora": "00:00:00",
+   "hora": "16:30:00",
    "casa": "BIBLIOTECA IR B",
    "fora": "FSE/AJ SALESIANA B",
    "golos_casa": null,
    "golos_fora": null,
-   "recinto": "PAV. VALADO DE FRADES",
+   "recinto": "PAV. SALESIANA",
    "ao_vivo": false
   },
   {
@@ -132,13 +132,13 @@
    "numero": "961",
    "grupo": null,
    "jornada": "4ª JORNADA",
-   "data": "2027-01-16",
-   "hora": "00:00:00",
+   "data": "2027-01-23",
+   "hora": "15:00:00",
    "casa": "FSE/AJ SALESIANA B",
    "fora": "BIBLIOTECA IR B",
    "golos_casa": null,
    "golos_fora": null,
-   "recinto": "PAV. SALESIANA",
+   "recinto": "PAV. VALADO DE FRADES",
    "ao_vivo": false
   },
   {

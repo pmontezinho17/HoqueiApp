@@ -23,14 +23,26 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10186@hoquei.pages.dev
 DTSTAMP:20261201T000000Z
-DTSTART:20261201T000000Z
-DTEND:20261201T013000Z
+DTSTART:20261201T180000Z
+DTEND:20261201T193000Z
 SUMMARY:🏑 Sub-17 🏑 HC Vasco Gama vs Sporting CP A
 LOCATION:Pavilhão dos Desportos Sines
 DESCRIPTION:HC Vasco Gama vs Sporting CP A\nCAMP. REG. SUB-17 - 2ª FASE ·
   Série I · SUB-17\nPAV. SINES\nhttps://hoquei.pages.dev/jogo/10186\nDado
  s da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10186
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10195@hoquei.pages.dev
+DTSTAMP:20261205T000000Z
+DTSTART:20261205T180000Z
+DTEND:20261205T193000Z
+SUMMARY:🏑 Sub-17 🏑 HC Vasco Gama vs HC Lourinhã
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Vasco Gama vs HC Lourinhã\nCAMP. REG. SUB-17 - 2ª FASE · 
+ Série I · SUB-17\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jog
+ o/10195\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10195
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10191@hoquei.pages.dev
@@ -55,18 +67,6 @@ DESCRIPTION:Sporting CP A vs HC Vasco Gama\nCAMP. REG. SUB-17 - 2ª FASE ·
   Série I · SUB-17\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/10
  192\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10192
-END:VEVENT
-BEGIN:VEVENT
-UID:jogo-10195@hoquei.pages.dev
-DTSTAMP:20261219T000000Z
-DTSTART:20261219T000000Z
-DTEND:20261219T013000Z
-SUMMARY:🏑 Sub-17 🏑 HC Vasco Gama vs HC Lourinhã
-LOCATION:Hoquei Clube da Lourinhã
-DESCRIPTION:HC Vasco Gama vs HC Lourinhã\nCAMP. REG. SUB-17 - 2ª FASE · 
- Série I · SUB-17\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jog
- o/10195\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10195
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10197@hoquei.pages.dev

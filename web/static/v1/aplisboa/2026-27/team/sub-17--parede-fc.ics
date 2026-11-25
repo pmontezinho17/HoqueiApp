@@ -10,14 +10,14 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:jogo-10210@hoquei.pages.dev
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T000000Z
-DTEND:20261201T013000Z
+DTSTAMP:20261128T000000Z
+DTSTART:20261128T110000Z
+DTEND:20261128T123000Z
 SUMMARY:🏑 Sub-17 🏑 Parede FC vs CD Paço Arcos B
-LOCATION:Pavilhão Parede F.C.
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
 DESCRIPTION:Parede FC vs CD Paço Arcos B\nCAMP. REG. SUB-17 - 2ª FASE · 
- Série K · SUB-17\nPAV. PAREDE\nhttps://hoquei.pages.dev/jogo/10210\nDado
- s da Associação de Patinagem de Lisboa. Site não oficial.
+ Série K · SUB-17\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/102
+ 10\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10210
 END:VEVENT
 BEGIN:VEVENT

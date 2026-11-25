@@ -22,15 +22,28 @@ URL:https://hoquei.pages.dev/jogo/10189
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10187@hoquei.pages.dev
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T000000Z
-DTEND:20261201T013000Z
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T210000Z
+DTEND:20261202T223000Z
 SUMMARY:🏑 Sub-17 🏑 CD Paço Arcos A vs HC Lourinhã
-LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+LOCATION:Hoquei Clube da Lourinhã
 DESCRIPTION:CD Paço Arcos A vs HC Lourinhã\nCAMP. REG. SUB-17 - 2ª FASE 
- · Série I · SUB-17\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/
- 10187\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+ · Série I · SUB-17\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/
+ jogo/10187\nDados da Associação de Patinagem de Lisboa. Site não oficia
+ l.
 URL:https://hoquei.pages.dev/jogo/10187
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10195@hoquei.pages.dev
+DTSTAMP:20261205T000000Z
+DTSTART:20261205T180000Z
+DTEND:20261205T193000Z
+SUMMARY:🏑 Sub-17 🏑 HC Vasco Gama vs HC Lourinhã
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Vasco Gama vs HC Lourinhã\nCAMP. REG. SUB-17 - 2ª FASE · 
+ Série I · SUB-17\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jog
+ o/10195\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10195
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10190@hoquei.pages.dev
@@ -55,18 +68,6 @@ DESCRIPTION:HC Lourinhã vs CD Paço Arcos A\nCAMP. REG. SUB-17 - 2ª FASE
  · Série I · SUB-17\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/
  10193\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10193
-END:VEVENT
-BEGIN:VEVENT
-UID:jogo-10195@hoquei.pages.dev
-DTSTAMP:20261219T000000Z
-DTSTART:20261219T000000Z
-DTEND:20261219T013000Z
-SUMMARY:🏑 Sub-17 🏑 HC Vasco Gama vs HC Lourinhã
-LOCATION:Hoquei Clube da Lourinhã
-DESCRIPTION:HC Vasco Gama vs HC Lourinhã\nCAMP. REG. SUB-17 - 2ª FASE · 
- Série I · SUB-17\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jog
- o/10195\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10195
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10196@hoquei.pages.dev
