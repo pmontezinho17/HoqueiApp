@@ -47,21 +47,20 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10193@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
-DTSTART:20261212T000000Z
-DTEND:20261212T013000Z
+DTSTART:20261212T193000Z
+DTEND:20261212T210000Z
 SUMMARY:🏑 Sub-17 🏑 HC Lourinhã vs CD Paço Arcos A
-LOCATION:Hoquei Clube da Lourinhã
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
 DESCRIPTION:HC Lourinhã vs CD Paço Arcos A\nCAMP. REG. SUB-17 - 2ª FASE 
- · Série I · SUB-17\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/
- jogo/10193\nDados da Associação de Patinagem de Lisboa. Site não oficia
- l.
+ · Série I · SUB-17\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/
+ 10193\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10193
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10194@hoquei.pages.dev
 DTSTAMP:20261219T000000Z
-DTSTART:20261219T000000Z
-DTEND:20261219T013000Z
+DTSTART:20261219T150000Z
+DTEND:20261219T163000Z
 SUMMARY:🏑 Sub-17 🏑 CD Paço Arcos A vs Sporting CP A
 LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
 DESCRIPTION:CD Paço Arcos A vs Sporting CP A\nCAMP. REG. SUB-17 - 2ª FASE
