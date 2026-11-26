@@ -35,8 +35,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10215@hoquei.pages.dev
 DTSTAMP:20261208T000000Z
-DTSTART:20261208T000000Z
-DTEND:20261208T013000Z
+DTSTART:20261208T144500Z
+DTEND:20261208T161500Z
 SUMMARY:🏑 Sub-17 🏑 Parede FC vs AE Fisica D B
 LOCATION:Pavilhão Parede F.C.
 DESCRIPTION:Parede FC vs AE Fisica D B\nCAMP. REG. SUB-17 - 2ª FASE · Sé
@@ -47,20 +47,20 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10216@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
-DTSTART:20261212T000000Z
-DTEND:20261212T013000Z
+DTSTART:20261212T174500Z
+DTEND:20261212T191500Z
 SUMMARY:🏑 Sub-17 🏑 CD Paço Arcos B vs Parede FC
-LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+LOCATION:Pavilhão Parede F.C.
 DESCRIPTION:CD Paço Arcos B vs Parede FC\nCAMP. REG. SUB-17 - 2ª FASE · 
- Série K · SUB-17\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/102
- 16\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+ Série K · SUB-17\nPAV. PAREDE\nhttps://hoquei.pages.dev/jogo/10216\nDado
+ s da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10216
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10219@hoquei.pages.dev
 DTSTAMP:20261219T000000Z
-DTSTART:20261219T000000Z
-DTEND:20261219T013000Z
+DTSTART:20261219T170000Z
+DTEND:20261219T183000Z
 SUMMARY:🏑 Sub-17 🏑 Parede FC vs HC Portimão
 LOCATION:Pavilhão Parede F.C.
 DESCRIPTION:Parede FC vs HC Portimão\nCAMP. REG. SUB-17 - 2ª FASE · Sér
