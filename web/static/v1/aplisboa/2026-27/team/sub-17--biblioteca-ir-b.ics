@@ -35,14 +35,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10259@hoquei.pages.dev
 DTSTAMP:20270109T000000Z
-DTSTART:20270109T000000Z
-DTEND:20270109T013000Z
+DTSTART:20270109T170000Z
+DTEND:20270109T183000Z
 SUMMARY:🏑 Sub-17 🏑 FC Castrense vs Biblioteca IR B
-LOCATION:Pavilhão Desportivo Municipal de Castro Verde
+LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
 DESCRIPTION:FC Castrense vs Biblioteca IR B\nCAMP. REG. SUB-17 - 2ª FASE 
- · Série N · SUB-17\nPAV. MUN. ANTONIO DOS ANJOS\nhttps://hoquei.pages.d
- ev/jogo/10259\nDados da Associação de Patinagem de Lisboa. Site não ofi
- cial.
+ · Série N · SUB-17\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.dev/jog
+ o/10259\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10259
 END:VEVENT
 BEGIN:VEVENT
@@ -76,10 +75,11 @@ DTSTAMP:20270213T000000Z
 DTSTART:20270213T163000Z
 DTEND:20270213T180000Z
 SUMMARY:🏑 Sub-17 🏑 Biblioteca IR B vs FC Castrense
-LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
+LOCATION:Pavilhão Desportivo Municipal de Castro Verde
 DESCRIPTION:Biblioteca IR B vs FC Castrense\nCAMP. REG. SUB-17 - 2ª FASE 
- · Série N · SUB-17\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.dev/jog
- o/10265\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+ · Série N · SUB-17\nPAV. MUN. ANTONIO DOS ANJOS\nhttps://hoquei.pages.d
+ ev/jogo/10265\nDados da Associação de Patinagem de Lisboa. Site não ofi
+ cial.
 URL:https://hoquei.pages.dev/jogo/10265
 END:VEVENT
 END:VCALENDAR

@@ -36,13 +36,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10124@hoquei.pages.dev
 DTSTAMP:20261205T000000Z
-DTSTART:20261205T144500Z
-DTEND:20261205T161500Z
+DTSTART:20261205T113000Z
+DTEND:20261205T130000Z
 SUMMARY:🏑 Sub-13 🏑 A Stuart HCM vs SC Torres
-LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+LOCATION:Sporting Clube de Torres (SCT)
 DESCRIPTION:A Stuart HCM vs SC Torres\nCAMP. REG. SUB-13 - 2ª FASE · Sér
- ie G · SUB-13\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jogo/1012
- 4\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+ ie G · SUB-13\nPAV. SC TORRES\nhttps://hoquei.pages.dev/jogo/10124\nDados
+  da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10124
 END:VEVENT
 BEGIN:VEVENT
@@ -75,10 +75,10 @@ DTSTAMP:20270109T000000Z
 DTSTART:20270109T144500Z
 DTEND:20270109T161500Z
 SUMMARY:🏑 Sub-13 🏑 SC Torres vs A Stuart HCM
-LOCATION:Sporting Clube de Torres (SCT)
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
 DESCRIPTION:SC Torres vs A Stuart HCM\nCAMP. REG. SUB-13 - 2ª FASE · Sér
- ie G · SUB-13\nPAV. SC TORRES\nhttps://hoquei.pages.dev/jogo/10130\nDados
-  da Associação de Patinagem de Lisboa. Site não oficial.
+ ie G · SUB-13\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jogo/1013
+ 0\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10130
 END:VEVENT
 END:VCALENDAR

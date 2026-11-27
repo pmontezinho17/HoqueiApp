@@ -105,12 +105,12 @@
    "grupo": null,
    "jornada": "3ª JORNADA",
    "data": "2026-12-05",
-   "hora": "14:45:00",
+   "hora": "11:30:00",
    "casa": "A STUART HCM",
    "fora": "SC TORRES",
    "golos_casa": null,
    "golos_fora": null,
-   "recinto": "PAV.PROF.JOÃO CAMPELO",
+   "recinto": "PAV. SC TORRES",
    "ao_vivo": false
   },
   {
@@ -194,7 +194,7 @@
    "fora": "A STUART HCM",
    "golos_casa": null,
    "golos_fora": null,
-   "recinto": "PAV. SC TORRES",
+   "recinto": "PAV.PROF.JOÃO CAMPELO",
    "ao_vivo": false
   }
  ],

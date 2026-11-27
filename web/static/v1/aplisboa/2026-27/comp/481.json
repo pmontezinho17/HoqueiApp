@@ -105,12 +105,12 @@
    "grupo": null,
    "jornada": "3ª JORNADA",
    "data": "2027-01-09",
-   "hora": "00:00:00",
+   "hora": "17:00:00",
    "casa": "FC CASTRENSE",
    "fora": "BIBLIOTECA IR B",
    "golos_casa": null,
    "golos_fora": null,
-   "recinto": "PAV. MUN. ANTONIO DOS ANJOS",
+   "recinto": "PAV. VALADO DE FRADES",
    "ao_vivo": false
   },
   {
@@ -194,7 +194,7 @@
    "fora": "FC CASTRENSE",
    "golos_casa": null,
    "golos_fora": null,
-   "recinto": "PAV. VALADO DE FRADES",
+   "recinto": "PAV. MUN. ANTONIO DOS ANJOS",
    "ao_vivo": false
   }
  ],
