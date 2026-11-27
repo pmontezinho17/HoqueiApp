@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-26T23:32:05+00:00",
+ "generated_at": "2026-11-27T06:02:14+00:00",
  "tenant": "aplisboa",
  "temporada_id": 5,
  "competicoes": 57,
@@ -11,23 +11,21 @@
  "tabelas_saltadas_porque": {
   "sem jogos no dia": 56
  },
- "pedidos_fonte": 61,
+ "pedidos_fonte": 60,
  "pedidos_falhados": 0,
  "pedidos_por_tipo": {
   "calendario": 57,
   "clasificacion": 1,
-  "competiciones": 2,
-  "ficha": 1
+  "competiciones": 2
  },
  "pedidos_dia": {
-  "dia": "2026-11-26",
+  "dia": "2026-11-27",
   "por_tipo": {
    "competiciones": 2,
    "calendario": 57,
-   "clasificacion": 1,
-   "ficha": 1
+   "clasificacion": 1
   },
-  "total": 61
+  "total": 60
  },
  "merito_relido": 0,
  "merito_mudou": 0,
