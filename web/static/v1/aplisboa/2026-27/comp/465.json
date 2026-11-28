@@ -604,8 +604,8 @@
    "hora": "11:30:00",
    "casa": "AE FISICA D A",
    "fora": "A STUART HCM",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 3,
+   "golos_fora": 4,
    "recinto": "PAV. FÍSICA TORRES VEDRAS",
    "ao_vivo": false
   },
