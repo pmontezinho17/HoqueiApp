@@ -562,8 +562,8 @@
    "hora": "14:45:00",
    "casa": "FSE/AJ SALESIANA",
    "fora": "HC SINTRA",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 12,
+   "golos_fora": 4,
    "recinto": "PAV. SALESIANA",
    "ao_vivo": false
   },
@@ -576,8 +576,8 @@
    "hora": "14:30:00",
    "casa": "AD OEIRAS A",
    "fora": "SC TORRES",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 22,
+   "golos_fora": 1,
    "recinto": "PAV. SC TORRES",
    "ao_vivo": false
   },
@@ -590,8 +590,8 @@
    "hora": "17:00:00",
    "casa": "CACO A",
    "fora": "CD PAÇO ARCOS A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 5,
+   "golos_fora": 2,
    "recinto": "PAV.C.A.C.OURIQUE",
    "ao_vivo": false
   },
@@ -604,8 +604,8 @@
    "hora": "11:30:00",
    "casa": "AE FISICA D A",
    "fora": "A STUART HCM",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 4,
+   "golos_fora": 7,
    "recinto": "PAV. FÍSICA TORRES VEDRAS",
    "ao_vivo": false
   },

@@ -143,12 +143,12 @@
    "grupo": null,
    "jornada": "3ª JORNADA",
    "data": "2026-12-13",
-   "hora": "17:00:00",
+   "hora": "14:45:00",
    "casa": "HC SINTRA",
    "fora": "A STUART HCM B",
    "golos_casa": null,
    "golos_fora": null,
-   "recinto": "PAV. HC SINTRA",
+   "recinto": "PAV.PROF.JOÃO CAMPELO",
    "ao_vivo": false
   },
   {
@@ -353,12 +353,12 @@
    "grupo": null,
    "jornada": "8ª JORNADA",
    "data": "2027-02-07",
-   "hora": "16:15:00",
+   "hora": "15:30:00",
    "casa": "A STUART HCM B",
    "fora": "HC SINTRA",
    "golos_casa": null,
    "golos_fora": null,
-   "recinto": "PAV.PROF.JOÃO CAMPELO",
+   "recinto": "PAV. HC SINTRA",
    "ao_vivo": false
   },
   {

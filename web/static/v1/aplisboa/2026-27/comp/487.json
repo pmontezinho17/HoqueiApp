@@ -33,8 +33,8 @@
    "hora": "18:00:00",
    "casa": "HC LOURINHÃ",
    "fora": "CD PAÇO ARCOS B",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 6,
+   "golos_fora": 0,
    "recinto": "PAV. GIMNO. DA LOURINHÃ",
    "ao_vivo": false
   },
@@ -115,6 +115,20 @@
    "linhas": [
     {
      "posicao": 1,
+     "equipa": "HC LOURINHÃ",
+     "logo": "/intranet/logos/21.png",
+     "jogos": 1,
+     "vitorias": 1,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 6,
+     "golos_sofridos": 0,
+     "diferenca": 6,
+     "racio": null,
+     "pontos": 3
+    },
+    {
+     "posicao": 2,
      "equipa": "CD MAFRA",
      "logo": "/intranet/logos/32.png",
      "jogos": 0,
@@ -128,31 +142,17 @@
      "pontos": 0
     },
     {
-     "posicao": 2,
+     "posicao": 3,
      "equipa": "CD PAÇO ARCOS B",
      "logo": "/intranet/logos/7.png",
-     "jogos": 0,
+     "jogos": 1,
      "vitorias": 0,
      "empates": 0,
-     "derrotas": 0,
+     "derrotas": 1,
      "golos_marcados": 0,
-     "golos_sofridos": 0,
-     "diferenca": 0,
-     "racio": null,
-     "pontos": 0
-    },
-    {
-     "posicao": 3,
-     "equipa": "HC LOURINHÃ",
-     "logo": "/intranet/logos/21.png",
-     "jogos": 0,
-     "vitorias": 0,
-     "empates": 0,
-     "derrotas": 0,
-     "golos_marcados": 0,
-     "golos_sofridos": 0,
-     "diferenca": 0,
-     "racio": null,
+     "golos_sofridos": 6,
+     "diferenca": -6,
+     "racio": 0.0,
      "pontos": 0
     }
    ]
