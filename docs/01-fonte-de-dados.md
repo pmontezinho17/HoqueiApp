@@ -282,6 +282,12 @@ indício, não uma prova**. A prova exige observar um jogo a decorrer.
 
 ### A sonda (`scripts/sondar_atualizacao.py`)
 
+> **Apagada a 24/11/2026, com o `sonda.yml`.** As perguntas abaixo responderam-se a 02/10/2026
+> (ver `08-sonda-resultado.md`), e o workflow continuou a correr sem nada para medir: na semana
+> de 15 a 22/11 pediu **489 fichas** à APL, 5% de tudo, e o diário que devia gravar nunca se
+> gravava, porque o `git diff --quiet` não vê ficheiros novos. O texto fica como registo, e o
+> código está no histórico do git se for preciso outra vez.
+
 Escrita para responder às duas perguntas em aberto com dados reais, não com suposições. Só stdlib,
 1 pedido/s, User-Agent identificável:
 

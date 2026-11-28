@@ -11,23 +11,12 @@ name: PRODUÇÃO · Jogos ao vivo
 # sai quando não há nada a decorrer e o próximo jogo ainda está a mais de 40 minutos, por
 # isso o custo é pelas janelas dos jogos e não pelo relógio.
 on:
-  schedule:
-    # **Uma rede, não três disparos.** A 04/10, um sábado inteiro de jogos, as três
-    # corridas agendadas deste workflow foram **todas** perdidas — as quatro que correram
-    # tinham sido lançadas à mão. E não é atraso de fila: medido, o tempo entre a criação e
-    # o arranque de cada corrida agendada é 0 s. A GitHub não atrasa as corridas, não as
-    # cria. No mesmo dia o `dados.yml` perdeu 6 das 8 dele.
-    #
-    # Com 30 tentativas em vez de 3, basta uma acertar de manhã: o ciclo dura 5 h e a
-    # `concurrency` abaixo transforma cada disparo seguinte em revezamento — uma corrida
-    # que dispare com outra a correr fica em espera e arranca mal a primeira acabe. É
-    # auto-encadeamento sem precisar de um token pessoal, que o `GITHUB_TOKEN` não pode
-    # fazer por desenho (uma Action não dispara outra com ele).
-    #
-    # Uma corrida que não tenha nada para fazer custa ~40 s e sai.
-    - cron: '0,30 7-21 * * 6,0'   # fins-de-semana, 08:00–22:30 WEST
-    - cron: '0,30 16-21 * * 5'    # sexta ao serão
-    - cron: '0,30 17-20 * * 1-4'  # jogos remarcados para dias úteis
+  # **Sem `schedule`, desde 24/11/2026.** Quem lança este ciclo é o Worker `relogio`, de 10 em 10
+  # minutos quando há jogos, e só se não houver já uma corrida à espera de vez. A rede de `cron`
+  # que estava aqui era a segunda camada sobre a mesma falha, e não apanhava nada: **medido de 15
+  # a 22/11/2026**, dos 104 disparos previstos só aconteceram 11, nenhum apanhou um jogo, e um
+  # chegou a repetir 18 fichas já pedidas à APL. Ou seja, já era o relógio que dava o ao vivo, e
+  # esta rede só acrescentava corridas sem nada para fazer.
   workflow_dispatch:
     inputs:
       minutos:

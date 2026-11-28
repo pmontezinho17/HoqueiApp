@@ -11,21 +11,20 @@ X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:jogo-10255@hoquei.pages.dev
 DTSTAMP:20261205T000000Z
-DTSTART:20261205T000000Z
-DTEND:20261205T013000Z
+DTSTART:20261205T163000Z
+DTEND:20261205T180000Z
 SUMMARY:🏑 Sub-17 🏑 Biblioteca IR B vs FSE/AJ Salesiana B
-LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
+LOCATION:Salesianos do Estoril
 DESCRIPTION:Biblioteca IR B vs FSE/AJ Salesiana B\nCAMP. REG. SUB-17 - 2ª 
- FASE · Série N · SUB-17\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.de
- v/jogo/10255\nDados da Associação de Patinagem de Lisboa. Site não ofic
- ial.
+ FASE · Série N · SUB-17\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/
+ 10255\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10255
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10257@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
-DTSTART:20261212T000000Z
-DTEND:20261212T013000Z
+DTSTART:20261212T104500Z
+DTEND:20261212T121500Z
 SUMMARY:🏑 Sub-17 🏑 FSE/AJ Salesiana B vs FC Castrense
 LOCATION:Salesianos do Estoril
 DESCRIPTION:FSE/AJ Salesiana B vs FC Castrense\nCAMP. REG. SUB-17 - 2ª FAS
@@ -47,14 +46,15 @@ URL:https://hoquei.pages.dev/jogo/10258
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10261@hoquei.pages.dev
-DTSTAMP:20270116T000000Z
-DTSTART:20270116T000000Z
-DTEND:20270116T013000Z
+DTSTAMP:20270123T000000Z
+DTSTART:20270123T150000Z
+DTEND:20270123T163000Z
 SUMMARY:🏑 Sub-17 🏑 FSE/AJ Salesiana B vs Biblioteca IR B
-LOCATION:Salesianos do Estoril
+LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
 DESCRIPTION:FSE/AJ Salesiana B vs Biblioteca IR B\nCAMP. REG. SUB-17 - 2ª 
- FASE · Série N · SUB-17\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/
- 10261\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+ FASE · Série N · SUB-17\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.de
+ v/jogo/10261\nDados da Associação de Patinagem de Lisboa. Site não ofic
+ ial.
 URL:https://hoquei.pages.dev/jogo/10261
 END:VEVENT
 BEGIN:VEVENT

@@ -266,6 +266,17 @@ resultados, estados e contagens, sem nomes de atletas — fica em
 `data-samples/medicao-direto/2026-11-21.jsonl`, e o resumo da corrida dá o atraso de cada golo.
 O resultado entra aqui, e depois o workflow e o script saem.
 
+**O que aconteceu: a medição não mediu.** O agendamento era para as 17:25 de 21/11/2026 e a
+GitHub só criou a corrida às **22:15**, 4h50 depois, que é a mesma falha que tirou os agendamentos
+da GitHub de todo o projecto a 24/11. O diário tem 42 leituras da "Jogos do Dia" entre as 22:16 e
+as 22:58, e **nenhuma da ficha de referência**: o SPORTING CP–SL BENFICA das 19:30 já tinha
+acabado. Por isso **a pergunta continua em aberto**: quanto é que a "Jogos do Dia" se atrasa em
+relação ao golo. É uma das duas coisas que o redesenho do ao vivo nacional tem de medir no
+primeiro dia de jogos, porque o escalonador proposto assenta nela.
+
+O workflow e o script saíram a 24/11/2026 mesmo assim: a trava no código prendia-os ao dia
+21/11, e não voltavam a correr. O diário fica, como registo, e o código está no histórico do git.
+
 ## Como reproduzir
 
 As competições e um calendário (UTF-8):

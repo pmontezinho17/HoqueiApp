@@ -1,4 +1,4 @@
-import { agoraEmLisboa, precisamDeCobertura, emMinutos, vigiarProducao, eTiqueDeDia } from './src/index.js';
+import { agoraEmLisboa, precisamDeCobertura, emMinutos, vigiarProducao, eTiqueDeDia, rondaDevida, jaLancada, haEmEspera } from './src/index.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -238,6 +238,69 @@ t('e os do dia continuam a tratar, nas pontas inclusive', () => {
   assert.equal(eTiqueDeDia(Date.parse('2026-10-16T06:00:00Z')), true);
   assert.equal(eTiqueDeDia(Date.parse('2026-10-16T22:50:00Z')), true);
   assert.equal(eTiqueDeDia(Date.parse('2026-10-16T14:00:00Z')), true);
+});
+
+
+// ── As rondas agendadas do "PRODUÇÃO · Dados e publicação" (saíram da GitHub a 24/11/2026) ──
+const em = (iso) => rondaDevida(Date.parse(iso));
+
+t('o fecho do dia é às 23:30 UTC, todos os dias', () => {
+  assert.equal(em('2026-11-24T23:30:00Z')?.cron, '30 23 * * *');   // terça
+  assert.equal(em('2026-11-28T23:40:00Z')?.cron, '30 23 * * *');   // sábado, um tique depois
+});
+
+t('ao fim-de-semana, de 2 em 2 horas das 08:00 às 22:00 UTC', () => {
+  assert.equal(em('2026-11-28T08:00:00Z')?.cron, '0 8-22/2 * * 6,0'); // sábado
+  assert.equal(em('2026-11-29T22:10:00Z')?.cron, '0 8-22/2 * * 6,0'); // domingo
+  assert.equal(em('2026-11-28T08:50:00Z')?.cron, '0 8-22/2 * * 6,0'); // ainda a das 08:00
+  assert.equal(em('2026-11-28T07:50:00Z'), null);                     // antes da primeira
+});
+
+t('nos dias úteis, de 6 em 6 horas, e a das 00:00 cai num tique da noite', () => {
+  assert.equal(em('2026-11-24T00:00:00Z')?.cron, '0 */6 * * 1-5');  // terça
+  assert.equal(em('2026-11-24T12:00:00Z')?.cron, '0 */6 * * 1-5');
+  assert.equal(em('2026-11-24T14:00:00Z'), null);
+  assert.equal(eTiqueDeDia(Date.parse('2026-11-24T00:00:00Z')), false); // por isso corre antes da trava
+});
+
+t('na sexta ao serão há a das 21:00, para as jornadas das 19:30', () => {
+  assert.equal(em('2026-11-27T21:00:00Z')?.cron, '0 21 * * 5');
+  assert.equal(em('2026-11-26T21:00:00Z'), null);                    // quinta não
+});
+
+t('uma ronda falhada deixa de se lançar ao fim de uma hora', () => {
+  assert.equal(em('2026-11-24T12:59:00Z')?.cron, '0 */6 * * 1-5');
+  assert.equal(em('2026-11-24T13:00:00Z'), null);
+});
+
+t('o fecho de sábado não se confunde com a ronda das 22:00', () => {
+  assert.equal(em('2026-11-28T22:50:00Z')?.cron, '0 8-22/2 * * 6,0');
+  assert.equal(em('2026-11-28T23:30:00Z')?.cron, '30 23 * * *');
+});
+
+t('em cada dia da semana há exactamente as rondas que estavam no dados.yml', () => {
+  // conta as horas marcadas numa semana inteira, de 10 em 10 min: 7 fechos + 16 do fim-de-semana
+  // + 20 dos dias úteis + 1 de sexta = 44
+  const vistas = new Set();
+  for (let t0 = Date.parse('2026-11-23T00:00:00Z'); t0 < Date.parse('2026-11-30T00:00:00Z'); t0 += 600000) {
+    const r = rondaDevida(t0);
+    if (r) vistas.add(r.marcada);
+  }
+  assert.equal(vistas.size, 44);
+});
+
+t('uma ronda já lançada à mão ou pelo socorro não se repete; um push no main não conta', () => {
+  const marcada = Date.parse('2026-11-28T14:00:00Z');
+  assert.equal(jaLancada([{ event: 'workflow_dispatch', created_at: '2026-11-28T14:05:00Z' }], marcada), true);
+  assert.equal(jaLancada([{ event: 'push', created_at: '2026-11-28T14:05:00Z' }], marcada), false);
+  assert.equal(jaLancada([{ event: 'workflow_dispatch', created_at: '2026-11-28T13:55:00Z' }], marcada), false);
+});
+
+t('o ao vivo não se dispara com outra corrida já à espera de vez', () => {
+  assert.equal(haEmEspera([{ status: 'in_progress' }, { status: 'pending' }]), true);
+  assert.equal(haEmEspera([{ status: 'queued' }]), true);
+  // uma a correr e nenhuma à espera: dispara-se, e essa fica a fazer o revezamento
+  assert.equal(haEmEspera([{ status: 'in_progress' }, { status: 'completed' }]), false);
 });
 
 // O fecho tem de esperar pelos testes assíncronos: antes estava a meio do ficheiro e o

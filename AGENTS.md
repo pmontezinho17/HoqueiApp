@@ -105,7 +105,7 @@ conhecimento dela. Isso impõe regras que não são negociáveis por conveniênc
 | `web/static/v1/` | os JSON publicados — o contrato de dados |
 | `scripts/` | o ciclo ao vivo (`aovivo.sh`) e utilitários |
 | `worker/relogio/` | o Cloudflare Worker que serve de relógio e cão de guarda às Actions |
-| `.github/workflows/` | `ci.yml`, `dados.yml`, `aovivo.yml`, `sonda.yml` |
+| `.github/workflows/` | `ci.yml`, `dados.yml`, `aovivo.yml`, `ramo.yml`, e os que vigiam e publicam os Workers |
 | `docs/` | o conhecimento: doze documentos numerados |
 | `data-samples/` | HTML real da fonte, para os testes correrem sem rede |
 
