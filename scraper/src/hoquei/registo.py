@@ -12,9 +12,9 @@ O dono pediu dois gráficos separados: *"um para todas as chamadas [...] à APL
 Este módulo é o primeiro: no fim de cada processo que falou com a fonte, diz ao observador o
 que pediu. O segundo já existia — são as publicações que o observador vê no nosso CDN.
 
-**Só stdlib, de propósito.** A sonda (`scripts/sondar_atualizacao.py`) corre com o `python3`
-da máquina, sem o ambiente do raspador, e importa isto pelo caminho. Um `httpx` aqui
-partia-a.
+**Só stdlib, e fica assim.** A razão era a sonda (`scripts/sondar_atualizacao.py`), que corria
+com o `python3` da máquina e importava isto pelo caminho. Foi apagada a 24/11/2026; o módulo
+não precisa de mais do que a stdlib, e não ganha nada em passar a precisar.
 
 **Nunca falha a ronda.** Uma medição perdida não pode atrasar um golo: sem configuração não
 faz nada, e com ela tem cinco segundos e engole o erro.
@@ -31,8 +31,9 @@ from datetime import datetime, timezone
 #: Quem pede à APL. Uma origem nova é um processo novo a pedir — e a regra do projecto manda
 #: contar o custo antes de o acrescentar. O observador recusa o que não estiver aqui.
 #:
-#: A `medicao` é a do atraso da "Jogos do Dia" da FPP, a 21/11/2026 (`medir_direto.py`): pede
-#: fichas ao servidor que a FPP partilha com a APL, e por isso conta no mesmo gráfico.
+#: A `medicao` era a do atraso da "Jogos do Dia" da FPP, a 21/11/2026 (`medir_direto.py`), e a
+#: `sonda` a do `sonda.yml`. Os dois processos foram apagados a 24/11/2026, e as origens ficam: a
+#: consola ainda mostra as rondas antigas com elas, e o observador recusaria essas linhas.
 #:
 #: As `_fpp` são as mesmas três com a FPP (`docs/11-ligas-nacionais.md`). O servidor é um só e
 #: por isso o total junta tudo, mas o dono quer ver quanto é de cada fonte: numa terça sem

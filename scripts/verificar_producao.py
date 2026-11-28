@@ -30,7 +30,7 @@ app correram verdes no commit que produziu aquela publicação, e estavam certos
 bem, o build estava bem, o upload estava bem. O que falhou foi a Cloudflare a servir. A única
 coisa que apanha esta classe de avaria é **pedir ao site publicado, depois de publicar**.
 
-E nada no projecto o fazia. O `sonda.yml` sonda o servidor da APL, não o nosso; a cadeia do
+E nada no projecto o fazia. O `sonda.yml` (apagado a 24/11/2026) sondava o servidor da APL, não o nosso; a cadeia do
 `vigia` e do `aviso` olha para o observador e para as Actions.
 
 ## Porque é que corre nos **dois** publicadores

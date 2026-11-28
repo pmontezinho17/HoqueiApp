@@ -44,8 +44,11 @@
 name: PRODUÇÃO · Vigiar o site
 
 on:
-  schedule:
-    - cron: '*/15 * * * *'
+  # **Sem `schedule`, desde 24/11/2026.** O Worker `relogio` sonda o `/contar` de 10 em 10 minutos
+  # de dia e de 30 em 30 à noite, e lança esta verificação quando ele não responde 204 — ver o
+  # `vigiarProducao`. Os dois publicadores correm-na também depois de cada publicação. O `cron`
+  # da GitHub era o mesmo agendador que a 15/10/2026 deixou produção uma hora e três quartos sem
+  # vigia, e é por isso que a vigia passou para o relógio.
   workflow_dispatch:
 
 concurrency:

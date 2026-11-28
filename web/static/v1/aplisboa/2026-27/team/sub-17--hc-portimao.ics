@@ -11,14 +11,13 @@ X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:jogo-10211@hoquei.pages.dev
 DTSTAMP:20261201T000000Z
-DTSTART:20261201T000000Z
-DTEND:20261201T013000Z
+DTSTART:20261201T150000Z
+DTEND:20261201T163000Z
 SUMMARY:🏑 Sub-17 🏑 AE Fisica D B vs HC Portimão
-LOCATION:Fisica Torres Vedras
+LOCATION:Pavilhão Desportivo Montes de Alvor
 DESCRIPTION:AE Fisica D B vs HC Portimão\nCAMP. REG. SUB-17 - 2ª FASE · 
- Série K · SUB-17\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/j
- ogo/10211\nDados da Associação de Patinagem de Lisboa. Site não oficial
- .
+ Série K · SUB-17\nPAV. MONTES ALVOR\nhttps://hoquei.pages.dev/jogo/10211
+ \nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10211
 END:VEVENT
 BEGIN:VEVENT
@@ -36,8 +35,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10214@hoquei.pages.dev
 DTSTAMP:20261208T000000Z
-DTSTART:20261208T000000Z
-DTEND:20261208T013000Z
+DTSTART:20261208T113000Z
+DTEND:20261208T130000Z
 SUMMARY:🏑 Sub-17 🏑 CD Paço Arcos B vs HC Portimão
 LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
 DESCRIPTION:CD Paço Arcos B vs HC Portimão\nCAMP. REG. SUB-17 - 2ª FASE 
@@ -60,8 +59,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10219@hoquei.pages.dev
 DTSTAMP:20261219T000000Z
-DTSTART:20261219T000000Z
-DTEND:20261219T013000Z
+DTSTART:20261219T170000Z
+DTEND:20261219T183000Z
 SUMMARY:🏑 Sub-17 🏑 Parede FC vs HC Portimão
 LOCATION:Pavilhão Parede F.C.
 DESCRIPTION:Parede FC vs HC Portimão\nCAMP. REG. SUB-17 - 2ª FASE · Sér

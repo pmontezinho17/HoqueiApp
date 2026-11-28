@@ -648,3 +648,63 @@ def test_a_grelha_ao_vivo_nunca_deita_abaixo_a_ronda(tmp_path, monkeypatch, caps
     j = _correr(tmp_path, _ficha(None, "1ª Parte", "6:00", "1ª Parte (6:00)", 0, 0), monkeypatch)
     assert j["ao_vivo"] is True
     assert "erro=ValueError" in capsys.readouterr().err
+
+
+# ─── os marcadores com o jogo que fecha (sugestão #49, 14/11/2026) ─────────────────────────
+
+
+def _ficha_em_disco(tmp_path: pathlib.Path, jogo_id: int, equipa: str, nome: str, golos: int) -> None:
+    (tmp_path / "match" / f"{jogo_id}.json").write_text(json.dumps({
+        "id": jogo_id, "estado": "Jogo Terminado",
+        "equipas": [{"nome": equipa, "jogadores": [{"nome": nome, "numero": "7", "golos": golos}]}],
+    }))
+
+
+def test_os_marcadores_entram_com_o_jogo_que_fecha_sem_pedir_nada(tmp_path, monkeypatch):
+    """O quadro só se refazia na ronda completa, e a 14/11 ela ficou quatro horas sem correr.
+
+    O jogo que fecha agora entra nos marcadores com a ficha que o ciclo acabou de guardar, ao
+    lado do jogo de outro dia que já estava em disco. Um jogo ainda a decorrer na mesma prova
+    não conta, como na tabela. E nenhum pedido a mais à fonte.
+    """
+    jogo = _jogo(0.2)
+    _agenda_com(tmp_path, jogo)
+    _comp(
+        tmp_path,
+        "CAMP. REG. SUB-13 - 1ª FASE - SERIE B",
+        [],
+        [{"id": ID, "casa": "A", "fora": "B", "golos_casa": None, "golos_fora": None,
+          "grupo": None, "data": jogo["data"], "hora": jogo["hora"]},
+         {"id": 1, "casa": "A", "fora": "C", "golos_casa": 2, "golos_fora": 0,
+          "grupo": None, "data": "2026-10-01", "hora": "10:00"},
+         {"id": 2, "casa": "C", "fora": "D", "golos_casa": 1, "golos_fora": 1, "ao_vivo": True,
+          "grupo": None, "data": jogo["data"], "hora": jogo["hora"]}],
+    )
+    _ficha_em_disco(tmp_path, 1, "A", "MARCADOR ANTIGO", 2)
+    _ficha_em_disco(tmp_path, 2, "C", "A MEIO DO JOGO", 1)
+
+    pedidos = []
+
+    class Espia(_FonteContadora):
+        def jogo(self, id_jogo):
+            pedidos.append(id_jogo)
+            return super().jogo(id_jogo)
+
+    monkeypatch.setattr(cli, "Fonte", Espia)
+    monkeypatch.setattr(cli, "ficha",
+                        lambda _h, _i: _ficha("Jogo Terminado", None, None, "Jogo Terminado", 3, 1))
+    assert cli.comando_aovivo(_args(tmp_path)) == 0
+
+    quadro = json.loads((tmp_path / "scorers" / f"{COMP}.json").read_text())
+    assert quadro["jogos_considerados"] == 2, "o jogo que fechou agora não entrou"
+    nomes = {j["nome"] for j in quadro["jogadores"]}
+    assert "MARCADOR ANTIGO" in nomes
+    assert "A MEIO DO JOGO" not in nomes, "um jogo a decorrer entrou nos marcadores"
+    assert pedidos == [ID], "os marcadores pediram alguma coisa à fonte"
+    assert Espia.tabelas_pedidas == 0
+
+
+def test_sem_fichas_em_disco_os_marcadores_ficam_como_estavam(tmp_path):
+    (tmp_path / "match").mkdir(parents=True, exist_ok=True)
+    assert cli._marcadores_do_disco(tmp_path, COMP, [{"id": 5, "golos_casa": 1, "golos_fora": 0}]) is None
+    assert not (tmp_path / "scorers").exists()
