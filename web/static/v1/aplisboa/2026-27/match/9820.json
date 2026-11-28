@@ -1041,7 +1041,50 @@
    "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "CLAUDIO FRANCISCO",
+   "Árbitro Auxiliar": "HUGO BICA",
+   "Cronometrista": "ANTÓNIO SEARA",
+   "Diretor de campo": "Luís Pessanha",
+   "Gestor de segurança": "RUI GONÇALVES"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 3,
+    "fora": 0
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 7,
+    "fora": 0
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 10,
+    "fora": 0
+   }
+  ],
+  "faltas_casa": [
+   5,
+   5
+  ],
+  "faltas_fora": [
+   3,
+   3
+  ],
+  "inicio": [
+   "22:00",
+   "22:44"
+  ],
+  "termo": [
+   "22:34",
+   "23:30"
+  ],
+  "capitao_casa": "JOSÉ FILIPE",
+  "capitao_fora": "PEDRO SANTOS"
+ },
  "competicao_id": 457,
  "categoria": "SUB-19",
  "jornada": "6ª JORNADA",

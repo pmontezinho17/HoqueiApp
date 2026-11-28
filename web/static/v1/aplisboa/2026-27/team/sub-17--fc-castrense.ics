@@ -11,13 +11,13 @@ X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:jogo-10254@hoquei.pages.dev
 DTSTAMP:20261205T000000Z
-DTSTART:20261205T000000Z
-DTEND:20261205T013000Z
+DTSTART:20261205T163000Z
+DTEND:20261205T180000Z
 SUMMARY:🏑 Sub-17 🏑 FC Castrense vs HC Sintra
-LOCATION:Pavilhão Desportivo Municipal de Castro Verde
+LOCATION:Hockey Club de Sintra
 DESCRIPTION:FC Castrense vs HC Sintra\nCAMP. REG. SUB-17 - 2ª FASE · Sér
- ie N · SUB-17\nPAV. MUN. ANTONIO DOS ANJOS\nhttps://hoquei.pages.dev/jogo
- /10254\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+ ie N · SUB-17\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10254\nDados
+  da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10254
 END:VEVENT
 BEGIN:VEVENT
@@ -47,13 +47,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10260@hoquei.pages.dev
 DTSTAMP:20270116T000000Z
-DTSTART:20270116T000000Z
-DTEND:20270116T013000Z
+DTSTART:20270116T153000Z
+DTEND:20270116T170000Z
 SUMMARY:🏑 Sub-17 🏑 HC Sintra vs FC Castrense
-LOCATION:Hockey Club de Sintra
+LOCATION:Pavilhão Desportivo Municipal de Castro Verde
 DESCRIPTION:HC Sintra vs FC Castrense\nCAMP. REG. SUB-17 - 2ª FASE · Sér
- ie N · SUB-17\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10260\nDados
-  da Associação de Patinagem de Lisboa. Site não oficial.
+ ie N · SUB-17\nPAV. MUN. ANTONIO DOS ANJOS\nhttps://hoquei.pages.dev/jogo
+ /10260\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10260
 END:VEVENT
 BEGIN:VEVENT

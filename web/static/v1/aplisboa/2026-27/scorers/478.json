@@ -3,19 +3,6 @@
  "jogos_considerados": 1,
  "jogadores": [
   {
-   "nome": "FRANCISCO GRAÇA",
-   "equipa": "CD PAÇO ARCOS B",
-   "jogos": 1,
-   "numero": "7",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "MÁRIO FRANCISCO",
    "equipa": "CD PAÇO ARCOS B",
    "jogos": 1,
@@ -42,6 +29,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "TOMÁS ALEIXO",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 1,
+   "numero": "2",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "ALEXANDRE PILÃO",
    "equipa": "PAREDE FC",
    "jogos": 1,
@@ -51,14 +51,14 @@
    "defesas": 0,
    "pontos": 1,
    "amarelos": 0,
-   "azuis": 0,
+   "azuis": 1,
    "vermelhos": 0
   },
   {
-   "nome": "TOMÁS ROSÁRIO",
+   "nome": "FRANCISCO GRAÇA",
    "equipa": "CD PAÇO ARCOS B",
    "jogos": 1,
-   "numero": "8",
+   "numero": "7",
    "golos": 0,
    "assistencias": 1,
    "defesas": 0,
@@ -224,10 +224,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "TOMÁS ALEIXO",
+   "nome": "TOMÁS ROSÁRIO",
    "equipa": "CD PAÇO ARCOS B",
    "jogos": 1,
-   "numero": "2",
+   "numero": "8",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,

@@ -28,8 +28,8 @@
    "hora": "17:45:00",
    "casa": "SC TOMAR",
    "fora": "CD BOLIQUEIME",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 3,
+   "golos_fora": 1,
    "recinto": "PAV. PAREDE",
    "ao_vivo": false
   }
@@ -41,30 +41,30 @@
    "linhas": [
     {
      "posicao": 1,
-     "equipa": "CD BOLIQUEIME",
+     "equipa": "SC TOMAR",
      "logo": null,
-     "jogos": 0,
-     "vitorias": 0,
+     "jogos": 1,
+     "vitorias": 1,
      "empates": 0,
      "derrotas": 0,
-     "golos_marcados": 0,
-     "golos_sofridos": 0,
-     "diferenca": 0,
-     "racio": null,
-     "pontos": 0
+     "golos_marcados": 3,
+     "golos_sofridos": 1,
+     "diferenca": 2,
+     "racio": 3.0,
+     "pontos": 3
     },
     {
      "posicao": 2,
-     "equipa": "SC TOMAR",
+     "equipa": "CD BOLIQUEIME",
      "logo": null,
-     "jogos": 0,
+     "jogos": 1,
      "vitorias": 0,
      "empates": 0,
-     "derrotas": 0,
-     "golos_marcados": 0,
-     "golos_sofridos": 0,
-     "diferenca": 0,
-     "racio": null,
+     "derrotas": 1,
+     "golos_marcados": 1,
+     "golos_sofridos": 3,
+     "diferenca": -2,
+     "racio": 0.33,
      "pontos": 0
     }
    ]

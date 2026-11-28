@@ -35,13 +35,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10321@hoquei.pages.dev
 DTSTAMP:20261213T000000Z
-DTSTART:20261213T170000Z
-DTEND:20261213T183000Z
+DTSTART:20261213T144500Z
+DTEND:20261213T161500Z
 SUMMARY:🏑 Sub-15 🏑 HC Sintra vs A Stuart HCM B
-LOCATION:Hockey Club de Sintra
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
 DESCRIPTION:HC Sintra vs A Stuart HCM B\nCAMP. REG. SUB-15 - 2ª FASE · S
- érie I · SUB-15\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10321\nDa
- dos da Associação de Patinagem de Lisboa. Site não oficial.
+ érie I · SUB-15\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jogo/1
+ 0321\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10321
 END:VEVENT
 BEGIN:VEVENT
@@ -95,13 +95,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10336@hoquei.pages.dev
 DTSTAMP:20270207T000000Z
-DTSTART:20270207T161500Z
-DTEND:20270207T174500Z
+DTSTART:20270207T153000Z
+DTEND:20270207T170000Z
 SUMMARY:🏑 Sub-15 🏑 A Stuart HCM B vs HC Sintra
-LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+LOCATION:Hockey Club de Sintra
 DESCRIPTION:A Stuart HCM B vs HC Sintra\nCAMP. REG. SUB-15 - 2ª FASE · S
- érie I · SUB-15\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jogo/1
- 0336\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+ érie I · SUB-15\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10336\nDa
+ dos da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10336
 END:VEVENT
 BEGIN:VEVENT

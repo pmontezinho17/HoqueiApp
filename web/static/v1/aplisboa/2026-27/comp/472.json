@@ -38,8 +38,8 @@
    "hora": "14:30:00",
    "casa": "APAC TOJAL",
    "fora": "AE FISICA D B",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 4,
+   "golos_fora": 4,
    "recinto": "PAV. A.P.A.C.TOJAL",
    "ao_vivo": false
   },
@@ -52,8 +52,8 @@
    "hora": "15:00:00",
    "casa": "HC SINTRA",
    "fora": "CACO B",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 0,
+   "golos_fora": 0,
    "recinto": "PAV. HC SINTRA",
    "ao_vivo": false
   },
@@ -206,57 +206,57 @@
      "posicao": 1,
      "equipa": "AE FISICA D B",
      "logo": "/intranet/logos/11.png",
-     "jogos": 0,
+     "jogos": 1,
      "vitorias": 0,
-     "empates": 0,
+     "empates": 1,
      "derrotas": 0,
-     "golos_marcados": 0,
-     "golos_sofridos": 0,
+     "golos_marcados": 4,
+     "golos_sofridos": 4,
      "diferenca": 0,
-     "racio": null,
-     "pontos": 0
+     "racio": 1.0,
+     "pontos": 1
     },
     {
      "posicao": 2,
      "equipa": "APAC TOJAL",
      "logo": "/intranet/logos/12.png",
-     "jogos": 0,
+     "jogos": 1,
      "vitorias": 0,
-     "empates": 0,
+     "empates": 1,
      "derrotas": 0,
-     "golos_marcados": 0,
-     "golos_sofridos": 0,
+     "golos_marcados": 4,
+     "golos_sofridos": 4,
      "diferenca": 0,
-     "racio": null,
-     "pontos": 0
+     "racio": 1.0,
+     "pontos": 1
     },
     {
      "posicao": 3,
      "equipa": "CACO B",
      "logo": "/intranet/logos/26.png",
-     "jogos": 0,
+     "jogos": 1,
      "vitorias": 0,
-     "empates": 0,
+     "empates": 1,
      "derrotas": 0,
      "golos_marcados": 0,
      "golos_sofridos": 0,
      "diferenca": 0,
      "racio": null,
-     "pontos": 0
+     "pontos": 1
     },
     {
      "posicao": 4,
      "equipa": "HC SINTRA",
      "logo": "/intranet/logos/8.png",
-     "jogos": 0,
+     "jogos": 1,
      "vitorias": 0,
-     "empates": 0,
+     "empates": 1,
      "derrotas": 0,
      "golos_marcados": 0,
      "golos_sofridos": 0,
      "diferenca": 0,
      "racio": null,
-     "pontos": 0
+     "pontos": 1
     }
    ]
   }
