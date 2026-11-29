@@ -188,6 +188,44 @@ class TestOrdem:
         # fase vem C à frente, e é essa que manda enquanto faltarem jogos entre os três
         assert [l.equipa for l in linhas][:3] == ["A", "C", "B"]
 
+    def test_a_duas_voltas_so_conta_depois_da_segunda_mao(self):
+        """O confronto directo pede **todos** os jogos entre as empatadas, e não um por par.
+
+        É o caso real dos Sub-19 série B a 29/11/2026: o APAC TOJAL ganhou 3-2 ao CD PAÇO
+        ARCOS B na primeira mão, a segunda era nesse dia, e a fonte deixava o Tojal atrás pela
+        diferença de golos. Até essa data bastava-nos um jogo por par e subíamo-lo.
+
+        Aqui A ganhou a primeira mão e B tem melhor diferença: enquanto a segunda mão estiver
+        por jogar, manda a diferença (7.4.3); jogada, manda o confronto (7.4.1).
+        """
+        base = [
+            jogo("A", "B", 3, 2),                  # 1.ª mão: A ganha, +1
+            jogo("B", "X", 9, 0),                  # B: os mesmos 3 pontos, e +8
+        ]
+        assert [l.equipa for l in so(calcular(base + [jogo("B", "A")]))][:2] == ["B", "A"]
+        assert [l.equipa for l in so(calcular(base + [jogo("B", "A", 2, 2)]))][:2] == ["A", "B"]
+
+    def test_um_jogo_a_decorrer_entre_as_empatadas_conta_como_por_jogar(self):
+        """A segunda mão a meio não fecha o confronto: um 0-0 ao primeiro minuto não é resultado."""
+        base = [jogo("A", "B", 3, 2), jogo("B", "X", 9, 0)]
+        a_decorrer = jogo("B", "A", 0, 0, ao_vivo=True)
+        assert [l.equipa for l in so(calcular(base + [a_decorrer]))][:2] == ["B", "A"]
+
+    def test_a_fonte_tambem_aplica_o_confronto_directo_fechadas_as_duas_maos(self):
+        """O caso que abriu a issue "A fonte discorda de si mesma" a 22/11/2026.
+
+        Sub-13 série A: SC TORRES e APAC TOJAL com 9 pontos, 4-5 e 3-1 entre eles, e o Torres
+        com pior diferença na fase. A fonte pô-lo à frente — o confronto directo — e a nossa
+        cópia da regra dela ainda ia pela diferença.
+        """
+        jogos = [
+            jogo("TORRES", "TOJAL", 4, 5), jogo("TOJAL", "TORRES", 1, 3),
+            jogo("TOJAL", "X", 9, 0), jogo("TORRES", "Y", 1, 0),   # 6 pontos cada
+        ]
+        for como_a_fonte in (False, True):
+            assert [l.equipa for l in so(calcular(jogos, como_a_fonte=como_a_fonte))][:2] == \
+                ["TORRES", "TOJAL"]
+
     def test_fechados_os_confrontos_a_mini_tabela_manda_mesmo_contra_a_diferenca(self):
         """Com todos os pares jogados, o 7.5.2 passa à frente do 7.5.3.
 

@@ -2386,6 +2386,25 @@ diferença de golos na fase — que é também o que a fonte mostra. Com a condi
 divergências passaram de quatro para duas, e as duas que ficaram são a diferença real entre
 golos marcados e quociente.
 
+**"Todos os pares" não chegava numa prova a duas voltas — corrigido a 29/11/2026.** A condição
+contava um jogo por par, e por isso, depois da primeira mão, já aplicava o confronto directo.
+A fonte só o aplica com **todos os jogos marcados** entre as empatadas disputados. Viu-se
+quando chegaram as segundas mãos, e viu-se pelo sítio errado: o teste de reprodução abriu a
+issue "A fonte discorda de si mesma" (#224) a 22/11 e ficou uma semana a comentá-la todos os
+dias — o dono acabou por deixar de abrir o email —, quando quem estava desactualizada era a
+nossa cópia da regra da fonte, `_como_a_fonte`, que nunca tinha tido confronto directo.
+
+Os três casos que o mediram:
+- Sub-13 série A: SC TORRES e APAC TOJAL, 9 pontos, 4-5 e 3-1. A fonte põe o Torres à frente
+  pelos golos entre eles, com pior diferença na fase.
+- Sub-15 série B: UD VILAFRANQUENSE A e PAREDE FC, 10 pontos, 2-0 e 4-4. O mesmo.
+- Sub-19 série B: APAC TOJAL ganhou 3-2 ao CD PAÇO ARCOS B na primeira mão, e a segunda era a
+  29/11. A fonte deixa o Tojal atrás pela diferença; nós púnhamo-lo à frente.
+
+Com a condição nova, as 42 tabelas reproduzem-se todas. Mudaram de ordem três das que nós
+calculamos, e as três têm tabela da fonte, que é a que a app mostra — **nenhuma diferença
+visível**. Um jogo ainda por jogar, ou a decorrer, deixa o confronto por fechar.
+
 ### 2. O Mérito da Formação é computável — eu disse que não era, e enganei-me
 
 O Artigo 92.º (páginas 92 e 93) pontua os clubes dos Encontros Distritais de Escolares e

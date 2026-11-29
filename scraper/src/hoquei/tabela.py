@@ -121,25 +121,47 @@ def _entre(equipas: set[str], jogos: list[Jogo]) -> dict[str, _Acumulador] | Non
     a um deles. Não é o regulamento a dizer isso — é o critério a ser usado onde ele não se
     aplica.
     
-    Por isso: só devolve mini-tabela quando **todos os pares** do grupo empatado já jogaram
-    entre si. Enquanto faltar um jogo, o critério não é determinável e a ordem cai para o
-    seguinte (a diferença de golos na fase, 4.3/5.3), que é também o que a fonte mostra.
+    Por isso: só devolve mini-tabela quando as empatadas já fizeram **todos os jogos marcados
+    entre si** — as duas mãos, numa prova a duas voltas. Enquanto faltar um, o critério não é
+    determinável e a ordem cai para o seguinte (a diferença de golos na fase, 4.3/5.3), que é
+    também o que a fonte mostra.
+
+    **Até 29/11/2026 bastava um jogo por par**, e isso estava errado numa prova a duas voltas.
+    Viu-se quando as segundas mãos começaram: nos Sub-19 série B o APAC TOJAL ganhou 3-2 ao CD
+    PAÇO ARCOS B na primeira, e nós subíamo-lo por isso, enquanto a fonte o deixava atrás pela
+    diferença de golos — a segunda mão era nesse mesmo dia. Nos Sub-13 série A e nos Sub-15
+    série B, com as duas mãos jogadas, a fonte já aplica o confronto directo. Medido contra as
+    42 tabelas publicadas: com "todos os jogos marcados" reproduzem-se todas. Um jogo ainda sem
+    resultado, ou a decorrer, conta como por jogar.
     """
     acc = {e: _Acumulador() for e in equipas}
     disputados: set[frozenset[str]] = set()
     for j in jogos:
-        if j.golos_casa is None or j.golos_fora is None or getattr(j, "ao_vivo", False):
+        if not (j.casa in equipas and j.fora in equipas):
             continue
-        if j.casa in equipas and j.fora in equipas:
-            acc[j.casa].somar(j.golos_casa, j.golos_fora)
-            acc[j.fora].somar(j.golos_fora, j.golos_casa)
-            disputados.add(frozenset((j.casa, j.fora)))
+        if j.golos_casa is None or j.golos_fora is None or getattr(j, "ao_vivo", False):
+            return None
+        acc[j.casa].somar(j.golos_casa, j.golos_fora)
+        acc[j.fora].somar(j.golos_fora, j.golos_casa)
+        disputados.add(frozenset((j.casa, j.fora)))
     pares = len(equipas) * (len(equipas) - 1) // 2
     return acc if len(disputados) == pares else None
 
 
-def _como_a_fonte(acc: dict[str, _Acumulador]) -> list[tuple[str, _Acumulador]]:
-    """A ordem que a **fonte** usa: pontos → diferença → golos marcados → nome.
+def _como_a_fonte(acc: dict[str, _Acumulador], jogos: list[Jogo]) -> list[tuple[str, _Acumulador]]:
+    """A ordem que a **fonte** usa: pontos → confronto directo → diferença → golos marcados → nome.
+
+    **O confronto directo entrou aqui a 29/11/2026.** Até lá esta ordem era só pontos →
+    diferença → marcados, medida a 10/10 com a época em duas jornadas, quando nenhum par
+    empatado tinha ainda feito as duas mãos — e por isso nenhuma tabela distinguia as duas
+    hipóteses. Com as segundas mãos jogadas, a fonte pôs o SC TORRES à frente do APAC TOJAL
+    nos Sub-13 série A (4-5 e 3-1: sete golos contra seis entre eles) com pior diferença na
+    fase, e o teste de reprodução abriu a issue "A fonte discorda de si mesma" durante uma
+    semana — sem a fonte discordar de nada. O confronto directo aplica-se como no `_entre`:
+    só com todos os jogos entre as empatadas já disputados.
+
+    O que continua a separar as duas ordens é o fim: aqui os golos marcados, no regulamento o
+    quociente.
 
     Não é a do regulamento, e isso foi medido: ver `_ordenar`. Existe por uma razão só —
     o `test_reproduz_as_tabelas_publicadas` recalcula as 42 tabelas que a fonte publica e
@@ -147,12 +169,23 @@ def _como_a_fonte(acc: dict[str, _Acumulador]) -> list[tuple[str, _Acumulador]]:
     ela não publica. Se ele passasse a usar a ordem do regulamento, deixava de validar a
     nossa contagem e passava a medir a diferença entre dois regulamentos.
     """
-    return sorted(acc.items(), key=lambda par: (
-        -par[1].pontos,
-        -(par[1].marcados - par[1].sofridos),
-        -par[1].marcados,
-        par[0],
-    ))
+    por_pontos: dict[int, list[str]] = {}
+    for equipa, a in acc.items():
+        por_pontos.setdefault(a.pontos, []).append(equipa)
+
+    saida: list[tuple[str, _Acumulador]] = []
+    for pontos in sorted(por_pontos, reverse=True):
+        empatadas = por_pontos[pontos]
+        mini = _entre(set(empatadas), jogos) if len(empatadas) > 1 else None
+        for equipa in sorted(empatadas, key=lambda e: (
+            -(mini[e].pontos if mini else 0),
+            -((mini[e].marcados - mini[e].sofridos) if mini else 0),
+            -(acc[e].marcados - acc[e].sofridos),
+            -acc[e].marcados,
+            e,
+        )):
+            saida.append((equipa, acc[equipa]))
+    return saida
 
 
 def _ordenar(acc: dict[str, _Acumulador], jogos: list[Jogo]) -> list[tuple[str, _Acumulador]]:
@@ -243,7 +276,7 @@ def _linhas(jogos: list[Jogo], como_a_fonte: bool = False) -> list[LinhaClassifi
         acc[j.casa].somar(j.golos_casa, j.golos_fora)
         acc[j.fora].somar(j.golos_fora, j.golos_casa)
 
-    ordenadas = _como_a_fonte(acc) if como_a_fonte else _ordenar(acc, jogos)
+    ordenadas = _como_a_fonte(acc, jogos) if como_a_fonte else _ordenar(acc, jogos)
     return [
         LinhaClassificacao(
             posicao=i,
