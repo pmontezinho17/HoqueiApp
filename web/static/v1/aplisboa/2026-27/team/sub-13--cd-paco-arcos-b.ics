@@ -9,19 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10155@hoquei.pages.dev
-DTSTAMP:20261128T000000Z
-DTSTART:20261128T180000Z
-DTEND:20261128T193000Z
-SUMMARY:🏑 Sub-13 🏑 HC Lourinhã vs CD Paço Arcos B
-LOCATION:Hoquei Clube da Lourinhã
-DESCRIPTION:HC Lourinhã 6–0 CD Paço Arcos B\nCAMP. REG. SUB-13 - 2ª FA
- SE · Série J · SUB-13\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.d
- ev/jogo/10155\nDados da Associação de Patinagem de Lisboa. Site não ofi
- cial.
-URL:https://hoquei.pages.dev/jogo/10155
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10156@hoquei.pages.dev
 DTSTAMP:20261201T000000Z
 DTSTART:20261201T180000Z

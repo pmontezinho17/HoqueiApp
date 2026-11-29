@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10107@hoquei.pages.dev
-DTSTAMP:20261128T000000Z
-DTSTART:20261128T150000Z
-DTEND:20261128T163000Z
-SUMMARY:🏑 Sub-13 🏑 AD Oeiras A vs S Alenquer Benfica
-LOCATION:Sports Association of Oeiras
-DESCRIPTION:AD Oeiras A 8–1 S Alenquer Benfica\nCAMP. REG. SUB-13 - 2ª F
- ASE · Série F · SUB-13\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/
- 10107\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10107
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10109@hoquei.pages.dev
 DTSTAMP:20261201T000000Z
 DTSTART:20261201T160000Z
