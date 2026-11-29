@@ -4049,10 +4049,18 @@ funcional, T de técnica e U de interface — e **14 ideias** (I). Os IDs abaixo
 com a letra dela; não se confundem com os nossos porque cada um traz sempre esta secção ao
 lado.
 
-**Confirmei sete dos onze altos contra o `main` de 29/11, e são todos reais.** O F6 é o mesmo
-achado a que eu tinha chegado sozinho nessa manhã — a #224 a culpar a APL por uma regra de
-desempate que era nossa —, e dois revisores a chegarem lá sem saberem um do outro vale mais do
-que o "67/67 acordadas" do documento, que mede consenso e não acerto.
+**Confirmei sete dos onze altos contra o `main` de 29/11, e são todos reais.** O "67/67
+acordadas" do documento mede consenso entre os dois modelos, e não acerto; o que lhe dá valor
+são as provas que cada achado traz.
+
+**E num deles ela viu melhor do que eu.** Na manhã de 29/11 cheguei sozinho à causa da #224 —
+a regra de desempate era nossa, não da APL — e escrevi uma correcção (o #247) sem ir ver o
+`dev`. **A correcção já lá estava desde 21/11**, medida nas 49 tabelas desse dia, com uma regra
+melhor do que a minha ("fase acabada" falha zero; a minha, "todos os jogos entre elas", falhava
+uma). O F6 diz exactamente isso: o reparo estava há oito dias no `dev`, contra a regra de que o
+que repara vai directo ao `main`. Fechei o #247 e levei a do `dev` (#251). **A lição:** antes de
+escrever uma correcção no `main`, ver se o `dev` já a tem — `git log origin/main..origin/dev --
+<ficheiro>`.
 
 **Onde discordo:** a gravidade do T1 e do T2 ignora quem pode atacar. Os dois exigem permissão
 de escrita no repositório, e num repositório de um dono só quem a tem já pode fazer tudo. São
@@ -4071,11 +4079,11 @@ antes de se mexer, como manda a regra deste projecto.
 
 | Grupo | IDs | Estado |
 |---|---|---|
-| **Feito** | **F2** — "O Meu Clube" lia as competições de quando se seguiu: 76 das 218 equipas sem o próximo jogo da 2.ª fase · **T3** — `/observar` e `/verificar-aviso` do observador sem chave · **F6** — a #224 e a regra de desempate | PR de reparo para o `main`, 29/11 |
-| **Já, a seguir** | **F1** — retirar um nome a pedido não sobrevive à ronda seguinte · **T14** — repetir pedidos após erros permanentes e ignorar o 429 (postura com a fonte) · **T1** — `inputs.agendamento` interpolado no `run:` · **F3/T7** — `comp/`, `teams.json` e `competitions.json` em StaleWhileRevalidate · **U1**, **U3** — a bolha de feedback e o contraste do `#767e8a` · **F7** — horas `00:00` provisórias como reais · **T6** — PNG não usados no precache · **T13** — dois `Cache-Control` nos `.ics` | por esta ordem; o F1 pede uma decisão do dono sobre o histórico público |
-| **Na reestruturação "GitHub só código"** | **T2**, **T4**, **T5**, **T9**, **T11**, **T17**, **T18**, **F4**, **F12** | critérios de aceitação do desenho novo |
+| **Feito** | **F2** — "O Meu Clube" lia as competições de quando se seguiu: 76 das 218 equipas sem o próximo jogo da 2.ª fase · **T3** — `/observar` e `/verificar-aviso` do observador sem chave · **F6** — a correcção do desempate parada no `dev` desde 21/11, levada ao `main` (#251) | PRs de reparo para o `main`, 29/11 |
+| **Já, a seguir** | **F5**/U6 — as divisórias de parte da cronologia · **U2** — a pesquisa não abre a equipa · **F4**/U7 — um ao vivo parado parece ao vivo até 3 h · **F1** — retirar um nome a pedido não sobrevive à ronda seguinte · **T14** — repetir pedidos após erros permanentes e ignorar o 429 (postura com a fonte) · **T1** — `inputs.agendamento` interpolado no `run:` · **F3/T7** — `comp/`, `teams.json` e `competitions.json` em StaleWhileRevalidate · **U1**, **U3** — a bolha de feedback e o contraste do `#767e8a` · **F7** — horas `00:00` provisórias como reais · **T6** — PNG não usados no precache · **T13** — dois `Cache-Control` nos `.ics` | a ordem é a dos doze passos da auditoria, que eu tinha desarrumado sem o dizer — o dono apontou-o: o F4, o F5 e o U2 estão lá (passos 8 a 10) e não dependem da reestruturação. O F1 pede uma decisão do dono sobre o histórico público |
+| **Na reestruturação "GitHub só código"** | **T2**, **T4**, **T5**, **T9**, **T11**, **T17**, **T18**, **F12** | critérios de aceitação do desenho novo |
 | **Ligas nacionais** (sessão dos seniores) | **F9**, **F10**, **I6** | entregues a essa sessão |
-| **Por confirmar no browser** | **U2**, **U4**–**U20**, **F5** (= U6), **F15** (= U18) | antes de qualquer correcção |
+| **Por confirmar no browser** | **U4**–**U20** (menos U6 e U7), **F15** (= U18) | antes de qualquer correcção |
 | **Depois** | **F8**, **F11**, **F13**, **F14**, **T8**, **T10**, **T12**, **T15**, **T16** | sem urgência |
 
 **Das ideias**, a melhor relação custo-valor é a **I1**, alertas de mudança de hora ou pavilhão:
