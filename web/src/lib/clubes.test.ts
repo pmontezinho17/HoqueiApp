@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
 	agruparClubes,
+	competicoesDoFavorito,
 	competicoesVivas,
 	etiquetasDoEscalao,
 	familiaDaProva,
 	nomeDoClube,
 	seguidasNoClube
 } from './clubes';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import type { EquipaIndice } from './tipos';
 
 const eq = (equipa: string, categoria: string, competicoes: number[] = [1]): EquipaIndice =>
@@ -184,5 +186,45 @@ describe('a família de uma prova', () => {
 
 	it('corta a série de um nome desconhecido em vez de a repetir', () => {
 		expect(familiaDaProva('PROVA NOVA - SERIE A')).toBe('PROVA NOVA');
+	});
+});
+
+describe('uma equipa seguida mostra as competições de agora, e não as de quando se seguiu', () => {
+	it('lê do índice, pelo nome e pelo escalão', () => {
+		const indice = [eq('HC SINTRA', 'SUB-15', [10, 20]), eq('HC SINTRA', 'SUB-17', [30])];
+		const fav = { equipa: 'HC SINTRA', categoria: 'SUB-15', competicoes: [10] };
+		expect(competicoesDoFavorito(fav, indice)).toEqual([10, 20]);
+	});
+
+	it('uma equipa que saiu do índice fica com o que se guardou, em vez de nada', () => {
+		const fav = { equipa: 'CD EXTINTO', categoria: 'SUB-15', competicoes: [10] };
+		expect(competicoesDoFavorito(fav, [eq('HC SINTRA', 'SUB-15', [20])])).toEqual([10]);
+		expect(competicoesDoFavorito(fav, [])).toEqual([10]);
+	});
+
+	/**
+	 * Com os dados publicados: cada equipa que tem uma 2.ª fase, seguida quando só havia a 1.ª,
+	 * tem de ver a 2.ª. Medido a 29/11/2026: 76 equipas, e com a leitura antiga nenhuma a via.
+	 */
+	it('com os dados publicados, quem seguia na 1.ª fase vê os jogos da 2.ª', () => {
+		const base = new URL('../../static/v1/aplisboa/', import.meta.url);
+		const epocas = existsSync(base) ? readdirSync(base).sort().reverse() : [];
+		if (epocas.length === 0) return; // sem dados publicados nesta árvore
+		const raiz = new URL(`${epocas[0]}/`, base);
+		const ler = (f: string) => JSON.parse(readFileSync(new URL(f, raiz), 'utf-8'));
+		const equipas: EquipaIndice[] = ler('teams.json').equipas;
+		const segundas = new Set<number>(
+			(ler('competitions.json').competicoes as { id: number; nome: string }[])
+				.filter((c) => /2ª FASE/.test(c.nome))
+				.map((c) => c.id)
+		);
+		const comSegunda = equipas.filter((e) => e.competicoes.some((c) => segundas.has(c)));
+		if (comSegunda.length === 0) return; // época sem 2.ª fase publicada: não há o que provar
+		for (const e of comSegunda) {
+			const antiga = { equipa: e.equipa, categoria: e.categoria,
+				competicoes: e.competicoes.filter((c) => !segundas.has(c)) };
+			const lidas = competicoesDoFavorito(antiga, equipas);
+			expect(lidas.filter((c) => segundas.has(c)), `${e.equipa} (${e.categoria})`).not.toEqual([]);
+		}
 	});
 });
