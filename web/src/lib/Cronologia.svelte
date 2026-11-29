@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { nomeProprio } from '$lib/formato';
 	import Bola from './Bola.svelte';
-	import { nomeDaParte, temposDaCronologia } from './cronologia';
+	import { linhaDoTempo, temposDaCronologia } from './cronologia';
 	import type { EventoJogo } from './tipos';
 
 	let {
@@ -9,42 +9,17 @@
 	}: { eventos: EventoJogo[]; casa: string; fora: string; omitidos: boolean } = $props();
 
 	/**
-	 * Do mais recente para o mais antigo.
+	 * Do mais recente para o mais antigo, com o nome de cada parte por cima dos acontecimentos
+	 * dela — a decisão vive no `linhaDoTempo`, onde se testa com as fichas publicadas.
 	 *
 	 * A fonte dá-os por ordem de jogo, e era assim que os mostrávamos — o que obriga a
 	 * rolar até ao fim para ver o que acabou de acontecer. Num jogo a decorrer é o
 	 * contrário do que se quer: o golo de agora tem de estar onde o polegar já está.
-	 * Os antigos vão descendo.
 	 */
-	const porOrdemInversa = $derived([...eventos].reverse());
+	const linhas = $derived(linhaDoTempo(eventos));
 
 	/** O relógio da parte, decrescente, como na ficha da APL — ver `cronologia.ts`. */
 	const tempos = $derived(temposDaCronologia(eventos));
-
-	// marcações de estrutura: ocupam a largura toda e não pertencem a nenhum lado
-	const ESTRUTURA = new Set(['inicio_parte', 'fim_parte', 'fim_jogo', 'por_iniciar']);
-
-	/**
-	 * O resultado com que cada parte começou, por `ordem` da marca que a abre.
-	 *
-	 * Lida do mais recente para o mais antigo, a marca da 2ª parte fica **abaixo** dos
-	 * acontecimentos dessa parte: é a linha que separa o que se passou na 2ª parte, acima,
-	 * do que se passou na 1ª, abaixo. Dizer ali o resultado é dizer com que resultado se
-	 * entrou — é o `HT 2-0` do Sofascore. Na 1ª parte não se diz nada: começou 0–0.
-	 */
-	const placarDaParte = $derived.by(() => {
-		const m = new Map<number, [number, number]>();
-		let c = 0,
-			f = 0;
-		for (const e of eventos) {
-			if (e.tipo === 'inicio_parte' && (e.parte ?? 1) > 1) m.set(e.ordem, [c, f]);
-			if (e.tipo === 'golo' && e.golos_casa !== null && e.golos_fora !== null) {
-				c = e.golos_casa;
-				f = e.golos_fora;
-			}
-		}
-		return m;
-	});
 
 	const ICONE: Record<string, string> = {
 		falta_equipa: '✋', desconto_tempo: '⏱',
@@ -78,19 +53,23 @@
 	<p class="aviso">Escalão de formação: mostramos o que aconteceu, mas não quem o fez.</p>
 {/if}
 
+{#if tempos.size}
+	<!-- o relógio decrescente é o do pavilhão, mas sem isto "6:53, 2:01" lê-se como tempo jogado -->
+	<p class="nota">O relógio conta o tempo que falta em cada parte.</p>
+{/if}
+
 <ol class="linha">
-	{#each porOrdemInversa as e (e.ordem)}
-		{#if e.tipo === 'inicio_parte'}
-			{@const p = placarDaParte.get(e.ordem)}
-			<li class="marca">
-				<span
-					>{nomeDaParte(e)}{#if p}<b title={`Começou ${p[0]}–${p[1]}`}>{p[0]}–{p[1]}</b
-						>{/if}</span
-				>
+	{#each linhas as linha (linha.ordem)}
+		{#if linha.tipo === 'parte'}
+			<li class="marca"><span>{linha.nome}</span></li>
+		{:else if linha.tipo === 'pausa'}
+			<li class="momento"><span>{linha.nome}<b>{linha.placar[0]}–{linha.placar[1]}</b></span></li>
+		{:else if linha.tipo === 'fim'}
+			<li class="marca fim">
+				<span>Fim do jogo{#if linha.placar}<b>{linha.placar[0]}–{linha.placar[1]}</b>{/if}</span>
 			</li>
-		{:else if e.tipo === 'fim_jogo'}
-			<li class="marca fim"><span>Fim do jogo</span></li>
-		{:else if !ESTRUTURA.has(e.tipo)}
+		{:else}
+			{@const e = linha.evento}
 			{@const l = lado(e)}
 			<li class="evento" class:golo={e.tipo === 'golo'}>
 				<!--
@@ -147,9 +126,14 @@
 	.marca span { position: relative; background: var(--fundo); padding: 0 0.6rem;
 		font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--suave); }
 	.marca.fim span { color: var(--acento); font-weight: 600; }
-	/* o resultado com que a parte começou, a seguir ao nome dela */
-	.marca b { margin-left: 0.4rem; color: var(--texto); font-weight: 700;
+	/* o resultado no fim do jogo e em cada pausa, a seguir ao nome */
+	.marca b, .momento b { margin-left: 0.4rem; color: var(--texto); font-weight: 700;
 		letter-spacing: 0; font-variant-numeric: tabular-nums; }
+	/* a pausa é um instante e não um título: sem a linha de lado a lado, e mais discreta */
+	.momento { text-align: center; margin: 0.6rem 0 0.2rem; }
+	.momento span { font-size: 0.66rem; color: var(--suave); background: var(--cartao);
+		border: 1px solid var(--borda); border-radius: 999px; padding: 0.15rem 0.6rem; }
+	.nota { font-size: 0.68rem; color: var(--suave); margin: 0 0 0.4rem; text-align: center; }
 
 	.evento {
 		/* a coluna do meio cresce se precisar: num 21–7 a ficha do resultado não cabia em
