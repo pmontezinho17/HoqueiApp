@@ -26,6 +26,26 @@ class Resposta:
     bruto: bytes
 
 
+#: As respostas em que vale a pena tentar outra vez: o servidor a pedir que se abrande (429)
+#: e os erros passageiros do lado dele. Um 4xx qualquer é definitivo, e repeti-lo é só custo.
+REPETIR = {429, 500, 502, 503, 504}
+
+#: Acima disto, um `Retry-After` faz desistir do pedido em vez de esperar: uma ronda ao vivo
+#: tem 30 s, e prendê-la minutos por um pedido atrasa todos os outros jogos.
+ESPERA_MAXIMA = 60
+
+
+def _segundos_de_espera(valor: str | None) -> float | None:
+    """O `Retry-After` em segundos, ou `None`. A forma em data HTTP também é válida na norma,
+    mas um IIS manda segundos; uma data que não se lê conta como "não disse"."""
+    if not valor:
+        return None
+    try:
+        return max(0.0, float(valor.strip()))
+    except ValueError:
+        return None
+
+
 class Fonte:
     """Um pedido de cada vez, com intervalo mínimo garantido entre pedidos.
 
@@ -78,21 +98,48 @@ class Fonte:
 
     def _obter(self, caminho: str, params: dict | None = None,
                tipo: str = "outro") -> Resposta:
+        """Um pedido, repetido **só** quando repetir pode dar outra resposta.
+
+        Até 29/11/2026 repetia-se tudo: um `except Exception` apanhava o `raise_for_status()`,
+        e um 404 — uma página que não existe, e que não vai passar a existir daqui a um
+        segundo — custava três pedidos ao servidor da associação, com pausas de 1, 2 e 4 s, a
+        última depois da última tentativa, sem servir para nada. Um 429, que é o servidor a
+        pedir que se abrande, era tratado como uma falha qualquer, e o `Retry-After` dele
+        ignorado. Apontado pela auditoria externa desse dia (T14 em `docs/03-backlog.md`).
+        Toca na postura com a fonte, e por isso não esperou pela reestruturação.
+
+        Repete-se o que é passageiro: a rede (`TransportError`) e as respostas de
+        `REPETIR`. Um 429 com `Retry-After` espera o que o servidor pede; se pedir mais do que
+        `ESPERA_MAXIMA`, desiste-se deste pedido em vez de prender a ronda — é a forma de
+        respeitar o pedido sem parar tudo. A pausa entre tentativas continua a ser 1, 2, … s,
+        e já não há pausa depois da última.
+        """
         erro: Exception | None = None
         for tentativa in range(self.tentativas):
             self._esperar()
             self.pedidos += 1
             self.por_tipo[tipo] = self.por_tipo.get(tipo, 0) + 1
+            pausa = 2**tentativa
             try:
                 r = self._cliente.get(caminho, params=params)
-                r.raise_for_status()
-            except Exception as e:  # rede instável ou 5xx transitório do IIS
+            except httpx.TransportError as e:  # rede instável, tempo esgotado
                 erro = e
-                time.sleep(2**tentativa)
-                continue
-            return Resposta(url=str(r.url), html=descodificar(caminho, r.content), bruto=r.content)
+            else:
+                if r.status_code < 400:
+                    return Resposta(url=str(r.url), html=descodificar(caminho, r.content),
+                                    bruto=r.content)
+                erro = httpx.HTTPStatusError(f"HTTP {r.status_code}", request=r.request, response=r)
+                if r.status_code not in REPETIR:
+                    break
+                pedida = _segundos_de_espera(r.headers.get("Retry-After"))
+                if pedida is not None:
+                    if pedida > ESPERA_MAXIMA:
+                        break
+                    pausa = max(pausa, pedida)
+            if tentativa + 1 < self.tentativas:
+                time.sleep(pausa)
         self.falhados += 1
-        raise RuntimeError(f"falhou {self.tentativas}x: {caminho} {params}") from erro
+        raise RuntimeError(f"falhou: {caminho} {params} ({erro})") from erro
 
     # --- endpoints -------------------------------------------------------
 
