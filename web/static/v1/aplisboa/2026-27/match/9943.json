@@ -1,0 +1,1241 @@
+{
+ "id": 9943,
+ "competicao": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I - SERIE C",
+ "casa": "APAC TOJAL",
+ "fora": "HC LOURINHÃ",
+ "golos_casa": 3,
+ "golos_fora": 9,
+ "estado": "Jogo Terminado",
+ "data": "2026-11-29",
+ "hora": "15:00:00",
+ "recinto": "PAV. GIMNO. DA LOURINHÃ",
+ "arbitros": [
+  "JOSE MARTINS"
+ ],
+ "faltas": [
+  4,
+  0
+ ],
+ "situacao": "Jogo Terminado",
+ "periodo": null,
+ "relogio": null,
+ "equipas": [
+  {
+   "nome": "APAC TOJAL",
+   "jogadores": [
+    {
+     "numero": "1",
+     "nome": "FRANCISCO SOUSA",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "5",
+     "nome": "BENJAMIN LOPES",
+     "titular": true,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "11",
+     "nome": "RODRIGO SILVA",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "17",
+     "nome": "GUILHERME MARTINS",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "18",
+     "nome": "TIAGO DIAS",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "20",
+     "nome": "PEDRO MENDES",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "27",
+     "nome": "LEONOR FERNANDES",
+     "titular": true,
+     "golos": 3,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "1/1",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "41",
+     "nome": "DAVID BERNARDO",
+     "titular": true,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "67",
+     "nome": "MARIANA CAMPOS",
+     "titular": true,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "49",
+     "nome": "GONÇALO OLIVEIRA",
+     "titular": true,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": null,
+     "nome": "ANA MENDES",
+     "titular": false,
+     "golos": null,
+     "assistencias": null,
+     "defesas": null,
+     "penalidades": null,
+     "livres_diretos": null,
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": "D"
+    },
+    {
+     "numero": null,
+     "nome": "JOÃO LEITÃO",
+     "titular": false,
+     "golos": null,
+     "assistencias": null,
+     "defesas": null,
+     "penalidades": null,
+     "livres_diretos": null,
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": "T"
+    },
+    {
+     "numero": null,
+     "nome": "DUARTE MORAIS",
+     "titular": false,
+     "golos": null,
+     "assistencias": null,
+     "defesas": null,
+     "penalidades": null,
+     "livres_diretos": null,
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": "T2"
+    }
+   ]
+  },
+  {
+   "nome": "HC LOURINHÃ",
+   "jogadores": [
+    {
+     "numero": "88",
+     "nome": "NOAH ALVES",
+     "titular": true,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "4",
+     "nome": "THÉO FURTADO",
+     "titular": false,
+     "golos": 4,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "5",
+     "nome": "VALENTIM MARTINS",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "6",
+     "nome": "DUARTE MARTINS",
+     "titular": true,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "9",
+     "nome": "VASCO FERREIRA",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "16",
+     "nome": "PEDRO PINTO",
+     "titular": false,
+     "golos": 1,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "17",
+     "nome": "XAVIER FEIO",
+     "titular": true,
+     "golos": 1,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "78",
+     "nome": "MANUEL RODRIGUES",
+     "titular": true,
+     "golos": 2,
+     "assistencias": 1,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "99",
+     "nome": "MARTIM TORRÃO",
+     "titular": true,
+     "golos": 1,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "97",
+     "nome": "TIAGO RIBEIRO",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": null,
+     "nome": "FILIPE RIBEIRO",
+     "titular": false,
+     "golos": null,
+     "assistencias": null,
+     "defesas": null,
+     "penalidades": null,
+     "livres_diretos": null,
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": "D"
+    },
+    {
+     "numero": null,
+     "nome": "FÁBIO GINHA",
+     "titular": false,
+     "golos": null,
+     "assistencias": null,
+     "defesas": null,
+     "penalidades": null,
+     "livres_diretos": null,
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": "T"
+    },
+    {
+     "numero": null,
+     "nome": "MARTIM HENRIQUES",
+     "titular": false,
+     "golos": null,
+     "assistencias": null,
+     "defesas": null,
+     "penalidades": null,
+     "livres_diretos": null,
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": "T2"
+    },
+    {
+     "numero": null,
+     "nome": "LUÍS MAURÍCIO",
+     "titular": false,
+     "golos": null,
+     "assistencias": null,
+     "defesas": null,
+     "penalidades": null,
+     "livres_diretos": null,
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": "MAS"
+    }
+   ]
+  }
+ ],
+ "cronologia": [
+  {
+   "ordem": 0,
+   "tipo": "inicio_parte",
+   "relogio": "8:00",
+   "parte": 1,
+   "minuto": 0,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 1ª Parte"
+  },
+  {
+   "ordem": 1,
+   "tipo": "golo",
+   "relogio": "5:22",
+   "parte": 1,
+   "minuto": 2,
+   "equipa": "HC LOURINHÃ",
+   "jogador": "MANUEL RODRIGUES",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 0,
+   "golos_fora": 1,
+   "texto": "Golo para HC LOURINHÃ | MANUEL RODRIGUES"
+  },
+  {
+   "ordem": 2,
+   "tipo": "golo",
+   "relogio": "5:08",
+   "parte": 1,
+   "minuto": 2,
+   "equipa": "HC LOURINHÃ",
+   "jogador": "MANUEL RODRIGUES",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 0,
+   "golos_fora": 2,
+   "texto": "Golo para HC LOURINHÃ | MANUEL RODRIGUES"
+  },
+  {
+   "ordem": 3,
+   "tipo": "golo",
+   "relogio": "0:47",
+   "parte": 1,
+   "minuto": 7,
+   "equipa": "HC LOURINHÃ",
+   "jogador": "XAVIER FEIO",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 0,
+   "golos_fora": 3,
+   "texto": "Golo para HC LOURINHÃ | XAVIER FEIO"
+  },
+  {
+   "ordem": 4,
+   "tipo": "fim_parte",
+   "relogio": "0:00",
+   "parte": 1,
+   "minuto": 8,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Final da 1ª parte"
+  },
+  {
+   "ordem": 5,
+   "tipo": "inicio_parte",
+   "relogio": "8:00",
+   "parte": 2,
+   "minuto": 8,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 2ª parte"
+  },
+  {
+   "ordem": 6,
+   "tipo": "golo",
+   "relogio": "5:37",
+   "parte": 2,
+   "minuto": 10,
+   "equipa": "HC LOURINHÃ",
+   "jogador": "THÉO FURTADO",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 0,
+   "golos_fora": 4,
+   "texto": "Golo para HC LOURINHÃ | THÉO FURTADO"
+  },
+  {
+   "ordem": 7,
+   "tipo": "golo",
+   "relogio": "2:10",
+   "parte": 2,
+   "minuto": 13,
+   "equipa": "HC LOURINHÃ",
+   "jogador": "THÉO FURTADO",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 0,
+   "golos_fora": 5,
+   "texto": "Golo para HC LOURINHÃ | THÉO FURTADO"
+  },
+  {
+   "ordem": 8,
+   "tipo": "fim_parte",
+   "relogio": "0:00",
+   "parte": 2,
+   "minuto": 16,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Final da 2ª parte"
+  },
+  {
+   "ordem": 9,
+   "tipo": "inicio_parte",
+   "relogio": "8:00",
+   "parte": 3,
+   "minuto": 16,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 3ª parte"
+  },
+  {
+   "ordem": 10,
+   "tipo": "golo",
+   "relogio": "5:41",
+   "parte": 3,
+   "minuto": 18,
+   "equipa": "APAC TOJAL",
+   "jogador": "LEONOR FERNANDES",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 1,
+   "golos_fora": 5,
+   "texto": "Golo para APAC TOJAL | LEONOR FERNANDES"
+  },
+  {
+   "ordem": 11,
+   "tipo": "golo",
+   "relogio": "3:01",
+   "parte": 3,
+   "minuto": 20,
+   "equipa": "APAC TOJAL",
+   "jogador": "LEONOR FERNANDES",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 2,
+   "golos_fora": 5,
+   "texto": "Golo para APAC TOJAL | LEONOR FERNANDES"
+  },
+  {
+   "ordem": 12,
+   "tipo": "golo",
+   "relogio": "2:40",
+   "parte": 3,
+   "minuto": 21,
+   "equipa": "HC LOURINHÃ",
+   "jogador": "MARTIM TORRÃO",
+   "assistencia": "MANUEL RODRIGUES",
+   "variante": null,
+   "numero": null,
+   "golos_casa": 2,
+   "golos_fora": 6,
+   "texto": "Golo para HC LOURINHÃ | MARTIM TORRÃO | Assistência por MANUEL RODRIGUES"
+  },
+  {
+   "ordem": 13,
+   "tipo": "golo",
+   "relogio": "2:02",
+   "parte": 3,
+   "minuto": 21,
+   "equipa": "APAC TOJAL",
+   "jogador": "LEONOR FERNANDES",
+   "assistencia": null,
+   "variante": "livre_direto",
+   "numero": null,
+   "golos_casa": 3,
+   "golos_fora": 6,
+   "texto": "Golo para APAC TOJAL de Livre Direto | Marcado por LEONOR FERNANDES"
+  },
+  {
+   "ordem": 14,
+   "tipo": "fim_parte",
+   "relogio": "0:00",
+   "parte": 3,
+   "minuto": 24,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Final da 3ª parte"
+  },
+  {
+   "ordem": 15,
+   "tipo": "inicio_parte",
+   "relogio": "8:00",
+   "parte": 4,
+   "minuto": 24,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 4ª parte"
+  },
+  {
+   "ordem": 16,
+   "tipo": "falta_equipa",
+   "relogio": "7:04",
+   "parte": 4,
+   "minuto": 24,
+   "equipa": "APAC TOJAL",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 1,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 1 para APAC TOJAL"
+  },
+  {
+   "ordem": 17,
+   "tipo": "falta_equipa",
+   "relogio": "5:27",
+   "parte": 4,
+   "minuto": 26,
+   "equipa": "APAC TOJAL",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 2,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 2 para APAC TOJAL"
+  },
+  {
+   "ordem": 18,
+   "tipo": "golo",
+   "relogio": "4:29",
+   "parte": 4,
+   "minuto": 27,
+   "equipa": "HC LOURINHÃ",
+   "jogador": "THÉO FURTADO",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 3,
+   "golos_fora": 7,
+   "texto": "Golo para HC LOURINHÃ | THÉO FURTADO"
+  },
+  {
+   "ordem": 19,
+   "tipo": "falta_equipa",
+   "relogio": "3:05",
+   "parte": 4,
+   "minuto": 28,
+   "equipa": "APAC TOJAL",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 3,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 3 para APAC TOJAL"
+  },
+  {
+   "ordem": 20,
+   "tipo": "golo",
+   "relogio": "1:42",
+   "parte": 4,
+   "minuto": 30,
+   "equipa": "HC LOURINHÃ",
+   "jogador": "PEDRO PINTO",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 3,
+   "golos_fora": 8,
+   "texto": "Golo para HC LOURINHÃ | PEDRO PINTO"
+  },
+  {
+   "ordem": 21,
+   "tipo": "falta_equipa",
+   "relogio": "1:25",
+   "parte": 4,
+   "minuto": 30,
+   "equipa": "APAC TOJAL",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 4,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 4 para APAC TOJAL"
+  },
+  {
+   "ordem": 22,
+   "tipo": "golo",
+   "relogio": "0:14",
+   "parte": 4,
+   "minuto": 31,
+   "equipa": "HC LOURINHÃ",
+   "jogador": "THÉO FURTADO",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 3,
+   "golos_fora": 9,
+   "texto": "Golo para HC LOURINHÃ | THÉO FURTADO"
+  },
+  {
+   "ordem": 23,
+   "tipo": "fim_jogo",
+   "relogio": "FIN",
+   "parte": 4,
+   "minuto": null,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Jogo Terminado"
+  }
+ ],
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "JOSE MARTINS",
+   "Árbitro Auxiliar": "Pedro Sousa",
+   "Cronometrista": "MIGUEL MARTINS",
+   "Diretor de campo": "ANA TORRAO",
+   "Gestor de segurança": "IVO AUGUSTO"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 0,
+    "fora": 5
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 3,
+    "fora": 4
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 3,
+    "fora": 9
+   }
+  ],
+  "faltas_casa": [
+   0,
+   4
+  ],
+  "faltas_fora": [
+   0,
+   0
+  ],
+  "inicio": [
+   "15:00",
+   "15:24"
+  ],
+  "termo": [
+   "15:19",
+   "15:48"
+  ],
+  "capitao_casa": null,
+  "capitao_fora": null
+ },
+ "merito": [
+  {
+   "equipa": "APAC TOJAL",
+   "atletas": 10,
+   "guardas_redes": 2,
+   "participantes": 10,
+   "completa": true,
+   "bonificacao": 11,
+   "penalizacao": -3,
+   "total": 8,
+   "parcelas": [
+    {
+     "regra": "3.1",
+     "texto": "10 atletas participantes",
+     "pontos": 10
+    },
+    {
+     "regra": "3.4",
+     "texto": "equipa completa (2 GR e 8 JC)",
+     "pontos": 1
+    },
+    {
+     "regra": "4.1.4",
+     "texto": "1 com 3 meias partes",
+     "pontos": -1
+    },
+    {
+     "regra": "4.1.5",
+     "texto": "1 com 3 meias partes seguidas",
+     "pontos": -2
+    }
+   ],
+   "avisos": [
+    "1 atleta(s) com um só período — o 4.1.7 penaliza em 6 pontos e retira as bonificações, salvo lesão comprovada pelo árbitro, que o boletim publicado não mostra. Fica por confirmar e não está descontado."
+   ]
+  },
+  {
+   "equipa": "HC LOURINHÃ",
+   "atletas": 10,
+   "guardas_redes": 2,
+   "participantes": 10,
+   "completa": true,
+   "bonificacao": 14,
+   "penalizacao": 0,
+   "total": 14,
+   "parcelas": [
+    {
+     "regra": "3.1",
+     "texto": "10 atletas participantes",
+     "pontos": 10
+    },
+    {
+     "regra": "3.2",
+     "texto": "marcou mais golos",
+     "pontos": 3
+    },
+    {
+     "regra": "3.4",
+     "texto": "equipa completa (2 GR e 8 JC)",
+     "pontos": 1
+    }
+   ],
+   "avisos": []
+  }
+ ],
+ "em_pista": [
+  {
+   "equipa": "APAC TOJAL",
+   "atletas": [
+    {
+     "numero": "1",
+     "nome": "FRANCISCO SOUSA",
+     "gr": true,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "5",
+     "nome": "BENJAMIN LOPES",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "11",
+     "nome": "RODRIGO SILVA",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "17",
+     "nome": "GUILHERME MARTINS",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "18",
+     "nome": "TIAGO DIAS",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "20",
+     "nome": "PEDRO MENDES",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "27",
+     "nome": "LEONOR FERNANDES",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      3,
+      0
+     ]
+    },
+    {
+     "numero": "41",
+     "nome": "DAVID BERNARDO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "67",
+     "nome": "MARIANA CAMPOS",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "49",
+     "nome": "GONÇALO OLIVEIRA",
+     "gr": true,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "equipa": "HC LOURINHÃ",
+   "atletas": [
+    {
+     "numero": "88",
+     "nome": "NOAH ALVES",
+     "gr": true,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "4",
+     "nome": "THÉO FURTADO",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "numero": "5",
+     "nome": "VALENTIM MARTINS",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "6",
+     "nome": "DUARTE MARTINS",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "9",
+     "nome": "VASCO FERREIRA",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "16",
+     "nome": "PEDRO PINTO",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "numero": "17",
+     "nome": "XAVIER FEIO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "78",
+     "nome": "MANUEL RODRIGUES",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      2,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "99",
+     "nome": "MARTIM TORRÃO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "numero": "97",
+     "nome": "TIAGO RIBEIRO",
+     "gr": true,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "competicao_id": 462,
+ "categoria": "ESCOLARES",
+ "jornada": "10ª JORNADA",
+ "grupo_id": "escolares--encontros-distritais-escolares-1-fase-nivel-i",
+ "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I",
+ "serie": "C"
+}

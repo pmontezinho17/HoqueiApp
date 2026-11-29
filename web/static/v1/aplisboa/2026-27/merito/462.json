@@ -1,11 +1,22 @@
 {
  "competicao_id": 462,
  "nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I - SERIE C",
- "jogos_lidos": 18,
+ "jogos_lidos": 19,
  "jogos_sem_boletim": 0,
  "linhas": [
   {
    "posicao": 1,
+   "equipa": "HC LOURINHÃ",
+   "jogos": 8,
+   "participantes": 80,
+   "bonificacao": 105,
+   "penalizacao": 0,
+   "pontos": 105,
+   "media": 13.12,
+   "por_confirmar": 0
+  },
+  {
+   "posicao": 2,
    "equipa": "PAREDE FC A",
    "jogos": 7,
    "participantes": 70,
@@ -13,17 +24,6 @@
    "penalizacao": 0,
    "pontos": 94,
    "media": 13.43,
-   "por_confirmar": 0
-  },
-  {
-   "posicao": 2,
-   "equipa": "HC LOURINHÃ",
-   "jogos": 7,
-   "participantes": 70,
-   "bonificacao": 91,
-   "penalizacao": 0,
-   "pontos": 91,
-   "media": 13.0,
    "por_confirmar": 0
   },
   {
@@ -40,13 +40,13 @@
   {
    "posicao": 4,
    "equipa": "APAC TOJAL",
-   "jogos": 7,
-   "participantes": 68,
-   "bonificacao": 73,
-   "penalizacao": -2,
-   "pontos": 71,
-   "media": 10.14,
-   "por_confirmar": 0
+   "jogos": 8,
+   "participantes": 78,
+   "bonificacao": 84,
+   "penalizacao": -5,
+   "pontos": 79,
+   "media": 9.88,
+   "por_confirmar": 1
   },
   {
    "posicao": 5,

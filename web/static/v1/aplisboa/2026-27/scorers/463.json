@@ -1,6 +1,6 @@
 {
  "competicao_id": 463,
- "jogos_considerados": 19,
+ "jogos_considerados": 20,
  "jogadores": [
   {
    "nome": "AFONSO COSTA",
@@ -133,6 +133,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "FRANCISCO GUIMARÃES",
+   "equipa": "A STUART HCM B",
+   "jogos": 8,
+   "numero": "17",
+   "golos": 9,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 9,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "HENRIQUE MATOSO",
    "equipa": "SPORTING CP B",
    "jogos": 8,
@@ -154,19 +167,6 @@
    "assistencias": 1,
    "defesas": 0,
    "pontos": 8,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "FRANCISCO GUIMARÃES",
-   "equipa": "A STUART HCM B",
-   "jogos": 7,
-   "numero": "17",
-   "golos": 7,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 7,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -224,10 +224,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "TOMAS TRINDADE",
-   "equipa": "CD PAÇO ARCOS B",
-   "jogos": 7,
-   "numero": "9",
+   "nome": "KHEMY XAVIER",
+   "equipa": "SC TORRES",
+   "jogos": 8,
+   "numero": "6",
    "golos": 4,
    "assistencias": 0,
    "defesas": 0,
@@ -237,10 +237,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "KHEMY XAVIER",
-   "equipa": "SC TORRES",
+   "nome": "TOMAS TRINDADE",
+   "equipa": "CD PAÇO ARCOS B",
    "jogos": 8,
-   "numero": "6",
+   "numero": "9",
    "golos": 4,
    "assistencias": 0,
    "defesas": 0,
@@ -278,21 +278,8 @@
   {
    "nome": "DINIS MALCATA",
    "equipa": "A STUART HCM B",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "88",
-   "golos": 3,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 3,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "RICARDO SANTOS",
-   "equipa": "CD PAÇO ARCOS B",
-   "jogos": 7,
-   "numero": "5",
    "golos": 3,
    "assistencias": 0,
    "defesas": 0,
@@ -315,9 +302,22 @@
    "vermelhos": 0
   },
   {
+   "nome": "RICARDO SANTOS",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 8,
+   "numero": "5",
+   "golos": 3,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "GONÇALO QUINTAS",
    "equipa": "A STUART HCM B",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "60",
    "golos": 2,
    "assistencias": 3,
@@ -330,8 +330,8 @@
   {
    "nome": "PEDRO MONTEIRO",
    "equipa": "CD PAÇO ARCOS B",
-   "jogos": 7,
-   "numero": "2",
+   "jogos": 8,
+   "numero": "7",
    "golos": 2,
    "assistencias": 0,
    "defesas": 0,
@@ -343,7 +343,7 @@
   {
    "nome": "GONÇALO EVORA",
    "equipa": "A STUART HCM B",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "4",
    "golos": 1,
    "assistencias": 1,
@@ -445,9 +445,22 @@
    "vermelhos": 0
   },
   {
+   "nome": "LEIGH XAVIER",
+   "equipa": "SC TORRES",
+   "jogos": 7,
+   "numero": "5",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "GUILHERME ALMEIDA",
    "equipa": "A STUART HCM B",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "3",
    "golos": 1,
    "assistencias": 0,
@@ -460,7 +473,7 @@
   {
    "nome": "HENRIQUE SERRO",
    "equipa": "CD PAÇO ARCOS B",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "8",
    "golos": 1,
    "assistencias": 0,
@@ -471,10 +484,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "LEIGH XAVIER",
-   "equipa": "SC TORRES",
-   "jogos": 7,
-   "numero": "5",
+   "nome": "SARA DIAS",
+   "equipa": "A STUART HCM B",
+   "jogos": 8,
+   "numero": "19",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -549,32 +562,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "ANTÓNIO ANDRADE",
-   "equipa": "CD PAÇO ARCOS B",
-   "jogos": 5,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 1,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "EDUARDO SAMPAIO",
-   "equipa": "A STUART HCM B",
-   "jogos": 5,
-   "numero": "40",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "FRANCISCO RAMOS",
    "equipa": "AD OEIRAS B",
    "jogos": 5,
@@ -588,10 +575,23 @@
    "vermelhos": 0
   },
   {
-   "nome": "GUILHERME MARQUES",
+   "nome": "ANTÓNIO ANDRADE",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 6,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 1,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "EDUARDO SAMPAIO",
    "equipa": "A STUART HCM B",
-   "jogos": 5,
-   "numero": "20",
+   "jogos": 6,
+   "numero": "40",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -601,13 +601,13 @@
    "vermelhos": 0
   },
   {
-   "nome": "JOÃO VENÂNCIO",
+   "nome": "GUILHERME MARQUES",
    "equipa": "A STUART HCM B",
    "jogos": 6,
-   "numero": "67",
+   "numero": "20",
    "golos": 0,
    "assistencias": 0,
-   "defesas": 1,
+   "defesas": 0,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -627,9 +627,22 @@
    "vermelhos": 0
   },
   {
+   "nome": "JOÃO VENÂNCIO",
+   "equipa": "A STUART HCM B",
+   "jogos": 7,
+   "numero": "67",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 1,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "MATIAS ALBUQUERQUE",
    "equipa": "CD PAÇO ARCOS B",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "4",
    "golos": 0,
    "assistencias": 0,
@@ -642,7 +655,7 @@
   {
    "nome": "DINIS XAVIER",
    "equipa": "A STUART HCM B",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "7",
    "golos": 0,
    "assistencias": 0,
@@ -655,47 +668,8 @@
   {
    "nome": "DOMINGOS SIMÕES",
    "equipa": "CD PAÇO ARCOS B",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "3",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "LEONOR FARINHA",
-   "equipa": "CD PAÇO ARCOS B",
-   "jogos": 7,
-   "numero": "10",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MIGUEL PAULINO",
-   "equipa": "CD PAÇO ARCOS B",
-   "jogos": 7,
-   "numero": "4",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "SARA DIAS",
-   "equipa": "A STUART HCM B",
-   "jogos": 7,
-   "numero": "19",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -735,6 +709,32 @@
    "equipa": "SPORTING CP B",
    "jogos": 8,
    "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "LEONOR FARINHA",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 8,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MIGUEL PAULINO",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 8,
+   "numero": "6",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
