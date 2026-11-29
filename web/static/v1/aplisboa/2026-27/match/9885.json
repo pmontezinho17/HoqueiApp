@@ -923,7 +923,49 @@
    "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "RUBEN ANDRE",
+   "Árbitro Auxiliar": "MONICA SOUSA",
+   "Cronometrista": "LUIS SILVA",
+   "Diretor de campo": "JOÃO VAZ"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 4,
+    "fora": 0
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 7,
+    "fora": 0
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 11,
+    "fora": 0
+   }
+  ],
+  "faltas_casa": [
+   2,
+   4
+  ],
+  "faltas_fora": [
+   4,
+   5
+  ],
+  "inicio": [
+   "16:30",
+   "17:26"
+  ],
+  "termo": [
+   "17:16",
+   "18:00"
+  ],
+  "capitao_casa": "FRANCISCO MAURICIO",
+  "capitao_fora": "DANIEL AFONSO"
+ },
  "competicao_id": 459,
  "categoria": "SUB-19",
  "jornada": "8ª JORNADA",
