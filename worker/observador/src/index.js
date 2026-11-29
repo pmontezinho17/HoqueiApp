@@ -584,6 +584,34 @@ async function totaisProntos(env) {
 }
 
 /**
+ * Quem pode **mandar fazer** alguma coisa: forçar uma leitura (`/observar`) ou ensaiar o aviso
+ * (`/verificar-aviso`).
+ *
+ * **Até 29/11/2026 qualquer pessoa podia, sem chave.** O `/verificar-aviso` despacha o
+ * `aviso.yml`, que abre uma issue pública e manda um email ao dono; o `/observar` escreve na
+ * D1. A revisão externa de 16/10 apontou-o (R1 em `docs/03-backlog.md`) e ficou por fazer; a
+ * de 29/11 voltou a apontá-lo (T3). Nesse dia já não era só quota: na véspera a GitHub tinha
+ * desactivado as Actions da conta, e um anónimo a fazer disparar workflows em ciclo é
+ * exactamente o tipo de carga que uma conta sinalizada não pode ter.
+ *
+ * Duas portas, e nenhuma pede um segredo novo:
+ *
+ * * **a ligação de serviço** — o relógio chama `https://observador/observar` pela ligação
+ *   `OBSERVADOR`, e a consola pode fazer o mesmo pela sua. O endereço que chega aqui é o que
+ *   o chamador escreveu; um pedido de fora chega sempre pelo `workers.dev`, porque é pelo nome
+ *   que a Cloudflare o encaminha até aqui, e por isso não consegue trazer `observador`;
+ * * **a `CHAVE_RONDAS`** — a mesma do `POST /ronda`, que as Actions já têm.
+ *
+ * @param {Request} pedido
+ * @param {{ CHAVE_RONDAS?: string }} env
+ */
+export async function podeAgir(pedido, env) {
+	if (new URL(pedido.url).hostname === 'observador') return true;
+	const dada = (pedido.headers.get('Authorization') ?? '').replace(/^Bearer /, '');
+	return Boolean(env.CHAVE_RONDAS && dada && (await chaveCerta(dada, env.CHAVE_RONDAS)));
+}
+
+/**
  * `POST /ronda` — uma ronda diz o que pediu à APL, tenha ou não publicado (B9.31).
  *
  * **Porque é que isto existe.** O observador só sabia dos pedidos pelo `meta.json` publicado,
@@ -1169,13 +1197,19 @@ export default {
 	/**
 	 * `GET /` → o relatório de hoje. `GET /?dia=2026-10-11` → o de outro dia.
 	 * `GET /observar` → força uma leitura agora, para se poder verificar sem esperar o cron.
+	 * Este e o `/verificar-aviso` **fazem** coisas, e por isso pedem a ligação de serviço ou a
+	 * chave: ver `podeAgir`.
 	 *
-	 * Sem chave: o que isto devolve são resultados de jogos, que são públicos, e os nossos
+	 * A leitura continua sem chave: o que devolve são resultados de jogos, que são públicos, e os nossos
 	 * próprios tempos de publicação. Não há aqui nada de ninguém.
 	 */
 	async fetch(pedido, env) {
 		const url = new URL(pedido.url);
 		if (url.pathname === '/ronda') return receberRonda(pedido, env);
+		if ((url.pathname === '/observar' || url.pathname === '/verificar-aviso') &&
+			!(await podeAgir(pedido, env))) {
+			return new Response('chave errada', { status: 401, headers: { 'Cache-Control': 'no-store' } });
+		}
 		if (url.pathname === '/observar') {
 			return Response.json(await observar(env));
 		}

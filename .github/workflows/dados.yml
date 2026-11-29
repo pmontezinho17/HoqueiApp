@@ -140,13 +140,27 @@ jobs:
       # **Quem pediu esta publicação, escrito no resumo da corrida.** Com três gatilhos — o
       # agendamento, o botão e a entrada no `main` — quem abre uma corrida vermelha precisa de
       # saber qual deles foi antes de perceber o resto.
+      # **O `agendamento` é texto livre, e não entra no script por `${{ }}`.** Até 29/11/2026
+      # entrava em três sítios, e um `${{ }}` dentro de `run:` é colado no script antes de o
+      # shell o ler: um valor com `"; …` corria como comando, no job que tem a chave de escrita
+      # no `main`. Quem pode lançar o workflow já pode muito, e por isso não era o buraco mais
+      # largo — mas é um que se fecha em duas linhas. Apontado pela auditoria externa de 29/11
+      # (T1 em `docs/03-backlog.md`). Valida-se a **forma** e não uma lista: uma lista aqui
+      # teria de acompanhar à mão as `RONDAS` do relógio, e deixaria de acompanhar.
+      - name: O agendamento tem forma de cron
+        run: |
+          if ! [[ "$AGENDAMENTO" =~ ^[0-9*/,\ -]{0,40}$ ]]; then
+            echo "::error::agendamento recusado: só algarismos, espaços e */,- (veio: ${#AGENDAMENTO} caracteres)"
+            exit 1
+          fi
+
       - name: Porque é que esta corrida existe
         run: |
           case "${{ github.event_name }}" in
             push)     porque="entrou algo no \`main\` (${{ github.event.head_commit.id }})" ;;
             schedule) porque="agendamento \`${{ github.event.schedule }}\`" ;;
-            *)        if [ -n "${{ inputs.agendamento }}" ]; then
-                        porque="agendamento \`${{ inputs.agendamento }}\`, lançado pelo relógio"
+            *)        if [ -n "$AGENDAMENTO" ]; then
+                        porque="agendamento \`$AGENDAMENTO\`, lançado pelo relógio"
                       else
                         porque="pedido à mão por @${{ github.actor }}"
                       fi ;;
@@ -160,7 +174,7 @@ jobs:
         working-directory: scraper
         run: |
           uv run python -m hoquei.vale_pedir \
-            --cron "${{ env.AGENDAMENTO }}" \
+            --cron "$AGENDAMENTO" \
             ${{ inputs.publicar_sempre && '--forcar' || '' }} \
             ${{ (inputs.so_fotografia || env.SO_PUBLICAR == 'true') && '--nao-pedir' || '' }} >> "$GITHUB_OUTPUT"
 
@@ -399,6 +413,36 @@ jobs:
           fi
           git checkout -q main
 
+      # **Só publicar não pode pôr no ar resultados mais velhos do que os que lá estão.**
+      #
+      # A 29/11/2026 o dono fundiu seis PRs depois do último jogo, e cada push publicou a árvore
+      # commitada — cujo último commit de dados era das 20:04. Os resultados finais da noite só
+      # existiam no CDN, escritos pelo ciclo ao vivo, e produção voltou duas vezes a mostrar dois
+      # jogos acabados como "ao vivo" com o marcador de há hora e meia. Quem repôs foi a ronda
+      # das 22:00. A regra e os testes com os dados dessa noite estão em `hoquei.sem_recuar`;
+      # compara a agenda do ar com a commitada e **custa zero pedidos à fonte**.
+      #
+      # Quando recua, o código fica à espera da próxima ronda completa que traga dados, que
+      # constrói a partir da mesma árvore. Quem não puder esperar corre esta corrida com
+      # `publicar_sempre`.
+      - name: O que está no ar é mais novo do que o commit?
+        id: recuo
+        if: env.SO_PUBLICAR == 'true'
+        working-directory: scraper
+        run: |
+          uv run python -m hoquei.sem_recuar --destino ../web/static/v1/aplisboa/2026-27 >> "$GITHUB_OUTPUT"
+          if grep -q '^recua=true' "$GITHUB_OUTPUT"; then
+            porque=$(grep '^porque=' "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2-)
+            echo "::warning::não publiquei: $porque. O código entra no ar com a próxima ronda completa que traga dados, ou já, com \`publicar_sempre\`."
+            {
+              echo "### Publicação adiada"
+              echo ""
+              echo "$porque."
+              echo ""
+              echo "Publicar o commit agora punha esses jogos para trás. O código entra no ar com a próxima ronda completa que traga dados — ou já, correndo esta corrida com \`publicar_sempre\`, que pede primeiro à fonte (~80 pedidos)."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       # **`so_publicar` existe porque publicar não pode depender da fonte.** A 09/10/2026,
       # com uma correcção pronta e urgente, o servidor da associação ficou em baixo e o
       # `Regenerar /v1` falhava — levando com ele o build e a publicação. Código novo não
@@ -411,7 +455,7 @@ jobs:
       # código ficava no repositório sem chegar ao site até os dados mudarem por conta
       # própria — num dia sem jogos, dias.
       - uses: actions/setup-node@v4
-        if: (steps.pede.outputs.correr == 'true' && (steps.commit.outputs.mudou == 'true' || inputs.publicar_sempre)) || env.SO_PUBLICAR == 'true'
+        if: (steps.pede.outputs.correr == 'true' && (steps.commit.outputs.mudou == 'true' || inputs.publicar_sempre)) || (env.SO_PUBLICAR == 'true' && steps.recuo.outputs.recua != 'true')
         with:
           node-version: 22
           cache: npm
@@ -423,7 +467,7 @@ jobs:
       # com os dados da última ronda de quem o escreveu, ou sem ficheiro nenhum para os jogos
       # novos. Numa ronda normal o `publicar` já o fez.
       - name: Antes do jogo, a partir das fichas commitadas — 0 pedidos à fonte
-        if: env.SO_PUBLICAR == 'true'
+        if: env.SO_PUBLICAR == 'true' && steps.recuo.outputs.recua != 'true'
         working-directory: scraper
         run: |
           uv run python -m hoquei.cli prejogo --destino ../web/static/v1/aplisboa/2026-27
@@ -432,7 +476,7 @@ jobs:
           fi
 
       - name: Construir a PWA
-        if: (steps.pede.outputs.correr == 'true' && (steps.commit.outputs.mudou == 'true' || inputs.publicar_sempre)) || env.SO_PUBLICAR == 'true'
+        if: (steps.pede.outputs.correr == 'true' && (steps.commit.outputs.mudou == 'true' || inputs.publicar_sempre)) || (env.SO_PUBLICAR == 'true' && steps.recuo.outputs.recua != 'true')
         working-directory: web
         run: npm ci && npm run build
 
@@ -445,7 +489,7 @@ jobs:
       # O resultado seria um contador que desaparece ao sábado à tarde e volta sozinho.
       - name: Publicar no Cloudflare Pages
         id: publicacao
-        if: (steps.pede.outputs.correr == 'true' && (steps.commit.outputs.mudou == 'true' || inputs.publicar_sempre)) || env.SO_PUBLICAR == 'true'
+        if: (steps.pede.outputs.correr == 'true' && (steps.commit.outputs.mudou == 'true' || inputs.publicar_sempre)) || (env.SO_PUBLICAR == 'true' && steps.recuo.outputs.recua != 'true')
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

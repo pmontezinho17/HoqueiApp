@@ -274,6 +274,13 @@ def test_as_equipas_de_uma_fase_nova_ja_existiam_na_anterior(publicado):
     Se a 2.ª fase vier com os nomes da 1.ª, isto passa e o separador conta as duas. Se não
     vier, falha a nomear as equipas — e é **marcado `fonte`** porque a causa é o que a APL
     escreve, e uma diferença de nomes não pode parar a publicação.
+
+    **Um nome novo só é suspeito se outro tiver desaparecido.** A 29/11/2026 isto falhou com
+    o CACO B dos Sub-15, e não era nenhuma mudança de nome: as 21 equipas da 1.ª fase estavam
+    todas na 2.ª, e o CACO B é uma equipa inscrita de novo na série I, ao lado do CACO que já
+    lá estava. Uma mudança de nome deixa sempre um órfão na fase anterior; uma inscrição nova
+    não deixa nenhum. Sem esta condição o teste abria a issue "A fonte discorda de si mesma"
+    por uma equipa nova, e um aviso que dispara pelo que não é avaria ensina a ignorá-lo.
     """
     import re
     agenda, _, _ = publicado
@@ -281,12 +288,15 @@ def test_as_equipas_de_uma_fase_nova_ja_existiam_na_anterior(publicado):
     novas = [j for j in agenda if (fase_de(j["prova"]) or 1) >= 2]
     if not novas:
         pytest.skip("ainda não há nenhuma 2.ª fase publicada")
-    sem_historia = set()
-    for j in novas:
-        antes = {e for x in agenda if x["cat"] == j["cat"] and (fase_de(x["prova"]) or 0) == fase_de(j["prova"]) - 1
-                 for e in (x["casa"], x["fora"])}
-        sem_historia |= {(j["cat"], e) for e in (j["casa"], j["fora"]) if e not in antes}
-    assert not sem_historia, f"equipas de uma fase nova sem nome na anterior: {sorted(sem_historia)}"
+    equipas = lambda cat, fase: {e for x in agenda if x["cat"] == cat and fase_de(x["prova"]) == fase
+                                 for e in (x["casa"], x["fora"])}
+    suspeitas = set()
+    for cat, fase in {(j["cat"], fase_de(j["prova"])) for j in novas}:
+        antes, agora = equipas(cat, fase - 1), equipas(cat, fase)
+        sem_historia, orfas = agora - antes, antes - agora
+        if sem_historia and orfas:
+            suspeitas |= {(cat, e) for e in sem_historia}
+    assert not suspeitas, f"equipas de uma fase nova sem nome na anterior: {sorted(suspeitas)}"
 
 
 # --- fase 2: quando marcam, disciplina, treinadores ------------------------------------------

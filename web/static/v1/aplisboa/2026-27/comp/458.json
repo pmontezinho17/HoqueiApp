@@ -342,7 +342,7 @@
    "hora": "18:00:00",
    "casa": "AD OEIRAS",
    "fora": "GD SESIMBRA",
-   "golos_casa": 1,
+   "golos_casa": 4,
    "golos_fora": 0,
    "recinto": "PAV. A.D.OEIRAS",
    "ao_vivo": false
@@ -486,10 +486,10 @@
      "vitorias": 6,
      "empates": 0,
      "derrotas": 2,
-     "golos_marcados": 37,
+     "golos_marcados": 40,
      "golos_sofridos": 24,
-     "diferenca": 13,
-     "racio": 1.54,
+     "diferenca": 16,
+     "racio": 1.67,
      "pontos": 18
     },
     {
@@ -529,9 +529,9 @@
      "empates": 1,
      "derrotas": 5,
      "golos_marcados": 26,
-     "golos_sofridos": 41,
-     "diferenca": -15,
-     "racio": 0.63,
+     "golos_sofridos": 44,
+     "diferenca": -18,
+     "racio": 0.59,
      "pontos": 7
     },
     {
