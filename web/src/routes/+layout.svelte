@@ -259,7 +259,12 @@
 		   permite o cabeçalho de uma secção recuar atrás do conteúdo em vez de competir
 		   com ele. */
 		--fundo: #f5f6f8; --cartao: #fff;
-		--texto: #14171c; --texto-2: #4b525c; --suave: #767e8a;
+		/* `--suave` era #767e8a até 29/11/2026: 3,79:1 sobre o fundo, 4,10 sobre o cartão e
+		   3,64 sobre o acento-fraco, abaixo dos 4,5:1 do WCAG AA para texto pequeno — e é nele
+		   que estão as horas dos jogos, a idade dos dados e os cabeçalhos das tabelas, a 9–12px.
+		   Apontado pela auditoria externa desse dia (U3 em docs/03-backlog.md) e remedido aqui:
+		   #656c77 dá 4,90 / 5,30 / 4,70, e 4,59 sobre o --heroi. O tema escuro já passava. */
+		--texto: #14171c; --texto-2: #4b525c; --suave: #656c77;
 		--borda: #e3e6ea; --borda-fraca: #eef0f3;
 		/* **O acento é escolhível, e os outros tokens não.** O `--c-claro` é escrito no
 		   `<html>` pelo `cor.svelte.ts` quando alguém escolhe uma cor; sem escolha, o
