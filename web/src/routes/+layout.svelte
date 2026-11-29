@@ -137,7 +137,7 @@
 		     na página "Sobre a app e os dados". -->
 		<a class="marca" href="/">{marcaBase}{#if marcaSufixo}<span>{marcaSufixo}</span>{/if}</a>
 		<div class="acoes">
-			<Desatualizado geradoEm={data.meta.generated_at} />
+			<Desatualizado geradoEm={data.meta.generated_at} agenda={data.agenda} />
 			<a class="icone" href="/procurar" aria-label="Procurar equipa" data-guia="procurar">
 				<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true">
 					<circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8" />

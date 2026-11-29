@@ -1,21 +1,35 @@
 <script lang="ts">
-	let { geradoEm }: { geradoEm: string } = $props();
+	import { onMount } from 'svelte';
+	import { idadeDosDados } from './idade';
 
-	// `generated_at` marca a última vez que os DADOS mudaram, não a última verificação:
-	// o cron corre de 2 em 2 horas mas só publica quando há novidade nos jogos.
-	// Por isso "há 3 dias" numa terça-feira é normal — a APL joga ao fim-de-semana.
-	// Acima de uma semana já não é: aí alguma coisa está partida.
-	const horas = $derived((Date.now() - new Date(geradoEm).getTime()) / 36e5);
-	const dias = $derived(Math.round(horas / 24));
-	const rotulo = $derived(
-		horas < 1 ? 'agora mesmo'
-			: horas < 24 ? `há ${Math.round(horas)}h`
-			: `há ${dias} dia${dias === 1 ? '' : 's'}`
-	);
+	let { geradoEm, agenda = [] }: {
+		geradoEm: string;
+		agenda?: { data: string | null; hora: string | null }[];
+	} = $props();
+
+	/*
+	 * O relógio desta etiqueta. Até 29/11/2026 a idade era um `$derived` de `Date.now()`, que
+	 * não depende de nada que mude: calculava-se uma vez e ficava, e com a app aberta (ou
+	 * retomada no dia seguinte) "agora mesmo" continuava a dizer "agora mesmo". Avança de
+	 * minuto a minuto, e logo que a app volta ao primeiro plano. Ver U7 em docs/03-backlog.md.
+	 */
+	let agora = $state(Date.now());
+	onMount(() => {
+		const acertar = () => (agora = Date.now());
+		const relogio = setInterval(acertar, 60_000);
+		const aoVoltar = () => document.visibilityState === 'visible' && acertar();
+		document.addEventListener('visibilitychange', aoVoltar);
+		return () => {
+			clearInterval(relogio);
+			document.removeEventListener('visibilitychange', aoVoltar);
+		};
+	});
+
+	const idade = $derived(idadeDosDados(geradoEm, agenda, agora));
 </script>
 
-<span class="idade" class:velho={horas > 24 * 7} title={`Últimos dados novos: ${geradoEm}`}>
-	{rotulo}
+<span class="idade" class:velho={idade.atrasado} title={idade.frase} aria-label={idade.frase}>
+	{idade.rotulo}
 </span>
 
 <style>
