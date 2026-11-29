@@ -356,8 +356,8 @@
    "hora": "11:00:00",
    "casa": "BIBLIOTECA IR",
    "fora": "SL BENFICA",
-   "golos_casa": 1,
-   "golos_fora": 10,
+   "golos_casa": 2,
+   "golos_fora": 11,
    "recinto": "PAV. MURCHES",
    "ao_vivo": false
   },
@@ -472,10 +472,10 @@
      "vitorias": 8,
      "empates": 0,
      "derrotas": 0,
-     "golos_marcados": 70,
-     "golos_sofridos": 9,
+     "golos_marcados": 71,
+     "golos_sofridos": 10,
      "diferenca": 61,
-     "racio": 7.78,
+     "racio": 7.1,
      "pontos": 24
     },
     {
@@ -542,10 +542,10 @@
      "vitorias": 1,
      "empates": 0,
      "derrotas": 7,
-     "golos_marcados": 18,
-     "golos_sofridos": 58,
+     "golos_marcados": 19,
+     "golos_sofridos": 59,
      "diferenca": -40,
-     "racio": 0.31,
+     "racio": 0.32,
      "pontos": 3
     }
    ]
