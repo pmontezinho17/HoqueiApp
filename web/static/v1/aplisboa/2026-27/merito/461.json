@@ -1,8 +1,8 @@
 {
  "competicao_id": 461,
  "nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I - SERIE B",
- "jogos_lidos": 19,
- "jogos_sem_boletim": 1,
+ "jogos_lidos": 20,
+ "jogos_sem_boletim": 0,
  "linhas": [
   {
    "posicao": 1,
@@ -18,23 +18,23 @@
   {
    "posicao": 2,
    "equipa": "AE FISICA D A",
-   "jogos": 7,
-   "participantes": 70,
-   "bonificacao": 92,
+   "jogos": 8,
+   "participantes": 80,
+   "bonificacao": 104,
    "penalizacao": -3,
-   "pontos": 89,
-   "media": 12.71,
+   "pontos": 101,
+   "media": 12.62,
    "por_confirmar": 0
   },
   {
    "posicao": 3,
    "equipa": "UD VILAFRANQUENSE A",
-   "jogos": 7,
-   "participantes": 69,
-   "bonificacao": 87,
+   "jogos": 8,
+   "participantes": 79,
+   "bonificacao": 99,
    "penalizacao": -1,
-   "pontos": 86,
-   "media": 12.29,
+   "pontos": 98,
+   "media": 12.25,
    "por_confirmar": 0
   },
   {

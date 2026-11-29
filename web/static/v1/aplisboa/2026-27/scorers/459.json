@@ -1,11 +1,11 @@
 {
  "competicao_id": 459,
- "jogos_considerados": 24,
+ "jogos_considerados": 25,
  "jogadores": [
   {
    "nome": "JOÃO FERNANDES",
    "equipa": "CD PAÇO ARCOS A",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "8",
    "golos": 17,
    "assistencias": 3,
@@ -174,7 +174,7 @@
   {
    "nome": "JOÃO CASTRO",
    "equipa": "CD PAÇO ARCOS A",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "6",
    "golos": 6,
    "assistencias": 2,
@@ -226,7 +226,7 @@
   {
    "nome": "VASCO ROSA",
    "equipa": "CD PAÇO ARCOS A",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "3",
    "golos": 4,
    "assistencias": 2,
@@ -239,7 +239,7 @@
   {
    "nome": "RAFAEL ANTUNES",
    "equipa": "A STUART HCM",
-   "jogos": 8,
+   "jogos": 9,
    "numero": "19",
    "golos": 4,
    "assistencias": 2,
@@ -356,7 +356,7 @@
   {
    "nome": "GONÇALO HELFRICH",
    "equipa": "A STUART HCM",
-   "jogos": 8,
+   "jogos": 9,
    "numero": "6",
    "golos": 3,
    "assistencias": 2,
@@ -369,7 +369,7 @@
   {
    "nome": "AFONSO VIEIRA",
    "equipa": "A STUART HCM",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "77",
    "golos": 3,
    "assistencias": 1,
@@ -382,7 +382,7 @@
   {
    "nome": "CAIO HELENO",
    "equipa": "A STUART HCM",
-   "jogos": 8,
+   "jogos": 9,
    "numero": "17",
    "golos": 3,
    "assistencias": 0,
@@ -551,7 +551,7 @@
   {
    "nome": "SANTIAGO MORAIS",
    "equipa": "A STUART HCM",
-   "jogos": 8,
+   "jogos": 9,
    "numero": "7",
    "golos": 1,
    "assistencias": 1,
@@ -603,7 +603,7 @@
   {
    "nome": "AFONSO REIS",
    "equipa": "CD PAÇO ARCOS A",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "2",
    "golos": 0,
    "assistencias": 2,
@@ -644,6 +644,19 @@
    "equipa": "CACO",
    "jogos": 1,
    "numero": "23",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "LOURENÇO MIGUELITO",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 1,
+   "numero": "7",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -744,19 +757,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "FRANCISCO HENRIQUES",
-   "equipa": "CD PAÇO ARCOS A",
-   "jogos": 3,
-   "numero": "45",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "SALVADOR SILVA",
    "equipa": "FSE/AJ SALESIANA",
    "jogos": 3,
@@ -796,10 +796,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "GUILHERME CORREIA",
-   "equipa": "FSE/AJ SALESIANA",
-   "jogos": 5,
-   "numero": "6",
+   "nome": "FRANCISCO HENRIQUES",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 4,
+   "numero": "45",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -809,10 +809,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "JOSÉ GONÇALVES",
-   "equipa": "A STUART HCM",
+   "nome": "GUILHERME CORREIA",
+   "equipa": "FSE/AJ SALESIANA",
    "jogos": 5,
-   "numero": "10",
+   "numero": "6",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -861,36 +861,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "MARTIM XISTO",
+   "nome": "JOSÉ GONÇALVES",
    "equipa": "A STUART HCM",
-   "jogos": 6,
-   "numero": "9",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "SANTIAGO SANTOS",
-   "equipa": "CD PAÇO ARCOS A",
    "jogos": 6,
    "numero": "10",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 2,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "TIAGO SANTOS",
-   "equipa": "A STUART HCM",
-   "jogos": 6,
-   "numero": "52",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -913,19 +887,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "JOAQUIM RESINA",
-   "equipa": "A STUART HCM",
-   "jogos": 7,
-   "numero": "92",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 1,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "MARTIM GUIA",
    "equipa": "UF ENTRONCAMENTO",
    "jogos": 7,
@@ -939,10 +900,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "MATEUS MARQUES",
+   "nome": "MARTIM XISTO",
    "equipa": "A STUART HCM",
    "jogos": 7,
-   "numero": "4",
+   "numero": "9",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -959,6 +920,32 @@
    "golos": 0,
    "assistencias": 0,
    "defesas": 4,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "SANTIAGO SANTOS",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 7,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 2,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "TIAGO SANTOS",
+   "equipa": "A STUART HCM",
+   "jogos": 7,
+   "numero": "52",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -991,10 +978,36 @@
    "vermelhos": 0
   },
   {
+   "nome": "JOAQUIM RESINA",
+   "equipa": "A STUART HCM",
+   "jogos": 8,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 1,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "JOÃO ESTEVES",
    "equipa": "PAREDE FC",
    "jogos": 8,
    "numero": "2",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MATEUS MARQUES",
+   "equipa": "A STUART HCM",
+   "jogos": 8,
+   "numero": "4",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
