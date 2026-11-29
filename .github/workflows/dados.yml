@@ -140,13 +140,27 @@ jobs:
       # **Quem pediu esta publicação, escrito no resumo da corrida.** Com três gatilhos — o
       # agendamento, o botão e a entrada no `main` — quem abre uma corrida vermelha precisa de
       # saber qual deles foi antes de perceber o resto.
+      # **O `agendamento` é texto livre, e não entra no script por `${{ }}`.** Até 29/11/2026
+      # entrava em três sítios, e um `${{ }}` dentro de `run:` é colado no script antes de o
+      # shell o ler: um valor com `"; …` corria como comando, no job que tem a chave de escrita
+      # no `main`. Quem pode lançar o workflow já pode muito, e por isso não era o buraco mais
+      # largo — mas é um que se fecha em duas linhas. Apontado pela auditoria externa de 29/11
+      # (T1 em `docs/03-backlog.md`). Valida-se a **forma** e não uma lista: uma lista aqui
+      # teria de acompanhar à mão as `RONDAS` do relógio, e deixaria de acompanhar.
+      - name: O agendamento tem forma de cron
+        run: |
+          if ! [[ "$AGENDAMENTO" =~ ^[0-9*/,\ -]{0,40}$ ]]; then
+            echo "::error::agendamento recusado: só algarismos, espaços e */,- (veio: ${#AGENDAMENTO} caracteres)"
+            exit 1
+          fi
+
       - name: Porque é que esta corrida existe
         run: |
           case "${{ github.event_name }}" in
             push)     porque="entrou algo no \`main\` (${{ github.event.head_commit.id }})" ;;
             schedule) porque="agendamento \`${{ github.event.schedule }}\`" ;;
-            *)        if [ -n "${{ inputs.agendamento }}" ]; then
-                        porque="agendamento \`${{ inputs.agendamento }}\`, lançado pelo relógio"
+            *)        if [ -n "$AGENDAMENTO" ]; then
+                        porque="agendamento \`$AGENDAMENTO\`, lançado pelo relógio"
                       else
                         porque="pedido à mão por @${{ github.actor }}"
                       fi ;;
@@ -160,7 +174,7 @@ jobs:
         working-directory: scraper
         run: |
           uv run python -m hoquei.vale_pedir \
-            --cron "${{ env.AGENDAMENTO }}" \
+            --cron "$AGENDAMENTO" \
             ${{ inputs.publicar_sempre && '--forcar' || '' }} \
             ${{ (inputs.so_fotografia || env.SO_PUBLICAR == 'true') && '--nao-pedir' || '' }} >> "$GITHUB_OUTPUT"
 
