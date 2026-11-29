@@ -534,12 +534,36 @@ def test_empates_por_desempatar_sao_conhecidos(provas):
     qualquer critério dá o mesmo. No dia em que duas equipas com jogos disputados empatarem
     em pontos, diferença e golos marcados, a nossa ordem passa a ser um palpite e este teste
     avisa: aí é preciso ler o regulamento (confronto directo?) em vez de adivinhar.
+
+    **Não conta o par que também empatou entre si.** A 29/11/2026 as 2.ªs fases abriram com
+    uma jornada, e três pares tinham feito o único jogo um contra o outro e empatado (4-4, 0-0
+    e 3-3): tudo igual, incluindo o confronto directo. Aí não há critério que falte ler — o
+    Artigo 7.º 6 manda jogar um jogo de desempate —, e o nome é só determinismo, como diz o
+    `_ordenar`. Contá-los punha este teste a falhar, e a issue "A fonte discorda de si mesma"
+    a reabrir-se, por um empate que nenhuma regra resolve.
     """
+    def empataram_entre_si(d, a, b):
+        pontos = {a: 0, b: 0}
+        golos = {a: 0, b: 0}
+        for j in d["jogos"]:
+            if {j["casa"], j["fora"]} != {a, b} or j["golos_casa"] is None or j.get("ao_vivo"):
+                continue
+            gc, gf = j["golos_casa"], j["golos_fora"]
+            golos[j["casa"]] += gc - gf
+            golos[j["fora"]] += gf - gc
+            pontos[j["casa"]] += 3 if gc > gf else 1 if gc == gf else 0
+            pontos[j["fora"]] += 3 if gf > gc else 1 if gc == gf else 0
+        jogaram = any({j["casa"], j["fora"]} == {a, b} and j["golos_casa"] is not None
+                      for j in d["jogos"])
+        return jogaram and pontos[a] == pontos[b] and golos[a] == golos[b]
+
     suspeitos = []
     for d in provas:
         for g in d["classificacao"]:
             for a, b in zip(g["linhas"], g["linhas"][1:]):
                 chave = ("pontos", "diferenca", "golos_marcados")
+                if empataram_entre_si(d, a["equipa"], b["equipa"]):
+                    continue
                 if all(a[c] == b[c] for c in chave) and (a["jogos"] or b["jogos"]):
                     suspeitos.append(f"{d['competicao']['nome']} [{g['nome']}]: "
                                      f"{a['equipa']} vs {b['equipa']} ({a['jogos']}J)")
