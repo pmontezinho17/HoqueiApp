@@ -49,6 +49,8 @@ jobs:
         id: ver
         env:
           TESTE: ${{ inputs.teste }}
+          # o toque no `/observar` pede a chave desde 29/11/2026 — ver o `podeAgir` no observador
+          CHAVE_RONDAS: ${{ secrets.CHAVE_RONDAS }}
         run: |
           set -uo pipefail
 
@@ -83,7 +85,8 @@ jobs:
           # falhou foi o relógio — que foi o caso das duas vezes que isto aconteceu.
           if [ -z "$m" ] || [ "$m" -gt "$LIMITE_MIN" ]; then
             echo "a acordar o observador…"
-            curl -fsS -m 25 -o /dev/null "$OBSERVADOR/observar" || echo "o toque falhou"
+            curl -fsS -m 25 -o /dev/null -H "Authorization: Bearer $CHAVE_RONDAS" \
+              "$OBSERVADOR/observar" || echo "o toque falhou"
             sleep 8
             m=$(idade) || m=""
             echo "idade depois do toque: ${m:-não se leu} min"

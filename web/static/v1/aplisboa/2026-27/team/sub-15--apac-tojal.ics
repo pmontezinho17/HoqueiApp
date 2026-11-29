@@ -8,4 +8,124 @@ X-WR-CALDESC:Jogos de APAC Tojal (Sub-15)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10314@hoquei.pages.dev
+DTSTAMP:20261206T000000Z
+DTSTART:20261206T180000Z
+DTEND:20261206T193000Z
+SUMMARY:🏑 Sub-15 🏑 A Stuart HCM B vs APAC Tojal
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM B vs APAC Tojal\nCAMP. REG. SUB-15 - 2ª FASE · S
+ érie I · SUB-15\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jogo/1
+ 0314\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10314
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10317@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T150000Z
+DTEND:20261208T163000Z
+SUMMARY:🏑 Sub-15 🏑 APAC Tojal vs HC Sintra
+LOCATION:APAC Tojal - Associação de Patinagem Atlético Clube do Tojal
+DESCRIPTION:APAC Tojal vs HC Sintra\nCAMP. REG. SUB-15 - 2ª FASE · Série
+  I · SUB-15\nPAV. A.P.A.C.TOJAL\nhttps://hoquei.pages.dev/jogo/10317\nDad
+ os da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10317
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10320@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T160000Z
+DTEND:20261213T173000Z
+SUMMARY:🏑 Sub-15 🏑 UD Vilafranquense B vs APAC Tojal
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense B vs APAC Tojal\nCAMP. REG. SUB-15 - 2ª FASE
+  · Série I · SUB-15\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/jogo
+ /10320\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10320
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10323@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T160000Z
+DTEND:20270110T173000Z
+SUMMARY:🏑 Sub-15 🏑 APAC Tojal vs FSE/AJ Salesiana
+LOCATION:APAC Tojal - Associação de Patinagem Atlético Clube do Tojal
+DESCRIPTION:APAC Tojal vs FSE/AJ Salesiana\nCAMP. REG. SUB-15 - 2ª FASE ·
+  Série I · SUB-15\nPAV. A.P.A.C.TOJAL\nhttps://hoquei.pages.dev/jogo/103
+ 23\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10323
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10326@hoquei.pages.dev
+DTSTAMP:20270117T000000Z
+DTSTART:20270117T170000Z
+DTEND:20270117T183000Z
+SUMMARY:🏑 Sub-15 🏑 Caco B vs APAC Tojal
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco B vs APAC Tojal\nCAMP. REG. SUB-15 - 2ª FASE · Série I 
+ · SUB-15\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/10326\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10326
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10329@hoquei.pages.dev
+DTSTAMP:20270124T000000Z
+DTSTART:20270124T160000Z
+DTEND:20270124T173000Z
+SUMMARY:🏑 Sub-15 🏑 APAC Tojal vs A Stuart HCM B
+LOCATION:APAC Tojal - Associação de Patinagem Atlético Clube do Tojal
+DESCRIPTION:APAC Tojal vs A Stuart HCM B\nCAMP. REG. SUB-15 - 2ª FASE · S
+ érie I · SUB-15\nPAV. A.P.A.C.TOJAL\nhttps://hoquei.pages.dev/jogo/10329
+ \nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10329
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10332@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T153000Z
+DTEND:20270131T170000Z
+SUMMARY:🏑 Sub-15 🏑 HC Sintra vs APAC Tojal
+LOCATION:Hockey Club de Sintra
+DESCRIPTION:HC Sintra vs APAC Tojal\nCAMP. REG. SUB-15 - 2ª FASE · Série
+  I · SUB-15\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10332\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10332
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10335@hoquei.pages.dev
+DTSTAMP:20270207T000000Z
+DTSTART:20270207T160000Z
+DTEND:20270207T173000Z
+SUMMARY:🏑 Sub-15 🏑 APAC Tojal vs UD Vilafranquense B
+LOCATION:APAC Tojal - Associação de Patinagem Atlético Clube do Tojal
+DESCRIPTION:APAC Tojal vs UD Vilafranquense B\nCAMP. REG. SUB-15 - 2ª FASE
+  · Série I · SUB-15\nPAV. A.P.A.C.TOJAL\nhttps://hoquei.pages.dev/jogo/
+ 10335\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10335
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10338@hoquei.pages.dev
+DTSTAMP:20270214T000000Z
+DTSTART:20270214T163000Z
+DTEND:20270214T180000Z
+SUMMARY:🏑 Sub-15 🏑 FSE/AJ Salesiana vs APAC Tojal
+LOCATION:Salesianos do Estoril
+DESCRIPTION:FSE/AJ Salesiana vs APAC Tojal\nCAMP. REG. SUB-15 - 2ª FASE ·
+  Série I · SUB-15\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/10338\n
+ Dados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10338
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10341@hoquei.pages.dev
+DTSTAMP:20270221T000000Z
+DTSTART:20270221T144500Z
+DTEND:20270221T161500Z
+SUMMARY:🏑 Sub-15 🏑 APAC Tojal vs Caco B
+LOCATION:APAC Tojal - Associação de Patinagem Atlético Clube do Tojal
+DESCRIPTION:APAC Tojal vs Caco B\nCAMP. REG. SUB-15 - 2ª FASE · Série I 
+ · SUB-15\nPAV. A.P.A.C.TOJAL\nhttps://hoquei.pages.dev/jogo/10341\nDados 
+ da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10341
+END:VEVENT
 END:VCALENDAR

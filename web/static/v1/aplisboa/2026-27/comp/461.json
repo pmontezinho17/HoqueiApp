@@ -267,8 +267,8 @@
    "hora": "16:15:00",
    "casa": "UD VILAFRANQUENSE A",
    "fora": "CACO A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 2,
+   "golos_fora": 3,
    "recinto": "PAV. VILAFRANQUENSE",
    "ao_vivo": false
   },
@@ -281,8 +281,8 @@
    "hora": "12:00:00",
    "casa": "CD PAÇO ARCOS A",
    "fora": "AE FISICA D A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 2,
+   "golos_fora": 4,
    "recinto": "PAV. PAÇO DE ARCOS",
    "ao_vivo": false
   },
@@ -292,11 +292,11 @@
    "grupo": null,
    "jornada": "10ª JORNADA",
    "data": "2026-11-29",
-   "hora": "16:30:00",
+   "hora": "17:30:00",
    "casa": "AE FISICA D A",
    "fora": "UD VILAFRANQUENSE A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 2,
+   "golos_fora": 2,
    "recinto": "PAV. FÍSICA TORRES VEDRAS",
    "ao_vivo": false
   },
@@ -309,8 +309,8 @@
    "hora": "16:30:00",
    "casa": "HC SINTRA",
    "fora": "CD PAÇO ARCOS A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 1,
+   "golos_fora": 4,
    "recinto": "PAV. HC SINTRA",
    "ao_vivo": false
   }

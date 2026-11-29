@@ -9,15 +9,64 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9561@hoquei.pages.dev
-DTSTAMP:20261121T000000Z
-DTSTART:20261121T180000Z
-DTEND:20261121T193000Z
-SUMMARY:🏑 Sub-13 🏑 Caco B vs Sporting CP B
-LOCATION:Clube Atlético de Campo de Ourique (CACO)
-DESCRIPTION:Caco B vs Sporting CP B\nCAMP. REG. SUB-13 - 1ª FASE · Série
-  D · SUB-13\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/9561\nDados
-  da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9561
+UID:jogo-10133@hoquei.pages.dev
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T150000Z
+DTEND:20261201T163000Z
+SUMMARY:🏑 Sub-13 🏑 Sporting CP B vs FSE/AJ Salesiana
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP B vs FSE/AJ Salesiana\nCAMP. REG. SUB-13 - 2ª FASE
+  · Série H · SUB-13\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo
+ /10133\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10133
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10135@hoquei.pages.dev
+DTSTAMP:20261205T000000Z
+DTSTART:20261205T110000Z
+DTEND:20261205T123000Z
+SUMMARY:🏑 Sub-13 🏑 Sporting CP B vs AE Fisica D A
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP B vs AE Fisica D A\nCAMP. REG. SUB-13 - 2ª FASE ·
+  Série H · SUB-13\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/10
+ 135\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10135
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10137@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T110000Z
+DTEND:20261208T123000Z
+SUMMARY:🏑 Sub-13 🏑 Sporting CP B vs Parede FC B
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP B vs Parede FC B\nCAMP. REG. SUB-13 - 2ª FASE · S
+ érie H · SUB-13\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/1013
+ 7\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10137
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10139@hoquei.pages.dev
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T160000Z
+DTEND:20261212T173000Z
+SUMMARY:🏑 Sub-13 🏑 FSE/AJ Salesiana vs Sporting CP B
+LOCATION:Salesianos do Estoril
+DESCRIPTION:FSE/AJ Salesiana vs Sporting CP B\nCAMP. REG. SUB-13 - 2ª FASE
+  · Série H · SUB-13\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/1013
+ 9\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10139
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10141@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T144500Z
+DTEND:20270109T161500Z
+SUMMARY:🏑 Sub-13 🏑 AE Fisica D A vs Sporting CP B
+LOCATION:Fisica Torres Vedras
+DESCRIPTION:AE Fisica D A vs Sporting CP B\nCAMP. REG. SUB-13 - 2ª FASE ·
+  Série H · SUB-13\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/
+ jogo/10141\nDados da Associação de Patinagem de Lisboa. Site não oficia
+ l.
+URL:https://hoquei.pages.dev/jogo/10141
 END:VEVENT
 END:VCALENDAR

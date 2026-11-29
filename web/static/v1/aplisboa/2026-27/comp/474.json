@@ -1,0 +1,265 @@
+{
+ "competicao": {
+  "id": 474,
+  "nome": "CAMP. REG. SUB-17 - 2ª FASE - SERIE G",
+  "categoria": "SUB-17"
+ },
+ "competicao_id": 474,
+ "temporada_id": 5,
+ "equipas": [
+  {
+   "id": 1985,
+   "nome": "APAC TOJAL",
+   "logo": "/emblemas/12.webp"
+  },
+  {
+   "id": 1974,
+   "nome": "CACO A",
+   "logo": "/emblemas/26.webp"
+  },
+  {
+   "id": 1973,
+   "nome": "HC TURQUEL",
+   "logo": "/emblemas/4.webp"
+  },
+  {
+   "id": 1979,
+   "nome": "S ALENQUER BENFICA",
+   "logo": "/emblemas/5.webp"
+  }
+ ],
+ "jogos": [
+  {
+   "id": 10162,
+   "numero": "862",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "18:00:00",
+   "casa": "HC TURQUEL",
+   "fora": "CACO A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. HC TURQUEL",
+   "ao_vivo": false
+  },
+  {
+   "id": 10163,
+   "numero": "863",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "17:00:00",
+   "casa": "APAC TOJAL",
+   "fora": "S ALENQUER BENFICA",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A.P.A.C.TOJAL",
+   "ao_vivo": false
+  },
+  {
+   "id": 10164,
+   "numero": "864",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-05",
+   "hora": "00:00:00",
+   "casa": "CACO A",
+   "fora": "APAC TOJAL",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.C.A.C.OURIQUE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10165,
+   "numero": "865",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-10",
+   "hora": "22:00:00",
+   "casa": "S ALENQUER BENFICA",
+   "fora": "HC TURQUEL",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.S.ALENQUER E BENFICA",
+   "ao_vivo": false
+  },
+  {
+   "id": 10166,
+   "numero": "866",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "00:00:00",
+   "casa": "CACO A",
+   "fora": "S ALENQUER BENFICA",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.C.A.C.OURIQUE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10167,
+   "numero": "867",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "16:00:00",
+   "casa": "HC TURQUEL",
+   "fora": "APAC TOJAL",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. HC TURQUEL",
+   "ao_vivo": false
+  },
+  {
+   "id": 10168,
+   "numero": "868",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "00:00:00",
+   "casa": "CACO A",
+   "fora": "HC TURQUEL",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.C.A.C.OURIQUE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10169,
+   "numero": "869",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "20:30:00",
+   "casa": "S ALENQUER BENFICA",
+   "fora": "APAC TOJAL",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.S.ALENQUER E BENFICA",
+   "ao_vivo": false
+  },
+  {
+   "id": 10170,
+   "numero": "870",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-19",
+   "hora": "17:30:00",
+   "casa": "APAC TOJAL",
+   "fora": "CACO A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A.P.A.C.TOJAL",
+   "ao_vivo": false
+  },
+  {
+   "id": 10171,
+   "numero": "871",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-14",
+   "hora": "22:00:00",
+   "casa": "HC TURQUEL",
+   "fora": "S ALENQUER BENFICA",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. HC TURQUEL",
+   "ao_vivo": false
+  },
+  {
+   "id": 10172,
+   "numero": "872",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "16:30:00",
+   "casa": "S ALENQUER BENFICA",
+   "fora": "CACO A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.S.ALENQUER E BENFICA",
+   "ao_vivo": false
+  },
+  {
+   "id": 10173,
+   "numero": "873",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "16:30:00",
+   "casa": "APAC TOJAL",
+   "fora": "HC TURQUEL",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A.P.A.C.TOJAL",
+   "ao_vivo": false
+  }
+ ],
+ "classificacao": [
+  {
+   "nome": null,
+   "linhas": [
+    {
+     "posicao": 1,
+     "equipa": "APAC TOJAL",
+     "logo": "/intranet/logos/12.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 2,
+     "equipa": "CACO A",
+     "logo": "/intranet/logos/26.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 3,
+     "equipa": "HC TURQUEL",
+     "logo": "/intranet/logos/4.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    },
+    {
+     "posicao": 4,
+     "equipa": "S ALENQUER BENFICA",
+     "logo": "/intranet/logos/5.png",
+     "jogos": 0,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 0,
+     "golos_sofridos": 0,
+     "diferenca": 0,
+     "racio": null,
+     "pontos": 0
+    }
+   ]
+  }
+ ],
+ "classificacao_calculada": []
+}

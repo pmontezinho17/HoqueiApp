@@ -79,7 +79,11 @@
 	 * num jogo a decorrer: aos dois minutos ainda só há o "Início da 1ª Parte", e era
 	 * precisamente aí que se abria o jogo à procura do que estava a acontecer.
 	 */
-	const temEventos = $derived(aDecorrer || f.cronologia.some((e) => !ESTRUTURA.has(e.tipo)));
+	// **Menos sem ficha**: nas ligas nacionais o placar ao vivo vem da lista da federação e não há
+	// cronologia nenhuma até a ficha chegar, e o separador abria vazio (20/11/2026).
+	const temEventos = $derived(
+		(aDecorrer && !semFicha) || f.cronologia.some((e) => !ESTRUTURA.has(e.tipo))
+	);
 	const temEquipas = $derived(f.equipas.some((e) => e.jogadores.length > 0));
 	const temInfo = $derived(
 		!!(f.data || f.hora || f.recinto || f.arbitros.length || f.boletim?.parciais?.length)
@@ -733,7 +737,8 @@
 		justify-self: center; max-width: 100%; text-align: left;
 	}
 	.marcadores li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
-	.marcadores .parte, .marcadores .relogio { font-variant-numeric: tabular-nums; opacity: 0.8; }
+	/* sem `opacity`: a 0.8 punha a parte e o relógio dos marcadores a 3,33:1 no tema claro (U3) */
+	.marcadores .parte, .marcadores .relogio { font-variant-numeric: tabular-nums; }
 	.marcadores .relogio { text-align: right; }
 	.marcadores .nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

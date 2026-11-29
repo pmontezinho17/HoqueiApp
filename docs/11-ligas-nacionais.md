@@ -103,8 +103,8 @@ fica como estava para não partir as referências.
 |---|---|---|---|
 | **1** | **O Placard, com ao vivo**: resultados, calendário, classificação, fichas e marcadores, e o placar a mexer pela "Jogos do Dia" | +1 a 2 por ronda (o calendário do Placard) e ~7 fichas por jornada, cada uma lida uma vez; durante os jogos, 1 a cada 30 s ao `hp.fpp.pt` e zero ao servidor partilhado | as 14 equipas e os 182 jogos no site de testes, com a classificação a bater com a da FPP; um jogo acompanhado do princípio ao fim com o atraso medido, e a ficha pedida uma só vez no fim |
 | **2** | *juntou-se à 1, por decisão do dono a 09/11* | — | — |
-| **3** | ~~2.ª e 3.ª divisão~~ (juntaram-se à 1, por decisão do dono a 17/11) e o Feminino | até +9 calendários por ronda — só os das competições com jogos nesse dia — e ~40 fichas por semana | as zonas mostradas como séries, e o ao vivo das três a custar o mesmo pedido da fase 2 |
-| **4** | Sub-23 e as taças | +8 calendários (3 zonas dos Sub-23 e 5 taças), e as taças têm poucos jogos | — |
+| **3** | ~~2.ª e 3.ª divisão~~ (juntaram-se à 1, por decisão do dono a 17/11) e ~~o Feminino~~ (entrou a 21/11) | até +9 calendários por ronda — só os das competições com jogos nesse dia — e ~40 fichas por semana | as zonas mostradas como séries, e o ao vivo das três a custar o mesmo pedido da fase 2 |
+| **4** | ~~Sub-23~~ (entrou a 21/11) e as taças | +8 calendários (3 zonas dos Sub-23 e 5 taças), e as taças têm poucos jogos | — |
 | depois | Outras associações regionais (o Norte, sugestão #41 do arquivo privado) | por medir | — |
 
 As regras da postura valem para todas, como valem para a APL ([AGENTS.md](../AGENTS.md)):
@@ -182,9 +182,32 @@ No ramo `feat/placard-fase1`, por enviar ao `dev`:
 | A 9.ª verificação depois de publicar | ✅ |
 | App: as duas fontes no layout, `/jogo/fpp-…`, Competições em Nacional e Lisboa, crachás, Jogos do dia, páginas de jogo e de equipa, textos da origem dos dados | ✅ visto a 375×812 nos dois temas com o Placard e a 2.ª reais |
 | O ao vivo pela "Jogos do Dia" | 🟡 **ensaio no site de testes a 21–22/11**, aprovado pelo dono a 19/11 com o custo (~1 000 pedidos por dia ao `hp.fpp.pt` e ~130 ao servidor partilhado): finalidade "ligas nacionais ao vivo" do "DEV · Site de testes", `scraper/src/hoquei/direto.py` e `scripts/aovivo_nacional_testes.sh`. Escrito contra uma amostra só; a versão de produção sai do que o ensaio e a medição mostrarem |
+| Os eventos ao vivo (golos com marcador, faltas, cartões, descontos de tempo) pela "Timeline" do `hp.fpp.pt` | 🟡 **no site de testes desde 21/11**. Medido nesse dia: a ficha do servidor partilhado é publicada durante o jogo **com a lista de incidências vazia** (só aparece quando o jogo fecha), e a Timeline da página de cada jogo vem preenchida ao vivo — nos quatro jogos a decorrer às 16:31 (Placard ×2, 2.ª Sul, 3.ª Sul A) os golos batiam com o resultado. O dono escolheu 30 s: um pedido por jogo a decorrer, ~5 300 no domingo de 22/11 (pico de 15 jogos), todos ao `hp.fpp.pt`. `scraper/src/hoquei/timeline.py` |
+| O primeiro sábado de ao vivo nacional, analisado a 21/11 às 23:45 | 🟡 **três defeitos, corrigidos no `dev`**. (1) **Um jogo acabado ficava ao vivo**: a "Jogos do Dia" escreve um jogo acabado só com o resultado e a hora, **sem estado nenhum**, e o código lia a falta de estado como "a decorrer". Às 19:30 contavam-se 12 jogos a decorrer, entre eles os das 15:30, e cada um custava uma página por volta. Agora "a decorrer" é o estado ou a bolinha da página, e um jogo sem eles passa a acabado só uma hora depois da hora marcada (`data-samples/paginas/fpp-direto-acabados-21-11.html`). A ficha desse jogo fecha-se com a `situacao` "Jogo Terminado" e sem perder os eventos. (2) **O resultado grande atrás da lista de eventos**: no AA Espinho – HA Cambra a mesa lançou o golo dos 20:42 duas vezes, com dois marcadores, e a lista dava 2–4 com a página a dar 2–3. Dois golos da mesma equipa no mesmo segundo passam a um; fica o maior de cada lado entre a timeline e a "Jogos do Dia", também na agenda, e cada desencontro fica no registo da corrida. (3) **A volta não era de 30 s**: mediana de 53 s com 4 jogos, 76–90 s com 12, e até seis minutos com o `hp.fpp.pt` sem responder (27 leituras falhadas entre as 19:30 e as 19:47). A espera passa de 20 para 10 s, duas falhas seguidas param a volta (o placar segue pela "Jogos do Dia"), e o ciclo dorme só o que falta para os 30 s |
+| O Feminino e os Sub-23 no ao vivo | 🟡 **no `dev` desde 22/11**. Tinham entrado na app sem ao vivo, por prudência minha; o dono: *"não faz sentido estar a colocar esta funcionalidade para umas divisões e para outras não"*. A "Jogos do Dia" escreve-os `CN Feminino Norte` e `CN Sub 23 Norte`, com as mesmas três zonas da agenda, e na página de 21/11 os 19 jogos do dia casavam todos. Custo no domingo 22/11: +1 700 timelines, todas ao `hp.fpp.pt` |
+| As formações durante o jogo | 🟡 **no `dev` desde 22/11**. Durante o jogo a ficha não tinha jogadores: vem da agenda e da timeline, e a do servidor partilhado só chega na ronda normal ou no fim. O dono deu pela falta. A página do jogo no `hp.fpp.pt`, que o ciclo já lê uma vez por jogo, tem a secção "Equipas" — número, nome, `(5i)` para o cinco inicial, e a equipa técnica —, e os golos e os cartões de cada jogador contam-se da timeline. Zero pedidos a mais. As assistências e as defesas ficam "–" até à ficha da mesa |
+| A consola a contar o `hp.fpp.pt` | 🟡 **no `dev` desde 21/11**. A "Jogos do Dia", a página de cada jogo e a timeline contam com origens suas (`aovivo_hp`, `testes_hp`), e com um botão "APL | FPP" na barra de filtros da consola, que troca tudo o que conta pedidos: os painéis "agora" e "no dia", o gráfico das horas, o dos dias anteriores e o "quem foi". O que é da app — publicações, cadência, golos — não muda (pedido do dono a 21/11, depois de ver duas barras por hora e um botão dentro do gráfico): somá-los fazia parecer que a carga sobre o servidor da APL tinha triplicado. O ciclo manda a contagem de 10 em 10 minutos, e não a cada ronda de 30 s, para não gastar ~2 900 pedidos diários da conta Workers. Até o observador chegar ao `main`, ele recusa as origens novas e a contagem fica só no resumo da corrida |
 | O relógio e o cão de guarda a olhar também para a agenda da FPP | ⏳ com o ao vivo |
 | A consola a separar os pedidos da FPP dos da APL | ✅ origens `producao_fpp`, `aovivo_fpp` e `testes_fpp`. Até o observador novo chegar ao `main`, ele recusa-as e a contagem vai com a origem de sempre, junta à da APL: certa no total, sem se perder |
 | A página da equipa com as duas fontes (o passo C) | ⏳ **o dono quer avaliar várias opções** (17/11). Hoje a FPP tem páginas suas; o "O Meu Clube" já junta os escalões das duas quando o clube tem o mesmo emblema |
+
+**Decisão do dono a 21/11/2026: o Feminino e os Sub-23 entram já**, para o `dev`, com os
+escalões que a APL já usa — `SENIORES FEMININOS` e `SUB-23` —, e não com nomes só da FPP. Ficavam
+para as fases 3 e 4; o dono deu por eles quando viu um jogo de cada na "Jogos do Dia". Medido na
+leitura local desse dia (de 5 em 5 s, com o ciclo ao vivo da APL a correr em produção): 6
+competições, 292 jogos, 52 fichas, 44 equipas, 4 emblemas novos. Duas coisas que só se viram aí:
+
+- a FPP escreve o Feminino com um traço solto no fim (`… - ZONA NORTE -`), e as três zonas
+  ficavam três provas soltas — `grupos.py` passou a aceitá-lo;
+- dois nomes novos são de clubes que o dono já tinha confirmado (`FUNDAÇAO SALESIANA/AJ
+  SALESIANOS`, o clube 31 da FPP como a `F. SALESIANOS/AJ SALESIANA`; `GD CRIAR T`, o 207 como a
+  `GD CRIAR - T`). Em vez de duas linhas no `MESMO_CLUBE`, a app passou a herdar pelo número do
+  clube da FPP que vem no emblema: um clube confirmado uma vez fica confirmado para as equipas que
+  vierem.
+
+O ao vivo destes dois fica para quando o ao vivo voltar a ser trabalhado (o `direto.py` ainda os
+deixa de fora). **Os Sub-23 podem ter atletas menores**, e o email à FPP não perguntou pelos
+nomes; pela decisão de 30/09 publicam-se, e o dono trata do assunto com a FPP.
 
 **Decisão do dono a 17/11/2026: vai tudo de uma vez**, incluindo o ao vivo. Nada nacional vai a
 produção antes de o passo D estar validado.
@@ -242,6 +265,17 @@ código:** fora de 21/11/2026 o script sai sem pedir nada. O diário — uma lin
 resultados, estados e contagens, sem nomes de atletas — fica em
 `data-samples/medicao-direto/2026-11-21.jsonl`, e o resumo da corrida dá o atraso de cada golo.
 O resultado entra aqui, e depois o workflow e o script saem.
+
+**O que aconteceu: a medição não mediu.** O agendamento era para as 17:25 de 21/11/2026 e a
+GitHub só criou a corrida às **22:15**, 4h50 depois, que é a mesma falha que tirou os agendamentos
+da GitHub de todo o projecto a 24/11. O diário tem 42 leituras da "Jogos do Dia" entre as 22:16 e
+as 22:58, e **nenhuma da ficha de referência**: o SPORTING CP–SL BENFICA das 19:30 já tinha
+acabado. Por isso **a pergunta continua em aberto**: quanto é que a "Jogos do Dia" se atrasa em
+relação ao golo. É uma das duas coisas que o redesenho do ao vivo nacional tem de medir no
+primeiro dia de jogos, porque o escalonador proposto assenta nela.
+
+O workflow e o script saíram a 24/11/2026 mesmo assim: a trava no código prendia-os ao dia
+21/11, e não voltavam a correr. O diário fica, como registo, e o código está no histórico do git.
 
 ## Como reproduzir
 

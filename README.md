@@ -93,15 +93,15 @@ onde há agregação e pesquisa. Dados de menores têm protecção reforçada (a
 /data-samples  HTML gravado da fonte + JSON gerado
   paginas/                   amostras usadas nos testes
   rondas/                    contagens de cada ronda — a guarda contra uma perda silenciosa
-  sondagem/                  sondas da fonte durante jogos a decorrer
+  sondagem/                  sondas da fonte durante jogos a decorrer (até 02/10/2026; a sonda saiu a 24/11)
 /scripts       aovivo.sh (ciclo ao vivo), verificar_producao.py (pedir ao site
-               depois de publicar), estado.py, sondar_atualizacao.py
+               depois de publicar), estado.py
 /.github/workflows
   ci.yml                     os dois conjuntos de testes, em cada PR
   dados.yml                  raspar, publicar e verificar produção
   aovivo.yml                 a ronda de 30 s durante uma janela de jogos
   ramo.yml                   o site de testes, a cada merge no `dev`
   relogio.yml                publica o Worker do relógio a partir do `main`
-  sonda.yml, saude.yml, vigia.yml, aviso.yml, sugestoes.yml
+  saude.yml, vigia.yml, aviso.yml, sugestoes.yml
 /docs          Doze documentos numerados — o conhecimento do projecto
 ```

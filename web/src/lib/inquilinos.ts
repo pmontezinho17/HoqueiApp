@@ -2,7 +2,7 @@
  * As fontes de dados da app — "inquilinos" da plataforma — e quem é dono de cada número.
  *
  * Até 17/11/2026 havia uma só, a Associação de Patinagem de Lisboa. A FPP entra com o Placard,
- * a 2.ª e a 3.ª divisão (`docs/11-ligas-nacionais.md`), publicada numa árvore à parte com a
+ * a 2.ª e a 3.ª divisão, e desde 21/11 o Feminino e os Sub-23 (`docs/11-ligas-nacionais.md`), publicada numa árvore à parte com a
  * mesma forma: `/v1/fpp/2026-27/…`. As duas correm o mesmo programa com bases separadas, e
  * **cada uma numera as suas competições e os seus jogos**.
  *

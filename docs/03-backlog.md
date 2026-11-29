@@ -2356,7 +2356,9 @@ de ordenação: num par, se o confronto directo empata em pontos *e* em diferen�
 diferença é zero dos dois lados, logo marcaram o mesmo e o quociente entre ambas é 1. O 7.5.4
 é vazio num par, e por isso há uma função e não duas.
 
-**A fonte não aplica o Artigo 7.º — medido.** Das 42 tabelas que a APL publica, duas ordenam
+**A fonte não aplica o Artigo 7.º — medido.** *(Errado na metade de cima — ver "Correcção a
+21/11/2026" mais abaixo: ela aplica o confronto directo, com a fase acabada.)* Das 42 tabelas
+que a APL publica, duas ordenam
 ao contrário do regulamento, e as duas pelo mesmo motivo:
 
 * Torneio de Abertura sub-17, série C: AD OEIRAS B (12-6, racio 2.00) à frente de CD PAÇO
@@ -2385,6 +2387,31 @@ entre si. Enquanto faltar um jogo, o critério não é determinável e a ordem c
 diferença de golos na fase — que é também o que a fonte mostra. Com a condição, as
 divergências passaram de quatro para duas, e as duas que ficaram são a diferença real entre
 golos marcados e quociente.
+
+### Correcção a 21/11/2026: a fonte aplica o confronto directo, e nós aplicávamo-lo cedo
+
+O teste de reprodução partiu-se com a série A de sub-13, que acabou a 21/11: o SC TORRES e a
+APAC TOJAL com 9 pontos, -96 e -68 de diferença, e a APL com o Torres à frente. O confronto
+directo foi 4-5 e 3-1 — três pontos para cada um e +1 para o Torres. **A fonte aplicou o
+confronto directo**, coisa que esta secção dizia que ela não fazia. As contagens das 49
+tabelas (42 da APL e, na cópia local, 7 da FPP) batiam todas; só a posição divergia, por isso
+o parser estava inocente.
+
+E a nossa condição para o aplicar estava errada. "Todos os pares jogados" era um atalho para
+"no final de qualquer fase", e a série B de sub-15 separou-os no mesmo dia: o PAREDE FC e a
+UD VILAFRANQUENSE A empatados a 10 pontos, as duas mãos jogadas entre eles (vantagem do
+Vilafranquense), a última jornada por jogar — e a fonte com o Parede à frente, pela diferença
+geral. Medido nas 49 tabelas, a ordem da fonte com cada condição: nunca, falha 1; pares
+jogados uma vez, falha 3; todos os jogos entre elas jogados, falha 1; **fase acabada, falha
+0** — que é o texto do 7.4.
+
+Mudou no `tabela.py`: o confronto directo só conta com a fase acabada, nas duas ordens, e a
+`_como_a_fonte` passou a tê-lo. A diferença entre a APL e o regulamento ficou reduzida ao
+último critério, golos marcados contra quociente. O teste que conta as tabelas onde as duas
+regras discordam passou a contar só as da APL: medir as da FPP contra o regulamento da APL não
+mede nada, e o da FPP não foi lido. **Sobra por medir:** um empate de três ou mais numa fase
+acabada, e o que a fonte faz entre diferença de golos e golos marcados *dentro* do confronto
+(o caso de sub-13 não os separa — +1 e 7 contra 6).
 
 ### 2. O Mérito da Formação é computável — eu disse que não era, e enganei-me
 
@@ -4040,6 +4067,64 @@ porque são a melhor medição que este projecto tem sobre se vale a pena contin
 qualquer destes itens existir. Fechar o ciclo não é publicar — é o pedido ficar escrito num
 sítio onde o próximo a passar o encontre.
 
+## Auditoria externa a dois modelos, verificada contra o código (29/11/2026)
+
+Um colega do dono fez uma auditoria ao repositório público com o seu próprio arnês: quatro
+revisores Claude redigem e um Codex, só de leitura, concorda, corrige, rejeita ou acrescenta,
+até haver acordo. Saíram **53 problemas** (0 críticos, 11 altos), em três eixos — F de
+funcional, T de técnica e U de interface — e **14 ideias** (I). Os IDs abaixo são os dela,
+com a letra dela; não se confundem com os nossos porque cada um traz sempre esta secção ao
+lado.
+
+**Confirmei sete dos onze altos contra o `main` de 29/11, e são todos reais.** O "67/67
+acordadas" do documento mede consenso entre os dois modelos, e não acerto; o que lhe dá valor
+são as provas que cada achado traz.
+
+**E num deles ela viu melhor do que eu.** Na manhã de 29/11 cheguei sozinho à causa da #224 —
+a regra de desempate era nossa, não da APL — e escrevi uma correcção (o #247) sem ir ver o
+`dev`. **A correcção já lá estava desde 21/11**, medida nas 49 tabelas desse dia, com uma regra
+melhor do que a minha ("fase acabada" falha zero; a minha, "todos os jogos entre elas", falhava
+uma). O F6 diz exactamente isso: o reparo estava há oito dias no `dev`, contra a regra de que o
+que repara vai directo ao `main`. Fechei o #247 e levei a do `dev` (#251). **A lição:** antes de
+escrever uma correcção no `main`, ver se o `dev` já a tem — `git log origin/main..origin/dev --
+<ficheiro>`.
+
+**Onde discordo:** a gravidade do T1 e do T2 ignora quem pode atacar. Os dois exigem permissão
+de escrita no repositório, e num repositório de um dono só quem a tem já pode fazer tudo. São
+médios. Fazem-se na mesma — o T1 são dez minutos. **E onde ela ficou aquém:** o T3 é mais grave
+do que diz. Um anónimo a disparar o `aviso.yml` em ciclo é carga nas Actions de uma conta que a
+GitHub tinha sinalizado na véspera. Era o R1 da revisão de 16/10, e ficou por fazer.
+
+**Foi feita antes do incidente de 28/11, ou sem o conhecer**, e por isso não pondera que o T4,
+o T5, o T9, o T11 e o T17 vivem todos nas Actions que vamos deixar. Esses entram na
+reestruturação como critério de aceitação, e não como remendo.
+
+**E é toda leitura de código.** Os U precisam de ser confirmados a 375×812 com dados reais
+antes de se mexer, como manda a regra deste projecto.
+
+### Para onde vai cada um
+
+| Grupo | IDs | Estado |
+|---|---|---|
+| **Em PR a 29/11** | para o `main`: **F2** (#248), **T3** (#249), **F6** (#251), **T1** (#256), **T14** (#262) · para o `dev`: **F5**/U6 (#252), **U2** (#254), **U7** e o cabeçalho do **F4** (#255), a fuga de CSS do **U1** (#257), **U3** (#258), **T6** (#259), **F3**/T7 (#260), e as novidades (#261) | a validar pelo dono |
+| **Já, a seguir** | **F4** — um jogo "ao vivo" que deixou de receber novidades: 20 min sem dados novos, medido a 29/11 contra quatro dias de jogos (o maior buraco normal foi 16 min) · **F1** — retirar um nome a pedido não sobrevive à ronda seguinte · **U1**, a outra metade — tirar a bolha das listas de jogos, ou começá-la recolhida · **F7** — horas `00:00` provisórias como reais · **T13** — dois `Cache-Control` nos `.ics` | o F1 e o U1 pedem uma decisão do dono; a ordem é a dos doze passos da auditoria, que eu tinha desarrumado sem o dizer — o dono apontou-o |
+| **Na reestruturação "GitHub só código"** | **T2**, **T4**, **T5**, **T9**, **T11**, **T17**, **T18**, **F12** | critérios de aceitação do desenho novo |
+| **Ligas nacionais** (sessão dos seniores) | **F9**, **F10**, **I6** | entregues a essa sessão |
+| **Por confirmar no browser** | **U4**–**U20** (menos U6 e U7), **F15** (= U18) | antes de qualquer correcção |
+| **Depois** | **F8**, **F11**, **F13**, **F14**, **T8**, **T10**, **T12**, **T15**, **T16** | sem urgência |
+
+**Das ideias**, a melhor relação custo-valor é a **I1**, alertas de mudança de hora ou pavilhão:
+compara a agenda anterior com a nova e não custa um pedido à APL. A **I5** (Web Push) muda a
+política de privacidade e precisa de guardar subscrições; fica para depois.
+
+### O que se leva do método
+
+A G6 Independent review do nosso método pede um revisor de outro modelo, e temos trabalhado a
+solo. Proposta: uma revisão cruzada, com o Codex só de leitura, ao PR semanal do `dev` para o
+`main`, com cada problema no formato desta auditoria — prova (ficheiro e linha, comando ou
+número), estado (`produção` ou `só no dev`) e esforço. Uma corrida por semana, na entrega de
+segunda-feira. **Por decidir pelo dono.**
+
 ## Próximo incremento (revisto a 05/10/2026)
 
 A lista que estava aqui — publicar no Cloudflare, ecrã de equipa, quadro de marcadores,
@@ -4060,6 +4145,9 @@ O que falta, por ordem de valor e não de esforço:
 
 **A ordem importa mais do que a lista.** O 1 muda o que vale a pena fazer a seguir; tudo o
 resto é adivinhar o que as pessoas vão precisar.
+
+**À frente de tudo isto está o grupo "Já, a seguir" da auditoria de 29/11** (secção acima).
+O R1 que se lê a seguir fechou-se nesse dia, como T3.
 
 **À frente de tudo isto estão o R4 e o R1**, do review externo de 16/10 — uma promessa de
 privacidade que deixou de ser verdade e um endereço aberto. Nenhum dos dois acrescenta nada ao

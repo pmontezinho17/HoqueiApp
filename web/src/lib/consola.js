@@ -68,6 +68,7 @@
  *   contagem?: 'rondas' | 'publicado',
  *   idas?: { rondas: number, por_origem: Record<string, { rondas: number, pedidos: number }> } | null,
  *   ultima?: { dia: string, hora: string, origem: string, total: number, falhados: number } | null,
+ *   ultima_hp?: { dia: string, hora: string, origem: string, total: number, falhados: number } | null,
  *   chave?: string,
  *   vista?: string,
  *   periodo?: Periodo | null
@@ -131,6 +132,35 @@ const TIPOS = [
 	// e são raros: só entram na legenda nos dias em que houve algum
 	{ chave: 'emblema', nome: 'emblema de um clube', claro: '#8b5cf6', escuro: '#9d74f7', raro: true }
 ];
+
+/**
+ * **O `hp.fpp.pt`, que é outro servidor** (21/11/2026): o ciclo ao vivo nacional lê a "Jogos do
+ * Dia" de 30 em 30 s e a timeline de cada jogo a decorrer. Num domingo de 15 jogos ao mesmo tempo
+ * são ~6 000 pedidos, mais do que tudo o que vai ao servidor da APL — e somá-los aos gráficos de
+ * cima fazia parecer que a carga sobre ele tinha triplicado. Por isso nunca se somam: nos dias em
+ * que houve algum, o botão "APL | FPP" da barra de cima mostra um servidor de cada vez.
+ */
+/** @type {Tipo[]} os do servidor da APL, com outro nome para o `colunas` os poder escolher */
+const TIPOS_APL = TIPOS;
+
+/** @type {Tipo[]} */
+const TIPOS_HP = [
+	{ chave: 'jogos_do_dia', nome: 'Jogos do Dia', claro: '#0e8f9a', escuro: '#22b3bf' },
+	{ chave: 'pagina_jogo', nome: 'página de um jogo', claro: '#64748b', escuro: '#8b95a5' },
+	{ chave: 'timeline', nome: 'timeline de um jogo', claro: '#d0266f', escuro: '#ec4f93' }
+];
+
+/** O primeiro dia em que se contaram os pedidos ao `hp.fpp.pt`. */
+const HP_DESDE = '2026-11-21';
+
+/**
+ * Quem vai ao `hp.fpp.pt`.
+ * @type {Record<string, string>}
+ */
+const ORIGENS_HP = {
+	aovivo_hp: 'ciclo ao vivo · FPP',
+	testes_hp: 'ao vivo do site de testes · FPP'
+};
 
 /**
  * Quem vai à APL, como se lhe chama. A ordem é a da tabela: o que corre sempre primeiro.
@@ -204,8 +234,15 @@ function tecto(maximo) {
 	return 10 * escala;
 }
 
-/** @param {Record<string, Record<string, number>>} horas */
-function colunas(horas) {
+/** @typedef {{ chave: string, nome: string, claro: string, escuro: string, raro?: boolean }} Tipo */
+
+/**
+ * @param {Record<string, Record<string, number>>} horas
+ * @param {Tipo[]} [quais] os tipos que contam — os do servidor da APL, ou os do `hp.fpp.pt`
+ */
+function colunas(horas, quais) {
+	/** @type {Tipo[]} */
+	const TIPOS = quais ?? TIPOS_APL;
 	const totalDe = (/** @type {number} */ h) =>
 		TIPOS.reduce((t, x) => t + (horas[h]?.[x.chave] ?? 0), 0);
 	const maximo = Math.max(...Array.from({ length: 24 }, (_, h) => totalDe(h)), 0);
@@ -370,8 +407,12 @@ function colunasPublicacoes(porHora) {
  * @param {Record<string, Record<string, number>>} porDia
  * @param {string} actual
  * @param {(dia: string) => string} ligar o construtor de endereços da própria consola
+ * @param {Tipo[]} [quais] os tipos de um servidor — os da APL, ou os do `hp.fpp.pt`
+ * @param {string} [desde] o primeiro dia com contador; antes dele, travessão
  */
-function colunasPorDia(dias, porDia, actual, ligar) {
+function colunasPorDia(dias, porDia, actual, ligar, quais = TIPOS_APL, desde = '') {
+	/** @type {Tipo[]} */
+	const TIPOS = quais;
 	const totalDe = (/** @type {string} */ d) =>
 		TIPOS.reduce((t, x) => t + (porDia[d]?.[x.chave] ?? 0), 0);
 	const alto = tecto(Math.max(...dias.map(totalDe), 0));
@@ -379,7 +420,8 @@ function colunasPorDia(dias, porDia, actual, ligar) {
 	const barras = dias
 		.map((d) => {
 			const total = totalDe(d);
-			const semDados = !porDia[d];
+			// do lado FPP, um dia anterior ao contador do hp.fpp.pt também é "não estávamos a contar"
+			const semDados = !porDia[d] || d < desde;
 			const segmentos = TIPOS.filter((t) => (porDia[d]?.[t.chave] ?? 0) > 0)
 				.map(
 					(t) =>
@@ -430,6 +472,16 @@ const painelDuplo = (etiqueta, valor, valor2, nota2) => `
   </div>
 </div>`;
 
+/**
+ * Um painel que só aparece de um dos lados do botão APL | FPP. **Fica no mesmo lugar da grelha
+ * que o seu par**, por isso trocar não mexe nos outros painéis.
+ *
+ * @param {'apl' | 'fpp'} lado
+ * @param {string} html um `painel(...)`
+ */
+const soDe = (lado, html) =>
+	html.replace('<div class="painel">', `<div class="painel" data-painel="${lado}"${lado === 'fpp' ? ' hidden' : ''}>`);
+
 /** Um número grande com a sua etiqueta. Não é um gráfico, e não se desenha como um. */
 /**
  * @param {string} etiqueta
@@ -463,8 +515,8 @@ const painel = (etiqueta, valor, nota = '', classe = '') => `
  * O filtro do período: os atalhos e, ao lado, duas datas.
  *
  * **Um formulário `GET` e não JavaScript**, pela mesma razão dos outros filtros: o `meta
- * refresh` recarrega o endereço actual, e com as datas no endereço a escolha sobrevive à
- * actualização de 60 em 60 s. A chave, o dia e a vista vão em campos escondidos, senão
+ * refresh` recarregava o endereço actual, e com as datas no endereço a escolha sobrevive a
+ * recarregar a página. A chave, o dia e a vista vão em campos escondidos, senão
  * escolher datas tirava a pessoa da consola.
  *
  * @param {Periodo} periodo
@@ -622,6 +674,7 @@ export function pagina({
 	contagem = 'publicado',
 	idas = null,
 	ultima = null,
+	ultima_hp: ultimaHp = null,
 	actualizado = null,
 	chave,
 	vista = 'utilizadores',
@@ -656,6 +709,7 @@ export function pagina({
 	};
 	const s = estado?.saude;
 	const graf = colunas(horas);
+	const grafHp = colunas(horas, TIPOS_HP);
 	const pub24 = colunasPublicacoes(rel.publicacoes_hora ?? {});
 	// **Rondas e publicações lado a lado, sem as subtrair.** A diferença é o desperdício, mas
 	// não é exactamente "rondas sem novidade": uma publicação de código (o `so_publicar`)
@@ -668,6 +722,7 @@ export function pagina({
 	// de utilizadores. O dono apanhou-o. Um segundo sítio a construir endereços é um sítio que
 	// fica atrás do primeiro na próxima coisa que se acrescentar ao endereço.
 	const diario7 = colunasPorDia(dias, porDia, dia, (d) => ligacao({ dia: d }));
+	const diario7Hp = colunasPorDia(dias, porDia, dia, (d) => ligacao({ dia: d }), TIPOS_HP, HP_DESDE);
 	// o título diz "hoje" só quando é hoje: a consola abre-se noutros dias pelos links
 	const ehHoje = ehHojeBase(dia);
 	// **Os rótulos têm de dizer a verdade quando se vê outro dia.** "aparelhos hoje: 14" com
@@ -727,7 +782,10 @@ export function pagina({
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Consola — OK4Sticks</title>
-<meta http-equiv="refresh" content="60">
+<!-- **Sem recarregar sozinha, desde 22/11/2026.** Recarregava-se a cada 60 s, e cada carga é um
+     pedido ao /api do observador, que lê o D1: com a consola aberta uma tarde inteira eram
+     milhões de linhas lidas, perto do tecto diário do plano grátis (5 M). O dono só a quer
+     actualizada quando carrega para recarregar. -->
 <style>
  /* Os tokens claros são a base; o escuro redefine-os. **Três sítios e não um**, de
     propósito: o media serve quem nunca escolheu, e o atributo serve quem escolheu — nos dois
@@ -740,6 +798,7 @@ export function pagina({
    --bem:#0a7d54; --mal:#c2410c; --barra:#0a7d54;
    --t-competiciones:#2a78d6; --t-calendario:#eb6834; --t-clasificacion:#1baf7a;
    --t-ficha:#eda100; --t-emblema:#8b5cf6;
+   --t-jogos_do_dia:#0e8f9a; --t-pagina_jogo:#64748b; --t-timeline:#d0266f;
    /* quem volta em tom calmo, quem é novo em destaque: o crescimento é o que se quer ver */
    --e-volta:#9fb3c8; --e-novos:#0a7d54;
  }
@@ -752,6 +811,7 @@ export function pagina({
         não é uma inversão automática */
      --t-competiciones:#3987e5; --t-calendario:#d95926; --t-clasificacion:#199e70;
      --t-ficha:#c98500; --t-emblema:#9d74f7;
+     --t-jogos_do_dia:#22b3bf; --t-pagina_jogo:#8b95a5; --t-timeline:#ec4f93;
      --e-volta:#53657a; --e-novos:#34d399;
    }
  }
@@ -761,6 +821,7 @@ export function pagina({
    --bem:#34d399; --mal:#fb923c; --barra:#34d399;
    --t-competiciones:#3987e5; --t-calendario:#d95926; --t-clasificacion:#199e70;
    --t-ficha:#c98500; --t-emblema:#9d74f7;
+   --t-jogos_do_dia:#22b3bf; --t-pagina_jogo:#8b95a5; --t-timeline:#ec4f93;
    --e-volta:#53657a; --e-novos:#34d399;
  }
  * { box-sizing:border-box }
@@ -768,8 +829,8 @@ export function pagina({
    font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:24px 28px 56px }
  header { display:flex; align-items:baseline; gap:12px; margin-bottom:12px; flex-wrap:wrap }
 
- /* A barra de filtros. Links e não JavaScript: o meta refresh recarrega o endereço actual,
-    logo a escolha sobrevive à actualização de 60 em 60 s sem estado nenhum. */
+ /* A barra de filtros. Links e não JavaScript: recarregar a página recarrega o endereço actual,
+    logo a escolha sobrevive sem estado nenhum. */
  .filtros { display:flex; align-items:center; gap:8px; flex-wrap:wrap;
    max-width:1760px; margin:0 auto 16px }
  .grupo { display:flex; background:var(--cartao); border:1px solid var(--borda);
@@ -952,6 +1013,8 @@ export function pagina({
  .legenda .total { color:var(--texto); font-weight:600; padding-right:4px;
    border-right:1px solid var(--borda); margin-right:4px }
  .legenda .total b { font-size:1rem }
+ /* o que o botão APL | FPP da barra de cima esconde */
+ [data-painel][hidden] { display:none }
 
  /* **Scroll em vez de crescer sem fim.** O dono gosta do tamanho actual das tabelas de
     registos e quer que elas o mantenham: uma lista de corridas de um sábado com 36 jogos
@@ -981,7 +1044,7 @@ export function pagina({
   <h1>Consola OK4Sticks</h1>
   <span class="meta">${
 		ehHoje
-			? 'actualiza-se a cada 60 s'
+			? 'actualiza-se quando recarregas a página'
 			: `a ver <b>${esc(dia)}</b> — o farol e os «pedidos agora» são deste momento`
 	}</span>
 </header>
@@ -1000,6 +1063,16 @@ export function pagina({
 		)
 		.join('')}
   </div>
+  ${
+		sistema
+			? `<!-- De que servidor são os pedidos: troca tudo o que conta pedidos — os painéis, os dois
+       gráficos e o "quem foi". O que é da app (publicações, cadência, golos) não muda. -->
+  <div class="grupo" id="servidor" role="group" aria-label="De que servidor são os pedidos">
+    <button type="button" data-servidor="apl" aria-pressed="true">APL</button>
+    <button type="button" data-servidor="fpp" aria-pressed="false">FPP</button>
+  </div>`
+			: ''
+	}
   <span class="espaco"></span>
   <!-- As acções: o que o dono pode fazer sozinho sem pedir a ninguém. -->
   <div class="grupo" id="acoes" data-chave="${esc(chave ?? '')}">
@@ -1064,7 +1137,7 @@ export function pagina({
 					// **A última ida à APL, e não a última que publicou.** Era o `meta.json`, e a
 					// 30/10/2026 ele dizia "40 na última ronda" de uma ronda de véspera, enquanto a
 					// dessa madrugada — que também pediu 40 — não aparecia em lado nenhum.
-					ultima
+					soDe('apl', ultima
 						? painel(
 								'pedidos à APL, agora',
 								ultima.total,
@@ -1080,7 +1153,17 @@ export function pagina({
 									? `<span class="pior">${estado.pedidos_falhados} falhados</span>`
 									: 'na última ronda que publicou',
 								estado?.pedidos_falhados ? 'mal' : ''
-							),
+							)),
+					soDe(
+						'fpp',
+						painel(
+							'pedidos ao hp.fpp.pt, agora',
+							ultimaHp?.total ?? '—',
+							ultimaHp
+								? `no último envio, ${ultimaHp.dia === dia ? '' : `${esc(diaCurto(ultimaHp.dia))} `}às ${esc(ultimaHp.hora.slice(0, 5))} · ${esc(ORIGENS_HP[ultimaHp.origem] ?? ultimaHp.origem)}`
+								: 'ainda nenhum envio'
+						)
+					),
 					painel(
 						'cadência',
 						rel.cadencia_s.mediana != null ? `${rel.cadencia_s.mediana}s` : '—',
@@ -1090,7 +1173,8 @@ export function pagina({
 						rel.buracos_acima_de_3min.length ? 'mal' : ''
 					),
 					painel('publicações', rel.publicacoes, `${rel.eventos} eventos observados`),
-					painel('pedidos à APL', graf.total, `no dia ${esc(dia)}`)
+					soDe('apl', painel('pedidos à APL', graf.total, `no dia ${esc(dia)}`)),
+					soDe('fpp', painel('pedidos ao hp.fpp.pt', grafHp.total, `no dia ${esc(dia)}`))
 				].join('\n')
 			: [
 					hoje.aparelhos
@@ -1125,8 +1209,9 @@ export function pagina({
   ${
 		sistema
 			? `
-  <section class="l8">
-    <h2>pedidos à APL por hora — ${esc(ehHoje ? 'hoje' : dia)}</h2>
+  <section class="l8" id="pedidos">
+    <h2><span data-painel="apl">pedidos à APL por hora — ${esc(ehHoje ? 'hoje' : dia)}</span><span data-painel="fpp" hidden>pedidos ao hp.fpp.pt por hora — ${esc(ehHoje ? 'hoje' : dia)}</span></h2>
+    <div data-painel="apl">
     <div class="comEixo">
       <div class="eixo">${graf.marcas}</div>
       <div class="area">
@@ -1151,15 +1236,50 @@ export function pagina({
 				: '<strong>Só as rondas que publicaram</strong> — este dia é anterior ao registo de cada ronda (B9.31).'
 		}
     </p>
+    </div>
+    <div data-painel="fpp" hidden>
+    <div class="comEixo">
+      <div class="eixo">${grafHp.marcas}</div>
+      <div class="area">
+        <div class="guias">${grafHp.linhas}</div>
+        <div class="grafico">${grafHp.barras}</div>
+      </div>
+    </div>
+    ${
+			grafHp.total
+				? `<div class="legenda">
+      <span class="total"><b>${grafHp.total}</b> no total</span>
+      ${TIPOS_HP.map(
+				(t) =>
+					`<span><i style="background:var(--t-${t.chave})"></i>${esc(t.nome)} <b>${
+						totaisPorTipo[t.chave] ?? 0
+					}</b></span>`
+			).join('')}
+    </div>`
+				: ''
+		}
+    <p class="vazio">
+      ${grafHp.total ? `Pico de ${grafHp.maximo} numa hora.` : 'Nenhum pedido ao hp.fpp.pt neste dia.'} O <strong>hp.fpp.pt</strong> é o site público da
+      Federação, e outro servidor: nunca se soma ao da APL. As rondas da FPP ao servidor que ela
+      partilha com a APL estão no botão APL.
+    </p>
+    </div>
   </section>
 
   <section class="l4">
     <h2>e nos dias anteriores</h2>
-    <div class="comEixo">
+    <div class="comEixo" data-painel="apl">
       <div class="eixo">${diario7.marcas}</div>
       <div class="area">
         <div class="guias">${diario7.linhas}</div>
         <div class="grafico dias">${diario7.barras}</div>
+      </div>
+    </div>
+    <div class="comEixo" data-painel="fpp" hidden>
+      <div class="eixo">${diario7Hp.marcas}</div>
+      <div class="area">
+        <div class="guias">${diario7Hp.linhas}</div>
+        <div class="grafico dias">${diario7Hp.barras}</div>
       </div>
     </div>
     <p class="vazio">Cada dia é um link. Travessão = anterior a este contador.</p>
@@ -1181,7 +1301,8 @@ export function pagina({
   </section>
 
   <section class="l4">
-    <h2>quem foi à APL ${quando}</h2>
+    <h2><span data-painel="apl">quem foi à APL ${quando}</span><span data-painel="fpp" hidden>quem foi ao hp.fpp.pt ${quando}</span></h2>
+    <div data-painel="apl">
     ${
 		idas
 			? `${tabela(
@@ -1195,6 +1316,20 @@ export function pagina({
     <p class="vazio">${rondasProducao} ${rondasProducao === 1 ? 'ronda' : 'rondas'} de produção, e os dados da app mudaram ${rel.publicacoes} ${rel.publicacoes === 1 ? 'vez' : 'vezes'}.</p>`
 			: '<p class="vazio">Sem registo de rondas neste dia — começou a 30/10/2026, e antes só se viam as que publicavam.</p>'
 	}
+    </div>
+    <div data-painel="fpp" hidden>
+    ${tabela(
+			Object.keys(ORIGENS_HP)
+				.map((o) => /** @type {const} */ ([o, idas?.por_origem[o]]))
+				.filter(([, n]) => n)
+				.map(
+					([o, n]) =>
+						`<tr><th>${esc(ORIGENS_HP[o])}</th><td class="n">${n?.rondas} ${n?.rondas === 1 ? 'envio' : 'envios'} · <b>${n?.pedidos}</b> pedidos</td></tr>`
+				),
+			`ninguém foi ao hp.fpp.pt ${quando}`
+		)}
+    <p class="vazio">Um envio junta 10 minutos de pedidos: a ronda é de 30 em 30 segundos.</p>
+    </div>
   </section>
 
   <section class="l6">
@@ -1363,6 +1498,29 @@ export function pagina({
          actual.offsetLeft - grupos[i].clientWidth / 2 + actual.offsetWidth / 2;
      }
    }
+ })();
+
+ // O botão APL | FPP da barra de cima: troca tudo o que conta pedidos a um servidor. Sem
+ // script fica a APL, que é o que a página sempre mostrou. **A escolha guarda-se neste browser, como o tema**: sem isto,
+ // quem estivesse a ver a FPP voltava à APL a cada vez que recarregasse a página.
+ (function () {
+   var caixa = document.getElementById('servidor');
+   if (!caixa) return;
+   var C = 'ok4sticks:consola:servidor';
+   function mostrar(v) {
+     var bs = caixa.querySelectorAll('button');
+     for (var i = 0; i < bs.length; i++)
+       bs[i].setAttribute('aria-pressed', String(bs[i].dataset.servidor === v));
+     var ps = document.querySelectorAll('[data-painel]');
+     for (var j = 0; j < ps.length; j++) ps[j].hidden = ps[j].dataset.painel !== v;
+   }
+   try { if (localStorage.getItem(C) === 'fpp') mostrar('fpp'); } catch (e) {}
+   caixa.addEventListener('click', function (e) {
+     var v = e.target && e.target.dataset && e.target.dataset.servidor;
+     if (!v) return;
+     mostrar(v);
+     try { localStorage.setItem(C, v); } catch (e) {}
+   });
  })();
 
  (function () {

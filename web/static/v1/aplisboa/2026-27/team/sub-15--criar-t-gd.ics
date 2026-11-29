@@ -9,15 +9,78 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9590@hoquei.pages.dev
-DTSTAMP:20261122T000000Z
-DTSTART:20261122T144500Z
-DTEND:20261122T161500Z
-SUMMARY:🏑 Sub-15 🏑 HC Sintra vs Criar-T GD
-LOCATION:Hockey Club de Sintra
-DESCRIPTION:HC Sintra vs Criar-T GD\nCAMP. REG. SUB-15 - 1ª FASE · Série
-  A · SUB-15\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/9590\nDados da
-  Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9590
+UID:jogo-10302@hoquei.pages.dev
+DTSTAMP:20261129T000000Z
+DTSTART:20261129T150000Z
+DTEND:20261129T163000Z
+SUMMARY:🏑 Sub-15 🏑 Criar-T GD vs CD Paço Arcos B
+LOCATION:Pavilhão de Hóquei do CRIAR-T
+DESCRIPTION:Criar-T GD 3–3 CD Paço Arcos B\nCAMP. REG. SUB-15 - 2ª FASE
+  · Série H · SUB-15\nPAV.MUNI.LEONEL FERNANDES-G.D.CRIAR-T\nhttps://hoq
+ uei.pages.dev/jogo/10302\nDados da Associação de Patinagem de Lisboa. Si
+ te não oficial.
+URL:https://hoquei.pages.dev/jogo/10302
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10305@hoquei.pages.dev
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T150000Z
+DTEND:20261201T163000Z
+SUMMARY:🏑 Sub-15 🏑 SL Benfica B vs Criar-T GD
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica B vs Criar-T GD\nCAMP. REG. SUB-15 - 2ª FASE · Sé
+ rie H · SUB-15\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10305\nDados 
+ da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10305
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10307@hoquei.pages.dev
+DTSTAMP:20261206T000000Z
+DTSTART:20261206T150000Z
+DTEND:20261206T163000Z
+SUMMARY:🏑 Sub-15 🏑 Criar-T GD vs HC Lourinhã
+LOCATION:Pavilhão de Hóquei do CRIAR-T
+DESCRIPTION:Criar-T GD vs HC Lourinhã\nCAMP. REG. SUB-15 - 2ª FASE · Sé
+ rie H · SUB-15\nPAV.MUNI.LEONEL FERNANDES-G.D.CRIAR-T\nhttps://hoquei.pag
+ es.dev/jogo/10307\nDados da Associação de Patinagem de Lisboa. Site não
+  oficial.
+URL:https://hoquei.pages.dev/jogo/10307
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10308@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T100000Z
+DTEND:20261208T113000Z
+SUMMARY:🏑 Sub-15 🏑 CD Paço Arcos B vs Criar-T GD
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+DESCRIPTION:CD Paço Arcos B vs Criar-T GD\nCAMP. REG. SUB-15 - 2ª FASE ·
+  Série H · SUB-15\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/10
+ 308\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10308
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10311@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T100000Z
+DTEND:20261213T113000Z
+SUMMARY:🏑 Sub-15 🏑 Criar-T GD vs SL Benfica B
+LOCATION:Pavilhão de Hóquei do CRIAR-T
+DESCRIPTION:Criar-T GD vs SL Benfica B\nCAMP. REG. SUB-15 - 2ª FASE · Sé
+ rie H · SUB-15\nPAV.MUNI.LEONEL FERNANDES-G.D.CRIAR-T\nhttps://hoquei.pag
+ es.dev/jogo/10311\nDados da Associação de Patinagem de Lisboa. Site não
+  oficial.
+URL:https://hoquei.pages.dev/jogo/10311
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10313@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T144500Z
+DTEND:20270110T161500Z
+SUMMARY:🏑 Sub-15 🏑 HC Lourinhã vs Criar-T GD
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Lourinhã vs Criar-T GD\nCAMP. REG. SUB-15 - 2ª FASE · Sé
+ rie H · SUB-15\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jogo/1
+ 0313\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10313
 END:VEVENT
 END:VCALENDAR

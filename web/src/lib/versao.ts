@@ -162,19 +162,49 @@ export const NOVIDADES: Novidade[] = [
 				tipo: 'novo',
 				titulo: '🇵🇹 Os seniores nas divisões nacionais',
 				texto:
-					'O Campeonato Placard, a 2.ª e a 3.ª divisão estão na app, com resultados, calendários, classificações e fichas de jogo, lidos da plataforma da Federação. Em Competições aparecem num bloco Nacional, por cima das provas da APL, e as zonas Norte e Sul são séries como as da APL. Foi o pedido que mais nos fizeram — obrigado!'
+					'O Campeonato Placard, a 2.ª e a 3.ª divisão, o Campeonato Nacional Feminino e o de Sub-23 estão na app, com resultados, calendários, classificações e fichas de jogo, lidos da plataforma da Federação. Em Competições aparecem num bloco Nacional, por cima das provas da APL, e as zonas são séries como as da APL. Foi o pedido que mais nos fizeram — obrigado!'
 			},
 			{
 				tipo: 'novo',
 				titulo: '🔘 Os jogos do dia por liga',
 				texto:
-					'Por baixo dos dias há agora um botão por liga — Todos, APL, Placard, 2.ª e 3.ª Divisão —, cada um com quantos jogos tem nesse dia. Ao lado escolhes o escalão na APL, ou a zona Norte ou Sul numa divisão.'
+					'Por baixo dos dias há agora um botão por liga — Todos, APL, Placard, Feminino, 2.ª e 3.ª Divisão e Sub-23 —, cada um com quantos jogos tem nesse dia. Ao lado escolhes o escalão na APL, ou a zona numa liga nacional.'
 			},
 			{
 				tipo: 'novo',
 				titulo: '🎄 A app vestida de Natal',
 				texto:
 					'De 1 de dezembro ao Dia de Reis há luzinhas no topo, um gorro no nome da app, neve em cima da barra de baixo e um enfeite em cada botão, o trenó do Pai Natal a passar e uma neve muito suave. Quem tem o telemóvel com menos movimento vê tudo menos a neve e o trenó. E podes desligar os enfeites no menu ☰, em Aparência.'
+			},
+			{
+				tipo: 'corrigido',
+				titulo: '⏱️ Cada golo na parte certa',
+				texto:
+					'Nos Eventos de um jogo, o nome de cada parte aparece agora por cima dos seus golos — antes ficava por baixo, e lido de cima para baixo parecia que os golos eram da parte seguinte. Entre duas partes vês o resultado nesse momento, e uma linha lembra que o relógio conta o tempo que falta, como o do pavilhão.'
+			},
+			{
+				tipo: 'corrigido',
+				titulo: '🔍 A pesquisa abre a equipa',
+				texto:
+					'Na pesquisa, tocar no nome de uma equipa abre a página dela — antes só dava para a seguir. Quando há mais resultados do que os que cabem, a pesquisa diz quantos são, para saberes que tens de escrever mais letras.'
+			},
+			{
+				tipo: 'corrigido',
+				titulo: '🕒 A idade dos dados, por palavras',
+				texto:
+					'No topo, ao lado da lupa, lê-se agora "dados há 12 min" em vez de um "há 12 min" solto, e a conta avança sozinha com a app aberta. Fica cor de laranja quando um jogo já devia ter resultado e os dados ainda são de antes dele — e não numa paragem do calendário, como a do Natal.'
+			},
+			{
+				tipo: 'corrigido',
+				titulo: '💬 A bolha de opinião no sítio dela',
+				texto:
+					'Depois de passar pelo O Meu Clube, a bolha de opinião ficava mais acima em toda a app, por cima dos resultados. Agora só sobe no ecrã de escolher equipas, onde há um botão por baixo dela.'
+			},
+			{
+				tipo: 'corrigido',
+				titulo: '📊 A classificação já com o último resultado',
+				texto:
+					'A classificação e as páginas das equipas abriam com a cópia da visita anterior, e só mostravam o resultado novo à segunda vez. Agora vão buscar o mais recente primeiro, e durante os jogos actualizam-se sozinhas, como a lista de jogos.'
 			}
 		]
 	},

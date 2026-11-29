@@ -9,15 +9,76 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9672@hoquei.pages.dev
-DTSTAMP:20261121T000000Z
-DTSTART:20261121T163000Z
-DTEND:20261121T180000Z
-SUMMARY:🏑 Sub-17 🏑 HC Turquel vs Biblioteca IR B
+UID:jogo-10162@hoquei.pages.dev
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T180000Z
+DTEND:20261201T193000Z
+SUMMARY:🏑 Sub-17 🏑 HC Turquel vs Caco A
 LOCATION:Hockey club Turquel
-DESCRIPTION:HC Turquel vs Biblioteca IR B\nCAMP. REG. SUB-17 - 1ª FASE · 
- Série A · SUB-17\nPAV. HC TURQUEL\nhttps://hoquei.pages.dev/jogo/9672\nD
- ados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9672
+DESCRIPTION:HC Turquel vs Caco A\nCAMP. REG. SUB-17 - 2ª FASE · Série G 
+ · SUB-17\nPAV. HC TURQUEL\nhttps://hoquei.pages.dev/jogo/10162\nDados da 
+ Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10162
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10167@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T160000Z
+DTEND:20261208T173000Z
+SUMMARY:🏑 Sub-17 🏑 HC Turquel vs APAC Tojal
+LOCATION:Hockey club Turquel
+DESCRIPTION:HC Turquel vs APAC Tojal\nCAMP. REG. SUB-17 - 2ª FASE · Séri
+ e G · SUB-17\nPAV. HC TURQUEL\nhttps://hoquei.pages.dev/jogo/10167\nDados
+  da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10167
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10165@hoquei.pages.dev
+DTSTAMP:20261210T000000Z
+DTSTART:20261210T220000Z
+DTEND:20261210T233000Z
+SUMMARY:🏑 Sub-17 🏑 S Alenquer Benfica vs HC Turquel
+LOCATION:Sport Alenquer e Benfica
+DESCRIPTION:S Alenquer Benfica vs HC Turquel\nCAMP. REG. SUB-17 - 2ª FASE 
+ · Série G · SUB-17\nPAV.S.ALENQUER E BENFICA\nhttps://hoquei.pages.dev/
+ jogo/10165\nDados da Associação de Patinagem de Lisboa. Site não oficia
+ l.
+URL:https://hoquei.pages.dev/jogo/10165
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10168@hoquei.pages.dev
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T000000Z
+DTEND:20261212T013000Z
+SUMMARY:🏑 Sub-17 🏑 Caco A vs HC Turquel
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco A vs HC Turquel\nCAMP. REG. SUB-17 - 2ª FASE · Série G 
+ · SUB-17\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/10168\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10168
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10171@hoquei.pages.dev
+DTSTAMP:20261214T000000Z
+DTSTART:20261214T220000Z
+DTEND:20261214T233000Z
+SUMMARY:🏑 Sub-17 🏑 HC Turquel vs S Alenquer Benfica
+LOCATION:Hockey club Turquel
+DESCRIPTION:HC Turquel vs S Alenquer Benfica\nCAMP. REG. SUB-17 - 2ª FASE 
+ · Série G · SUB-17\nPAV. HC TURQUEL\nhttps://hoquei.pages.dev/jogo/1017
+ 1\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10171
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10173@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T163000Z
+DTEND:20270109T180000Z
+SUMMARY:🏑 Sub-17 🏑 APAC Tojal vs HC Turquel
+LOCATION:APAC Tojal - Associação de Patinagem Atlético Clube do Tojal
+DESCRIPTION:APAC Tojal vs HC Turquel\nCAMP. REG. SUB-17 - 2ª FASE · Séri
+ e G · SUB-17\nPAV. A.P.A.C.TOJAL\nhttps://hoquei.pages.dev/jogo/10173\nDa
+ dos da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10173
 END:VEVENT
 END:VCALENDAR

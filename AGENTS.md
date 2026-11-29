@@ -100,12 +100,12 @@ conhecimento dela. Isso impõe regras que não são negociáveis por conveniênc
 
 | | |
 |---|---|
-| `scraper/` | o raspador em Python (`uv`, `httpx`, `selectolax`), os *parsers* e 419 testes |
-| `web/` | a PWA (SvelteKit 2, runes, `adapter-static`, `@vite-pwa/sveltekit`) e 704 testes |
+| `scraper/` | o raspador em Python (`uv`, `httpx`, `selectolax`), os *parsers* e 506 testes |
+| `web/` | a PWA (SvelteKit 2, runes, `adapter-static`, `@vite-pwa/sveltekit`) e 794 testes |
 | `web/static/v1/` | os JSON publicados — o contrato de dados |
 | `scripts/` | o ciclo ao vivo (`aovivo.sh`) e utilitários |
 | `worker/relogio/` | o Cloudflare Worker que serve de relógio e cão de guarda às Actions |
-| `.github/workflows/` | `ci.yml`, `dados.yml`, `aovivo.yml`, `sonda.yml` |
+| `.github/workflows/` | `ci.yml`, `dados.yml`, `aovivo.yml`, `ramo.yml`, e os que vigiam e publicam os Workers |
 | `docs/` | o conhecimento: doze documentos numerados |
 | `data-samples/` | HTML real da fonte, para os testes correrem sem rede |
 

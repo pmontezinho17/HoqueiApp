@@ -1,0 +1,265 @@
+{
+ "competicao": {
+  "id": 471,
+  "nome": "CAMP. REG. SUB-13 - 2ª FASE - SERIE H",
+  "categoria": "SUB-13"
+ },
+ "competicao_id": 471,
+ "temporada_id": 5,
+ "equipas": [
+  {
+   "id": 1936,
+   "nome": "AE FISICA D A",
+   "logo": "/emblemas/11.webp"
+  },
+  {
+   "id": 1939,
+   "nome": "FSE/AJ SALESIANA",
+   "logo": "/emblemas/9.webp"
+  },
+  {
+   "id": 1943,
+   "nome": "PAREDE FC B",
+   "logo": "/emblemas/3.webp"
+  },
+  {
+   "id": 1947,
+   "nome": "SPORTING CP B",
+   "logo": "/emblemas/2.webp"
+  }
+ ],
+ "jogos": [
+  {
+   "id": 10131,
+   "numero": "831",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-11-28",
+   "hora": "16:15:00",
+   "casa": "PAREDE FC B",
+   "fora": "SPORTING CP B",
+   "golos_casa": 2,
+   "golos_fora": 4,
+   "recinto": "PAV. PAREDE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10132,
+   "numero": "832",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-11-28",
+   "hora": "15:45:00",
+   "casa": "FSE/AJ SALESIANA",
+   "fora": "AE FISICA D A",
+   "golos_casa": 2,
+   "golos_fora": 6,
+   "recinto": "PAV. SALESIANA",
+   "ao_vivo": false
+  },
+  {
+   "id": 10133,
+   "numero": "833",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "15:00:00",
+   "casa": "SPORTING CP B",
+   "fora": "FSE/AJ SALESIANA",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.G.S.SACAVENENSE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10134,
+   "numero": "834",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-01",
+   "hora": "19:30:00",
+   "casa": "AE FISICA D A",
+   "fora": "PAREDE FC B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10135,
+   "numero": "835",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-05",
+   "hora": "11:00:00",
+   "casa": "SPORTING CP B",
+   "fora": "AE FISICA D A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.G.S.SACAVENENSE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10136,
+   "numero": "836",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-05",
+   "hora": "16:00:00",
+   "casa": "PAREDE FC B",
+   "fora": "FSE/AJ SALESIANA",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. PAREDE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10137,
+   "numero": "837",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "11:00:00",
+   "casa": "SPORTING CP B",
+   "fora": "PAREDE FC B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.G.S.SACAVENENSE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10138,
+   "numero": "838",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "00:00:00",
+   "casa": "AE FISICA D A",
+   "fora": "FSE/AJ SALESIANA",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10139,
+   "numero": "839",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "16:00:00",
+   "casa": "FSE/AJ SALESIANA",
+   "fora": "SPORTING CP B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. SALESIANA",
+   "ao_vivo": false
+  },
+  {
+   "id": 10140,
+   "numero": "840",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-12",
+   "hora": "16:15:00",
+   "casa": "PAREDE FC B",
+   "fora": "AE FISICA D A",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. PAREDE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10141,
+   "numero": "841",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "14:45:00",
+   "casa": "AE FISICA D A",
+   "fora": "SPORTING CP B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10142,
+   "numero": "842",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-09",
+   "hora": "14:45:00",
+   "casa": "FSE/AJ SALESIANA",
+   "fora": "PAREDE FC B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. SALESIANA",
+   "ao_vivo": false
+  }
+ ],
+ "classificacao": [
+  {
+   "nome": null,
+   "linhas": [
+    {
+     "posicao": 1,
+     "equipa": "AE FISICA D A",
+     "logo": "/intranet/logos/11.png",
+     "jogos": 1,
+     "vitorias": 1,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 6,
+     "golos_sofridos": 2,
+     "diferenca": 4,
+     "racio": 3.0,
+     "pontos": 3
+    },
+    {
+     "posicao": 2,
+     "equipa": "SPORTING CP B",
+     "logo": "/intranet/logos/2.png",
+     "jogos": 1,
+     "vitorias": 1,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 4,
+     "golos_sofridos": 2,
+     "diferenca": 2,
+     "racio": 2.0,
+     "pontos": 3
+    },
+    {
+     "posicao": 3,
+     "equipa": "PAREDE FC B",
+     "logo": "/intranet/logos/3.png",
+     "jogos": 1,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 1,
+     "golos_marcados": 2,
+     "golos_sofridos": 4,
+     "diferenca": -2,
+     "racio": 0.5,
+     "pontos": 0
+    },
+    {
+     "posicao": 4,
+     "equipa": "FSE/AJ SALESIANA",
+     "logo": "/intranet/logos/9.png",
+     "jogos": 1,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 1,
+     "golos_marcados": 2,
+     "golos_sofridos": 6,
+     "diferenca": -4,
+     "racio": 0.33,
+     "pontos": 0
+    }
+   ]
+  }
+ ],
+ "classificacao_calculada": []
+}

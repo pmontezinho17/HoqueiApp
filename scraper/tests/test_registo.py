@@ -132,3 +132,41 @@ def test_uma_chave_errada_nao_se_repete_com_outra_origem():
 
     assert registar({"ficha": 3}, ambiente=AMBIENTE, abrir=abrir, agora=QUANDO, tenant="fpp") is False
     assert vistos == [1]
+
+
+# --- o hp.fpp.pt, à parte (21/11/2026) ------------------------------------------------------
+
+def test_o_hp_vai_com_origem_propria_e_nao_volta_a_de_sempre():
+    """Somado às idas ao servidor da APL, a tabela de quem lá foi mentia."""
+    from hoquei.registo import registar
+    enviados = []
+
+    class Resposta:
+        status = 400
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+
+    def abrir(pedido, timeout):
+        import json
+        enviados.append(json.loads(pedido.data)["origem"])
+        import urllib.error
+        raise urllib.error.HTTPError(pedido.full_url, 400, "recusado", {}, None)
+
+    amb = {"OBSERVADOR": "https://o", "CHAVE_RONDAS": "k", "ORIGEM_RONDA": "testes"}
+    assert registar({"timeline": 3}, ambiente=amb, abrir=abrir, servidor="hp") is False
+    assert enviados == ["testes_hp"]
+
+
+def test_as_contas_do_hp_juntam_se_e_saem_de_dez_em_dez_minutos(tmp_path):
+    from hoquei.registo import ENVIO_HP_S, contar_hp
+    f = tmp_path / "contas.json"
+    mandados = []
+    ok = lambda c: mandados.append(dict(c)) or True  # noqa: E731
+    assert not contar_hp(f, {"jogos_do_dia": 1, "timeline": 4}, 1000.0, enviar=ok)
+    assert not contar_hp(f, {"jogos_do_dia": 1}, 1000.0 + ENVIO_HP_S - 1, enviar=ok)
+    assert contar_hp(f, {"timeline": 2}, 1000.0 + ENVIO_HP_S, enviar=ok)
+    assert mandados == [{"jogos_do_dia": 2, "timeline": 6}]
+    # um envio falhado não perde nada: vai no seguinte, que é o do fim da corrida
+    assert not contar_hp(f, {"timeline": 1}, 1000.0 + 2 * ENVIO_HP_S, enviar=lambda c: False)
+    assert contar_hp(f, {}, 1000.0 + 2 * ENVIO_HP_S + 5, forcar=True, enviar=ok)
+    assert mandados[-1] == {"timeline": 1}

@@ -9,15 +9,65 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9531@hoquei.pages.dev
-DTSTAMP:20261121T000000Z
-DTSTART:20261121T144500Z
-DTEND:20261121T161500Z
-SUMMARY:🏑 Sub-13 🏑 AE Fisica D A vs A Stuart HCM
+UID:jogo-10134@hoquei.pages.dev
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T193000Z
+DTEND:20261201T210000Z
+SUMMARY:🏑 Sub-13 🏑 AE Fisica D A vs Parede FC B
 LOCATION:Fisica Torres Vedras
-DESCRIPTION:AE Fisica D A vs A Stuart HCM\nCAMP. REG. SUB-13 - 1ª FASE · 
- Série C · SUB-13\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/j
- ogo/9531\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9531
+DESCRIPTION:AE Fisica D A vs Parede FC B\nCAMP. REG. SUB-13 - 2ª FASE · S
+ érie H · SUB-13\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/jo
+ go/10134\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10134
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10135@hoquei.pages.dev
+DTSTAMP:20261205T000000Z
+DTSTART:20261205T110000Z
+DTEND:20261205T123000Z
+SUMMARY:🏑 Sub-13 🏑 Sporting CP B vs AE Fisica D A
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP B vs AE Fisica D A\nCAMP. REG. SUB-13 - 2ª FASE ·
+  Série H · SUB-13\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/10
+ 135\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10135
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10138@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T000000Z
+DTEND:20261208T013000Z
+SUMMARY:🏑 Sub-13 🏑 AE Fisica D A vs FSE/AJ Salesiana
+LOCATION:Fisica Torres Vedras
+DESCRIPTION:AE Fisica D A vs FSE/AJ Salesiana\nCAMP. REG. SUB-13 - 2ª FASE
+  · Série H · SUB-13\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.d
+ ev/jogo/10138\nDados da Associação de Patinagem de Lisboa. Site não ofi
+ cial.
+URL:https://hoquei.pages.dev/jogo/10138
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10140@hoquei.pages.dev
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T161500Z
+DTEND:20261212T174500Z
+SUMMARY:🏑 Sub-13 🏑 Parede FC B vs AE Fisica D A
+LOCATION:Pavilhão Parede F.C.
+DESCRIPTION:Parede FC B vs AE Fisica D A\nCAMP. REG. SUB-13 - 2ª FASE · S
+ érie H · SUB-13\nPAV. PAREDE\nhttps://hoquei.pages.dev/jogo/10140\nDados
+  da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10140
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10141@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T144500Z
+DTEND:20270109T161500Z
+SUMMARY:🏑 Sub-13 🏑 AE Fisica D A vs Sporting CP B
+LOCATION:Fisica Torres Vedras
+DESCRIPTION:AE Fisica D A vs Sporting CP B\nCAMP. REG. SUB-13 - 2ª FASE ·
+  Série H · SUB-13\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/
+ jogo/10141\nDados da Associação de Patinagem de Lisboa. Site não oficia
+ l.
+URL:https://hoquei.pages.dev/jogo/10141
 END:VEVENT
 END:VCALENDAR

@@ -150,8 +150,8 @@
    "hora": "11:00:00",
    "casa": "S ALENQUER BENFICA",
    "fora": "AD OEIRAS A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 2,
+   "golos_fora": 13,
    "recinto": "PAV.S.ALENQUER E BENFICA",
    "ao_vivo": false
   },
@@ -164,8 +164,8 @@
    "hora": "14:45:00",
    "casa": "FSE/AJ SALESIANA A",
    "fora": "SPORTING CP A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 3,
+   "golos_fora": 5,
    "recinto": "PAV. SALESIANA",
    "ao_vivo": false
   },
@@ -178,8 +178,8 @@
    "hora": "11:00:00",
    "casa": "SPORTING CP A",
    "fora": "AD OEIRAS A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 0,
+   "golos_fora": 4,
    "recinto": "PAV.G.S.SACAVENENSE",
    "ao_vivo": false
   },
@@ -192,8 +192,8 @@
    "hora": "16:30:00",
    "casa": "S ALENQUER BENFICA",
    "fora": "FSE/AJ SALESIANA A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 1,
+   "golos_fora": 1,
    "recinto": "PAV.S.ALENQUER E BENFICA",
    "ao_vivo": false
   }

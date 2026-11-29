@@ -131,7 +131,7 @@ import { pagina } from '../src/lib/consola.js';
 import { periodoPedido } from '../src/lib/periodo.js';
 
 /**
- * @param {{ request: Request, env: { CHAVE_CONTAGENS?: string, OBSERVADOR?: string, DADOS?: import("@cloudflare/workers-types").D1Database } }} contexto
+ * @param {{ request: Request, env: { CHAVE_CONTAGENS?: string, OBSERVADOR?: string, OBSERVADOR_LIGACAO?: { fetch: typeof fetch }, DADOS?: import("@cloudflare/workers-types").D1Database } }} contexto
  */
 export async function onRequestGet({ request, env }) {
 	const url = new URL(request.url);
@@ -168,13 +168,34 @@ export async function onRequestGet({ request, env }) {
 	//
 	// Atrás da mesma chave que o resto, e com a Function a servir de ponte: assim o endereço
 	// do Worker continua fora do browser.
+	//
+	// **Pela ligação de serviço desde 29/11/2026.** O observador deixou de aceitar estas duas
+	// acções de quem chega pelo `workers.dev` sem chave (ver `podeAgir` no observador), e a
+	// ligação `OBSERVADOR_LIGACAO` é a porta que não obriga a copiar um segredo para este
+	// projecto. Quem a põe é o dono, no painel do projecto de Pages; enquanto não estiver, os
+	// botões dizem-no em vez de falharem com um 502 que não explica nada.
 	const acao = url.searchParams.get('acao');
 	if (acao === 'observar' || acao === 'ensaio') {
 		const caminho = acao === 'observar' ? '/observar' : '/verificar-aviso';
 		try {
-			const r = await fetch(`${env.OBSERVADOR ?? OBSERVADOR}${caminho}`, {
-				headers: { 'Cache-Control': 'no-cache' }
-			});
+			const r = env.OBSERVADOR_LIGACAO
+				? await env.OBSERVADOR_LIGACAO.fetch(`https://observador${caminho}`, {
+						headers: { 'Cache-Control': 'no-cache' }
+					})
+				: await fetch(`${env.OBSERVADOR ?? OBSERVADOR}${caminho}`, {
+						headers: { 'Cache-Control': 'no-cache' }
+					});
+			if (r.status === 401) {
+				return new Response(
+					JSON.stringify({
+						ok: false,
+						erro:
+							'o observador pediu chave: falta a ligação de serviço OBSERVADOR_LIGACAO ' +
+							'(hoquei-observador) no projecto de Pages — ver worker/observador/README.md'
+					}),
+					{ status: 502, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }
+				);
+			}
 			return new Response(await r.text(), {
 				status: r.ok ? 200 : 502,
 				headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
@@ -209,13 +230,12 @@ export async function onRequestGet({ request, env }) {
 		);
 	}
 
-	// O `<meta http-equiv="refresh">` da página não leva endereço, logo recarrega o actual
-	// com a chave incluída — é por isso que a actualização de 60 em 60 s continua a passar a
-	// porta. Verificado a 09/10/2026.
+	// Recarregar a página recarrega o endereço actual, com a chave incluída, e por isso continua
+	// a passar a porta. (Era o `meta refresh` de 60 s que o fazia, até 22/11/2026.)
 	//
 	// A chave vai também para a página, porque os links dos dias anteriores têm de a levar: um
 	// link sem ela dava 404 a quem já estava dentro.
-	// A vista vem do endereço e não de estado no cliente, para o `meta refresh` a preservar
+	// A vista vem do endereço e não de estado no cliente, para recarregar a página a preservar
 	const pedida = url.searchParams.get('vista');
 	return new Response(
 		pagina({

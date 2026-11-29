@@ -1,0 +1,265 @@
+{
+ "competicao": {
+  "id": 484,
+  "nome": "CAMP. REG. SUB-15 - 2ª FASE - SERIE G",
+  "categoria": "SUB-15"
+ },
+ "competicao_id": 484,
+ "temporada_id": 5,
+ "equipas": [
+  {
+   "id": 1964,
+   "nome": "AD OEIRAS B",
+   "logo": "/emblemas/6.webp"
+  },
+  {
+   "id": 1950,
+   "nome": "AE FISICA D B",
+   "logo": "/emblemas/11.webp"
+  },
+  {
+   "id": 1954,
+   "nome": "PAREDE FC",
+   "logo": "/emblemas/3.webp"
+  },
+  {
+   "id": 1961,
+   "nome": "SPORTING CP B",
+   "logo": "/emblemas/2.webp"
+  }
+ ],
+ "jogos": [
+  {
+   "id": 10290,
+   "numero": "990",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-11-29",
+   "hora": "12:30:00",
+   "casa": "SPORTING CP B",
+   "fora": "PAREDE FC",
+   "golos_casa": 5,
+   "golos_fora": 1,
+   "recinto": "PAV.G.S.SACAVENENSE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10291,
+   "numero": "991",
+   "grupo": null,
+   "jornada": "1ª JORNADA",
+   "data": "2026-11-29",
+   "hora": "10:30:00",
+   "casa": "AE FISICA D B",
+   "fora": "AD OEIRAS B",
+   "golos_casa": 0,
+   "golos_fora": 3,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10292,
+   "numero": "992",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-11-30",
+   "hora": "20:45:00",
+   "casa": "PAREDE FC",
+   "fora": "AE FISICA D B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. PAREDE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10293,
+   "numero": "993",
+   "grupo": null,
+   "jornada": "2ª JORNADA",
+   "data": "2026-12-04",
+   "hora": "20:00:00",
+   "casa": "AD OEIRAS B",
+   "fora": "SPORTING CP B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.G.S.SACAVENENSE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10294,
+   "numero": "994",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-06",
+   "hora": "19:00:00",
+   "casa": "PAREDE FC",
+   "fora": "AD OEIRAS B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. PAREDE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10295,
+   "numero": "995",
+   "grupo": null,
+   "jornada": "3ª JORNADA",
+   "data": "2026-12-06",
+   "hora": "14:45:00",
+   "casa": "SPORTING CP B",
+   "fora": "AE FISICA D B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV.G.S.SACAVENENSE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10296,
+   "numero": "996",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "16:15:00",
+   "casa": "PAREDE FC",
+   "fora": "SPORTING CP B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. PAREDE",
+   "ao_vivo": false
+  },
+  {
+   "id": 10297,
+   "numero": "997",
+   "grupo": null,
+   "jornada": "4ª JORNADA",
+   "data": "2026-12-08",
+   "hora": "18:00:00",
+   "casa": "AD OEIRAS B",
+   "fora": "AE FISICA D B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A.D.OEIRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10298,
+   "numero": "998",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-13",
+   "hora": "00:00:00",
+   "casa": "AE FISICA D B",
+   "fora": "PAREDE FC",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10299,
+   "numero": "999",
+   "grupo": null,
+   "jornada": "5ª JORNADA",
+   "data": "2026-12-16",
+   "hora": "21:45:00",
+   "casa": "SPORTING CP B",
+   "fora": "AD OEIRAS B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A.D.OEIRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10300,
+   "numero": "1000",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-10",
+   "hora": "14:45:00",
+   "casa": "AD OEIRAS B",
+   "fora": "PAREDE FC",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. A.D.OEIRAS",
+   "ao_vivo": false
+  },
+  {
+   "id": 10301,
+   "numero": "1001",
+   "grupo": null,
+   "jornada": "6ª JORNADA",
+   "data": "2027-01-10",
+   "hora": "14:45:00",
+   "casa": "AE FISICA D B",
+   "fora": "SPORTING CP B",
+   "golos_casa": null,
+   "golos_fora": null,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "ao_vivo": false
+  }
+ ],
+ "classificacao": [
+  {
+   "nome": null,
+   "linhas": [
+    {
+     "posicao": 1,
+     "equipa": "SPORTING CP B",
+     "logo": "/intranet/logos/2.png",
+     "jogos": 1,
+     "vitorias": 1,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 5,
+     "golos_sofridos": 1,
+     "diferenca": 4,
+     "racio": 5.0,
+     "pontos": 3
+    },
+    {
+     "posicao": 2,
+     "equipa": "AD OEIRAS B",
+     "logo": "/intranet/logos/6.png",
+     "jogos": 1,
+     "vitorias": 1,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 3,
+     "golos_sofridos": 0,
+     "diferenca": 3,
+     "racio": null,
+     "pontos": 3
+    },
+    {
+     "posicao": 3,
+     "equipa": "AE FISICA D B",
+     "logo": "/intranet/logos/11.png",
+     "jogos": 1,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 1,
+     "golos_marcados": 0,
+     "golos_sofridos": 3,
+     "diferenca": -3,
+     "racio": 0.0,
+     "pontos": 0
+    },
+    {
+     "posicao": 4,
+     "equipa": "PAREDE FC",
+     "logo": "/intranet/logos/3.png",
+     "jogos": 1,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 1,
+     "golos_marcados": 1,
+     "golos_sofridos": 5,
+     "diferenca": -4,
+     "racio": 0.2,
+     "pontos": 0
+    }
+   ]
+  }
+ ],
+ "classificacao_calculada": []
+}

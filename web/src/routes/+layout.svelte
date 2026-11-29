@@ -158,7 +158,7 @@
 		     na página "Sobre a app e os dados". -->
 		<a class="marca" class:natal={natal.ativo} href="/">{#if natal.ativo}<svg class="gorro" viewBox="0 0 24 20" width="21" height="17" aria-hidden="true"><path d="M2 17 Q6 2 19 4 Q14 8 14 17 Z" fill="#d32f2f" /><circle cx="19.5" cy="4" r="2.4" fill="#fff" stroke="#ddd" stroke-width="0.5" /><rect x="0.5" y="15" width="16" height="4.5" rx="2.2" fill="#fff" stroke="#ddd" stroke-width="0.5" /></svg>{/if}{marcaBase}{#if marcaSufixo}<span>{marcaSufixo}</span>{/if}</a>
 		<div class="acoes">
-			<Desatualizado geradoEm={data.meta.generated_at} />
+			<Desatualizado geradoEm={data.meta.generated_at} agenda={data.agenda} />
 			<a class="icone" href="/procurar" aria-label="Procurar equipa" data-guia="procurar">
 				<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true">
 					<circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8" />
@@ -284,7 +284,12 @@
 		   permite o cabeçalho de uma secção recuar atrás do conteúdo em vez de competir
 		   com ele. */
 		--fundo: #f5f6f8; --cartao: #fff;
-		--texto: #14171c; --texto-2: #4b525c; --suave: #767e8a;
+		/* `--suave` era #767e8a até 29/11/2026: 3,79:1 sobre o fundo, 4,10 sobre o cartão e
+		   3,64 sobre o acento-fraco, abaixo dos 4,5:1 do WCAG AA para texto pequeno — e é nele
+		   que estão as horas dos jogos, a idade dos dados e os cabeçalhos das tabelas, a 9–12px.
+		   Apontado pela auditoria externa desse dia (U3 em docs/03-backlog.md) e remedido aqui:
+		   #656c77 dá 4,90 / 5,30 / 4,70, e 4,59 sobre o --heroi. O tema escuro já passava. */
+		--texto: #14171c; --texto-2: #4b525c; --suave: #656c77;
 		--borda: #e3e6ea; --borda-fraca: #eef0f3;
 		/* **O acento é escolhível, e os outros tokens não.** O `--c-claro` é escrito no
 		   `<html>` pelo `cor.svelte.ts` quando alguém escolhe uma cor; sem escolha, o

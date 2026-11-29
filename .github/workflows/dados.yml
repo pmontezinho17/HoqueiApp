@@ -10,17 +10,11 @@ name: PRODUÇÃO · Dados e publicação
 # Estes `cron` disparam todos os dias, mas a ronda sai sem tocar na APL quando a agenda diz
 # que hoje não há jogos. Medido a 08/10/2026: eram 28% de tudo o que pediríamos até dezembro.
 on:
-  schedule:
-    # **Fecho do dia, 00:30 WEST.** É a ronda canónica: às 00:30 o dia que acabou está
-    # fechado — todos os jogos jogados, todas as fichas disponíveis — e a mesma corrida
-    # republica a agenda, que é o que estabelece os jogos de hoje para a ronda ao vivo
-    # trabalhar em cima. Um jogo antecipado ou adiado entra por aqui.
-    - cron: '30 23 * * *'
-    - cron: '0 8-22/2 * * 6,0'   # fins-de-semana, de 2 em 2 horas (UTC)
-    - cron: '0 */6 * * 1-5'      # dias úteis, de 6 em 6 horas
-    # sexta ao serão: há jornadas às 19:30 e, só com o cron de 6h, o resultado
-    # ficava por publicar até às 00:06 — quase cinco horas depois do apito final
-    - cron: '0 21 * * 5'
+  # **Sem `schedule`, desde 24/11/2026.** As rondas agendadas são lançadas pelo Worker `relogio`
+  # (`worker/relogio/src/index.js`, `RONDAS`), às mesmas horas que estavam aqui, porque a GitHub
+  # não as cumpria: num sábado de 15 a 22/11 correram 3 de 8, e a ronda das 00:30 arrancou em
+  # mediana 4h40 depois da hora. O relógio manda o texto do `cron` na entrada `agendamento`, e é
+  # por ele que este workflow continua a reconhecer o fecho do dia (`30 23 * * *`).
   # **Uma entrada no `main` publica, e isso é de propósito.**
   #
   # O dono ligou a integração Git do Cloudflare Pages a 14/10/2026 para não depender de mim
@@ -64,6 +58,10 @@ on:
         description: Só publicar o que está commitado — não pede nada à fonte
         type: boolean
         default: false
+      agendamento:
+        description: Só para o relógio — o agendamento que esta ronda cumpre. À mão, deixar vazio
+        type: string
+        default: ''
 
 concurrency:
   group: dados
@@ -73,6 +71,8 @@ permissions:
   contents: write
   # para o aviso do fim deste ficheiro poder abrir e fechar a issue da ronda
   issues: write
+  # para ver se o ciclo ao vivo da APL está a correr, e abrandar se estiver
+  actions: read
 
 jobs:
   actualizar:
@@ -83,6 +83,9 @@ jobs:
       # pedir nada à fonte. Antes isto estava escrito em quatro sítios como `inputs.so_publicar`
       # e acrescentar o gatilho novo obrigava a mexer nos quatro — que é como se esquece um.
       SO_PUBLICAR: ${{ inputs.so_publicar || github.event_name == 'push' }}
+      # O agendamento que esta corrida cumpre, venha de onde vier. Era `github.event.schedule`
+      # em quatro sítios; desde 24/11/2026 quem agenda é o relógio, pela entrada `agendamento`.
+      AGENDAMENTO: ${{ github.event.schedule || inputs.agendamento }}
     steps:
       # `fetch-depth: 0`, e isto é o que faz a nova tentativa de `push` funcionar (P11.12).
       #
@@ -137,12 +140,30 @@ jobs:
       # **Quem pediu esta publicação, escrito no resumo da corrida.** Com três gatilhos — o
       # agendamento, o botão e a entrada no `main` — quem abre uma corrida vermelha precisa de
       # saber qual deles foi antes de perceber o resto.
+      # **O `agendamento` é texto livre, e não entra no script por `${{ }}`.** Até 29/11/2026
+      # entrava em três sítios, e um `${{ }}` dentro de `run:` é colado no script antes de o
+      # shell o ler: um valor com `"; …` corria como comando, no job que tem a chave de escrita
+      # no `main`. Quem pode lançar o workflow já pode muito, e por isso não era o buraco mais
+      # largo — mas é um que se fecha em duas linhas. Apontado pela auditoria externa de 29/11
+      # (T1 em `docs/03-backlog.md`). Valida-se a **forma** e não uma lista: uma lista aqui
+      # teria de acompanhar à mão as `RONDAS` do relógio, e deixaria de acompanhar.
+      - name: O agendamento tem forma de cron
+        run: |
+          if ! [[ "$AGENDAMENTO" =~ ^[0-9*/,\ -]{0,40}$ ]]; then
+            echo "::error::agendamento recusado: só algarismos, espaços e */,- (veio: ${#AGENDAMENTO} caracteres)"
+            exit 1
+          fi
+
       - name: Porque é que esta corrida existe
         run: |
           case "${{ github.event_name }}" in
             push)     porque="entrou algo no \`main\` (${{ github.event.head_commit.id }})" ;;
             schedule) porque="agendamento \`${{ github.event.schedule }}\`" ;;
-            *)        porque="pedido à mão por @${{ github.actor }}" ;;
+            *)        if [ -n "$AGENDAMENTO" ]; then
+                        porque="agendamento \`$AGENDAMENTO\`, lançado pelo relógio"
+                      else
+                        porque="pedido à mão por @${{ github.actor }}"
+                      fi ;;
           esac
           echo "### $porque" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
@@ -153,7 +174,7 @@ jobs:
         working-directory: scraper
         run: |
           uv run python -m hoquei.vale_pedir \
-            --cron "${{ github.event.schedule }}" \
+            --cron "$AGENDAMENTO" \
             ${{ inputs.publicar_sempre && '--forcar' || '' }} \
             ${{ (inputs.so_fotografia || env.SO_PUBLICAR == 'true') && '--nao-pedir' || '' }} >> "$GITHUB_OUTPUT"
 
@@ -168,7 +189,7 @@ jobs:
         run: |
           uv run python -m hoquei.vale_pedir \
             --agenda https://hoquei.pages.dev/v1/fpp/2026-27/agenda.json \
-            --cron "${{ github.event.schedule }}" \
+            --cron "${{ env.AGENDAMENTO }}" \
             ${{ inputs.publicar_sempre && '--forcar' || '' }} \
             ${{ (inputs.so_fotografia || env.SO_PUBLICAR == 'true') && '--nao-pedir' || '' }} >> "$GITHUB_OUTPUT"
 
@@ -218,6 +239,27 @@ jobs:
       # B9.6: se as contagens caírem acima do limiar, este passo sai com 2 e os passos
       # seguintes não correm — nem comita, nem publica. O runner é descartável, por isso
       # os dados suspeitos morrem aqui. O diário fica em data-samples/rondas/.
+      # **Duas raspagens ao mesmo servidor não podem somar dois pedidos por segundo.** Medido a
+      # 15/11 e a 21/11/2026: esta ronda correu por cima do "PRODUÇÃO · Jogos ao vivo", cada um a
+      # um pedido por segundo, e o servidor da APL recebeu até ~2 por segundo. Com o ciclo a correr,
+      # esta ronda passa a um pedido a cada 2 s, como a da FPP já fazia. Demora mais, e não pede
+      # nem mais um pedido; aprovado pelo dono a 22/11/2026. **Na dúvida, abranda**: se não se
+      # conseguir perguntar à GitHub, conta como a correr.
+      - name: O ciclo ao vivo da APL está a pedir?
+        id: ritmo
+        if: steps.vale.outputs.correr == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow aovivo.yml --status in_progress \
+                --json databaseId --jq length 2>/dev/null || echo 1)
+          if [ "${n:-1}" != 0 ]; then
+            echo "intervalo=2" >> "$GITHUB_OUTPUT"
+            echo "O ciclo ao vivo está a correr: esta ronda pede a um pedido a cada 2 s." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "intervalo=1" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Regenerar /v1
         if: steps.vale.outputs.correr == 'true'
         working-directory: scraper
@@ -234,12 +276,13 @@ jobs:
         # correcção da APL — ver `_merito_por_rever`.
         run: >-
           uv run python -m hoquei.cli publicar --tenant aplisboa
+          --intervalo ${{ steps.ritmo.outputs.intervalo || '1' }}
           --destino ../web/static/v1/aplisboa/2026-27
-          ${{ github.event.schedule == '30 23 * * *' && '--rever-boletins --rever-merito' || '' }}
+          ${{ env.AGENDAMENTO == '30 23 * * *' && '--rever-boletins --rever-merito' || '' }}
 
       # ─────────────────────────────────────────────────────────────────────────────────────
       # **As ligas nacionais: o Placard, a 2.ª e a 3.ª divisão** — decisão do dono a 09/11 e
-      # 17/11/2026, ver `docs/11-ligas-nacionais.md`.
+      # 17/11/2026 —, **e o Feminino e os Sub-23**, a 21/11/2026; ver `docs/11-ligas-nacionais.md`.
       #
       # **Depois da APL e nunca ao mesmo tempo**, porque o servidor é o mesmo (85.152.58.11): o
       # limite de um pedido por segundo é dele, e não um por associação. **E de dois em dois
@@ -251,6 +294,9 @@ jobs:
       # competições, os 7 calendários e as classificações que a regra das tabelas pedir — 8 a
       # 15 pedidos —, mais uma ficha por jogo acabado, lida uma vez: ~49 por fim-de-semana. A
       # primeira ronda lê tudo o que já se jogou: ~180 fichas, ~300 pedidos, ~10 minutos.
+      # O Feminino e os Sub-23 juntam 6 calendários (3 zonas cada) e ~22 fichas por
+      # fim-de-semana (9 jogos femininos e 13 de Sub-23 por jornada, calendários de 09/11); a
+      # primeira ronda depois deles lê o que já se jogou desde 06–07/11: ~60 pedidos, uma vez.
       #
       # **Uma falha aqui não leva a APL com ela.** `continue-on-error`, e o passo seguinte
       # devolve a árvore da FPP ao último commit: dados a meio ou suspeitos (a guarda das
@@ -269,8 +315,10 @@ jobs:
           --categorias "CAMPEONATO NACIONAL 1ª DIVISAO"
           --categorias "CAMPEONATO NACIONAL 2ª DIVISAO"
           --categorias "CAMPEONATO NACIONAL 3ª DIVISAO"
+          --categorias "CAMPEONATO NACIONAL SENIORES FEMININOS"
+          --categorias "CAMPEONATO NACIONAL SUB-23"
           --destino ../web/static/v1/fpp/2026-27
-          ${{ github.event.schedule == '30 23 * * *' && '--rever-boletins' || '' }}
+          ${{ env.AGENDAMENTO == '30 23 * * *' && '--rever-boletins' || '' }}
 
       - name: A ronda da FPP falhou — a árvore dela volta ao último commit
         if: steps.fpp.outcome == 'failure'
@@ -365,6 +413,36 @@ jobs:
           fi
           git checkout -q main
 
+      # **Só publicar não pode pôr no ar resultados mais velhos do que os que lá estão.**
+      #
+      # A 29/11/2026 o dono fundiu seis PRs depois do último jogo, e cada push publicou a árvore
+      # commitada — cujo último commit de dados era das 20:04. Os resultados finais da noite só
+      # existiam no CDN, escritos pelo ciclo ao vivo, e produção voltou duas vezes a mostrar dois
+      # jogos acabados como "ao vivo" com o marcador de há hora e meia. Quem repôs foi a ronda
+      # das 22:00. A regra e os testes com os dados dessa noite estão em `hoquei.sem_recuar`;
+      # compara a agenda do ar com a commitada e **custa zero pedidos à fonte**.
+      #
+      # Quando recua, o código fica à espera da próxima ronda completa que traga dados, que
+      # constrói a partir da mesma árvore. Quem não puder esperar corre esta corrida com
+      # `publicar_sempre`.
+      - name: O que está no ar é mais novo do que o commit?
+        id: recuo
+        if: env.SO_PUBLICAR == 'true'
+        working-directory: scraper
+        run: |
+          uv run python -m hoquei.sem_recuar --destino ../web/static/v1/aplisboa/2026-27 >> "$GITHUB_OUTPUT"
+          if grep -q '^recua=true' "$GITHUB_OUTPUT"; then
+            porque=$(grep '^porque=' "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2-)
+            echo "::warning::não publiquei: $porque. O código entra no ar com a próxima ronda completa que traga dados, ou já, com \`publicar_sempre\`."
+            {
+              echo "### Publicação adiada"
+              echo ""
+              echo "$porque."
+              echo ""
+              echo "Publicar o commit agora punha esses jogos para trás. O código entra no ar com a próxima ronda completa que traga dados — ou já, correndo esta corrida com \`publicar_sempre\`, que pede primeiro à fonte (~80 pedidos)."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       # **`so_publicar` existe porque publicar não pode depender da fonte.** A 09/10/2026,
       # com uma correcção pronta e urgente, o servidor da associação ficou em baixo e o
       # `Regenerar /v1` falhava — levando com ele o build e a publicação. Código novo não
@@ -377,7 +455,7 @@ jobs:
       # código ficava no repositório sem chegar ao site até os dados mudarem por conta
       # própria — num dia sem jogos, dias.
       - uses: actions/setup-node@v4
-        if: (steps.pede.outputs.correr == 'true' && (steps.commit.outputs.mudou == 'true' || inputs.publicar_sempre)) || env.SO_PUBLICAR == 'true'
+        if: (steps.pede.outputs.correr == 'true' && (steps.commit.outputs.mudou == 'true' || inputs.publicar_sempre)) || (env.SO_PUBLICAR == 'true' && steps.recuo.outputs.recua != 'true')
         with:
           node-version: 22
           cache: npm
@@ -389,7 +467,7 @@ jobs:
       # com os dados da última ronda de quem o escreveu, ou sem ficheiro nenhum para os jogos
       # novos. Numa ronda normal o `publicar` já o fez.
       - name: Antes do jogo, a partir das fichas commitadas — 0 pedidos à fonte
-        if: env.SO_PUBLICAR == 'true'
+        if: env.SO_PUBLICAR == 'true' && steps.recuo.outputs.recua != 'true'
         working-directory: scraper
         run: |
           uv run python -m hoquei.cli prejogo --destino ../web/static/v1/aplisboa/2026-27
@@ -398,7 +476,7 @@ jobs:
           fi
 
       - name: Construir a PWA
-        if: (steps.pede.outputs.correr == 'true' && (steps.commit.outputs.mudou == 'true' || inputs.publicar_sempre)) || env.SO_PUBLICAR == 'true'
+        if: (steps.pede.outputs.correr == 'true' && (steps.commit.outputs.mudou == 'true' || inputs.publicar_sempre)) || (env.SO_PUBLICAR == 'true' && steps.recuo.outputs.recua != 'true')
         working-directory: web
         run: npm ci && npm run build
 
@@ -411,7 +489,7 @@ jobs:
       # O resultado seria um contador que desaparece ao sábado à tarde e volta sozinho.
       - name: Publicar no Cloudflare Pages
         id: publicacao
-        if: (steps.pede.outputs.correr == 'true' && (steps.commit.outputs.mudou == 'true' || inputs.publicar_sempre)) || env.SO_PUBLICAR == 'true'
+        if: (steps.pede.outputs.correr == 'true' && (steps.commit.outputs.mudou == 'true' || inputs.publicar_sempre)) || (env.SO_PUBLICAR == 'true' && steps.recuo.outputs.recua != 'true')
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -472,7 +550,7 @@ jobs:
       # ~506 KB por dia dão ~185 MB ao ano, contra os 10 GB do plano gratuito do R2.
       - name: Preparar a fotografia do dia
         id: foto
-        if: github.event.schedule == '30 23 * * *' || inputs.fotografia || inputs.so_fotografia
+        if: env.AGENDAMENTO == '30 23 * * *' || inputs.fotografia || inputs.so_fotografia
         run: |
           set -euo pipefail
           # **O dia que a fotografia fecha, e não o dia em que foi tirada.** A ronda das 00:30

@@ -102,6 +102,12 @@ export default defineConfig({
 			},
 			workbox: {
 				globPatterns: ['**/*.{js,css,html,png,ico,svg}'],
+				// **Os PNG dos escalões não vão para o precache.** São oito, com 4,9 MB, e nada os
+				// usa: o `CrachaEscalao` desenha os SVG desde 05/10/2026. Iam na instalação de cada
+				// telemóvel — 87% do precache, dez vezes a própria app —, muitas vezes com dados
+				// móveis, num pavilhão. Ficam em `static/` como originais do desenho. Apontado pela
+				// auditoria externa de 29/11 (T6 em `docs/03-backlog.md`).
+				globIgnores: ['**/escaloes/*.png'],
 				// **Os caminhos que são Pages Functions têm de chegar ao servidor.** O service
 				// worker intercepta **todas** as navegações e responde-lhes com o `index.html`;
 				// como o SvelteKit não tem rota para nenhum destes, o que aparece é um ecrã
@@ -139,9 +145,18 @@ export default defineConfig({
 						// 3 segundos de espera pela rede e depois cai na cache: num pavilhão com
 						// rede má continua a abrir, só com dados mais velhos — que é o
 						// compromisso certo nesta direcção e não na outra.
+						//
+						// **As classificações, as equipas e o índice de provas entraram aqui a
+						// 29/11/2026**, pela mesma razão. Em StaleWhileRevalidate, quem abria a
+						// tabela da série ao domingo à noite via a da visita anterior enquanto a
+						// lista de Jogos, já em NetworkFirst, mostrava o resultado novo; e numa fase
+						// nova a página da equipa só mostrava a competição nova à segunda visita.
+						// Apontado pela auditoria externa desse dia (F3 e T7 em docs/03-backlog.md).
+						// Os marcadores, o Mérito e o Pré-jogo ficam no StaleWhileRevalidate: mudam
+						// com a ronda completa e não com um golo.
 						urlPattern: ({ url }) =>
-							/^\/v1\/[^/]+\/[^/]+\/(agenda|meta)\.json$/.test(url.pathname) ||
-							/^\/v1\/[^/]+\/[^/]+\/match\//.test(url.pathname),
+							/^\/v1\/[^/]+\/[^/]+\/(agenda|meta|teams|competitions)\.json$/.test(url.pathname) ||
+							/^\/v1\/[^/]+\/[^/]+\/(match|comp)\//.test(url.pathname),
 						handler: 'NetworkFirst',
 						options: {
 							cacheName: 'dados-ao-vivo',

@@ -9,15 +9,123 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9590@hoquei.pages.dev
-DTSTAMP:20261122T000000Z
-DTSTART:20261122T144500Z
-DTEND:20261122T161500Z
-SUMMARY:🏑 Sub-15 🏑 HC Sintra vs Criar-T GD
+UID:jogo-10315@hoquei.pages.dev
+DTSTAMP:20261206T000000Z
+DTSTART:20261206T153000Z
+DTEND:20261206T170000Z
+SUMMARY:🏑 Sub-15 🏑 HC Sintra vs FSE/AJ Salesiana
 LOCATION:Hockey Club de Sintra
-DESCRIPTION:HC Sintra vs Criar-T GD\nCAMP. REG. SUB-15 - 1ª FASE · Série
-  A · SUB-15\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/9590\nDados da
-  Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9590
+DESCRIPTION:HC Sintra vs FSE/AJ Salesiana\nCAMP. REG. SUB-15 - 2ª FASE · 
+ Série I · SUB-15\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10315\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10315
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10317@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T150000Z
+DTEND:20261208T163000Z
+SUMMARY:🏑 Sub-15 🏑 APAC Tojal vs HC Sintra
+LOCATION:APAC Tojal - Associação de Patinagem Atlético Clube do Tojal
+DESCRIPTION:APAC Tojal vs HC Sintra\nCAMP. REG. SUB-15 - 2ª FASE · Série
+  I · SUB-15\nPAV. A.P.A.C.TOJAL\nhttps://hoquei.pages.dev/jogo/10317\nDad
+ os da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10317
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10321@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T144500Z
+DTEND:20261213T161500Z
+SUMMARY:🏑 Sub-15 🏑 HC Sintra vs A Stuart HCM B
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:HC Sintra vs A Stuart HCM B\nCAMP. REG. SUB-15 - 2ª FASE · S
+ érie I · SUB-15\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jogo/1
+ 0321\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10321
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10325@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T163000Z
+DTEND:20270110T180000Z
+SUMMARY:🏑 Sub-15 🏑 HC Sintra vs Caco B
+LOCATION:Hockey Club de Sintra
+DESCRIPTION:HC Sintra vs Caco B\nCAMP. REG. SUB-15 - 2ª FASE · Série I 
+ · SUB-15\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10325\nDados da A
+ ssociação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10325
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10328@hoquei.pages.dev
+DTSTAMP:20270117T000000Z
+DTSTART:20270117T143000Z
+DTEND:20270117T160000Z
+SUMMARY:🏑 Sub-15 🏑 UD Vilafranquense B vs HC Sintra
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense B vs HC Sintra\nCAMP. REG. SUB-15 - 2ª FASE 
+ · Série I · SUB-15\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/jogo/
+ 10328\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10328
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10330@hoquei.pages.dev
+DTSTAMP:20270124T000000Z
+DTSTART:20270124T170000Z
+DTEND:20270124T183000Z
+SUMMARY:🏑 Sub-15 🏑 FSE/AJ Salesiana vs HC Sintra
+LOCATION:Salesianos do Estoril
+DESCRIPTION:FSE/AJ Salesiana vs HC Sintra\nCAMP. REG. SUB-15 - 2ª FASE · 
+ Série I · SUB-15\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/10330\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10330
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10332@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T153000Z
+DTEND:20270131T170000Z
+SUMMARY:🏑 Sub-15 🏑 HC Sintra vs APAC Tojal
+LOCATION:Hockey Club de Sintra
+DESCRIPTION:HC Sintra vs APAC Tojal\nCAMP. REG. SUB-15 - 2ª FASE · Série
+  I · SUB-15\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10332\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10332
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10336@hoquei.pages.dev
+DTSTAMP:20270207T000000Z
+DTSTART:20270207T153000Z
+DTEND:20270207T170000Z
+SUMMARY:🏑 Sub-15 🏑 A Stuart HCM B vs HC Sintra
+LOCATION:Hockey Club de Sintra
+DESCRIPTION:A Stuart HCM B vs HC Sintra\nCAMP. REG. SUB-15 - 2ª FASE · S
+ érie I · SUB-15\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10336\nDa
+ dos da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10336
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10340@hoquei.pages.dev
+DTSTAMP:20270214T000000Z
+DTSTART:20270214T170000Z
+DTEND:20270214T183000Z
+SUMMARY:🏑 Sub-15 🏑 Caco B vs HC Sintra
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco B vs HC Sintra\nCAMP. REG. SUB-15 - 2ª FASE · Série I 
+ · SUB-15\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/10340\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10340
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10343@hoquei.pages.dev
+DTSTAMP:20270221T000000Z
+DTSTART:20270221T144500Z
+DTEND:20270221T161500Z
+SUMMARY:🏑 Sub-15 🏑 HC Sintra vs UD Vilafranquense B
+LOCATION:Hockey Club de Sintra
+DESCRIPTION:HC Sintra vs UD Vilafranquense B\nCAMP. REG. SUB-15 - 2ª FASE 
+ · Série I · SUB-15\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10343
+ \nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10343
 END:VEVENT
 END:VCALENDAR

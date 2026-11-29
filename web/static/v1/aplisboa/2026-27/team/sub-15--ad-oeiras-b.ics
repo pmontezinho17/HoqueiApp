@@ -8,4 +8,77 @@ X-WR-CALDESC:Jogos de AD Oeiras B (Sub-15)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10291@hoquei.pages.dev
+DTSTAMP:20261129T000000Z
+DTSTART:20261129T103000Z
+DTEND:20261129T120000Z
+SUMMARY:🏑 Sub-15 🏑 AE Fisica D B vs AD Oeiras B
+LOCATION:Fisica Torres Vedras
+DESCRIPTION:AE Fisica D B 0–3 AD Oeiras B\nCAMP. REG. SUB-15 - 2ª FASE 
+ · Série G · SUB-15\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.de
+ v/jogo/10291\nDados da Associação de Patinagem de Lisboa. Site não ofic
+ ial.
+URL:https://hoquei.pages.dev/jogo/10291
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10293@hoquei.pages.dev
+DTSTAMP:20261204T000000Z
+DTSTART:20261204T200000Z
+DTEND:20261204T213000Z
+SUMMARY:🏑 Sub-15 🏑 AD Oeiras B vs Sporting CP B
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:AD Oeiras B vs Sporting CP B\nCAMP. REG. SUB-15 - 2ª FASE · S
+ érie G · SUB-15\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/1029
+ 3\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10293
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10294@hoquei.pages.dev
+DTSTAMP:20261206T000000Z
+DTSTART:20261206T190000Z
+DTEND:20261206T203000Z
+SUMMARY:🏑 Sub-15 🏑 Parede FC vs AD Oeiras B
+LOCATION:Pavilhão Parede F.C.
+DESCRIPTION:Parede FC vs AD Oeiras B\nCAMP. REG. SUB-15 - 2ª FASE · Séri
+ e G · SUB-15\nPAV. PAREDE\nhttps://hoquei.pages.dev/jogo/10294\nDados da 
+ Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10294
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10297@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T180000Z
+DTEND:20261208T193000Z
+SUMMARY:🏑 Sub-15 🏑 AD Oeiras B vs AE Fisica D B
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras B vs AE Fisica D B\nCAMP. REG. SUB-15 - 2ª FASE · S
+ érie G · SUB-15\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10297\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10297
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10299@hoquei.pages.dev
+DTSTAMP:20261216T000000Z
+DTSTART:20261216T214500Z
+DTEND:20261216T231500Z
+SUMMARY:🏑 Sub-15 🏑 Sporting CP B vs AD Oeiras B
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:Sporting CP B vs AD Oeiras B\nCAMP. REG. SUB-15 - 2ª FASE · S
+ érie G · SUB-15\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10299\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10299
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10300@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T144500Z
+DTEND:20270110T161500Z
+SUMMARY:🏑 Sub-15 🏑 AD Oeiras B vs Parede FC
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras B vs Parede FC\nCAMP. REG. SUB-15 - 2ª FASE · Séri
+ e G · SUB-15\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10300\nDados
+  da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10300
+END:VEVENT
 END:VCALENDAR

@@ -9,15 +9,51 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9780@hoquei.pages.dev
-DTSTAMP:20261121T000000Z
-DTSTART:20261121T163000Z
-DTEND:20261121T180000Z
+UID:jogo-10223@hoquei.pages.dev
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T213000Z
+DTEND:20261201T230000Z
+SUMMARY:🏑 Sub-17 🏑 UD Vilafranquense vs Caco B
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense vs Caco B\nCAMP. REG. SUB-17 - 2ª FASE · S
+ érie L · SUB-17\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/jogo/1022
+ 3\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10223
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10226@hoquei.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART:20261207T210000Z
+DTEND:20261207T223000Z
 SUMMARY:🏑 Sub-17 🏑 AD Oeiras B vs Caco B
 LOCATION:Sports Association of Oeiras
-DESCRIPTION:AD Oeiras B vs Caco B\nCAMP. REG. SUB-17 - 1ª FASE · Série E
-  · SUB-17\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/9780\nDados da 
- Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9780
+DESCRIPTION:AD Oeiras B vs Caco B\nCAMP. REG. SUB-17 - 2ª FASE · Série L
+  · SUB-17\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10226\nDados da
+  Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10226
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10229@hoquei.pages.dev
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T000000Z
+DTEND:20261212T013000Z
+SUMMARY:🏑 Sub-17 🏑 Caco B vs UD Vilafranquense
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco B vs UD Vilafranquense\nCAMP. REG. SUB-17 - 2ª FASE · S
+ érie L · SUB-17\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/10229\
+ nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10229
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10232@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T163000Z
+DTEND:20270109T180000Z
+SUMMARY:🏑 Sub-17 🏑 Caco B vs AD Oeiras B
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco B vs AD Oeiras B\nCAMP. REG. SUB-17 - 2ª FASE · Série L
+  · SUB-17\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/10232\nDados 
+ da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10232
 END:VEVENT
 END:VCALENDAR

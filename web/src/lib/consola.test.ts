@@ -61,6 +61,11 @@ describe('a consola desenha-se', () => {
 		});
 	}
 
+	it('não se recarrega sozinha: cada carga lê o D1 (22/11/2026)', () => {
+		for (const vista of ['sistema', 'utilizadores'] as const)
+			expect(pagina({ ...minimo, vista })).not.toMatch(/http-equiv="refresh"/);
+	});
+
 	it('a vista escolhida é a que desenha, e a outra não', () => {
 		expect(pagina({ ...minimo, vista: 'sistema' })).toContain('pedidos à APL por hora');
 		expect(pagina({ ...minimo, vista: 'utilizadores' })).not.toContain('pedidos à APL por hora');
@@ -227,5 +232,72 @@ describe('as idas à APL e as actualizações, em dois gráficos', () => {
 		});
 		expect(html).toContain('21h: 3 actualizações');
 		expect(html).toContain('<b>3</b> vezes que os dados da app mudaram.');
+	});
+});
+
+/** O hp.fpp.pt, que é outro servidor (21/11/2026): um botão APL | FPP na barra de cima, e nunca somado à APL. */
+describe('os pedidos ao hp.fpp.pt', () => {
+	const comHp = {
+		...minimo,
+		vista: 'sistema' as const,
+		chave: 'abc',
+		horas: { 18: { ficha: 4, jogos_do_dia: 120, timeline: 300, pagina_jogo: 8 } },
+		contagem: 'rondas' as const,
+		idas: {
+			rondas: 8,
+			por_origem: {
+				testes_fpp: { rondas: 2, pedidos: 4 },
+				testes_hp: { rondas: 6, pedidos: 428 }
+			}
+		}
+	};
+
+	it('o botão APL | FPP está nos filtros, com a APL à vista, e não entram nos pedidos à APL', () => {
+		const html = pagina(comHp);
+		const filtros = html.slice(html.indexOf('<nav class="filtros">'), html.indexOf('</nav>'));
+		expect(filtros).toContain('id="servidor"');
+		expect(html).toContain('data-servidor="apl" aria-pressed="true"');
+		expect(html).toContain('data-servidor="fpp" aria-pressed="false"');
+		// o painel da FPP nasce escondido, e é ele que tem os pedidos ao hp.fpp.pt
+		const fpp = html.slice(html.indexOf('<div data-painel="fpp" hidden>'));
+		expect(fpp).toContain('<b>428</b> no total');
+		expect(fpp).toContain('18h: 428 pedidos');
+		expect(html).toContain('quem foi ao hp.fpp.pt hoje');
+		expect(html).toContain('ao vivo do site de testes · FPP');
+		// o total das idas à APL continua a ser só a ficha
+		expect(html).toContain('<b>4</b> no total');
+		expect(html).not.toContain('<b>432</b>');
+	});
+
+	it('num dia sem nenhum, o botão fica e o lado da FPP diz que não houve', () => {
+		const html = pagina({ ...comHp, horas: { 18: { ficha: 4 } }, idas: undefined });
+		expect(html).toContain('id="servidor"');
+		expect(html).toContain('Nenhum pedido ao hp.fpp.pt neste dia.');
+		expect(html).toContain('ninguém foi ao hp.fpp.pt hoje');
+	});
+
+	it('o botão troca também os painéis e os dias anteriores, e não o que é da app', () => {
+		const html = pagina({
+			...comHp,
+			dias: ['2026-11-20', '2026-11-21'],
+			dia: '2026-11-21',
+			porDia: { '2026-11-20': { ficha: 9 }, '2026-11-21': { ficha: 4, timeline: 300 } },
+			ultima_hp: { dia: '2026-11-21', hora: '18:40:00', origem: 'testes_hp', total: 214, falhados: 0 }
+		});
+		// cada painel de pedidos tem o seu par, escondido, no lugar seguinte da grelha
+		expect(html).toMatch(/data-painel="apl">\s*<span class="etiqueta">pedidos à APL, agora/);
+		expect(html).toMatch(/data-painel="fpp" hidden>\s*<span class="etiqueta">pedidos ao hp\.fpp\.pt, agora<\/span>\s*<strong class="">214<\/strong>/);
+		expect(html).toContain('às 18:40 · ao vivo do site de testes · FPP');
+		expect(html).toMatch(/data-painel="fpp" hidden>\s*<span class="etiqueta">pedidos ao hp\.fpp\.pt<\/span>\s*<strong class="">428<\/strong>/);
+		// os dias anteriores: do lado FPP, o dia 20 é anterior ao contador do hp.fpp.pt
+		const dias = html.slice(html.indexOf('<div class="comEixo" data-painel="fpp" hidden>'));
+		expect(dias).toContain('timeline de um jogo: 300');
+		expect(dias.slice(0, dias.indexOf('</section>'))).not.toContain('ficha de um jogo: 9');
+		// a cadência e as publicações são da app, e não têm par
+		expect(html).not.toMatch(/data-painel="[a-z]+"( hidden)?>\s*<span class="etiqueta">cadência/);
+	});
+
+	it('na vista de utilizadores não há botão', () => {
+		expect(pagina({ ...comHp, vista: 'utilizadores' })).not.toContain('id="servidor"');
 	});
 });

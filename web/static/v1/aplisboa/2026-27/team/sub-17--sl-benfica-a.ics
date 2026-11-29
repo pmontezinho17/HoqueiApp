@@ -9,15 +9,52 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9730@hoquei.pages.dev
-DTSTAMP:20261121T000000Z
-DTSTART:20261121T190000Z
-DTEND:20261121T203000Z
-SUMMARY:🏑 Sub-17 🏑 SL Benfica A vs Parede FC
+UID:jogo-10174@hoquei.pages.dev
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T114500Z
+DTEND:20261201T131500Z
+SUMMARY:🏑 Sub-17 🏑 AD Oeiras A vs SL Benfica A
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras A vs SL Benfica A\nCAMP. REG. SUB-17 - 2ª FASE · S
+ érie H · SUB-17\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10174\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10174
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10178@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T000000Z
+DTEND:20261208T013000Z
+SUMMARY:🏑 Sub-17 🏑 SL Benfica A vs AE Fisica D A
 LOCATION:Pavilhão Desportivo de Murches
-DESCRIPTION:SL Benfica A vs Parede FC\nCAMP. REG. SUB-17 - 1ª FASE · Sér
- ie C · SUB-17\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/9730\nDados da
-  Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9730
+DESCRIPTION:SL Benfica A vs AE Fisica D A\nCAMP. REG. SUB-17 - 2ª FASE · 
+ Série H · SUB-17\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10178\nDad
+ os da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10178
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10180@hoquei.pages.dev
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T210000Z
+DTEND:20261212T223000Z
+SUMMARY:🏑 Sub-17 🏑 SL Benfica A vs AD Oeiras A
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica A vs AD Oeiras A\nCAMP. REG. SUB-17 - 2ª FASE · S
+ érie H · SUB-17\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10180\nDado
+ s da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10180
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10184@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T163000Z
+DTEND:20270109T180000Z
+SUMMARY:🏑 Sub-17 🏑 AE Fisica D A vs SL Benfica A
+LOCATION:Fisica Torres Vedras
+DESCRIPTION:AE Fisica D A vs SL Benfica A\nCAMP. REG. SUB-17 - 2ª FASE · 
+ Série H · SUB-17\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/j
+ ogo/10184\nDados da Associação de Patinagem de Lisboa. Site não oficial
+ .
+URL:https://hoquei.pages.dev/jogo/10184
 END:VEVENT
 END:VCALENDAR

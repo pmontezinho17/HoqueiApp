@@ -10,7 +10,8 @@
 # não as cria. O cron dá só o arranque; o compasso é daqui.
 #
 # A cobertura é feita por três camadas que se cobrem umas às outras:
-#   1. uma rede de `cron` de 30 em 30 min, para haver muitas tentativas em vez de três;
+#   1. o Worker `relogio`, que o dispara de 10 em 10 min quando há jogos (a rede de `cron` da
+#      GitHub saiu a 24/11/2026: de 104 disparos previstos numa semana, aconteceram 11);
 #   2. este ciclo longo (5 h), para uma tentativa que acerte cobrir quase o dia todo;
 #   3. a `concurrency` da Action: uma corrida que dispare com outra a correr fica **em
 #      espera** e arranca mal a primeira acabe. É o revezamento, e sai de graça — sem
@@ -34,7 +35,7 @@ set -uo pipefail
 MINUTOS=${MINUTOS:-300}
 INTERVALO=${INTERVALO:-30}
 #: minutos de antecedência a partir dos quais vale a pena ficar acordado à espera do
-#: próximo jogo. Mais do que isto e saímos: a rede de `cron` de 30 em 30 minutos traz-nos
+#: próximo jogo. Mais do que isto e saímos: o relógio volta a disparar-nos 45 minutos antes, e traz-nos
 #: de volta a tempo, e ficar a sondar a vazio é bater num servidor de uma federação para
 #: não trazer nada.
 ESPERA_MAX=${ESPERA_MAX:-40}
@@ -140,7 +141,11 @@ publicar() {
   # `/.` copia o conteúdo: sem isso o `cp -R` aninha e cria build/v1/v1
   cp -R web/static/v1/. web/build/v1/ || return 1
   cp -R web/static/emblemas/. web/build/emblemas/ || return 1
-  (cd web && npx wrangler pages deploy build \
+  # **Versão fixada**, como nos outros publicadores. Sem ela, o `npx` ia buscar a mais recente:
+  # no sábado 21/11/2026 resolveu a 4.166.0, contra a 4.149.0 do `dados.yml` e do site de testes.
+  # Dois publicadores do mesmo site com versões diferentes do mesmo programa é pedir que um dia
+  # publiquem de maneira diferente, e numa janela de jogos não se quer descobrir qual.
+  (cd web && npx --yes wrangler@4.149.0 pages deploy build \
       --project-name hoquei --branch main >/dev/null 2>&1) || return 1
 
   # **O segundo publicador também verifica.** A avaria de 12/10/2026 — produção a servir só os
@@ -197,7 +202,7 @@ while [ "$(date +%s)" -lt "$fim" ]; do
   fi
 
   # Nada a decorrer e o próximo jogo ainda longe: sair é mais barato e mais educado do que
-  # ficar a sondar. Quem nos traz de volta é a rede de `cron`, que dispara de 30 em 30 min —
+  # ficar a sondar. Quem nos traz de volta é o relógio, que dispara de 10 em 10 min com jogos —
   # e uma corrida que não tem nada para fazer custa ~40 s e sai.
   if [ "${vivos:-0}" -eq 0 ] && [[ "$proximo" =~ ^([0-9]{2}):([0-9]{2})$ ]]; then
     # minutos até ao próximo jogo, em aritmética de shell e não com `date`: o runner é
@@ -213,7 +218,7 @@ while [ "$(date +%s)" -lt "$fim" ]; do
     agora_min=$(( 10#$(TZ=Europe/Lisbon date +%H) * 60 + 10#$(TZ=Europe/Lisbon date +%M) ))
     faltam=$(( alvo - agora_min ))
     if [ "$faltam" -gt "$ESPERA_MAX" ]; then
-      echo "próximo jogo às $proximo (agora $(TZ=Europe/Lisbon date +%H:%M) em Lisboa), daqui a ${faltam} min — a sair, o cron traz-nos de volta"
+      echo "próximo jogo às $proximo (agora $(TZ=Europe/Lisbon date +%H:%M) em Lisboa), daqui a ${faltam} min — a sair, o relógio traz-nos de volta"
       exit 0
     fi
   fi
@@ -232,10 +237,20 @@ while [ "$(date +%s)" -lt "$fim" ]; do
   #
   # Sem bloquear nada: em segundo plano, com um tempo de espera curto, e o erro vai para o
   # lixo. Uma medição perdida não pode atrasar a publicação de um golo.
+  # Com a `CHAVE_RONDAS` desde 29/11/2026: o `/observar` deixou de abrir a quem passa — ver o
+  # `podeAgir` no `worker/observador`.
   if [ -n "${OBSERVADOR:-}" ]; then
-    curl -fsS -m 5 -o /dev/null "$OBSERVADOR/observar" 2>/dev/null &
+    curl -fsS -m 5 -o /dev/null -H "Authorization: Bearer ${CHAVE_RONDAS:-}" \
+      "$OBSERVADOR/observar" 2>/dev/null &
   fi
 
-  sleep "$INTERVALO"
+  # **Espera-se o que falta para os 30 s, e não 30 s depois do trabalho.** Como no ciclo das ligas
+  # nacionais desde 21/11/2026. Medido na semana de 15 a 22/11: com o sono inteiro no fim, um golo
+  # chegava de ~49 em ~49 s, porque a ronda e a publicação (~17 s) somavam-se aos 30. O custo
+  # aprovado sempre foi o de uma leitura de 30 em 30 s; isto repõe-no, e no pico são até +60% de
+  # pedidos face ao que corria de facto. Aprovado pelo dono a 22/11/2026. Com mais trabalho do
+  # que 30 s, a ronda seguinte começa logo.
+  resto=$(( INTERVALO - ($(date +%s) - t0) ))
+  [ "$resto" -gt 0 ] && sleep "$resto"
 done
 echo "fim da janela — se ainda houver jogos hoje, é a corrida em espera que continua"

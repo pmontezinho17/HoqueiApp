@@ -33,8 +33,15 @@ O que ficou aqui são três rotas, e nenhuma é para um humano abrir todos os di
 | rota | o que faz |
 |---|---|
 | `GET /api` | a consola inteira em JSON: estado, relatório do dia, pedidos por hora e por dia, entradas, corridas e rondas. Aceita `?dia=AAAA-MM-DD` |
-| `GET /observar` | força uma leitura agora, sem esperar o cron |
-| `GET /verificar-aviso` | prova a cadeia de aviso de ponta a ponta — ver abaixo |
+| `GET /observar` | força uma leitura agora, sem esperar o cron. **Pede chave** |
+| `GET /verificar-aviso` | prova a cadeia de aviso de ponta a ponta — ver abaixo. **Pede chave** |
+
+**As duas que fazem coisas pedem chave desde 29/11/2026.** Até aí qualquer pessoa podia abrir
+issues públicas e mandar emails ao dono a partir do `/verificar-aviso`, e a GitHub tinha
+desactivado as Actions da conta na véspera. Entra quem chega pela **ligação de serviço** (o
+relógio, com `OBSERVADOR`, e a consola, com `OBSERVADOR_LIGACAO`) ou quem traz a
+`CHAVE_RONDAS` em `Authorization: Bearer` (as Actions). Sem nenhuma das duas, `401`. Ver o
+`podeAgir` em `src/index.js`.
 
 Lê de três sítios e escreve num só:
 
@@ -64,8 +71,11 @@ atraso, irrelevantes num aviso que diz "isto está assim há mais de duas horas"
 
 Experimentar sem esperar que algo corra mal:
 
+Pelo botão **ensaiar o aviso** da consola, que chega cá pela ligação de serviço. De um
+terminal, com a chave das rondas:
+
 ```bash
-curl -s https://hoquei-observador.torneiopa.workers.dev/verificar-aviso
+curl -s -H "Authorization: Bearer $CHAVE_RONDAS" https://hoquei-observador.torneiopa.workers.dev/verificar-aviso
 ```
 
 Abre uma issue com etiqueta `teste` e fecha-a logo, pelo mesmo caminho do aviso a sério.

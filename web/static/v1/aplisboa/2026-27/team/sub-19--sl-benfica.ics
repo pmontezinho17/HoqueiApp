@@ -9,34 +9,22 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9821@hoquei.pages.dev
-DTSTAMP:20261122T000000Z
-DTSTART:20261122T184500Z
-DTEND:20261122T201500Z
-SUMMARY:🏑 Sub-19 🏑 SL Benfica vs HC Lourinhã
-LOCATION:Pavilhão Desportivo de Murches
-DESCRIPTION:SL Benfica vs HC Lourinhã\nCAMP. REG. SUB-19 - 1ª FASE · Sé
- rie A · SUB-19\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/9821\nDados d
- a Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9821
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-9825@hoquei.pages.dev
 DTSTAMP:20261129T000000Z
 DTSTART:20261129T110000Z
 DTEND:20261129T123000Z
 SUMMARY:🏑 Sub-19 🏑 Biblioteca IR vs SL Benfica
 LOCATION:Pavilhão Desportivo de Murches
-DESCRIPTION:Biblioteca IR vs SL Benfica\nCAMP. REG. SUB-19 - 1ª FASE · S
- érie A · SUB-19\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/9825\nDados
-  da Associação de Patinagem de Lisboa. Site não oficial.
+DESCRIPTION:Biblioteca IR 2–11 SL Benfica\nCAMP. REG. SUB-19 - 1ª FASE 
+ · Série A · SUB-19\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/9825\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/9825
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-9829@hoquei.pages.dev
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T163000Z
-DTEND:20261201T180000Z
+DTSTAMP:20261130T000000Z
+DTSTART:20261130T220000Z
+DTEND:20261130T233000Z
 SUMMARY:🏑 Sub-19 🏑 HC Turquel vs SL Benfica
 LOCATION:Hockey club Turquel
 DESCRIPTION:HC Turquel vs SL Benfica\nCAMP. REG. SUB-19 - 1ª FASE · Séri

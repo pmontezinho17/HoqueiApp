@@ -1,0 +1,73 @@
+{
+ "competicao": {
+  "id": 473,
+  "nome": "CAMP. REG. SUB-17 - PLAY OFF ACESSO",
+  "categoria": "SUB-17"
+ },
+ "competicao_id": 473,
+ "temporada_id": 5,
+ "equipas": [
+  {
+   "id": 2001,
+   "nome": "CD BOLIQUEIME",
+   "logo": "/emblemas/69.webp"
+  },
+  {
+   "id": 1972,
+   "nome": "SC TOMAR",
+   "logo": "/emblemas/20.webp"
+  }
+ ],
+ "jogos": [
+  {
+   "id": 10161,
+   "numero": "861",
+   "grupo": null,
+   "jornada": "UNICA",
+   "data": "2026-11-28",
+   "hora": "17:45:00",
+   "casa": "SC TOMAR",
+   "fora": "CD BOLIQUEIME",
+   "golos_casa": 3,
+   "golos_fora": 1,
+   "recinto": "PAV. PAREDE",
+   "ao_vivo": false
+  }
+ ],
+ "classificacao": [],
+ "classificacao_calculada": [
+  {
+   "nome": null,
+   "linhas": [
+    {
+     "posicao": 1,
+     "equipa": "SC TOMAR",
+     "logo": null,
+     "jogos": 1,
+     "vitorias": 1,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 3,
+     "golos_sofridos": 1,
+     "diferenca": 2,
+     "racio": 3.0,
+     "pontos": 3
+    },
+    {
+     "posicao": 2,
+     "equipa": "CD BOLIQUEIME",
+     "logo": null,
+     "jogos": 1,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 1,
+     "golos_marcados": 1,
+     "golos_sofridos": 3,
+     "diferenca": -2,
+     "racio": 0.33,
+     "pontos": 0
+    }
+   ]
+  }
+ ]
+}

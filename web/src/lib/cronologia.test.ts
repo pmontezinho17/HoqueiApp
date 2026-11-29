@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { nomeDaParte, temposDaCronologia } from './cronologia';
+import { linhaDoTempo, nomeDaParte, temposDaCronologia } from './cronologia';
 import type { EventoJogo, FichaJogo } from './tipos';
 
 let ordem = 0;
@@ -99,5 +99,71 @@ describe('as fichas publicadas', () => {
 			}
 		}
 		expect(subidas).toBe(0);
+	});
+});
+
+describe('a cronologia mostra cada parte por cima dos seus acontecimentos', () => {
+	const ev = (ordem: number, tipo: string, parte: number, extra: Partial<EventoJogo> = {}) =>
+		({ ordem, tipo, parte, texto: '', relogio: null, golos_casa: null, golos_fora: null,
+			equipa: null, jogador: null, ...extra }) as unknown as EventoJogo;
+
+	it('o match/10024, que a auditoria usou: os golos da 1ª parte ficam debaixo de "1ª parte"', () => {
+		const eventos = [
+			ev(0, 'inicio_parte', 1), ev(1, 'golo', 1, { golos_casa: 0, golos_fora: 1 }),
+			ev(2, 'golo', 1, { golos_casa: 1, golos_fora: 1 }), ev(3, 'golo', 1, { golos_casa: 2, golos_fora: 1 }),
+			ev(4, 'fim_parte', 1), ev(5, 'inicio_parte', 2), ev(6, 'golo', 2, { golos_casa: 2, golos_fora: 2 }),
+			ev(7, 'fim_jogo', 2)
+		];
+		const visto = linhaDoTempo(eventos).map((l) =>
+			l.tipo === 'evento' ? `golo ${l.evento.golos_casa}-${l.evento.golos_fora}`
+			: l.tipo === 'parte' ? l.nome
+			: l.tipo === 'pausa' ? `${l.nome} ${l.placar.join('-')}`
+			: `fim ${l.placar?.join('-')}`);
+		expect(visto).toEqual([
+			'fim 2-2', '2ª parte', 'golo 2-2',
+			'Fim da 1ª parte 2-1', '1ª parte', 'golo 2-1', 'golo 1-1', 'golo 0-1'
+		]);
+	});
+
+	it('num jogo a decorrer, a parte de agora fica no topo, sem fim', () => {
+		const linhas = linhaDoTempo([ev(0, 'inicio_parte', 1), ev(1, 'falta_equipa', 1)]);
+		expect(linhas.map((l) => l.tipo)).toEqual(['parte', 'evento']);
+	});
+
+	it('um 0–0 sem golos na cronologia não inventa resultado no fim', () => {
+		const linhas = linhaDoTempo([ev(0, 'inicio_parte', 1), ev(1, 'fim_jogo', 1)]);
+		expect(linhas[0]).toEqual({ tipo: 'fim', ordem: 1, placar: null });
+	});
+
+	/**
+	 * Em todas as fichas publicadas: cada acontecimento está debaixo do nome da sua parte, e
+	 * cada parte aparece uma vez. Com a ordem antiga falhava em todas as fichas com mais de
+	 * uma parte.
+	 */
+	it('em todas as fichas publicadas, nenhum acontecimento fica debaixo da parte errada', () => {
+		const base = new URL('../../static/v1/aplisboa/', import.meta.url);
+		const epocas = existsSync(base) ? readdirSync(base).sort().reverse() : [];
+		const pasta = epocas.length ? new URL(`${epocas[0]}/match/`, base) : null;
+		if (!pasta || !existsSync(pasta)) return;
+		let vistos = 0;
+		for (const nome of readdirSync(pasta)) {
+			const ficha = JSON.parse(readFileSync(new URL(nome, pasta), 'utf-8'));
+			const eventos: EventoJogo[] = ficha.cronologia ?? [];
+			if (!eventos.some((e) => e.tipo === 'inicio_parte')) continue;
+			let parte: number | null = null;
+			const partes: number[] = [];
+			const porOrdem = new Map(eventos.map((e) => [e.ordem, e]));
+			for (const l of linhaDoTempo(eventos)) {
+				if (l.tipo === 'parte') {
+					parte = porOrdem.get(l.ordem)!.parte ?? 1;
+					partes.push(parte);
+				}
+				if (l.tipo === 'evento' && l.evento.parte && parte !== null) {
+					expect(l.evento.parte, `${nome} ordem ${l.ordem}`).toBe(parte);
+				}
+			}
+			vistos++;
+		}
+		expect(vistos).toBeGreaterThan(100);
 	});
 });

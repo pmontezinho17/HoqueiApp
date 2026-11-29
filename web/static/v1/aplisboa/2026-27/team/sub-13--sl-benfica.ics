@@ -9,16 +9,64 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9501@hoquei.pages.dev
-DTSTAMP:20261121T000000Z
-DTSTART:20261121T143000Z
-DTEND:20261121T160000Z
-SUMMARY:🏑 Sub-13 🏑 SL Benfica vs S Alenquer Benfica
+UID:jogo-10110@hoquei.pages.dev
+DTSTAMP:20261203T000000Z
+DTSTART:20261203T194500Z
+DTEND:20261203T211500Z
+SUMMARY:🏑 Sub-13 🏑 SL Benfica vs AD Oeiras A
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica vs AD Oeiras A\nCAMP. REG. SUB-13 - 2ª FASE · Sér
+ ie F · SUB-13\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10110\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10110
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10111@hoquei.pages.dev
+DTSTAMP:20261205T000000Z
+DTSTART:20261205T143000Z
+DTEND:20261205T160000Z
+SUMMARY:🏑 Sub-13 🏑 S Alenquer Benfica vs SL Benfica
 LOCATION:Sport Alenquer e Benfica
-DESCRIPTION:SL Benfica vs S Alenquer Benfica\nCAMP. REG. SUB-13 - 1ª FASE 
- · Série B · SUB-13\nPAV.S.ALENQUER E BENFICA\nhttps://hoquei.pages.dev/
- jogo/9501\nDados da Associação de Patinagem de Lisboa. Site não oficial
- .
-URL:https://hoquei.pages.dev/jogo/9501
+DESCRIPTION:S Alenquer Benfica vs SL Benfica\nCAMP. REG. SUB-13 - 2ª FASE 
+ · Série F · SUB-13\nPAV.S.ALENQUER E BENFICA\nhttps://hoquei.pages.dev/
+ jogo/10111\nDados da Associação de Patinagem de Lisboa. Site não oficia
+ l.
+URL:https://hoquei.pages.dev/jogo/10111
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10116@hoquei.pages.dev
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T163000Z
+DTEND:20261212T180000Z
+SUMMARY:🏑 Sub-13 🏑 AD Oeiras A vs SL Benfica
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras A vs SL Benfica\nCAMP. REG. SUB-13 - 2ª FASE · Sér
+ ie F · SUB-13\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10116\nDado
+ s da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10116
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10114@hoquei.pages.dev
+DTSTAMP:20261217T000000Z
+DTSTART:20261217T194500Z
+DTEND:20261217T211500Z
+SUMMARY:🏑 Sub-13 🏑 SL Benfica vs Parede FC A
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica vs Parede FC A\nCAMP. REG. SUB-13 - 2ª FASE · Sér
+ ie F · SUB-13\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10114\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10114
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10117@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T144500Z
+DTEND:20270109T161500Z
+SUMMARY:🏑 Sub-13 🏑 SL Benfica vs S Alenquer Benfica
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica vs S Alenquer Benfica\nCAMP. REG. SUB-13 - 2ª FASE 
+ · Série F · SUB-13\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10117\n
+ Dados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10117
 END:VEVENT
 END:VCALENDAR

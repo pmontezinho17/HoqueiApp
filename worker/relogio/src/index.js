@@ -8,8 +8,8 @@
  * criação e o arranque de cada corrida era 0 s. A GitHub não atrasa as corridas agendadas,
  * simplesmente não as cria. Os `cron` da Cloudflare criam.
  *
- * Isto não substitui a rede de `cron` que ficou na `aovivo.yml`: são duas camadas sobre a
- * mesma falha, e é de propósito.
+ * Desde 24/11/2026 é o único agendador: a rede de `cron` que ficava na `aovivo.yml`, no
+ * `dados.yml` e no `saude.yml` saiu, porque não apanhava nada (ver as `RONDAS`).
  *
  * O Worker não lê nem escreve dados de ninguém, e nunca toca na APL. Só olha para aquilo
  * que nós próprios publicamos e, se for preciso, bate à porta da API da GitHub.
@@ -194,12 +194,12 @@ export async function vigiarProducao(env, buscar = fetch, lancar = disparar) {
 	return { sa: false, estado, disparou: envio.ok, http: envio.status };
 }
 
-async function disparar(env, workflow, ref = env.REF || 'main') {
+async function disparar(env, workflow, ref = env.REF || 'main', inputs = undefined) {
 	const url = `https://api.github.com/repos/${env.REPO}/actions/workflows/${workflow}/dispatches`;
 	const r = await fetch(url, {
 		method: 'POST',
 		headers: { ...cabecalhos(env), 'content-type': 'application/json' },
-		body: JSON.stringify({ ref }),
+		body: JSON.stringify(inputs ? { ref, inputs } : { ref }),
 	});
 	// 204 é o "aceite" da GitHub. Uma corrida que dispare com outra a correr fica **em
 	// espera** pela `concurrency` do workflow, e arranca mal a primeira acabe — é esse
@@ -238,6 +238,122 @@ async function socorrer(env, d) {
 }
 
 /**
+ * As rondas do "PRODUÇÃO · Dados e publicação", e é este Worker que as lança, à hora.
+ *
+ * ## Porque é que os agendamentos saíram da GitHub
+ *
+ * Os `cron` estavam no `dados.yml`, e a GitHub não os cumpre. **Medido de 15 a 22/11/2026:**
+ * - num sábado tinham de ter corrido 8 rondas, e correram 3;
+ * - das 04:06 às 15:55 não houve nenhuma;
+ * - a ronda das 00:30 arrancou, em mediana, 4h40 depois da hora.
+ *
+ * No sábado 14/11 o publicador só correu às 14:47 e às 20:26. Os marcadores da Sub-13 série B
+ * ficaram quatro horas sem o jogo das 14:45, e foi um utilizador que deu por isso (sugestão
+ * #49 do arquivo privado). Os `cron` da Cloudflare disparam: é por isso que este Worker existe.
+ *
+ * **O custo, aprovado pelo dono a 22/11/2026:** cumprir a cadência que já estava aprovada dá
+ * ~+350 pedidos à APL por sábado, face ao que corria de facto. Num dia sem jogos continua a não
+ * se pedir nada, porque quem decide é o `vale_pedir` dentro do workflow, e não este Worker.
+ *
+ * As horas são as mesmas que estavam no `dados.yml`, em UTC, e o texto de cada `cron` vai no
+ * disparo como `agendamento`: o workflow continua a reconhecer a ronda do fecho (`30 23 * * *`),
+ * que corre sempre, relê os boletins e o Mérito e tira a fotografia do dia.
+ */
+export const RONDAS = [
+	// O fecho do dia, às 23:30 UTC: com tudo jogado, é a ronda que estabelece os jogos de amanhã.
+	{ cron: '30 23 * * *', dias: [0, 1, 2, 3, 4, 5, 6], horas: [23], minuto: 30 },
+	{ cron: '0 8-22/2 * * 6,0', dias: [6, 0], horas: [8, 10, 12, 14, 16, 18, 20, 22], minuto: 0 },
+	{ cron: '0 */6 * * 1-5', dias: [1, 2, 3, 4, 5], horas: [0, 6, 12, 18], minuto: 0 },
+	// sexta ao serão: há jornadas às 19:30, e com o de 6 em 6 h o resultado só saía às 00:06
+	{ cron: '0 21 * * 5', dias: [5], horas: [21], minuto: 0 },
+];
+
+/**
+ * Durante quanto tempo uma ronda falhada ainda se lança (minutos).
+ *
+ * Os tiques são de 10 em 10 min de dia e de 30 em 30 à noite, por isso uma hora dá duas a seis
+ * tentativas se a API da GitHub falhar. Mais do que isso já colide com a ronda seguinte (de 2
+ * em 2 h ao fim-de-semana), e o melhor é esperar por ela.
+ */
+export const JANELA_DA_RONDA = 60;
+
+/**
+ * A ronda agendada que está por cumprir neste instante, ou `null`.
+ *
+ * Pura, para se testar sem rede: devolve o `cron` e o instante da hora marcada. Quem decide se
+ * já foi lançada é o `scheduled`, que pergunta à GitHub.
+ *
+ * @param {number} instante
+ * @returns {{ cron: string, marcada: number } | null}
+ */
+export function rondaDevida(instante, janela = JANELA_DA_RONDA) {
+	let melhor = null;
+	for (const dia of [0, -1]) {
+		const base = new Date(instante);
+		base.setUTCDate(base.getUTCDate() + dia);
+		for (const r of RONDAS) {
+			if (!r.dias.includes(base.getUTCDay())) continue;
+			for (const h of r.horas) {
+				const marcada = Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate(), h, r.minuto);
+				const passou = (instante - marcada) / 60000;
+				if (passou >= 0 && passou < janela && (!melhor || marcada > melhor.marcada)) {
+					melhor = { cron: r.cron, marcada };
+				}
+			}
+		}
+	}
+	return melhor;
+}
+
+/**
+ * Se a ronda marcada já tem uma corrida lançada à mão ou por nós.
+ *
+ * Conta qualquer `workflow_dispatch` criado depois da hora marcada: o socorro e o botão também
+ * pedem à fonte, e uma segunda ronda logo a seguir não traria nada. Um `push` no `main` **não**
+ * conta, porque só publica o código e não pede nada à APL.
+ *
+ * @param {{ event: string, created_at: string }[]} corridas
+ * @param {number} marcada
+ */
+export const jaLancada = (corridas, marcada) =>
+	corridas.some((c) => c.event === 'workflow_dispatch' && Date.parse(c.created_at) >= marcada);
+
+/**
+ * Se já há uma corrida à espera de vez na fila do workflow.
+ *
+ * **Uma em espera chega.** A `concurrency` do `aovivo.yml` deixa uma a correr e **uma** em
+ * espera, e cancela a que estava em espera quando chega outra. O relógio disparava de 10 em 10
+ * minutos com jogos, e cada disparo cancelava o anterior: **137 corridas canceladas na fila**
+ * na semana de 15 a 22/11/2026, só ruído no histórico. A que está em espera é a que faz o
+ * revezamento quando a primeira chega ao limite de tempo, por isso não se dispara outra.
+ *
+ * @param {{ status: string }[]} corridas
+ */
+export const haEmEspera = (corridas) =>
+	corridas.some((c) => ['queued', 'pending', 'waiting', 'requested'].includes(c.status));
+
+async function corridas(env, workflow, filtro = '') {
+	const url = `https://api.github.com/repos/${env.REPO}/actions/workflows/${workflow}/runs?per_page=10${filtro}`;
+	const r = await fetch(url, { headers: cabecalhos(env) });
+	if (!r.ok) throw new Error(`corridas de ${workflow}: HTTP ${r.status}`);
+	return (await r.json()).workflow_runs ?? [];
+}
+
+/** lança a ronda agendada que esteja por cumprir; devolve o que fez, para o registo */
+async function cumprirRonda(env, instante) {
+	const devida = rondaDevida(instante);
+	if (!devida) return null;
+	const feitas = await corridas(env, env.WORKFLOW_DADOS, '&event=workflow_dispatch');
+	if (jaLancada(feitas, devida.marcada)) return null;
+	// Em texto, e não `false`: a API do `workflow_dispatch` recebe as entradas como texto, e o
+	// workflow converte-as pelo tipo declarado. Sem `publicar_sempre`, valeria o `true` que o
+	// botão tem por omissão, e cada ronda agendada passava a pedir à fonte num dia sem jogos.
+	const envio = await disparar(env, env.WORKFLOW_DADOS, env.REF || 'main',
+		{ agendamento: devida.cron, publicar_sempre: 'false' });
+	return `ronda agendada \`${devida.cron}\` ${envio.ok ? 'lançada' : `falhou ${envio.status} ${envio.corpo}`}`;
+}
+
+/**
  * Se este tique é dos de dia — os que tratam de jogos — ou dos da noite, que só vigiam.
  *
  * ## Isto existe por causa de uma pergunta do dono, a 16/10/2026
@@ -265,6 +381,28 @@ export const eTiqueDeDia = (instante) => {
 	const h = new Date(instante).getUTCHours();
 	return h >= 6 && h <= 22;
 };
+
+/**
+ * O que o `?verificar` conclui da resposta da GitHub ao disparo sobre um ramo inexistente.
+ *
+ * Só o 422 *No ref found* prova a permissão. A 28/11/2026, às 14:57, o `?verificar` dizia
+ * "pode lançar workflows" e as rondas não corriam desde as 14:00: a GitHub respondia 422 com
+ * *"Actions has been disabled for this user"*, porque tinha desactivado as Actions da conta
+ * (o perfil e os repositórios davam 404 a quem estava de fora). O código só olhava para o
+ * número, e o 422 que devia ser a boa notícia era a pior notícia do dia.
+ */
+export function lerVerificacao(status, corpo = '') {
+	if (status === 422 && /no ref found/i.test(corpo)) {
+		return { pode: true, nota: 'o 422 No ref found é o esperado: a permissão está boa e o ramo de teste não existe, de propósito' };
+	}
+	if (status === 422 && /actions has been disabled/i.test(corpo)) {
+		return { pode: false, nota: 'a GitHub desactivou as Actions desta conta: nenhuma ronda corre até a conta ser reposta — não é o token' };
+	}
+	if (status === 403) {
+		return { pode: false, nota: 'um 403 aqui é falta da permissão Actions: Read and write — ver o README' };
+	}
+	return { pode: false, nota: 'resposta inesperada: ler o campo resposta' };
+}
 
 export default {
 	async scheduled(evento, env, ctx) {
@@ -310,8 +448,19 @@ export default {
 				.catch((e) => console.log(`produção: ${String(e).slice(0, 80)}`))
 		);
 
-		// Os tiques da noite ficam-se pela vigia: nem jogos, nem cão de guarda, nem um pedido à
-		// APL. Ver o `eTiqueDeDia` para a conta que levou a isto.
+		// **As rondas agendadas, de dia e de noite.** É a única coisa que um tique da noite faz
+		// além da vigia, e não muda a conta do `eTiqueDeDia`: são as rondas que já estavam
+		// aprovadas no `dados.yml` (a das 23:30 UTC e a da meia-noite dos dias úteis caem em
+		// tiques da noite), e não um socorro novo. Separado e à frente, como a vigia: um
+		// `decidir` que rebente não pode levar a ronda com ele.
+		ctx.waitUntil(
+			cumprirRonda(env, evento.scheduledTime)
+				.then((r) => r && console.log(r))
+				.catch((e) => console.log(`ronda agendada: ${String(e).slice(0, 80)}`))
+		);
+
+		// Os tiques da noite ficam-se pela vigia e pela ronda agendada: nem jogos, nem cão de
+		// guarda. Ver o `eTiqueDeDia` para a conta que levou a isto.
 		if (!eTiqueDeDia(evento.scheduledTime)) return;
 
 		ctx.waitUntil((async () => {
@@ -319,8 +468,14 @@ export default {
 			if (d.erro) return console.log(`[${d.agora.hora}] ${d.erro}`);
 
 			if (d.razoes.length) {
-				const envio = await disparar(env, env.WORKFLOW);
-				console.log(`[${d.agora.hora}] ${d.razoes.length} jogo(s) — disparo ${envio.ok ? 'aceite' : `falhou ${envio.status} ${envio.corpo}`}`);
+				// sem saber se já há uma à espera, dispara-se: na dúvida, cobre-se o jogo
+				const fila = await corridas(env, env.WORKFLOW).catch(() => []);
+				if (haEmEspera(fila)) {
+					console.log(`[${d.agora.hora}] ${d.razoes.length} jogo(s) — já há uma corrida à espera de vez`);
+				} else {
+					const envio = await disparar(env, env.WORKFLOW);
+					console.log(`[${d.agora.hora}] ${d.razoes.length} jogo(s) — disparo ${envio.ok ? 'aceite' : `falhou ${envio.status} ${envio.corpo}`}`);
+				}
 				for (const r of d.razoes) console.log(`    ${r}`);
 			} else {
 				console.log(`[${d.agora.hora}] nada a cobrir${d.nota ? ` (${d.nota})` : ''}`);
@@ -341,15 +496,13 @@ export default {
 		// "No ref found". Ou seja, aqui o 422 é a boa notícia.
 		if (new URL(pedido.url).searchParams.has('verificar')) {
 			const r = await disparar(env, env.WORKFLOW, 'refs/heads/ramo-que-nao-existe-para-testar-o-token');
-			const pode = r.status === 422;
+			const v = lerVerificacao(r.status, r.corpo);
 			return Response.json({
-				token: pode ? 'pode lançar workflows' : 'NÃO pode lançar workflows',
+				token: v.pode ? 'pode lançar workflows' : 'NÃO pode lançar workflows',
 				http: r.status,
 				resposta: r.corpo.slice(0, 200),
-				nota: pode
-					? 'o 422 é o esperado: a permissão está boa e o ramo de teste não existe, de propósito'
-					: 'um 403 aqui é falta da permissão Actions: Read and write — ver o README',
-			}, { status: pode ? 200 : 502, headers: { 'cache-control': 'no-store' } });
+				nota: v.nota,
+			}, { status: v.pode ? 200 : 502, headers: { 'cache-control': 'no-store' } });
 		}
 
 		// `?producao` sonda sem disparar nada: serve para ver o que o `cron` veria.

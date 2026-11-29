@@ -9,15 +9,63 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9801@hoquei.pages.dev
-DTSTAMP:20261121T000000Z
-DTSTART:20261121T163000Z
-DTEND:20261121T180000Z
-SUMMARY:🏑 Sub-17 🏑 CF Estremoz vs HC Vasco Gama
-LOCATION:Pavilhão Municipal de Estremoz
-DESCRIPTION:CF Estremoz vs HC Vasco Gama\nCAMP. REG. SUB-17 - 1ª FASE · S
- érie F · SUB-17\nPAV. ESTREMOZ\nhttps://hoquei.pages.dev/jogo/9801\nDado
+UID:jogo-10186@hoquei.pages.dev
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T180000Z
+DTEND:20261201T193000Z
+SUMMARY:🏑 Sub-17 🏑 HC Vasco Gama vs Sporting CP A
+LOCATION:Pavilhão dos Desportos Sines
+DESCRIPTION:HC Vasco Gama vs Sporting CP A\nCAMP. REG. SUB-17 - 2ª FASE ·
+  Série I · SUB-17\nPAV. SINES\nhttps://hoquei.pages.dev/jogo/10186\nDado
  s da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9801
+URL:https://hoquei.pages.dev/jogo/10186
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10195@hoquei.pages.dev
+DTSTAMP:20261205T000000Z
+DTSTART:20261205T180000Z
+DTEND:20261205T193000Z
+SUMMARY:🏑 Sub-17 🏑 HC Vasco Gama vs HC Lourinhã
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Vasco Gama vs HC Lourinhã\nCAMP. REG. SUB-17 - 2ª FASE · 
+ Série I · SUB-17\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jog
+ o/10195\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10195
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10191@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T150000Z
+DTEND:20261208T163000Z
+SUMMARY:🏑 Sub-17 🏑 HC Vasco Gama vs CD Paço Arcos A
+LOCATION:Pavilhão dos Desportos Sines
+DESCRIPTION:HC Vasco Gama vs CD Paço Arcos A\nCAMP. REG. SUB-17 - 2ª FASE
+  · Série I · SUB-17\nPAV. SINES\nhttps://hoquei.pages.dev/jogo/10191\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10191
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10192@hoquei.pages.dev
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T180000Z
+DTEND:20261212T193000Z
+SUMMARY:🏑 Sub-17 🏑 Sporting CP A vs HC Vasco Gama
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP A vs HC Vasco Gama\nCAMP. REG. SUB-17 - 2ª FASE ·
+  Série I · SUB-17\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/10
+ 192\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10192
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10197@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T163000Z
+DTEND:20270109T180000Z
+SUMMARY:🏑 Sub-17 🏑 CD Paço Arcos A vs HC Vasco Gama
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+DESCRIPTION:CD Paço Arcos A vs HC Vasco Gama\nCAMP. REG. SUB-17 - 2ª FASE
+  · Série I · SUB-17\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo
+ /10197\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10197
 END:VEVENT
 END:VCALENDAR

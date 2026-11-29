@@ -9,28 +9,15 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9823@hoquei.pages.dev
-DTSTAMP:20261125T000000Z
-DTSTART:20261125T213000Z
-DTEND:20261125T230000Z
-SUMMARY:🏑 Sub-19 🏑 S Alenquer Benfica vs UD Vilafranquense
-LOCATION:Sport Alenquer e Benfica
-DESCRIPTION:S Alenquer Benfica vs UD Vilafranquense\nCAMP. REG. SUB-19 - 1
- ª FASE · Série A · SUB-19\nPAV.S.ALENQUER E BENFICA\nhttps://hoquei.pa
- ges.dev/jogo/9823\nDados da Associação de Patinagem de Lisboa. Site não
-  oficial.
-URL:https://hoquei.pages.dev/jogo/9823
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-9826@hoquei.pages.dev
 DTSTAMP:20261129T000000Z
 DTSTART:20261129T143000Z
 DTEND:20261129T160000Z
 SUMMARY:🏑 Sub-19 🏑 UD Vilafranquense vs HC Turquel
 LOCATION:Pavilhão José Mário Cerejo
-DESCRIPTION:UD Vilafranquense vs HC Turquel\nCAMP. REG. SUB-19 - 1ª FASE 
- · Série A · SUB-19\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/jogo/
- 9826\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+DESCRIPTION:UD Vilafranquense 3–6 HC Turquel\nCAMP. REG. SUB-19 - 1ª FAS
+ E · Série A · SUB-19\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/jog
+ o/9826\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/9826
 END:VEVENT
 BEGIN:VEVENT

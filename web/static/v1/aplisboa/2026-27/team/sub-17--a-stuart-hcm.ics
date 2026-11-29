@@ -9,15 +9,100 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9732@hoquei.pages.dev
-DTSTAMP:20261121T000000Z
-DTSTART:20261121T183000Z
-DTEND:20261121T200000Z
-SUMMARY:🏑 Sub-17 🏑 AE Fisica D B vs A Stuart HCM
-LOCATION:Fisica Torres Vedras
-DESCRIPTION:AE Fisica D B vs A Stuart HCM\nCAMP. REG. SUB-17 - 1ª FASE · 
- Série C · SUB-17\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/j
- ogo/9732\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9732
+UID:jogo-10235@hoquei.pages.dev
+DTSTAMP:20261205T000000Z
+DTSTART:20261205T161500Z
+DTEND:20261205T174500Z
+SUMMARY:🏑 Sub-17 🏑 A Stuart HCM vs CF Estremoz
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM vs CF Estremoz\nCAMP. REG. SUB-17 - 2ª FASE · S
+ érie M · SUB-17\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jogo/1
+ 0235\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10235
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10236@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T150000Z
+DTEND:20261208T163000Z
+SUMMARY:🏑 Sub-17 🏑 Criar-T GD vs A Stuart HCM
+LOCATION:Pavilhão de Hóquei do CRIAR-T
+DESCRIPTION:Criar-T GD vs A Stuart HCM\nCAMP. REG. SUB-17 - 2ª FASE · Sé
+ rie M · SUB-17\nPAV.MUNI.LEONEL FERNANDES-G.D.CRIAR-T\nhttps://hoquei.pag
+ es.dev/jogo/10236\nDados da Associação de Patinagem de Lisboa. Site não
+  oficial.
+URL:https://hoquei.pages.dev/jogo/10236
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10239@hoquei.pages.dev
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T161500Z
+DTEND:20261212T174500Z
+SUMMARY:🏑 Sub-17 🏑 A Stuart HCM vs Biblioteca IR A
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM vs Biblioteca IR A\nCAMP. REG. SUB-17 - 2ª FASE 
+ · Série M · SUB-17\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jo
+ go/10239\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10239
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10243@hoquei.pages.dev
+DTSTAMP:20270116T000000Z
+DTSTART:20270116T123000Z
+DTEND:20270116T140000Z
+SUMMARY:🏑 Sub-17 🏑 CD Mafra vs A Stuart HCM
+LOCATION:Pavilhão Clube Desportivo de Mafra
+DESCRIPTION:CD Mafra vs A Stuart HCM\nCAMP. REG. SUB-17 - 2ª FASE · Séri
+ e M · SUB-17\nPAV. MAFRA\nhttps://hoquei.pages.dev/jogo/10243\nDados da A
+ ssociação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10243
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10245@hoquei.pages.dev
+DTSTAMP:20270123T000000Z
+DTSTART:20270123T000000Z
+DTEND:20270123T013000Z
+SUMMARY:🏑 Sub-17 🏑 CF Estremoz vs A Stuart HCM
+LOCATION:Pavilhão Municipal de Estremoz
+DESCRIPTION:CF Estremoz vs A Stuart HCM\nCAMP. REG. SUB-17 - 2ª FASE · S
+ érie M · SUB-17\nPAV. ESTREMOZ\nhttps://hoquei.pages.dev/jogo/10245\nDad
+ os da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10245
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10246@hoquei.pages.dev
+DTSTAMP:20270130T000000Z
+DTSTART:20270130T180000Z
+DTEND:20270130T193000Z
+SUMMARY:🏑 Sub-17 🏑 A Stuart HCM vs Criar-T GD
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM vs Criar-T GD\nCAMP. REG. SUB-17 - 2ª FASE · Sé
+ rie M · SUB-17\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jogo/102
+ 46\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10246
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10249@hoquei.pages.dev
+DTSTAMP:20270206T000000Z
+DTSTART:20270206T150000Z
+DTEND:20270206T163000Z
+SUMMARY:🏑 Sub-17 🏑 Biblioteca IR A vs A Stuart HCM
+LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
+DESCRIPTION:Biblioteca IR A vs A Stuart HCM\nCAMP. REG. SUB-17 - 2ª FASE 
+ · Série M · SUB-17\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.dev/jog
+ o/10249\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10249
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10253@hoquei.pages.dev
+DTSTAMP:20270220T000000Z
+DTSTART:20270220T163000Z
+DTEND:20270220T180000Z
+SUMMARY:🏑 Sub-17 🏑 A Stuart HCM vs CD Mafra
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM vs CD Mafra\nCAMP. REG. SUB-17 - 2ª FASE · Séri
+ e M · SUB-17\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jogo/10253
+ \nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10253
 END:VEVENT
 END:VCALENDAR

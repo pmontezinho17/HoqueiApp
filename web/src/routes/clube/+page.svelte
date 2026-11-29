@@ -5,7 +5,7 @@
 	import { carregarCompeticao } from '$lib/dados';
 	import { favoritos } from '$lib/favoritos.svelte';
 	import EscolherClubes from '$lib/EscolherClubes.svelte';
-	import { competicoesVivas } from '$lib/clubes';
+	import { competicoesDoFavorito, competicoesVivas } from '$lib/clubes';
 	import { guia } from '$lib/guia.svelte';
 	import { horaComLisboa, porQuando } from '$lib/formato';
 	import { caminhoEquipa } from '$lib/slug';
@@ -74,14 +74,16 @@
 
 	/** Só o essencial por equipa: o detalhe vive na página de cada uma. */
 	async function resumir() {
-		const ids = [...new Set(favoritos.lista.flatMap((f) => f.competicoes))];
+		// do índice de agora, e não as de quando se seguiu: ver `competicoesDoFavorito`
+		const doFav = (f: (typeof favoritos.lista)[number]) => competicoesDoFavorito(f, data.equipas);
+		const ids = [...new Set(favoritos.lista.flatMap(doFav))];
 		const provas = new Map<number, FicheiroCompeticao>();
 		await Promise.all(ids.map(async (id) => {
 			try { provas.set(id, await carregarCompeticao(id, fetch)); } catch { /* ignora */ }
 		}));
 		return favoritos.lista.map((f) => {
 			const seus = porQuando(
-				f.competicoes.flatMap((id) => provas.get(id)?.jogos ?? [])
+				doFav(f).flatMap((id) => provas.get(id)?.jogos ?? [])
 					.filter((j) => j.casa === f.equipa || j.fora === f.equipa)
 			);
 			return {

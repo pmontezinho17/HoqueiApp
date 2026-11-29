@@ -9,15 +9,63 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9482@hoquei.pages.dev
-DTSTAMP:20261121T000000Z
-DTSTART:20261121T144500Z
-DTEND:20261121T161500Z
-SUMMARY:🏑 Sub-13 🏑 APAC Tojal vs SC Torres
+UID:jogo-10146@hoquei.pages.dev
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T143000Z
+DTEND:20261201T160000Z
+SUMMARY:🏑 Sub-13 🏑 Caco B vs APAC Tojal
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco B vs APAC Tojal\nCAMP. REG. SUB-13 - 2ª FASE · Série I 
+ · SUB-13\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/10146\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10146
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10148@hoquei.pages.dev
+DTSTAMP:20261205T000000Z
+DTSTART:20261205T160000Z
+DTEND:20261205T173000Z
+SUMMARY:🏑 Sub-13 🏑 APAC Tojal vs HC Sintra
 LOCATION:APAC Tojal - Associação de Patinagem Atlético Clube do Tojal
-DESCRIPTION:APAC Tojal vs SC Torres\nCAMP. REG. SUB-13 - 1ª FASE · Série
-  A · SUB-13\nPAV. A.P.A.C.TOJAL\nhttps://hoquei.pages.dev/jogo/9482\nDado
- s da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9482
+DESCRIPTION:APAC Tojal vs HC Sintra\nCAMP. REG. SUB-13 - 2ª FASE · Série
+  I · SUB-13\nPAV. A.P.A.C.TOJAL\nhttps://hoquei.pages.dev/jogo/10148\nDad
+ os da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10148
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10149@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T000000Z
+DTEND:20261208T013000Z
+SUMMARY:🏑 Sub-13 🏑 AE Fisica D B vs APAC Tojal
+LOCATION:Fisica Torres Vedras
+DESCRIPTION:AE Fisica D B vs APAC Tojal\nCAMP. REG. SUB-13 - 2ª FASE · S
+ érie I · SUB-13\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/jo
+ go/10149\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10149
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10152@hoquei.pages.dev
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T150000Z
+DTEND:20261212T163000Z
+SUMMARY:🏑 Sub-13 🏑 APAC Tojal vs Caco B
+LOCATION:APAC Tojal - Associação de Patinagem Atlético Clube do Tojal
+DESCRIPTION:APAC Tojal vs Caco B\nCAMP. REG. SUB-13 - 2ª FASE · Série I 
+ · SUB-13\nPAV. A.P.A.C.TOJAL\nhttps://hoquei.pages.dev/jogo/10152\nDados 
+ da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10152
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10154@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T144500Z
+DTEND:20270109T161500Z
+SUMMARY:🏑 Sub-13 🏑 HC Sintra vs APAC Tojal
+LOCATION:Hockey Club de Sintra
+DESCRIPTION:HC Sintra vs APAC Tojal\nCAMP. REG. SUB-13 - 2ª FASE · Série
+  I · SUB-13\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10154\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10154
 END:VEVENT
 END:VCALENDAR
