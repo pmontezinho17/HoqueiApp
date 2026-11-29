@@ -1,0 +1,545 @@
+{
+ "jogos": [
+  {
+   "id": 9964,
+   "data": "2026-11-29",
+   "hora": "10:00",
+   "casa": "SC TORRES",
+   "fora": "SPORTING CP B",
+   "gc": 5,
+   "gf": 0,
+   "recinto": "PAV. SC TORRES",
+   "comp": 463,
+   "prova": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL II - SERIE D",
+   "cat": "ESCOLARES",
+   "jornada": "10ª JORNADA",
+   "grupo_id": "escolares--encontros-distritais-escolares-1-fase-nivel-ii",
+   "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL II",
+   "serie": "D",
+   "merito": {
+    "casa": [
+     14,
+     0
+    ],
+    "fora": [
+     8,
+     0
+    ]
+   }
+  },
+  {
+   "id": 10291,
+   "data": "2026-11-29",
+   "hora": "10:30",
+   "casa": "AE FISICA D B",
+   "fora": "AD OEIRAS B",
+   "gc": 0,
+   "gf": 3,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "comp": 484,
+   "prova": "CAMP. REG. SUB-15 - 2ª FASE - SERIE G",
+   "cat": "SUB-15",
+   "jornada": "1ª JORNADA",
+   "grupo_id": "sub-15--camp-reg-sub-15-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-15 - 2ª FASE",
+   "serie": "G"
+  },
+  {
+   "id": 9825,
+   "data": "2026-11-29",
+   "hora": "11:00",
+   "casa": "BIBLIOTECA IR",
+   "fora": "SL BENFICA",
+   "gc": 2,
+   "gf": 11,
+   "recinto": "PAV. MURCHES",
+   "comp": 457,
+   "prova": "CAMP. REG. SUB-19 - 1ª FASE - SERIE A",
+   "cat": "SUB-19",
+   "jornada": "8ª JORNADA",
+   "grupo_id": "sub-19--camp-reg-sub-19-1-fase",
+   "grupo_nome": "CAMP. REG. SUB-19 - 1ª FASE",
+   "serie": "A"
+  },
+  {
+   "id": 9903,
+   "data": "2026-11-29",
+   "hora": "11:00",
+   "casa": "SPORTING CP A",
+   "fora": "AD OEIRAS A",
+   "gc": 0,
+   "gf": 4,
+   "recinto": "PAV.G.S.SACAVENENSE",
+   "comp": 460,
+   "prova": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I - SERIE A",
+   "cat": "ESCOLARES",
+   "jornada": "6ª JORNADA",
+   "grupo_id": "escolares--encontros-distritais-escolares-1-fase-nivel-i",
+   "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I",
+   "serie": "A"
+  },
+  {
+   "id": 9983,
+   "data": "2026-11-29",
+   "hora": "11:00",
+   "casa": "FSE/AJ SALESIANA B",
+   "fora": "UD VILAFRANQUENSE B",
+   "gc": 1,
+   "gf": 4,
+   "recinto": "PAV. SALESIANA",
+   "comp": 464,
+   "prova": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL II - SERIE E",
+   "cat": "ESCOLARES",
+   "jornada": "10ª JORNADA",
+   "grupo_id": "escolares--encontros-distritais-escolares-1-fase-nivel-ii",
+   "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL II",
+   "serie": "E",
+   "merito": {
+    "casa": [
+     9,
+     -1
+    ],
+    "fora": [
+     11,
+     -1
+    ]
+   }
+  },
+  {
+   "id": 10266,
+   "data": "2026-11-29",
+   "hora": "12:00",
+   "casa": "AE FISICA D A",
+   "fora": "UD VILAFRANQUENSE A",
+   "gc": 11,
+   "gf": 0,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "comp": 482,
+   "prova": "CAMP. REG. SUB-15 - 2ª FASE - SERIE E",
+   "cat": "SUB-15",
+   "jornada": "1ª JORNADA",
+   "grupo_id": "sub-15--camp-reg-sub-15-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-15 - 2ª FASE",
+   "serie": "E"
+  },
+  {
+   "id": 10290,
+   "data": "2026-11-29",
+   "hora": "12:30",
+   "casa": "SPORTING CP B",
+   "fora": "PAREDE FC",
+   "gc": 5,
+   "gf": 1,
+   "recinto": "PAV.G.S.SACAVENENSE",
+   "comp": 484,
+   "prova": "CAMP. REG. SUB-15 - 2ª FASE - SERIE G",
+   "cat": "SUB-15",
+   "jornada": "1ª JORNADA",
+   "grupo_id": "sub-15--camp-reg-sub-15-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-15 - 2ª FASE",
+   "serie": "G"
+  },
+  {
+   "id": 9826,
+   "data": "2026-11-29",
+   "hora": "14:30",
+   "casa": "UD VILAFRANQUENSE",
+   "fora": "HC TURQUEL",
+   "gc": 3,
+   "gf": 6,
+   "recinto": "PAV. VILAFRANQUENSE",
+   "comp": 457,
+   "prova": "CAMP. REG. SUB-19 - 1ª FASE - SERIE A",
+   "cat": "SUB-19",
+   "jornada": "8ª JORNADA",
+   "grupo_id": "sub-19--camp-reg-sub-19-1-fase",
+   "grupo_nome": "CAMP. REG. SUB-19 - 1ª FASE",
+   "serie": "A"
+  },
+  {
+   "id": 9855,
+   "data": "2026-11-29",
+   "hora": "14:30",
+   "casa": "CD PAÇO ARCOS B",
+   "fora": "APAC TOJAL",
+   "gc": 1,
+   "gf": 0,
+   "recinto": "PAV. PAÇO DE ARCOS",
+   "comp": 458,
+   "prova": "CAMP. REG. SUB-19 - 1ª FASE - SERIE B",
+   "cat": "SUB-19",
+   "jornada": "8ª JORNADA",
+   "grupo_id": "sub-19--camp-reg-sub-19-1-fase",
+   "grupo_nome": "CAMP. REG. SUB-19 - 1ª FASE",
+   "serie": "B"
+  },
+  {
+   "id": 10279,
+   "data": "2026-11-29",
+   "hora": "14:30",
+   "casa": "CACO",
+   "fora": "SPORTING CP A",
+   "gc": 0,
+   "gf": 9,
+   "recinto": "PAV.C.A.C.OURIQUE",
+   "comp": 483,
+   "prova": "CAMP. REG. SUB-15 - 2ª FASE - SERIE F",
+   "cat": "SUB-15",
+   "jornada": "1ª JORNADA",
+   "grupo_id": "sub-15--camp-reg-sub-15-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-15 - 2ª FASE",
+   "serie": "F"
+  },
+  {
+   "id": 9963,
+   "data": "2026-11-29",
+   "hora": "14:45",
+   "casa": "A STUART HCM B",
+   "fora": "CD PAÇO ARCOS B",
+   "gc": 3,
+   "gf": 0,
+   "recinto": "PAV.PROF.JOÃO CAMPELO",
+   "comp": 463,
+   "prova": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL II - SERIE D",
+   "cat": "ESCOLARES",
+   "jornada": "10ª JORNADA",
+   "grupo_id": "escolares--encontros-distritais-escolares-1-fase-nivel-ii",
+   "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL II",
+   "serie": "D",
+   "merito": {
+    "casa": [
+     14,
+     0
+    ],
+    "fora": [
+     9,
+     -2
+    ]
+   }
+  },
+  {
+   "id": 10302,
+   "data": "2026-11-29",
+   "hora": "15:00",
+   "casa": "CRIAR-T GD",
+   "fora": "CD PAÇO ARCOS B",
+   "gc": 3,
+   "gf": 3,
+   "recinto": "PAV.MUNI.LEONEL FERNANDES-G.D.CRIAR-T",
+   "comp": 485,
+   "prova": "CAMP. REG. SUB-15 - 2ª FASE - SERIE H",
+   "cat": "SUB-15",
+   "jornada": "1ª JORNADA",
+   "grupo_id": "sub-15--camp-reg-sub-15-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-15 - 2ª FASE",
+   "serie": "H"
+  },
+  {
+   "id": 9943,
+   "data": "2026-11-29",
+   "hora": "15:00",
+   "casa": "APAC TOJAL",
+   "fora": "HC LOURINHÃ",
+   "gc": 3,
+   "gf": 9,
+   "recinto": "PAV. GIMNO. DA LOURINHÃ",
+   "comp": 462,
+   "prova": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I - SERIE C",
+   "cat": "ESCOLARES",
+   "jornada": "10ª JORNADA",
+   "grupo_id": "escolares--encontros-distritais-escolares-1-fase-nivel-i",
+   "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I",
+   "serie": "C",
+   "merito": {
+    "casa": [
+     11,
+     -3
+    ],
+    "fora": [
+     14,
+     0
+    ],
+    "por_confirmar": true
+   }
+  },
+  {
+   "id": 9886,
+   "data": "2026-11-29",
+   "hora": "16:00",
+   "casa": "CACO",
+   "fora": "PAREDE FC",
+   "gc": 6,
+   "gf": 4,
+   "recinto": "PAV.C.A.C.OURIQUE",
+   "comp": 459,
+   "prova": "CAMP. REG. SUB-19 - 1ª FASE - SERIE C",
+   "cat": "SUB-19",
+   "jornada": "8ª JORNADA",
+   "grupo_id": "sub-19--camp-reg-sub-19-1-fase",
+   "grupo_nome": "CAMP. REG. SUB-19 - 1ª FASE",
+   "serie": "C"
+  },
+  {
+   "id": 9824,
+   "data": "2026-11-29",
+   "hora": "16:30",
+   "casa": "HC LOURINHÃ",
+   "fora": "S ALENQUER BENFICA",
+   "gc": 3,
+   "gf": 2,
+   "recinto": "PAV. GIMNO. DA LOURINHÃ",
+   "comp": 457,
+   "prova": "CAMP. REG. SUB-19 - 1ª FASE - SERIE A",
+   "cat": "SUB-19",
+   "jornada": "8ª JORNADA",
+   "grupo_id": "sub-19--camp-reg-sub-19-1-fase",
+   "grupo_nome": "CAMP. REG. SUB-19 - 1ª FASE",
+   "serie": "A"
+  },
+  {
+   "id": 9885,
+   "data": "2026-11-29",
+   "hora": "16:30",
+   "casa": "UF ENTRONCAMENTO",
+   "fora": "FSE/AJ SALESIANA",
+   "gc": 11,
+   "gf": 0,
+   "recinto": "PAV. A. MATEUS- ENTRONCAMENTO",
+   "comp": 459,
+   "prova": "CAMP. REG. SUB-19 - 1ª FASE - SERIE C",
+   "cat": "SUB-19",
+   "jornada": "8ª JORNADA",
+   "grupo_id": "sub-19--camp-reg-sub-19-1-fase",
+   "grupo_nome": "CAMP. REG. SUB-19 - 1ª FASE",
+   "serie": "C"
+  },
+  {
+   "id": 10267,
+   "data": "2026-11-29",
+   "hora": "16:30",
+   "casa": "CD PAÇO ARCOS A",
+   "fora": "SL BENFICA A",
+   "gc": 2,
+   "gf": 4,
+   "recinto": "PAV. PAÇO DE ARCOS",
+   "comp": 482,
+   "prova": "CAMP. REG. SUB-15 - 2ª FASE - SERIE E",
+   "cat": "SUB-15",
+   "jornada": "1ª JORNADA",
+   "grupo_id": "sub-15--camp-reg-sub-15-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-15 - 2ª FASE",
+   "serie": "E"
+  },
+  {
+   "id": 10278,
+   "data": "2026-11-29",
+   "hora": "16:30",
+   "casa": "AD OEIRAS A",
+   "fora": "A STUART HCM A",
+   "gc": 11,
+   "gf": 2,
+   "recinto": "PAV. A.D.OEIRAS",
+   "comp": 483,
+   "prova": "CAMP. REG. SUB-15 - 2ª FASE - SERIE F",
+   "cat": "SUB-15",
+   "jornada": "1ª JORNADA",
+   "grupo_id": "sub-15--camp-reg-sub-15-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-15 - 2ª FASE",
+   "serie": "F"
+  },
+  {
+   "id": 9904,
+   "data": "2026-11-29",
+   "hora": "16:30",
+   "casa": "S ALENQUER BENFICA",
+   "fora": "FSE/AJ SALESIANA A",
+   "gc": 1,
+   "gf": 1,
+   "recinto": "PAV.S.ALENQUER E BENFICA",
+   "comp": 460,
+   "prova": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I - SERIE A",
+   "cat": "ESCOLARES",
+   "jornada": "6ª JORNADA",
+   "grupo_id": "escolares--encontros-distritais-escolares-1-fase-nivel-i",
+   "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I",
+   "serie": "A",
+   "merito": {
+    "casa": [
+     12,
+     0
+    ],
+    "fora": [
+     9,
+     -1
+    ]
+   }
+  },
+  {
+   "id": 9924,
+   "data": "2026-11-29",
+   "hora": "16:30",
+   "casa": "HC SINTRA",
+   "fora": "CD PAÇO ARCOS A",
+   "gc": 1,
+   "gf": 4,
+   "recinto": "PAV. HC SINTRA",
+   "comp": 461,
+   "prova": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I - SERIE B",
+   "cat": "ESCOLARES",
+   "jornada": "10ª JORNADA",
+   "grupo_id": "escolares--encontros-distritais-escolares-1-fase-nivel-i",
+   "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I",
+   "serie": "B",
+   "merito": {
+    "casa": [
+     9,
+     -1
+    ],
+    "fora": [
+     10,
+     -2
+    ]
+   }
+  },
+  {
+   "id": 9944,
+   "data": "2026-11-29",
+   "hora": "16:30",
+   "casa": "A STUART HCM A",
+   "fora": "PAREDE FC A",
+   "gc": 2,
+   "gf": 3,
+   "recinto": "PAV.PROF.JOÃO CAMPELO",
+   "comp": 462,
+   "prova": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I - SERIE C",
+   "cat": "ESCOLARES",
+   "jornada": "10ª JORNADA",
+   "grupo_id": "escolares--encontros-distritais-escolares-1-fase-nivel-i",
+   "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I",
+   "serie": "C",
+   "merito": {
+    "casa": [
+     9,
+     -1
+    ],
+    "fora": [
+     14,
+     0
+    ]
+   }
+  },
+  {
+   "id": 9984,
+   "data": "2026-11-29",
+   "hora": "16:30",
+   "casa": "PAREDE FC B",
+   "fora": "AE FISICA D B",
+   "gc": 1,
+   "gf": 6,
+   "recinto": "PAV. PAREDE",
+   "comp": 464,
+   "prova": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL II - SERIE E",
+   "cat": "ESCOLARES",
+   "jornada": "10ª JORNADA",
+   "grupo_id": "escolares--encontros-distritais-escolares-1-fase-nivel-ii",
+   "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL II",
+   "serie": "E",
+   "merito": {
+    "casa": [
+     9,
+     -2
+    ],
+    "fora": [
+     12,
+     -1
+    ]
+   }
+  },
+  {
+   "id": 9923,
+   "data": "2026-11-29",
+   "hora": "17:30",
+   "casa": "AE FISICA D A",
+   "fora": "UD VILAFRANQUENSE A",
+   "gc": 2,
+   "gf": 2,
+   "recinto": "PAV. FÍSICA TORRES VEDRAS",
+   "comp": 461,
+   "prova": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I - SERIE B",
+   "cat": "ESCOLARES",
+   "jornada": "10ª JORNADA",
+   "grupo_id": "escolares--encontros-distritais-escolares-1-fase-nivel-i",
+   "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I",
+   "serie": "B",
+   "merito": {
+    "casa": [
+     12,
+     0
+    ],
+    "fora": [
+     12,
+     0
+    ]
+   }
+  },
+  {
+   "id": 9854,
+   "data": "2026-11-29",
+   "hora": "18:00",
+   "casa": "AD OEIRAS",
+   "fora": "GD SESIMBRA",
+   "gc": 1,
+   "gf": 0,
+   "recinto": "PAV. A.D.OEIRAS",
+   "comp": 458,
+   "prova": "CAMP. REG. SUB-19 - 1ª FASE - SERIE B",
+   "cat": "SUB-19",
+   "jornada": "8ª JORNADA",
+   "grupo_id": "sub-19--camp-reg-sub-19-1-fase",
+   "grupo_nome": "CAMP. REG. SUB-19 - 1ª FASE",
+   "serie": "B",
+   "ao_vivo": true,
+   "periodo": "1ª Parte",
+   "relogio": "6:09",
+   "situacao": "1ª Parte (6:09)"
+  },
+  {
+   "id": 10303,
+   "data": "2026-11-29",
+   "hora": "18:15",
+   "casa": "HC LOURINHÃ",
+   "fora": "SL BENFICA B",
+   "gc": 1,
+   "gf": 2,
+   "recinto": "PAV. GIMNO. DA LOURINHÃ",
+   "comp": 485,
+   "prova": "CAMP. REG. SUB-15 - 2ª FASE - SERIE H",
+   "cat": "SUB-15",
+   "jornada": "1ª JORNADA",
+   "grupo_id": "sub-15--camp-reg-sub-15-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-15 - 2ª FASE",
+   "serie": "H"
+  },
+  {
+   "id": 9884,
+   "data": "2026-11-29",
+   "hora": "19:30",
+   "casa": "A STUART HCM",
+   "fora": "CD PAÇO ARCOS A",
+   "gc": 0,
+   "gf": 0,
+   "recinto": "PAV.PROF.JOÃO CAMPELO",
+   "comp": 459,
+   "prova": "CAMP. REG. SUB-19 - 1ª FASE - SERIE C",
+   "cat": "SUB-19",
+   "jornada": "8ª JORNADA",
+   "grupo_id": "sub-19--camp-reg-sub-19-1-fase",
+   "grupo_nome": "CAMP. REG. SUB-19 - 1ª FASE",
+   "serie": "C",
+   "ao_vivo": true,
+   "periodo": "1ª Parte",
+   "relogio": "21:53",
+   "situacao": "1ª Parte (21:53)"
+  }
+ ]
+}

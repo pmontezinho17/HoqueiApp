@@ -131,7 +131,7 @@ import { pagina } from '../src/lib/consola.js';
 import { periodoPedido } from '../src/lib/periodo.js';
 
 /**
- * @param {{ request: Request, env: { CHAVE_CONTAGENS?: string, OBSERVADOR?: string, DADOS?: import("@cloudflare/workers-types").D1Database } }} contexto
+ * @param {{ request: Request, env: { CHAVE_CONTAGENS?: string, OBSERVADOR?: string, OBSERVADOR_LIGACAO?: { fetch: typeof fetch }, DADOS?: import("@cloudflare/workers-types").D1Database } }} contexto
  */
 export async function onRequestGet({ request, env }) {
 	const url = new URL(request.url);
@@ -168,13 +168,34 @@ export async function onRequestGet({ request, env }) {
 	//
 	// Atrás da mesma chave que o resto, e com a Function a servir de ponte: assim o endereço
 	// do Worker continua fora do browser.
+	//
+	// **Pela ligação de serviço desde 29/11/2026.** O observador deixou de aceitar estas duas
+	// acções de quem chega pelo `workers.dev` sem chave (ver `podeAgir` no observador), e a
+	// ligação `OBSERVADOR_LIGACAO` é a porta que não obriga a copiar um segredo para este
+	// projecto. Quem a põe é o dono, no painel do projecto de Pages; enquanto não estiver, os
+	// botões dizem-no em vez de falharem com um 502 que não explica nada.
 	const acao = url.searchParams.get('acao');
 	if (acao === 'observar' || acao === 'ensaio') {
 		const caminho = acao === 'observar' ? '/observar' : '/verificar-aviso';
 		try {
-			const r = await fetch(`${env.OBSERVADOR ?? OBSERVADOR}${caminho}`, {
-				headers: { 'Cache-Control': 'no-cache' }
-			});
+			const r = env.OBSERVADOR_LIGACAO
+				? await env.OBSERVADOR_LIGACAO.fetch(`https://observador${caminho}`, {
+						headers: { 'Cache-Control': 'no-cache' }
+					})
+				: await fetch(`${env.OBSERVADOR ?? OBSERVADOR}${caminho}`, {
+						headers: { 'Cache-Control': 'no-cache' }
+					});
+			if (r.status === 401) {
+				return new Response(
+					JSON.stringify({
+						ok: false,
+						erro:
+							'o observador pediu chave: falta a ligação de serviço OBSERVADOR_LIGACAO ' +
+							'(hoquei-observador) no projecto de Pages — ver worker/observador/README.md'
+					}),
+					{ status: 502, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }
+				);
+			}
 			return new Response(await r.text(), {
 				status: r.ok ? 200 : 502,
 				headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }

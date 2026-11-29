@@ -237,8 +237,11 @@ while [ "$(date +%s)" -lt "$fim" ]; do
   #
   # Sem bloquear nada: em segundo plano, com um tempo de espera curto, e o erro vai para o
   # lixo. Uma medição perdida não pode atrasar a publicação de um golo.
+  # Com a `CHAVE_RONDAS` desde 29/11/2026: o `/observar` deixou de abrir a quem passa — ver o
+  # `podeAgir` no `worker/observador`.
   if [ -n "${OBSERVADOR:-}" ]; then
-    curl -fsS -m 5 -o /dev/null "$OBSERVADOR/observar" 2>/dev/null &
+    curl -fsS -m 5 -o /dev/null -H "Authorization: Bearer ${CHAVE_RONDAS:-}" \
+      "$OBSERVADOR/observar" 2>/dev/null &
   fi
 
   # **Espera-se o que falta para os 30 s, e não 30 s depois do trabalho.** Como no ciclo das ligas

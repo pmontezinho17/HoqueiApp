@@ -154,8 +154,8 @@ jobs:
              ele estar a seguir o repositório — e não está: `subscribers_count: 0`;
           4. a GitHub manda mesmo o email.
 
-          Fecha-se a si mesma uns segundos depois de nascer. Repetir com `GET /verificar-aviso`
-          no observador, a cada rotação do token.
+          Fecha-se a si mesma uns segundos depois de nascer. Repetir com o botão **ensaiar o
+          aviso** da consola, a cada rotação do token.
           MD
               url=$(gh issue create --title "$titulo" --body-file corpo-do-teste.md \
                 --label "$etiqueta" --assignee "$DONO")

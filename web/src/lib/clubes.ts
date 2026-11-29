@@ -179,3 +179,21 @@ export function seguidasNoClube(clube: Clube, favoritos: Favorito[]): number {
 		favoritos.some((f) => f.equipa === e.equipa && f.categoria === e.categoria)
 	).length;
 }
+
+/**
+ * As competições de uma equipa seguida, **lidas agora** do índice e não as de quando se seguiu.
+ *
+ * O favorito guarda as competições no instante do toque, e até 29/11/2026 era isso que o
+ * "O Meu Clube" lia. Quando a APL publica uma fase nova, a fase nova é uma competição nova
+ * com outro número, e quem já seguia a equipa deixava de ver os jogos dela: medido nesse dia,
+ * com as 2.ªs fases da formação acabadas de sair, **76 das 218 equipas** ficavam sem o
+ * próximo jogo para quem as seguia desde a 1.ª fase. Apontado pela auditoria externa de
+ * 29/11 (F2 em `docs/03-backlog.md`).
+ *
+ * As guardadas ficam como recurso, para uma equipa que tenha saído do índice: mostra-se o que
+ * se sabia dela em vez de nada.
+ */
+export function competicoesDoFavorito(fav: Favorito, equipas: EquipaIndice[]): number[] {
+	const agora = equipas.find((e) => e.equipa === fav.equipa && e.categoria === fav.categoria);
+	return agora ? agora.competicoes : fav.competicoes;
+}

@@ -343,7 +343,7 @@
    "casa": "A STUART HCM",
    "fora": "CD PAÇO ARCOS A",
    "golos_casa": 0,
-   "golos_fora": 0,
+   "golos_fora": 4,
    "recinto": "PAV.PROF.JOÃO CAMPELO",
    "ao_vivo": false
   },
@@ -469,14 +469,14 @@
      "equipa": "CD PAÇO ARCOS A",
      "logo": "/intranet/logos/7.png",
      "jogos": 8,
-     "vitorias": 7,
-     "empates": 1,
+     "vitorias": 8,
+     "empates": 0,
      "derrotas": 0,
-     "golos_marcados": 46,
+     "golos_marcados": 50,
      "golos_sofridos": 11,
-     "diferenca": 35,
-     "racio": 4.18,
-     "pontos": 22
+     "diferenca": 39,
+     "racio": 4.55,
+     "pontos": 24
     },
     {
      "posicao": 2,
@@ -512,13 +512,13 @@
      "logo": "/intranet/logos/10.png",
      "jogos": 9,
      "vitorias": 2,
-     "empates": 1,
-     "derrotas": 6,
+     "empates": 0,
+     "derrotas": 7,
      "golos_marcados": 15,
-     "golos_sofridos": 47,
-     "diferenca": -32,
-     "racio": 0.32,
-     "pontos": 7
+     "golos_sofridos": 51,
+     "diferenca": -36,
+     "racio": 0.29,
+     "pontos": 6
     },
     {
      "posicao": 5,
