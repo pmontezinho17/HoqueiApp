@@ -102,6 +102,12 @@ export default defineConfig({
 			},
 			workbox: {
 				globPatterns: ['**/*.{js,css,html,png,ico,svg}'],
+				// **Os PNG dos escalões não vão para o precache.** São oito, com 4,9 MB, e nada os
+				// usa: o `CrachaEscalao` desenha os SVG desde 05/10/2026. Iam na instalação de cada
+				// telemóvel — 87% do precache, dez vezes a própria app —, muitas vezes com dados
+				// móveis, num pavilhão. Ficam em `static/` como originais do desenho. Apontado pela
+				// auditoria externa de 29/11 (T6 em `docs/03-backlog.md`).
+				globIgnores: ['**/escaloes/*.png'],
 				// **Os caminhos que são Pages Functions têm de chegar ao servidor.** O service
 				// worker intercepta **todas** as navegações e responde-lhes com o `index.html`;
 				// como o SvelteKit não tem rota para nenhum destes, o que aparece é um ecrã
