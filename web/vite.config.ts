@@ -139,9 +139,18 @@ export default defineConfig({
 						// 3 segundos de espera pela rede e depois cai na cache: num pavilhão com
 						// rede má continua a abrir, só com dados mais velhos — que é o
 						// compromisso certo nesta direcção e não na outra.
+						//
+						// **As classificações, as equipas e o índice de provas entraram aqui a
+						// 29/11/2026**, pela mesma razão. Em StaleWhileRevalidate, quem abria a
+						// tabela da série ao domingo à noite via a da visita anterior enquanto a
+						// lista de Jogos, já em NetworkFirst, mostrava o resultado novo; e numa fase
+						// nova a página da equipa só mostrava a competição nova à segunda visita.
+						// Apontado pela auditoria externa desse dia (F3 e T7 em docs/03-backlog.md).
+						// Os marcadores, o Mérito e o Pré-jogo ficam no StaleWhileRevalidate: mudam
+						// com a ronda completa e não com um golo.
 						urlPattern: ({ url }) =>
-							/^\/v1\/[^/]+\/[^/]+\/(agenda|meta)\.json$/.test(url.pathname) ||
-							/^\/v1\/[^/]+\/[^/]+\/match\//.test(url.pathname),
+							/^\/v1\/[^/]+\/[^/]+\/(agenda|meta|teams|competitions)\.json$/.test(url.pathname) ||
+							/^\/v1\/[^/]+\/[^/]+\/(match|comp)\//.test(url.pathname),
 						handler: 'NetworkFirst',
 						options: {
 							cacheName: 'dados-ao-vivo',
