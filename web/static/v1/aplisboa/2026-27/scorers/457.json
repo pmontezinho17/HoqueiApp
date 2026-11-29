@@ -1,6 +1,6 @@
 {
  "competicao_id": 457,
- "jogos_considerados": 23,
+ "jogos_considerados": 24,
  "jogadores": [
   {
    "nome": "TOMÁS NEVES",
@@ -68,6 +68,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "MIGUEL TORRÃO",
+   "equipa": "HC LOURINHÃ",
+   "jogos": 7,
+   "numero": "99",
+   "golos": 11,
+   "assistencias": 3,
+   "defesas": 0,
+   "pontos": 14,
+   "amarelos": 4,
+   "azuis": 2,
+   "vermelhos": 1
+  },
+  {
    "nome": "SANTIAGO PEREIRA",
    "equipa": "SL BENFICA",
    "jogos": 5,
@@ -79,19 +92,6 @@
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
-  },
-  {
-   "nome": "MIGUEL TORRÃO",
-   "equipa": "HC LOURINHÃ",
-   "jogos": 6,
-   "numero": "99",
-   "golos": 9,
-   "assistencias": 3,
-   "defesas": 0,
-   "pontos": 12,
-   "amarelos": 3,
-   "azuis": 2,
-   "vermelhos": 1
   },
   {
    "nome": "SIMÃO SEARA",
@@ -122,7 +122,7 @@
   {
    "nome": "MARTIM FERREIRA",
    "equipa": "S ALENQUER BENFICA",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "18",
    "golos": 8,
    "assistencias": 0,
@@ -174,14 +174,14 @@
   {
    "nome": "JOÃO NASCIMENTO",
    "equipa": "S ALENQUER BENFICA",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "38",
    "golos": 6,
    "assistencias": 2,
    "defesas": 0,
    "pontos": 8,
    "amarelos": 0,
-   "azuis": 1,
+   "azuis": 2,
    "vermelhos": 0
   },
   {
@@ -250,6 +250,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "SANTIAGO GONÇALVES",
+   "equipa": "HC LOURINHÃ",
+   "jogos": 8,
+   "numero": "77",
+   "golos": 4,
+   "assistencias": 2,
+   "defesas": 0,
+   "pontos": 6,
+   "amarelos": 0,
+   "azuis": 4,
+   "vermelhos": 0
+  },
+  {
    "nome": "DUARTE PAULO",
    "equipa": "HC TURQUEL",
    "jogos": 3,
@@ -263,19 +276,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "MANUEL BICA",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 7,
-   "numero": "70",
-   "golos": 4,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 4,
-   "amarelos": 0,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
    "nome": "JOÃO HENRIQUES",
    "equipa": "BIBLIOTECA IR",
    "jogos": 8,
@@ -285,6 +285,19 @@
    "defesas": 0,
    "pontos": 4,
    "amarelos": 1,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MANUEL BICA",
+   "equipa": "S ALENQUER BENFICA",
+   "jogos": 8,
+   "numero": "70",
+   "golos": 4,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 0,
    "azuis": 1,
    "vermelhos": 0
   },
@@ -328,16 +341,16 @@
    "vermelhos": 0
   },
   {
-   "nome": "SANTIAGO GONÇALVES",
-   "equipa": "HC LOURINHÃ",
+   "nome": "DAVID SANTOS",
+   "equipa": "S ALENQUER BENFICA",
    "jogos": 7,
-   "numero": "77",
+   "numero": "9",
    "golos": 3,
-   "assistencias": 2,
+   "assistencias": 1,
    "defesas": 0,
-   "pontos": 5,
-   "amarelos": 0,
-   "azuis": 3,
+   "pontos": 4,
+   "amarelos": 1,
+   "azuis": 1,
    "vermelhos": 0
   },
   {
@@ -382,7 +395,7 @@
   {
    "nome": "MARTIM COSTA",
    "equipa": "HC LOURINHÃ",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "18",
    "golos": 2,
    "assistencias": 3,
@@ -447,7 +460,7 @@
   {
    "nome": "MIGUEL SIMÕES",
    "equipa": "S ALENQUER BENFICA",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "49",
    "golos": 2,
    "assistencias": 0,
@@ -460,7 +473,7 @@
   {
    "nome": "PEDRO FAÍSCA",
    "equipa": "HC LOURINHÃ",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "3",
    "golos": 2,
    "assistencias": 0,
@@ -497,22 +510,9 @@
    "vermelhos": 0
   },
   {
-   "nome": "DAVID SANTOS",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 6,
-   "numero": "9",
-   "golos": 1,
-   "assistencias": 1,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 1,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
    "nome": "LOURENÇO OLIVEIRA",
    "equipa": "HC LOURINHÃ",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "74",
    "golos": 1,
    "assistencias": 1,
@@ -525,7 +525,7 @@
   {
    "nome": "MATIAS BALTAZAR",
    "equipa": "HC LOURINHÃ",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "9",
    "golos": 1,
    "assistencias": 1,
@@ -657,19 +657,6 @@
    "equipa": "HC TURQUEL",
    "jogos": 1,
    "numero": "5",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "DIEGO MATOS",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 1,
-   "numero": "79",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -822,6 +809,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "DIEGO MATOS",
+   "equipa": "S ALENQUER BENFICA",
+   "jogos": 2,
+   "numero": "79",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "DUARTE ALVES",
    "equipa": "S ALENQUER BENFICA",
    "jogos": 2,
@@ -913,10 +913,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "AFONSO SANTOS",
-   "equipa": "HC LOURINHÃ",
+   "nome": "TOMÁS LEITÃO",
+   "equipa": "S ALENQUER BENFICA",
    "jogos": 3,
-   "numero": "27",
+   "numero": "62",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -926,36 +926,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "DUARTE SANCHES",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 3,
-   "numero": "22",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "SANTIAGO SANTOS",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 3,
-   "numero": "64",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "TOMÁS LEITÃO",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 3,
-   "numero": "62",
+   "nome": "AFONSO SANTOS",
+   "equipa": "HC LOURINHÃ",
+   "jogos": 4,
+   "numero": "27",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -982,6 +956,19 @@
    "equipa": "BIBLIOTECA IR",
    "jogos": 4,
    "numero": "6",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DUARTE SANCHES",
+   "equipa": "S ALENQUER BENFICA",
+   "jogos": 4,
+   "numero": "62",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -1040,6 +1027,19 @@
    "pontos": 0,
    "amarelos": 0,
    "azuis": 2,
+   "vermelhos": 0
+  },
+  {
+   "nome": "SANTIAGO SANTOS",
+   "equipa": "S ALENQUER BENFICA",
+   "jogos": 4,
+   "numero": "64",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
    "vermelhos": 0
   },
   {
@@ -1121,19 +1121,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "GONÇALO SOUSA",
-   "equipa": "HC LOURINHÃ",
-   "jogos": 7,
-   "numero": "91",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 2,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "GUILHERME PAIVA",
    "equipa": "BIBLIOTECA IR",
    "jogos": 7,
@@ -1144,45 +1131,6 @@
    "pontos": 0,
    "amarelos": 0,
    "azuis": 2,
-   "vermelhos": 0
-  },
-  {
-   "nome": "JOSÉ CARREIRA",
-   "equipa": "HC LOURINHÃ",
-   "jogos": 7,
-   "numero": "19",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 1,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "PEDRO SANTOS",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 7,
-   "numero": "99",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 2,
-   "pontos": 0,
-   "amarelos": 1,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "TOMÁS SOUSA",
-   "equipa": "HC LOURINHÃ",
-   "jogos": 7,
-   "numero": "88",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 1,
    "vermelhos": 0
   },
   {
@@ -1212,6 +1160,32 @@
    "vermelhos": 0
   },
   {
+   "nome": "GONÇALO SOUSA",
+   "equipa": "HC LOURINHÃ",
+   "jogos": 8,
+   "numero": "91",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 2,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "JOSÉ CARREIRA",
+   "equipa": "HC LOURINHÃ",
+   "jogos": 8,
+   "numero": "19",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 2,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "LOURENCO CHUMBO",
    "equipa": "HC TURQUEL",
    "jogos": 8,
@@ -1235,6 +1209,32 @@
    "pontos": 0,
    "amarelos": 1,
    "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "PEDRO SANTOS",
+   "equipa": "S ALENQUER BENFICA",
+   "jogos": 8,
+   "numero": "99",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 3,
+   "pontos": 0,
+   "amarelos": 1,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "TOMÁS SOUSA",
+   "equipa": "HC LOURINHÃ",
+   "jogos": 8,
+   "numero": "88",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 2,
    "vermelhos": 0
   }
  ],

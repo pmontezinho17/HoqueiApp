@@ -192,8 +192,8 @@
    "hora": "16:30:00",
    "casa": "S ALENQUER BENFICA",
    "fora": "FSE/AJ SALESIANA A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 1,
+   "golos_fora": 1,
    "recinto": "PAV.S.ALENQUER E BENFICA",
    "ao_vivo": false
   }

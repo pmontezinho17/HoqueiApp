@@ -1,6 +1,6 @@
 {
  "competicao_id": 464,
- "jogos_considerados": 19,
+ "jogos_considerados": 20,
  "jogadores": [
   {
    "nome": "PEDRO REIS",
@@ -70,7 +70,7 @@
   {
    "nome": "LOURENÇO GUERREIRO",
    "equipa": "PAREDE FC B",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "28",
    "golos": 9,
    "assistencias": 0,
@@ -83,12 +83,38 @@
   {
    "nome": "AFONSO CARRIÇO",
    "equipa": "AE FISICA D B",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "3",
    "golos": 7,
    "assistencias": 1,
    "defesas": 0,
    "pontos": 8,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "RODRIGO GONÇALVES",
+   "equipa": "AE FISICA D B",
+   "jogos": 6,
+   "numero": "9",
+   "golos": 6,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 7,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DAVID RAMOS",
+   "equipa": "AE FISICA D B",
+   "jogos": 8,
+   "numero": "5",
+   "golos": 6,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 7,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -107,12 +133,25 @@
    "vermelhos": 0
   },
   {
-   "nome": "DAVID RAMOS",
+   "nome": "LEONARDO ROSA",
+   "equipa": "AE FISICA D B",
+   "jogos": 6,
+   "numero": "6",
+   "golos": 5,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 5,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "ALICE ALVES",
    "equipa": "AE FISICA D B",
    "jogos": 7,
-   "numero": "5",
-   "golos": 5,
-   "assistencias": 1,
+   "numero": "2",
+   "golos": 4,
+   "assistencias": 2,
    "defesas": 0,
    "pontos": 6,
    "amarelos": 0,
@@ -146,36 +185,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "LEONARDO ROSA",
-   "equipa": "AE FISICA D B",
-   "jogos": 5,
-   "numero": "6",
-   "golos": 4,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 4,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "MARTIM RODRIGUES",
    "equipa": "CACO B",
    "jogos": 5,
    "numero": "39",
-   "golos": 4,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 4,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MARIA ROCHA",
-   "equipa": "PAREDE FC B",
-   "jogos": 7,
-   "numero": "42",
    "golos": 4,
    "assistencias": 0,
    "defesas": 0,
@@ -211,6 +224,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "MARIA ROCHA",
+   "equipa": "PAREDE FC B",
+   "jogos": 8,
+   "numero": "42",
+   "golos": 4,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "VASCO HENRIQUES",
    "equipa": "CACO B",
    "jogos": 8,
@@ -237,36 +263,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "ALICE ALVES",
-   "equipa": "AE FISICA D B",
-   "jogos": 6,
-   "numero": "2",
-   "golos": 3,
-   "assistencias": 2,
-   "defesas": 0,
-   "pontos": 5,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "LOURENÇO FERNANDES",
    "equipa": "FSE/AJ SALESIANA B",
    "jogos": 5,
    "numero": "6",
-   "golos": 3,
-   "assistencias": 1,
-   "defesas": 0,
-   "pontos": 4,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "RODRIGO GONÇALVES",
-   "equipa": "AE FISICA D B",
-   "jogos": 5,
-   "numero": "9",
    "golos": 3,
    "assistencias": 1,
    "defesas": 0,
@@ -369,7 +369,7 @@
   {
    "nome": "VASCO SANTOS",
    "equipa": "PAREDE FC B",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "16",
    "golos": 1,
    "assistencias": 1,
@@ -406,6 +406,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "MICAIAS CARDOSO",
+   "equipa": "PAREDE FC B",
+   "jogos": 2,
+   "numero": "17",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "ANTONIO ROSA",
    "equipa": "PAREDE FC B",
    "jogos": 3,
@@ -432,9 +445,22 @@
    "vermelhos": 0
   },
   {
+   "nome": "LUCA FRIOLI",
+   "equipa": "FSE/AJ SALESIANA B",
+   "jogos": 6,
+   "numero": "5",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "XAVIER CRUZ",
    "equipa": "AE FISICA D B",
-   "jogos": 5,
+   "jogos": 6,
    "numero": "8",
    "golos": 1,
    "assistencias": 0,
@@ -447,21 +473,8 @@
   {
    "nome": "HENRIQUE BAUDOUIN",
    "equipa": "AE FISICA D B",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "7",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "LUCA FRIOLI",
-   "equipa": "FSE/AJ SALESIANA B",
-   "jogos": 6,
-   "numero": "5",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -588,19 +601,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "MICAIAS CARDOSO",
-   "equipa": "PAREDE FC B",
-   "jogos": 1,
-   "numero": "5",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "TOMAS MALHEIRO",
    "equipa": "CACO B",
    "jogos": 1,
@@ -627,10 +627,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "EVA LEHNERT",
-   "equipa": "PAREDE FC B",
-   "jogos": 2,
-   "numero": "5",
+   "nome": "EDUARDO VALE",
+   "equipa": "FSE/AJ SALESIANA B",
+   "jogos": 3,
+   "numero": "3",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -640,10 +640,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "EDUARDO VALE",
-   "equipa": "FSE/AJ SALESIANA B",
+   "nome": "EVA LEHNERT",
+   "equipa": "PAREDE FC B",
    "jogos": 3,
-   "numero": "3",
+   "numero": "25",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -670,19 +670,6 @@
    "equipa": "AE FISICA D B",
    "jogos": 4,
    "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "INÊS MENDES",
-   "equipa": "PAREDE FC B",
-   "jogos": 5,
-   "numero": "44",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -731,10 +718,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "MARIA CATRAU",
+   "nome": "INÊS MENDES",
    "equipa": "PAREDE FC B",
    "jogos": 6,
-   "numero": "19",
+   "numero": "44",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -757,19 +744,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "DANIEL ALVES",
-   "equipa": "AE FISICA D B",
-   "jogos": 7,
-   "numero": "4",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "DUARTE FERREIRA",
    "equipa": "CACO B",
    "jogos": 7,
@@ -783,23 +757,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "GONÇALO POVOA",
-   "equipa": "AE FISICA D B",
-   "jogos": 7,
-   "numero": "10",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "HENRIQUE ANTUNES",
+   "nome": "MARIA CATRAU",
    "equipa": "PAREDE FC B",
    "jogos": 7,
-   "numero": "47",
+   "numero": "19",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -822,23 +783,23 @@
    "vermelhos": 0
   },
   {
-   "nome": "TOMAS MARÇAL",
-   "equipa": "PAREDE FC B",
-   "jogos": 7,
-   "numero": "67",
+   "nome": "ANTONIO LENCASTRE",
+   "equipa": "FSE/AJ SALESIANA B",
+   "jogos": 8,
+   "numero": "8",
    "golos": 0,
    "assistencias": 0,
-   "defesas": 2,
+   "defesas": 0,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
   },
   {
-   "nome": "ANTONIO LENCASTRE",
-   "equipa": "FSE/AJ SALESIANA B",
+   "nome": "DANIEL ALVES",
+   "equipa": "AE FISICA D B",
    "jogos": 8,
-   "numero": "8",
+   "numero": "4",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -855,6 +816,45 @@
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "GONÇALO POVOA",
+   "equipa": "AE FISICA D B",
+   "jogos": 8,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "HENRIQUE ANTUNES",
+   "equipa": "PAREDE FC B",
+   "jogos": 8,
+   "numero": "47",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "TOMAS MARÇAL",
+   "equipa": "PAREDE FC B",
+   "jogos": 8,
+   "numero": "67",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 2,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,

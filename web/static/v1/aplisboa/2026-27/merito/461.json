@@ -1,8 +1,8 @@
 {
  "competicao_id": 461,
  "nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL I - SERIE B",
- "jogos_lidos": 18,
- "jogos_sem_boletim": 0,
+ "jogos_lidos": 19,
+ "jogos_sem_boletim": 1,
  "linhas": [
   {
    "posicao": 1,
@@ -40,23 +40,23 @@
   {
    "posicao": 4,
    "equipa": "HC SINTRA",
-   "jogos": 7,
-   "participantes": 62,
-   "bonificacao": 63,
-   "penalizacao": -7,
-   "pontos": 56,
+   "jogos": 8,
+   "participantes": 71,
+   "bonificacao": 72,
+   "penalizacao": -8,
+   "pontos": 64,
    "media": 8.0,
    "por_confirmar": 0
   },
   {
    "posicao": 5,
    "equipa": "CD PAÇO ARCOS A",
-   "jogos": 7,
-   "participantes": 49,
-   "bonificacao": 52,
-   "penalizacao": -27,
-   "pontos": 25,
-   "media": 3.57,
+   "jogos": 8,
+   "participantes": 56,
+   "bonificacao": 62,
+   "penalizacao": -29,
+   "pontos": 33,
+   "media": 4.12,
    "por_confirmar": 0
   }
  ]
