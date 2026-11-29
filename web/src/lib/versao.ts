@@ -169,6 +169,12 @@ export const NOVIDADES: Novidade[] = [
 				titulo: '🔘 Os jogos do dia por liga',
 				texto:
 					'Por baixo dos dias há agora um botão por liga — Todos, APL, Placard, Feminino, 2.ª e 3.ª Divisão e Sub-23 —, cada um com quantos jogos tem nesse dia. Ao lado escolhes o escalão na APL, ou a zona numa liga nacional.'
+			},
+			{
+				tipo: 'corrigido',
+				titulo: '🕒 A idade dos dados, por palavras',
+				texto:
+					'No topo, ao lado da lupa, lê-se agora "dados há 12 min" em vez de um "há 12 min" solto, e a conta avança sozinha com a app aberta. Fica cor de laranja quando um jogo já devia ter resultado e os dados ainda são de antes dele — e não numa paragem do calendário, como a do Natal.'
 			}
 		]
 	},
