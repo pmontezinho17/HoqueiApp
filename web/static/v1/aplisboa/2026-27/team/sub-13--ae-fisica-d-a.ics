@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10132@hoquei.pages.dev
-DTSTAMP:20261128T000000Z
-DTSTART:20261128T154500Z
-DTEND:20261128T171500Z
-SUMMARY:🏑 Sub-13 🏑 FSE/AJ Salesiana vs AE Fisica D A
-LOCATION:Salesianos do Estoril
-DESCRIPTION:FSE/AJ Salesiana 2–6 AE Fisica D A\nCAMP. REG. SUB-13 - 2ª F
- ASE · Série H · SUB-13\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/1
- 0132\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10132
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10134@hoquei.pages.dev
 DTSTAMP:20261201T000000Z
 DTSTART:20261201T193000Z

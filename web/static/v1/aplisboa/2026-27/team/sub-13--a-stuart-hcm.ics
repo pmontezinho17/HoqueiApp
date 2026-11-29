@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10119@hoquei.pages.dev
-DTSTAMP:20261128T000000Z
-DTSTART:20261128T144500Z
-DTEND:20261128T161500Z
-SUMMARY:🏑 Sub-13 🏑 A Stuart HCM vs Criar-T GD
-LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
-DESCRIPTION:A Stuart HCM 1–0 Criar-T GD\nCAMP. REG. SUB-13 - 2ª FASE · 
- Série G · SUB-13\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jogo/
- 10119\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10119
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10122@hoquei.pages.dev
 DTSTAMP:20261201T000000Z
 DTSTART:20261201T103000Z

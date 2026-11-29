@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10144@hoquei.pages.dev
-DTSTAMP:20261128T000000Z
-DTSTART:20261128T150000Z
-DTEND:20261128T163000Z
-SUMMARY:🏑 Sub-13 🏑 HC Sintra vs Caco B
-LOCATION:Hockey Club de Sintra
-DESCRIPTION:HC Sintra 0–0 Caco B\nCAMP. REG. SUB-13 - 2ª FASE · Série 
- I · SUB-13\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10144\nDados da
-  Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10144
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10145@hoquei.pages.dev
 DTSTAMP:20261201T000000Z
 DTSTART:20261201T173000Z

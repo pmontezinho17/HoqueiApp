@@ -8,16 +8,4 @@ X-WR-CALDESC:Jogos de SC Tomar (Sub-17)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:jogo-10161@hoquei.pages.dev
-DTSTAMP:20261128T000000Z
-DTSTART:20261128T174500Z
-DTEND:20261128T191500Z
-SUMMARY:🏑 Sub-17 🏑 SC Tomar vs CD Boliqueime
-LOCATION:Pavilhão Parede F.C.
-DESCRIPTION:SC Tomar 3–1 CD Boliqueime\nCAMP. REG. SUB-17 - PLAY OFF ACES
- SO · SUB-17\nPAV. PAREDE\nhttps://hoquei.pages.dev/jogo/10161\nDados da A
- ssociação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10161
-END:VEVENT
 END:VCALENDAR
