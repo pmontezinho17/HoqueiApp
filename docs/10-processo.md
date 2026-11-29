@@ -14,7 +14,7 @@ escrito em código em vez de na memória de alguém.
 | Repositório | `pmontezinho17/HoqueiApp`, público |
 | Ambientes | **produção** `hoquei.pages.dev` · **testes** `testes.hoquei.pages.dev` |
 | O que separa os dois | **tudo.** O site de testes tem base de dados própria desde 15/10 e dados seus desde 30/10, lidos pelo raspador do `dev` quando se carrega no botão do `ramo.yml` |
-| Testes automáticos | 419 no raspador, 704 no `web/` — bloqueantes no CI, excepto os marcados `fonte` |
+| Testes automáticos | 430 no raspador, 704 no `web/` — bloqueantes no CI, excepto os marcados `fonte` |
 | Depois de publicar | `scripts/verificar_producao.py` pergunta ao site 7 coisas, nos dois publicadores |
 | Vigia | o relógio da Cloudflare sonda produção de 10 em 10 minutos, 24 h por dia |
 | Protecção do `main` | ruleset `main protegido`, quatro regras activas desde 18/10: PR obrigatório, `scraper` e `web` verdes, sem apagar nem reescrever. O robô dos dados entra por chave de implantação |
@@ -131,6 +131,19 @@ duas horas depois, traz tudo. A reversão é uma chamada à API.
 Quem vir uma ronda a falhar no `git push` com `GH013` sabe o que aconteceu: a excepção da chave não
 está a ser respeitada, e a decisão é tirar as duas últimas regras enquanto se percebe porquê — não
 tirar a chave.
+
+### Um merge no `main` não põe no ar dados mais velhos do que os que lá estão
+
+Um push no `main` publica a árvore **commitada**, e num dia de jogos o CDN está à frente dela: os
+resultados do ciclo ao vivo só chegam ao repositório com a ronda completa seguinte. A 29/11/2026 o
+dono fundiu seis PRs às 21:47, com os jogos acabados às 21:22 e o último commit de dados das 20:04,
+e produção voltou duas vezes a mostrar dois jogos acabados como "ao vivo", com o marcador de hora e
+meia antes. Quem repôs foi a ronda das 22:00.
+
+Desde então o "PRODUÇÃO · Dados e publicação" em só publicar compara primeiro a agenda do ar com a
+commitada (`hoquei.sem_recuar`, zero pedidos à fonte) e **não publica** se o ar souber de um
+resultado que o commit não sabe. O código não se perde: entra com a próxima ronda completa que
+traga dados, ou já, com `publicar_sempre`. Na dúvida — a agenda do ar não se lê —, publica.
 
 ### O rótulo e o ramo são coisas diferentes
 
