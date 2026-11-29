@@ -33,10 +33,22 @@ DESCRIPTION:AD Oeiras B vs UD Vilafranquense\nCAMP. REG. SUB-17 - 2ª FASE
 URL:https://hoquei.pages.dev/jogo/10224
 END:VEVENT
 BEGIN:VEVENT
+UID:jogo-10227@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T000000Z
+DTEND:20261208T013000Z
+SUMMARY:🏑 Sub-17 🏑 CD Boliqueime vs UD Vilafranquense
+LOCATION:Pavilhao Desportivo Boliqueime
+DESCRIPTION:CD Boliqueime vs UD Vilafranquense\nCAMP. REG. SUB-17 - 2ª FAS
+ E · Série L · SUB-17\nPAV. BOLIQUEIME\nhttps://hoquei.pages.dev/jogo/10
+ 227\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10227
+END:VEVENT
+BEGIN:VEVENT
 UID:jogo-10229@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
-DTSTART:20261212T000000Z
-DTEND:20261212T013000Z
+DTSTART:20261212T163000Z
+DTEND:20261212T180000Z
 SUMMARY:🏑 Sub-17 🏑 Caco B vs UD Vilafranquense
 LOCATION:Clube Atlético de Campo de Ourique (CACO)
 DESCRIPTION:Caco B vs UD Vilafranquense\nCAMP. REG. SUB-17 - 2ª FASE · S
@@ -55,5 +67,17 @@ DESCRIPTION:UD Vilafranquense vs AD Oeiras B\nCAMP. REG. SUB-17 - 2ª FASE
  · Série L · SUB-17\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/jogo/
  10230\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10230
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10233@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T163000Z
+DTEND:20270109T180000Z
+SUMMARY:🏑 Sub-17 🏑 UD Vilafranquense vs CD Boliqueime
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense vs CD Boliqueime\nCAMP. REG. SUB-17 - 2ª FAS
+ E · Série L · SUB-17\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/jog
+ o/10233\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10233
 END:VEVENT
 END:VCALENDAR

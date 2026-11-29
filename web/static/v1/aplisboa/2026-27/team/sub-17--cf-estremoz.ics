@@ -22,14 +22,14 @@ URL:https://hoquei.pages.dev/jogo/10235
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10237@hoquei.pages.dev
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T000000Z
-DTEND:20261208T013000Z
+DTSTAMP:20261219T000000Z
+DTSTART:20261219T120000Z
+DTEND:20261219T133000Z
 SUMMARY:🏑 Sub-17 🏑 CF Estremoz vs CD Mafra
-LOCATION:Pavilhão Municipal de Estremoz
+LOCATION:Pavilhão Clube Desportivo de Mafra
 DESCRIPTION:CF Estremoz vs CD Mafra\nCAMP. REG. SUB-17 - 2ª FASE · Série
-  M · SUB-17\nPAV. ESTREMOZ\nhttps://hoquei.pages.dev/jogo/10237\nDados da
-  Associação de Patinagem de Lisboa. Site não oficial.
+  M · SUB-17\nPAV. MAFRA\nhttps://hoquei.pages.dev/jogo/10237\nDados da As
+ sociação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10237
 END:VEVENT
 BEGIN:VEVENT
@@ -48,8 +48,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10242@hoquei.pages.dev
 DTSTAMP:20270116T000000Z
-DTSTART:20270116T000000Z
-DTEND:20270116T013000Z
+DTSTART:20270116T160000Z
+DTEND:20270116T173000Z
 SUMMARY:🏑 Sub-17 🏑 CF Estremoz vs Biblioteca IR A
 LOCATION:Pavilhão Municipal de Estremoz
 DESCRIPTION:CF Estremoz vs Biblioteca IR A\nCAMP. REG. SUB-17 - 2ª FASE ·
@@ -60,8 +60,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10245@hoquei.pages.dev
 DTSTAMP:20270123T000000Z
-DTSTART:20270123T000000Z
-DTEND:20270123T013000Z
+DTSTART:20270123T160000Z
+DTEND:20270123T173000Z
 SUMMARY:🏑 Sub-17 🏑 CF Estremoz vs A Stuart HCM
 LOCATION:Pavilhão Municipal de Estremoz
 DESCRIPTION:CF Estremoz vs A Stuart HCM\nCAMP. REG. SUB-17 - 2ª FASE · S
@@ -72,20 +72,20 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10247@hoquei.pages.dev
 DTSTAMP:20270130T000000Z
-DTSTART:20270130T123000Z
-DTEND:20270130T140000Z
+DTSTART:20270130T160000Z
+DTEND:20270130T173000Z
 SUMMARY:🏑 Sub-17 🏑 CD Mafra vs CF Estremoz
-LOCATION:Pavilhão Clube Desportivo de Mafra
+LOCATION:Pavilhão Municipal de Estremoz
 DESCRIPTION:CD Mafra vs CF Estremoz\nCAMP. REG. SUB-17 - 2ª FASE · Série
-  M · SUB-17\nPAV. MAFRA\nhttps://hoquei.pages.dev/jogo/10247\nDados da As
- sociação de Patinagem de Lisboa. Site não oficial.
+  M · SUB-17\nPAV. ESTREMOZ\nhttps://hoquei.pages.dev/jogo/10247\nDados da
+  Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10247
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10250@hoquei.pages.dev
 DTSTAMP:20270213T000000Z
-DTSTART:20270213T000000Z
-DTEND:20270213T013000Z
+DTSTART:20270213T160000Z
+DTEND:20270213T173000Z
 SUMMARY:🏑 Sub-17 🏑 CF Estremoz vs Criar-T GD
 LOCATION:Pavilhão Municipal de Estremoz
 DESCRIPTION:CF Estremoz vs Criar-T GD\nCAMP. REG. SUB-17 - 2ª FASE · Sér

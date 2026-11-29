@@ -718,10 +718,10 @@
   ],
   "inicio": [
    "11:00",
-   "11:25"
+   "11:28"
   ],
   "termo": [
-   "12:05",
+   "11:23",
    "12:07"
   ],
   "capitao_casa": null,
@@ -780,6 +780,7 @@
    "avisos": []
   }
  ],
+ "merito_revisto": "2026-11-29",
  "em_pista": [
   {
    "equipa": "HC LOURINHÃ",

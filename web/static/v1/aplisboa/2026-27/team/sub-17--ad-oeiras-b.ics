@@ -9,6 +9,18 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:jogo-10222@hoquei.pages.dev
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T180000Z
+DTEND:20261201T193000Z
+SUMMARY:🏑 Sub-17 🏑 CD Boliqueime vs AD Oeiras B
+LOCATION:Pavilhao Desportivo Boliqueime
+DESCRIPTION:CD Boliqueime vs AD Oeiras B\nCAMP. REG. SUB-17 - 2ª FASE · S
+ érie L · SUB-17\nPAV. BOLIQUEIME\nhttps://hoquei.pages.dev/jogo/10222\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10222
+END:VEVENT
+BEGIN:VEVENT
 UID:jogo-10224@hoquei.pages.dev
 DTSTAMP:20261205T000000Z
 DTSTART:20261205T203000Z
@@ -31,6 +43,18 @@ DESCRIPTION:AD Oeiras B vs Caco B\nCAMP. REG. SUB-17 - 2ª FASE · Série L
   · SUB-17\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10226\nDados da
   Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10226
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10228@hoquei.pages.dev
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T180000Z
+DTEND:20261212T193000Z
+SUMMARY:🏑 Sub-17 🏑 AD Oeiras B vs CD Boliqueime
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras B vs CD Boliqueime\nCAMP. REG. SUB-17 - 2ª FASE · S
+ érie L · SUB-17\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10228\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10228
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10230@hoquei.pages.dev

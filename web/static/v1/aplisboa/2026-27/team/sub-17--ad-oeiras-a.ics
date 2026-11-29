@@ -33,6 +33,18 @@ DESCRIPTION:AE Fisica D A vs AD Oeiras A\nCAMP. REG. SUB-17 - 2ª FASE · S
 URL:https://hoquei.pages.dev/jogo/10177
 END:VEVENT
 BEGIN:VEVENT
+UID:jogo-10179@hoquei.pages.dev
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T160000Z
+DTEND:20261208T173000Z
+SUMMARY:🏑 Sub-17 🏑 AD Oeiras A vs SC Tomar
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras A vs SC Tomar\nCAMP. REG. SUB-17 - 2ª FASE · Série
+  H · SUB-17\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10179\nDados 
+ da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10179
+END:VEVENT
+BEGIN:VEVENT
 UID:jogo-10180@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
 DTSTART:20261212T210000Z
@@ -55,5 +67,17 @@ DESCRIPTION:AD Oeiras A vs AE Fisica D A\nCAMP. REG. SUB-17 - 2ª FASE · S
  érie H · SUB-17\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10183\nD
  ados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10183
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10185@hoquei.pages.dev
+DTSTAMP:20270109T000000Z
+DTSTART:20270109T163000Z
+DTEND:20270109T180000Z
+SUMMARY:🏑 Sub-17 🏑 SC Tomar vs AD Oeiras A
+LOCATION:Pavilhão Jacome Ratton
+DESCRIPTION:SC Tomar vs AD Oeiras A\nCAMP. REG. SUB-17 - 2ª FASE · Série
+  H · SUB-17\nPAV.JACOME RATTON\nhttps://hoquei.pages.dev/jogo/10185\nDado
+ s da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10185
 END:VEVENT
 END:VCALENDAR

@@ -1087,7 +1087,50 @@
    "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "JOSE MARTINS",
+   "Árbitro Auxiliar": "HUGO BICA",
+   "Cronometrista": "TANIA GOCALVES",
+   "Diretor de campo": "ANA TORRAO",
+   "Gestor de segurança": "PAULO TORRAO"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 1,
+    "fora": 1
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 2,
+    "fora": 1
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 3,
+    "fora": 2
+   }
+  ],
+  "faltas_casa": [
+   6,
+   5
+  ],
+  "faltas_fora": [
+   6,
+   8
+  ],
+  "inicio": [
+   "16:30",
+   "17:19"
+  ],
+  "termo": [
+   "17:09",
+   "17:59"
+  ],
+  "capitao_casa": "SANTIAGO GONÇALVES",
+  "capitao_fora": "PEDRO SANTOS"
+ },
  "competicao_id": 457,
  "categoria": "SUB-19",
  "jornada": "8ª JORNADA",
