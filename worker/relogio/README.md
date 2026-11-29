@@ -164,6 +164,11 @@ Pede o disparo sobre um ramo que não existe. Sem permissão, a GitHub responde 
 olhar para o ramo; com permissão, chega a olhar e responde 422 *No ref found*. **Aqui o 422 é
 a boa notícia** e a resposta di-lo por palavras.
 
+**Mas só o 422 *No ref found*.** A 28/11/2026 a GitHub desactivou as Actions da conta e passou
+a responder 422 *Actions has been disabled for this user* a todos os disparos. O `?verificar`
+olhava só para o número e disse "pode lançar workflows" enquanto nenhuma ronda corria. Agora lê
+a mensagem (`lerVerificacao`), e esse caso responde 502 com a razão.
+
 Serve porque a prova a sério — um disparo verdadeiro — só aparece quando há jogos, e isso
 pode ser no dia seguinte.
 

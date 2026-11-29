@@ -356,8 +356,8 @@
    "hora": "11:00:00",
    "casa": "BIBLIOTECA IR",
    "fora": "SL BENFICA",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 1,
+   "golos_fora": 10,
    "recinto": "PAV. MURCHES",
    "ao_vivo": false
   },
@@ -468,15 +468,15 @@
      "posicao": 1,
      "equipa": "SL BENFICA",
      "logo": "/intranet/logos/1.png",
-     "jogos": 7,
-     "vitorias": 7,
+     "jogos": 8,
+     "vitorias": 8,
      "empates": 0,
      "derrotas": 0,
-     "golos_marcados": 60,
-     "golos_sofridos": 8,
-     "diferenca": 52,
-     "racio": 7.5,
-     "pontos": 21
+     "golos_marcados": 70,
+     "golos_sofridos": 9,
+     "diferenca": 61,
+     "racio": 7.78,
+     "pontos": 24
     },
     {
      "posicao": 2,
@@ -522,20 +522,6 @@
     },
     {
      "posicao": 5,
-     "equipa": "BIBLIOTECA IR",
-     "logo": "/intranet/logos/22.png",
-     "jogos": 7,
-     "vitorias": 1,
-     "empates": 0,
-     "derrotas": 6,
-     "golos_marcados": 17,
-     "golos_sofridos": 48,
-     "diferenca": -31,
-     "racio": 0.35,
-     "pontos": 3
-    },
-    {
-     "posicao": 6,
      "equipa": "UD VILAFRANQUENSE",
      "logo": "/intranet/logos/15.png",
      "jogos": 7,
@@ -545,6 +531,20 @@
      "golos_marcados": 16,
      "golos_sofridos": 52,
      "diferenca": -36,
+     "racio": 0.31,
+     "pontos": 3
+    },
+    {
+     "posicao": 6,
+     "equipa": "BIBLIOTECA IR",
+     "logo": "/intranet/logos/22.png",
+     "jogos": 8,
+     "vitorias": 1,
+     "empates": 0,
+     "derrotas": 7,
+     "golos_marcados": 18,
+     "golos_sofridos": 58,
+     "diferenca": -40,
      "racio": 0.31,
      "pontos": 3
     }

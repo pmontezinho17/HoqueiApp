@@ -1,4 +1,4 @@
-import { agoraEmLisboa, precisamDeCobertura, emMinutos, vigiarProducao, eTiqueDeDia, rondaDevida, jaLancada, haEmEspera } from './src/index.js';
+import { agoraEmLisboa, precisamDeCobertura, emMinutos, vigiarProducao, eTiqueDeDia, rondaDevida, jaLancada, haEmEspera, lerVerificacao } from './src/index.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -305,6 +305,16 @@ t('o ao vivo não se dispara com outra corrida já à espera de vez', () => {
 
 // O fecho tem de esperar pelos testes assíncronos: antes estava a meio do ficheiro e o
 // `process.exit` corria antes de a vigia de produção sequer começar.
+t('o ?verificar só aceita o 422 No ref found, e não qualquer 422', () => {
+  assert.equal(lerVerificacao(422, '{"message":"No ref found for: refs/heads/x"}').pode, true);
+  // 28/11/2026: Actions desactivadas na conta, e o ?verificar dizia que estava tudo bem
+  const d = lerVerificacao(422, '{"message":"Actions has been disabled for this user."}');
+  assert.equal(d.pode, false);
+  assert.match(d.nota, /desactivou as Actions/);
+  assert.equal(lerVerificacao(403, '{"message":"Resource not accessible"}').pode, false);
+  assert.equal(lerVerificacao(422, '').pode, false);
+});
+
 await Promise.all(pendentes);
 console.log(falhas ? `\n${falhas} falha(s)` : '\ntodos passaram');
 process.exit(falhas ? 1 : 0);
