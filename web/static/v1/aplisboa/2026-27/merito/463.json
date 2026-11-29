@@ -1,7 +1,7 @@
 {
  "competicao_id": 463,
  "nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL II - SERIE D",
- "jogos_lidos": 18,
+ "jogos_lidos": 19,
  "jogos_sem_boletim": 0,
  "linhas": [
   {
@@ -18,23 +18,23 @@
   {
    "posicao": 2,
    "equipa": "SC TORRES",
-   "jogos": 7,
-   "participantes": 63,
-   "bonificacao": 79,
+   "jogos": 8,
+   "participantes": 73,
+   "bonificacao": 93,
    "penalizacao": -7,
-   "pontos": 72,
-   "media": 10.29,
+   "pontos": 86,
+   "media": 10.75,
    "por_confirmar": 0
   },
   {
    "posicao": 3,
    "equipa": "SPORTING CP B",
-   "jogos": 7,
-   "participantes": 58,
-   "bonificacao": 70,
+   "jogos": 8,
+   "participantes": 66,
+   "bonificacao": 78,
    "penalizacao": -5,
-   "pontos": 65,
-   "media": 9.29,
+   "pontos": 73,
+   "media": 9.12,
    "por_confirmar": 0
   },
   {

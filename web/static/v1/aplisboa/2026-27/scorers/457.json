@@ -1,16 +1,16 @@
 {
  "competicao_id": 457,
- "jogos_considerados": 21,
+ "jogos_considerados": 22,
  "jogadores": [
   {
    "nome": "TOMÁS NEVES",
    "equipa": "SL BENFICA",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "8",
-   "golos": 15,
-   "assistencias": 6,
+   "golos": 20,
+   "assistencias": 7,
    "defesas": 0,
-   "pontos": 21,
+   "pontos": 27,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -133,6 +133,32 @@
    "vermelhos": 0
   },
   {
+   "nome": "DIOGO ATAÍDE",
+   "equipa": "SL BENFICA",
+   "jogos": 5,
+   "numero": "7",
+   "golos": 7,
+   "assistencias": 3,
+   "defesas": 0,
+   "pontos": 10,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DIOGO FONSECA",
+   "equipa": "SL BENFICA",
+   "jogos": 7,
+   "numero": "9",
+   "golos": 6,
+   "assistencias": 12,
+   "defesas": 0,
+   "pontos": 18,
+   "amarelos": 1,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "BERNARDO SOARES",
    "equipa": "HC TURQUEL",
    "jogos": 3,
@@ -159,22 +185,9 @@
    "vermelhos": 0
   },
   {
-   "nome": "DIOGO ATAÍDE",
-   "equipa": "SL BENFICA",
-   "jogos": 4,
-   "numero": "7",
-   "golos": 5,
-   "assistencias": 2,
-   "defesas": 0,
-   "pontos": 7,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "GUILHERME SOUSA",
    "equipa": "BIBLIOTECA IR",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "9",
    "golos": 5,
    "assistencias": 2,
@@ -198,32 +211,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "DIOGO FONSECA",
-   "equipa": "SL BENFICA",
-   "jogos": 6,
-   "numero": "9",
-   "golos": 4,
-   "assistencias": 9,
-   "defesas": 0,
-   "pontos": 13,
-   "amarelos": 1,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
-   "nome": "AFONSO MAURICIO",
-   "equipa": "BIBLIOTECA IR",
-   "jogos": 7,
-   "numero": "2",
-   "golos": 4,
-   "assistencias": 3,
-   "defesas": 0,
-   "pontos": 7,
-   "amarelos": 2,
-   "azuis": 4,
-   "vermelhos": 0
-  },
-  {
    "nome": "PEDRO GOUVEIA",
    "equipa": "UD VILAFRANQUENSE",
    "jogos": 7,
@@ -234,6 +221,32 @@
    "pontos": 7,
    "amarelos": 0,
    "azuis": 3,
+   "vermelhos": 0
+  },
+  {
+   "nome": "AFONSO MAURICIO",
+   "equipa": "BIBLIOTECA IR",
+   "jogos": 8,
+   "numero": "2",
+   "golos": 4,
+   "assistencias": 3,
+   "defesas": 0,
+   "pontos": 7,
+   "amarelos": 2,
+   "azuis": 4,
+   "vermelhos": 0
+  },
+  {
+   "nome": "TIAGO PEIXOTO",
+   "equipa": "SL BENFICA",
+   "jogos": 8,
+   "numero": "11",
+   "golos": 4,
+   "assistencias": 2,
+   "defesas": 0,
+   "pontos": 6,
+   "amarelos": 0,
+   "azuis": 1,
    "vermelhos": 0
   },
   {
@@ -263,15 +276,41 @@
    "vermelhos": 0
   },
   {
+   "nome": "JOÃO HENRIQUES",
+   "equipa": "BIBLIOTECA IR",
+   "jogos": 8,
+   "numero": "4",
+   "golos": 4,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 1,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "MARTIM PESSA",
    "equipa": "BIBLIOTECA IR",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "7",
    "golos": 3,
    "assistencias": 4,
    "defesas": 0,
    "pontos": 7,
    "amarelos": 1,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "VICENTE SOARES",
+   "equipa": "SL BENFICA",
+   "jogos": 8,
+   "numero": "6",
+   "golos": 3,
+   "assistencias": 4,
+   "defesas": 0,
+   "pontos": 7,
+   "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
   },
@@ -302,55 +341,16 @@
    "vermelhos": 0
   },
   {
-   "nome": "TIAGO PEIXOTO",
-   "equipa": "SL BENFICA",
-   "jogos": 7,
-   "numero": "11",
-   "golos": 3,
-   "assistencias": 2,
-   "defesas": 0,
-   "pontos": 5,
-   "amarelos": 0,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
-   "nome": "VICENTE SOARES",
-   "equipa": "SL BENFICA",
-   "jogos": 7,
-   "numero": "6",
-   "golos": 3,
-   "assistencias": 2,
-   "defesas": 0,
-   "pontos": 5,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "VICENTE PERES",
    "equipa": "SL BENFICA",
-   "jogos": 1,
-   "numero": "7",
+   "jogos": 2,
+   "numero": "97",
    "golos": 3,
    "assistencias": 0,
    "defesas": 0,
    "pontos": 3,
    "amarelos": 0,
    "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "JOÃO HENRIQUES",
-   "equipa": "BIBLIOTECA IR",
-   "jogos": 7,
-   "numero": "4",
-   "golos": 3,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 3,
-   "amarelos": 1,
-   "azuis": 1,
    "vermelhos": 0
   },
   {
@@ -380,19 +380,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "MANUEL SOUSA",
-   "equipa": "SL BENFICA",
-   "jogos": 2,
-   "numero": "97",
-   "golos": 2,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "DINIS VICENTE",
    "equipa": "HC TURQUEL",
    "jogos": 3,
@@ -406,9 +393,22 @@
    "vermelhos": 0
   },
   {
+   "nome": "MANUEL SOUSA",
+   "equipa": "SL BENFICA",
+   "jogos": 3,
+   "numero": "77",
+   "golos": 2,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "DIOGO HENRIQUES",
    "equipa": "BIBLIOTECA IR",
-   "jogos": 5,
+   "jogos": 6,
    "numero": "8",
    "golos": 2,
    "assistencias": 0,
@@ -640,19 +640,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "AFONSO ROSÁRIO",
-   "equipa": "SL BENFICA",
-   "jogos": 1,
-   "numero": "19",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "ANDRÉ ROSADO",
    "equipa": "SL BENFICA",
    "jogos": 1,
@@ -783,9 +770,9 @@
    "vermelhos": 0
   },
   {
-   "nome": "TIAGO FERREIRA",
+   "nome": "AFONSO ANDRÉ",
    "equipa": "SL BENFICA",
-   "jogos": 1,
+   "jogos": 2,
    "numero": "77",
    "golos": 0,
    "assistencias": 0,
@@ -796,10 +783,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "AFONSO ANDRÉ",
+   "nome": "AFONSO ROSÁRIO",
    "equipa": "SL BENFICA",
    "jogos": 2,
-   "numero": "77",
+   "numero": "19",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -861,6 +848,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "TIAGO FERREIRA",
+   "equipa": "SL BENFICA",
+   "jogos": 2,
+   "numero": "87",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "TOMÁS FLORÊNCIO",
    "equipa": "HC LOURINHÃ",
    "jogos": 2,
@@ -900,49 +900,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "DANIEL MOREIRA",
-   "equipa": "SL BENFICA",
-   "jogos": 3,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "DUARTE MARTINS",
-   "equipa": "BIBLIOTECA IR",
-   "jogos": 3,
-   "numero": "6",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "DUARTE SANCHES",
    "equipa": "S ALENQUER BENFICA",
    "jogos": 3,
    "numero": "22",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MATEUS TORRADO",
-   "equipa": "BIBLIOTECA IR",
-   "jogos": 3,
-   "numero": "6",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -978,10 +939,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "AFONSO MARQUES",
-   "equipa": "BIBLIOTECA IR",
+   "nome": "AFONSO MATIAS",
+   "equipa": "UD VILAFRANQUENSE",
    "jogos": 4,
-   "numero": "10",
+   "numero": "15",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -991,10 +952,23 @@
    "vermelhos": 0
   },
   {
-   "nome": "AFONSO MATIAS",
-   "equipa": "UD VILAFRANQUENSE",
+   "nome": "DANIEL MOREIRA",
+   "equipa": "SL BENFICA",
    "jogos": 4,
-   "numero": "15",
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DUARTE MARTINS",
+   "equipa": "BIBLIOTECA IR",
+   "jogos": 4,
+   "numero": "6",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -1030,6 +1004,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "MATEUS TORRADO",
+   "equipa": "BIBLIOTECA IR",
+   "jogos": 4,
+   "numero": "5",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "PEDRO ADELINO",
    "equipa": "S ALENQUER BENFICA",
    "jogos": 4,
@@ -1043,10 +1030,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "AFONSO GROSA",
+   "nome": "AFONSO MARQUES",
    "equipa": "BIBLIOTECA IR",
-   "jogos": 6,
-   "numero": "3",
+   "jogos": 5,
+   "numero": "10",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -1078,6 +1065,19 @@
    "defesas": 2,
    "pontos": 0,
    "amarelos": 1,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "AFONSO GROSA",
+   "equipa": "BIBLIOTECA IR",
+   "jogos": 7,
+   "numero": "3",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
   },
@@ -1173,19 +1173,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "MATEUS GASPAR",
-   "equipa": "BIBLIOTECA IR",
-   "jogos": 7,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 1,
-   "pontos": 0,
-   "amarelos": 1,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "PEDRO SANTOS",
    "equipa": "S ALENQUER BENFICA",
    "jogos": 7,
@@ -1209,6 +1196,19 @@
    "pontos": 0,
    "amarelos": 0,
    "azuis": 1,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MATEUS GASPAR",
+   "equipa": "BIBLIOTECA IR",
+   "jogos": 8,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 1,
+   "pontos": 0,
+   "amarelos": 1,
+   "azuis": 0,
    "vermelhos": 0
   }
  ],
