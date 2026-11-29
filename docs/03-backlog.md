@@ -4040,6 +4040,56 @@ porque são a melhor medição que este projecto tem sobre se vale a pena contin
 qualquer destes itens existir. Fechar o ciclo não é publicar — é o pedido ficar escrito num
 sítio onde o próximo a passar o encontre.
 
+## Auditoria externa a dois modelos, verificada contra o código (29/11/2026)
+
+Um colega do dono fez uma auditoria ao repositório público com o seu próprio arnês: quatro
+revisores Claude redigem e um Codex, só de leitura, concorda, corrige, rejeita ou acrescenta,
+até haver acordo. Saíram **53 problemas** (0 críticos, 11 altos), em três eixos — F de
+funcional, T de técnica e U de interface — e **14 ideias** (I). Os IDs abaixo são os dela,
+com a letra dela; não se confundem com os nossos porque cada um traz sempre esta secção ao
+lado.
+
+**Confirmei sete dos onze altos contra o `main` de 29/11, e são todos reais.** O F6 é o mesmo
+achado a que eu tinha chegado sozinho nessa manhã — a #224 a culpar a APL por uma regra de
+desempate que era nossa —, e dois revisores a chegarem lá sem saberem um do outro vale mais do
+que o "67/67 acordadas" do documento, que mede consenso e não acerto.
+
+**Onde discordo:** a gravidade do T1 e do T2 ignora quem pode atacar. Os dois exigem permissão
+de escrita no repositório, e num repositório de um dono só quem a tem já pode fazer tudo. São
+médios. Fazem-se na mesma — o T1 são dez minutos. **E onde ela ficou aquém:** o T3 é mais grave
+do que diz. Um anónimo a disparar o `aviso.yml` em ciclo é carga nas Actions de uma conta que a
+GitHub tinha sinalizado na véspera. Era o R1 da revisão de 16/10, e ficou por fazer.
+
+**Foi feita antes do incidente de 28/11, ou sem o conhecer**, e por isso não pondera que o T4,
+o T5, o T9, o T11 e o T17 vivem todos nas Actions que vamos deixar. Esses entram na
+reestruturação como critério de aceitação, e não como remendo.
+
+**E é toda leitura de código.** Os U precisam de ser confirmados a 375×812 com dados reais
+antes de se mexer, como manda a regra deste projecto.
+
+### Para onde vai cada um
+
+| Grupo | IDs | Estado |
+|---|---|---|
+| **Feito** | **F2** — "O Meu Clube" lia as competições de quando se seguiu: 76 das 218 equipas sem o próximo jogo da 2.ª fase · **T3** — `/observar` e `/verificar-aviso` do observador sem chave · **F6** — a #224 e a regra de desempate | PR de reparo para o `main`, 29/11 |
+| **Já, a seguir** | **F1** — retirar um nome a pedido não sobrevive à ronda seguinte · **T14** — repetir pedidos após erros permanentes e ignorar o 429 (postura com a fonte) · **T1** — `inputs.agendamento` interpolado no `run:` · **F3/T7** — `comp/`, `teams.json` e `competitions.json` em StaleWhileRevalidate · **U1**, **U3** — a bolha de feedback e o contraste do `#767e8a` · **F7** — horas `00:00` provisórias como reais · **T6** — PNG não usados no precache · **T13** — dois `Cache-Control` nos `.ics` | por esta ordem; o F1 pede uma decisão do dono sobre o histórico público |
+| **Na reestruturação "GitHub só código"** | **T2**, **T4**, **T5**, **T9**, **T11**, **T17**, **T18**, **F4**, **F12** | critérios de aceitação do desenho novo |
+| **Ligas nacionais** (sessão dos seniores) | **F9**, **F10**, **I6** | entregues a essa sessão |
+| **Por confirmar no browser** | **U2**, **U4**–**U20**, **F5** (= U6), **F15** (= U18) | antes de qualquer correcção |
+| **Depois** | **F8**, **F11**, **F13**, **F14**, **T8**, **T10**, **T12**, **T15**, **T16** | sem urgência |
+
+**Das ideias**, a melhor relação custo-valor é a **I1**, alertas de mudança de hora ou pavilhão:
+compara a agenda anterior com a nova e não custa um pedido à APL. A **I5** (Web Push) muda a
+política de privacidade e precisa de guardar subscrições; fica para depois.
+
+### O que se leva do método
+
+A G6 Independent review do nosso método pede um revisor de outro modelo, e temos trabalhado a
+solo. Proposta: uma revisão cruzada, com o Codex só de leitura, ao PR semanal do `dev` para o
+`main`, com cada problema no formato desta auditoria — prova (ficheiro e linha, comando ou
+número), estado (`produção` ou `só no dev`) e esforço. Uma corrida por semana, na entrega de
+segunda-feira. **Por decidir pelo dono.**
+
 ## Próximo incremento (revisto a 05/10/2026)
 
 A lista que estava aqui — publicar no Cloudflare, ecrã de equipa, quadro de marcadores,
@@ -4060,6 +4110,9 @@ O que falta, por ordem de valor e não de esforço:
 
 **A ordem importa mais do que a lista.** O 1 muda o que vale a pena fazer a seguir; tudo o
 resto é adivinhar o que as pessoas vão precisar.
+
+**À frente de tudo isto está o grupo "Já, a seguir" da auditoria de 29/11** (secção acima).
+O R1 que se lê a seguir fechou-se nesse dia, como T3.
 
 **À frente de tudo isto estão o R4 e o R1**, do review externo de 16/10 — uma promessa de
 privacidade que deixou de ser verdade e um endereço aberto. Nenhum dos dois acrescenta nada ao
