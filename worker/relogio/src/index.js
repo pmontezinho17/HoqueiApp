@@ -382,6 +382,28 @@ export const eTiqueDeDia = (instante) => {
 	return h >= 6 && h <= 22;
 };
 
+/**
+ * O que o `?verificar` conclui da resposta da GitHub ao disparo sobre um ramo inexistente.
+ *
+ * Só o 422 *No ref found* prova a permissão. A 28/11/2026, às 14:57, o `?verificar` dizia
+ * "pode lançar workflows" e as rondas não corriam desde as 14:00: a GitHub respondia 422 com
+ * *"Actions has been disabled for this user"*, porque tinha desactivado as Actions da conta
+ * (o perfil e os repositórios davam 404 a quem estava de fora). O código só olhava para o
+ * número, e o 422 que devia ser a boa notícia era a pior notícia do dia.
+ */
+export function lerVerificacao(status, corpo = '') {
+	if (status === 422 && /no ref found/i.test(corpo)) {
+		return { pode: true, nota: 'o 422 No ref found é o esperado: a permissão está boa e o ramo de teste não existe, de propósito' };
+	}
+	if (status === 422 && /actions has been disabled/i.test(corpo)) {
+		return { pode: false, nota: 'a GitHub desactivou as Actions desta conta: nenhuma ronda corre até a conta ser reposta — não é o token' };
+	}
+	if (status === 403) {
+		return { pode: false, nota: 'um 403 aqui é falta da permissão Actions: Read and write — ver o README' };
+	}
+	return { pode: false, nota: 'resposta inesperada: ler o campo resposta' };
+}
+
 export default {
 	async scheduled(evento, env, ctx) {
 		// **O relógio passa a ser também o relógio do observador.**
@@ -474,15 +496,13 @@ export default {
 		// "No ref found". Ou seja, aqui o 422 é a boa notícia.
 		if (new URL(pedido.url).searchParams.has('verificar')) {
 			const r = await disparar(env, env.WORKFLOW, 'refs/heads/ramo-que-nao-existe-para-testar-o-token');
-			const pode = r.status === 422;
+			const v = lerVerificacao(r.status, r.corpo);
 			return Response.json({
-				token: pode ? 'pode lançar workflows' : 'NÃO pode lançar workflows',
+				token: v.pode ? 'pode lançar workflows' : 'NÃO pode lançar workflows',
 				http: r.status,
 				resposta: r.corpo.slice(0, 200),
-				nota: pode
-					? 'o 422 é o esperado: a permissão está boa e o ramo de teste não existe, de propósito'
-					: 'um 403 aqui é falta da permissão Actions: Read and write — ver o README',
-			}, { status: pode ? 200 : 502, headers: { 'cache-control': 'no-store' } });
+				nota: v.nota,
+			}, { status: v.pode ? 200 : 502, headers: { 'cache-control': 'no-store' } });
 		}
 
 		// `?producao` sonda sem disparar nada: serve para ver o que o `cron` veria.
