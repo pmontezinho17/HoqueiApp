@@ -178,3 +178,24 @@ assert.strictEqual(idas.rondas, 4);
 assert.deepStrictEqual(idas.por_origem.aovivo, { rondas: 2, pedidos: 5 });
 
 console.log('observador: idas à APL, 15 asserções, todas passaram');
+
+// ─── Quem pode mandar fazer (podeAgir) ───────────────────────────────────────────────────
+//
+// O `timingSafeEqual` é da Cloudflare e não existe no Node; aqui basta comparar os bytes.
+import { podeAgir } from './src/index.js';
+crypto.subtle.timingSafeEqual ??= (a, b) => a.byteLength === b.byteLength && a.every((x, i) => x === b[i]);
+{
+	const env = { CHAVE_RONDAS: 'segredo' };
+	const de = (endereco, cabecalhos = {}) => new Request(endereco, { headers: cabecalhos });
+	const fora = 'https://hoquei-observador.torneiopa.workers.dev/verificar-aviso';
+
+	assert.strictEqual(await podeAgir(de('https://observador/observar'), env), true,
+		'a ligação de serviço do relógio entra sem chave');
+	assert.strictEqual(await podeAgir(de(fora), env), false, 'de fora, sem chave, não entra');
+	assert.strictEqual(await podeAgir(de(fora, { Authorization: 'Bearer errado' }), env), false);
+	assert.strictEqual(await podeAgir(de(fora, { Authorization: 'Bearer segredo' }), env), true,
+		'as Actions entram com a CHAVE_RONDAS');
+	assert.strictEqual(await podeAgir(de(fora, { Authorization: 'Bearer ' }), {}), false,
+		'um Worker sem a chave posta não abre a porta a ninguém de fora');
+	console.log('observador: podeAgir, 5 asserções, todas passaram');
+}
