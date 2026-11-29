@@ -120,6 +120,27 @@
 
 	const segue = (equipa: string, categoria: string) => favoritos.segue(equipa, categoria);
 	const total = $derived(favoritos.lista.length);
+
+	/*
+	 * Declara a altura da barra de acção, e quem flutua no fundo sobe — **só enquanto este
+	 * ecrã está montado.**
+	 *
+	 * A bolha de opinião vive a 52px do fundo, que é exactamente onde o botão desta barra
+	 * passou a estar: num ecrã de 375px tapava-lhe a ponta direita e roubava o toque. A medida
+	 * publica-se e é a bolha que a lê (um `:global(.bolha)` perdia para a classe com âmbito do
+	 * `Feedback.svelte`, 0-2-0 contra 0-1-0).
+	 *
+	 * Até 29/11/2026 publicava-se num `:global(:root)` no CSS deste componente, e esse CSS fica
+	 * carregado depois de se sair do ecrã — e até antes de se entrar, porque o SvelteKit
+	 * pré-carrega a rota quando o rato passa pela ligação. A bolha ficava 52px mais acima em
+	 * toda a app até ao fim da sessão. Medido pela auditoria externa de 29/11 (U1 em
+	 * `docs/03-backlog.md`): de 72px para 124px em `/` e em `/competicoes`, depois de visitar
+	 * `/clube`. Com o `$effect`, a medida vive exactamente o tempo que a barra vive.
+	 */
+	$effect(() => {
+		document.documentElement.style.setProperty('--acima-da-barra', '52px');
+		return () => document.documentElement.style.removeProperty('--acima-da-barra');
+	});
 </script>
 
 <div class="cabeca">
@@ -292,18 +313,6 @@
 		background: var(--fundo);
 		border-top: 1px solid var(--borda-fraca);
 	}
-	/*
-	  Declara a altura da barra de acção, e quem flutua no fundo sobe.
-	  A bolha de opinião vive a 52px do fundo, que é exactamente onde este botão passou a
-	  estar — num ecrã de 375px tapava-lhe a ponta direita e roubava o toque. Tentei primeiro
-	  um `:global(.bolha)` com a posição nova e perdeu: o `.bolha` do `Feedback.svelte` é uma
-	  classe com âmbito, logo vale 0-2-0 contra o meu 0-1-0. Em vez de forçar com `!important`,
-	  publica-se aqui a medida e é a bolha que a lê.
-	*/
-	:global(:root) {
-		--acima-da-barra: 52px;
-	}
-
 	.principal:disabled {
 		border-color: var(--borda);
 		background: var(--borda);

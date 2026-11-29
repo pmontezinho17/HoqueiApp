@@ -169,6 +169,12 @@ export const NOVIDADES: Novidade[] = [
 				titulo: '🔘 Os jogos do dia por liga',
 				texto:
 					'Por baixo dos dias há agora um botão por liga — Todos, APL, Placard, Feminino, 2.ª e 3.ª Divisão e Sub-23 —, cada um com quantos jogos tem nesse dia. Ao lado escolhes o escalão na APL, ou a zona numa liga nacional.'
+			},
+			{
+				tipo: 'corrigido',
+				titulo: '💬 A bolha de opinião no sítio dela',
+				texto:
+					'Depois de passar pelo O Meu Clube, a bolha de opinião ficava mais acima em toda a app, por cima dos resultados. Agora só sobe no ecrã de escolher equipas, onde há um botão por baixo dela.'
 			}
 		]
 	},
