@@ -169,12 +169,6 @@ export const NOVIDADES: Novidade[] = [
 				titulo: '🔘 Os jogos do dia por liga',
 				texto:
 					'Por baixo dos dias há agora um botão por liga — Todos, APL, Placard, Feminino, 2.ª e 3.ª Divisão e Sub-23 —, cada um com quantos jogos tem nesse dia. Ao lado escolhes o escalão na APL, ou a zona numa liga nacional.'
-			},
-			{
-				tipo: 'corrigido',
-				titulo: '⏱️ Cada golo na parte certa',
-				texto:
-					'Nos Eventos de um jogo, o nome de cada parte aparece agora por cima dos seus golos — antes ficava por baixo, e lido de cima para baixo parecia que os golos eram da parte seguinte. Entre duas partes vês o resultado nesse momento, e uma linha lembra que o relógio conta o tempo que falta, como o do pavilhão.'
 			}
 		]
 	},
