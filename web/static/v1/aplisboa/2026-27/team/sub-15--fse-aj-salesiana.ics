@@ -23,13 +23,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10319@hoquei.pages.dev
 DTSTAMP:20261208T000000Z
-DTSTART:20261208T000000Z
-DTEND:20261208T013000Z
+DTSTART:20261208T113000Z
+DTEND:20261208T130000Z
 SUMMARY:🏑 Sub-15 🏑 FSE/AJ Salesiana vs UD Vilafranquense B
-LOCATION:Salesianos do Estoril
+LOCATION:Pavilhão Parede F.C.
 DESCRIPTION:FSE/AJ Salesiana vs UD Vilafranquense B\nCAMP. REG. SUB-15 - 2
- ª FASE · Série I · SUB-15\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jo
- go/10319\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+ ª FASE · Série I · SUB-15\nPAV. PAREDE\nhttps://hoquei.pages.dev/jogo/
+ 10319\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10319
 END:VEVENT
 BEGIN:VEVENT

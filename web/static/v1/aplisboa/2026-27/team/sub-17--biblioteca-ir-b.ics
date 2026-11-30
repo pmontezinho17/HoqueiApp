@@ -22,21 +22,21 @@ URL:https://hoquei.pages.dev/jogo/10255
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10256@hoquei.pages.dev
-DTSTAMP:20261212T000000Z
-DTSTART:20261212T150000Z
-DTEND:20261212T163000Z
+DTSTAMP:20261219T000000Z
+DTSTART:20261219T150000Z
+DTEND:20261219T163000Z
 SUMMARY:🏑 Sub-17 🏑 HC Sintra vs Biblioteca IR B
-LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
+LOCATION:Hockey Club de Sintra
 DESCRIPTION:HC Sintra vs Biblioteca IR B\nCAMP. REG. SUB-17 - 2ª FASE · S
- érie N · SUB-17\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.dev/jogo/10
- 256\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+ érie N · SUB-17\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10256\nDa
+ dos da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10256
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10259@hoquei.pages.dev
 DTSTAMP:20270109T000000Z
-DTSTART:20270109T170000Z
-DTEND:20270109T183000Z
+DTSTART:20270109T150000Z
+DTEND:20270109T163000Z
 SUMMARY:🏑 Sub-17 🏑 FC Castrense vs Biblioteca IR B
 LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
 DESCRIPTION:FC Castrense vs Biblioteca IR B\nCAMP. REG. SUB-17 - 2ª FASE 
@@ -59,14 +59,14 @@ URL:https://hoquei.pages.dev/jogo/10261
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10262@hoquei.pages.dev
-DTSTAMP:20270131T000000Z
-DTSTART:20270131T150000Z
-DTEND:20270131T163000Z
+DTSTAMP:20270130T000000Z
+DTSTART:20270130T150000Z
+DTEND:20270130T163000Z
 SUMMARY:🏑 Sub-17 🏑 Biblioteca IR B vs HC Sintra
-LOCATION:Hockey Club de Sintra
+LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
 DESCRIPTION:Biblioteca IR B vs HC Sintra\nCAMP. REG. SUB-17 - 2ª FASE · S
- érie N · SUB-17\nPAV. HC SINTRA\nhttps://hoquei.pages.dev/jogo/10262\nDa
- dos da Associação de Patinagem de Lisboa. Site não oficial.
+ érie N · SUB-17\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.dev/jogo/10
+ 262\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10262
 END:VEVENT
 BEGIN:VEVENT
