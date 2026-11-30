@@ -245,7 +245,7 @@ jobs:
       # com o R2 diria "diferente" também quando o R2 tem a versão mais nova do ciclo ao vivo, e
       # a ronda punha a dela por cima — o defeito de 29/11 noutra forma. Ver `hoquei/r2.py`.
       - name: O retrato dos dados, antes de os mexer
-        if: env.TEM_R2 == 'true' && (steps.vale.outputs.correr == 'true' || env.SO_PUBLICAR == 'true')
+        if: env.TEM_R2 == 'true' && steps.vale.outputs.correr == 'true'
         working-directory: scraper
         run: >-
           uv run python -m hoquei.r2 retrato --raiz ../web/static
@@ -272,6 +272,11 @@ jobs:
           --destino ../web/static/v1/aplisboa/2026-27
           ${{ env.AGENDAMENTO == '30 23 * * *' && '--rever-boletins --rever-merito' || '' }}
 
+      # **Só publicar não envia nada ao R2**, nem o `prejogo/` que refaz das fichas commitadas: com o
+      # site a ler do R2, o balde tem o que o ciclo ao vivo escreveu depois do último commit, e um
+      # pré-jogo refeito do commit punha-se por cima dele (revisão de 30/11/2026). A ronda seguinte
+      # refá-lo com o código novo.
+      #
       # **Uma falha aqui pára a ronda, e é de propósito.** Com o site a ler o `/v1` do R2, dados
       # comitados que não chegaram ao R2 são dados que ninguém vê; parar aqui deixa o commit por
       # fazer, e a ronda seguinte volta a ter estes ficheiros como mudados e envia-os.
@@ -427,19 +432,6 @@ jobs:
         if: env.SO_PUBLICAR == 'true' && steps.recuo.outputs.recua != 'true'
         working-directory: scraper
         run: uv run python -m hoquei.cli prejogo --destino ../web/static/v1/aplisboa/2026-27
-
-      - name: Enviar ao R2 o pré-jogo refeito
-        if: env.TEM_R2 == 'true' && env.SO_PUBLICAR == 'true' && steps.recuo.outputs.recua != 'true'
-        working-directory: scraper
-        env:
-          R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          R2_CHAVE_ID: ${{ secrets.R2_CHAVE_ID }}
-          R2_CHAVE_SEGREDO: ${{ secrets.R2_CHAVE_SEGREDO }}
-          R2_BALDE: ok4sticks-dados
-        run: >-
-          uv run python -m hoquei.r2 enviar --raiz ../web/static
-          --prefixo v1/aplisboa/2026-27
-          --desde "$RUNNER_TEMP/retrato.json"
 
       - name: Construir a PWA
         if: (steps.vale.outputs.correr == 'true' && (steps.commit.outputs.mudou == 'true' || inputs.publicar_sempre)) || (env.SO_PUBLICAR == 'true' && steps.recuo.outputs.recua != 'true')

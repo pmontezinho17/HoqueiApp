@@ -220,15 +220,27 @@ com a fase 1 feita, cada volta envia meia dúzia de ficheiros em vez de reenviar
   a versão mais nova do outro escritor — o defeito de 29/11 noutra forma.
 - **O ciclo ao vivo** (`scripts/aovivo.sh`) pergunta ao site se ele já lê do R2. Enquanto não, publica
   no Pages como sempre; a partir daí só envia ao R2, e acaba o deploy de ~17 s dentro de cada volta.
-  Três envios falhados seguidos fazem a corrida sair vermelha (T4). O código novo compara-se com o
-  último trazido, e não com o `HEAD` (T5).
+  Um envio que falha fica pendente e repete-se na volta seguinte; três seguidos fazem a corrida sair
+  vermelha (T4), e sem a chave do R2, com o site a ler dele, nem arranca. O código novo compara-se com
+  o último trazido, e não com o `HEAD` (T5).
+- **O que fica por resolver entre os dois escritores, e é escrito.** A ronda envia os ficheiros que
+  mudou minutos depois de os ler, e alguns — o `agenda.json`, quase sempre — vão por cima de uma
+  versão do ciclo ao vivo mais nova. O ciclo, quando chegam os dados da ronda, relê os jogos sem
+  resultado e compara com o balde uma vez (`--tudo`), e o que tiver de mais novo volta a ir. A janela
+  é uma volta ou duas, como era com o Pages. Fecha-se de vez com a Decisão 7, em que um escritor só
+  decide cada ficha.
+- **O que um escritor apaga apaga-se no R2** — um `prejogo/` de um jogo que saiu da agenda —, e só o
+  que ele próprio tinha no retrato. O site de testes, que tem um escritor só, apaga o que o balde
+  tiver a mais.
 - **A ronda** (`dados.yml`) envia ao R2 antes de comitar; uma falha pára a ronda, e a seguinte volta
-  a ter os mesmos ficheiros como mudados. A verificação de "não recuar" do #269 deixa de travar
-  entregas quando o site lê do R2, porque um deploy já não leva dados.
+  a ter os mesmos ficheiros como mudados. **Só publicar não envia nada**, nem o pré-jogo que refaz das
+  fichas commitadas, porque o balde pode ter coisas mais novas; e por isso a verificação de "não
+  recuar" do #269 deixa de travar entregas quando o site lê do R2.
 - **O site de testes** tem o seu balde, `ok4sticks-dados-testes`, ligado no ambiente Preview do
   Pages. Lá há um escritor de cada vez, e por isso compara-se com o balde (`--tudo`).
 
-**O custo.** Cada pedido ao `/v1` é uma invocação: 10 milhões por mês incluídos no plano pago, e
+**O custo, e porque é que o plano pago vem primeiro.** Cada pedido ao `/v1` é uma invocação **logo
+que o `_routes.json` novo é publicado**, com ou sem a ligação ao balde: 10 milhões por mês incluídos no plano pago, e
 $0,30 por milhão a mais. O tráfego do `/v1` não está medido — desde 13/10 não passava pelas
 Functions —, e passa a estar, nas análises do Pages, a partir do primeiro dia.
 
@@ -236,7 +248,9 @@ Functions —, e passa a estar, nas análises do Pages, a partir do primeiro dia
 
 Cada passo é reversível, e nenhum mexe em produção até ao 6.
 
-1. **O dono subscreve o Workers Paid** no painel da Cloudflare.
+1. **O dono subscreve o Workers Paid** no painel da Cloudflare. **Nada disto vai ao `main` antes**:
+   no plano grátis, o `_routes.json` novo põe cada sondagem de dados a contar para os 100 000
+   pedidos por dia, e foi assim que caímos a 13/10.
 2. **Os dois baldes**: `ok4sticks-dados` e `ok4sticks-dados-testes`.
 3. **O dono cria uma chave do R2** limitada a esses dois baldes, com leitura e escrita de objectos, e
    guarda-a na GitHub como `R2_CHAVE_ID` e `R2_CHAVE_SEGREDO`. A partir daqui as rondas e os ciclos

@@ -20,7 +20,7 @@
  * vazios, `.`/`..`, e caminhos sem extensão — para que a Function nunca chegue a perguntar ao R2
  * por uma "pasta".
  *
- * @param {string} caminho  o `pathname` já descodificado pelo URL
+ * @param {string} caminho  o `pathname`, depois do `decodeURIComponent` (o `URL` não o descodifica)
  * @returns {string | null}
  */
 export function chaveDoV1(caminho) {

@@ -4,8 +4,10 @@
  * O porquê e as regras estão em `src/lib/v1.js`. Aqui fica só o encaminhamento:
  *
  * 1. **Sem a ligação `DADOS_V1`, o ficheiro estático**, como até aqui. É o que permite publicar
- *    esta Function antes de o R2 ter os dados: nada muda até a ligação ser acrescentada no painel
- *    do Pages, e tirá-la é a forma de voltar atrás sem publicar nada.
+ *    esta Function antes de o R2 ter os dados: **o que se serve** não muda até a ligação ser
+ *    acrescentada no painel do Pages. **O que se conta muda logo**: com o `_routes.json` novo, cada
+ *    pedido ao `/v1` é uma invocação, com ou sem ligação — e é por isso que isto só chega a produção
+ *    depois do plano pago (revisão de 30/11/2026).
  * 2. **Uma cópia de 5 s em cada centro de dados** (`BORDA_SEGUNDOS`), para que mil telemóveis a
  *    pedir o mesmo `meta.json` não sejam mil leituras ao R2.
  * 3. **O objecto do R2**, com os cabeçalhos que o `_headers` dava ao estático.
@@ -31,7 +33,13 @@ export async function onRequest({ request, env, waitUntil }) {
 	if (!env.DADOS_V1) return estatico();
 
 	const url = new URL(request.url);
-	const chave = chaveDoV1(decodeURIComponent(url.pathname));
+	// um `%zz` mal escrito faz o `decodeURIComponent` lançar: isso é um 404 do estático, e não um 500
+	let chave = null;
+	try {
+		chave = chaveDoV1(decodeURIComponent(url.pathname));
+	} catch {
+		/* segue para o estático */
+	}
 	if (!chave) return estatico();
 
 	// a chave da cache é o caminho sem a pergunta: um `?t=` de quem quer fugir à cache do browser
