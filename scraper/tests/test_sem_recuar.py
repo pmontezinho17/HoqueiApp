@@ -81,13 +81,10 @@ def test_todos_os_passos_de_so_publicar_obedecem_ao_recuo():
     fluxo = Path(__file__).resolve().parents[2] / ".github" / "workflows" / "dados.yml"
     condicoes = [linha.strip() for linha in fluxo.read_text(encoding="utf-8").splitlines()
                  if linha.strip().startswith("if:") and "env.SO_PUBLICAR == 'true'" in linha]
-    # o próprio passo de verificação, e o retrato do R2 — que só lê o disco — correm antes dela
-    antes = {"if: env.SO_PUBLICAR == 'true'",
-             "if: env.TEM_R2 == 'true' && (steps.pede.outputs.correr == 'true' "
-             "|| env.SO_PUBLICAR == 'true')"}
-    depois = [c for c in condicoes if c not in antes]
-    # as quatro que constroem e publicam, e o envio do pré-jogo ao R2
-    assert len(depois) == 5, depois
+    # a do próprio passo de verificação, e as quatro que constroem e publicam
+    assert condicoes[0] == "if: env.SO_PUBLICAR == 'true'"
+    depois = condicoes[1:]
+    assert len(depois) == 4, depois
     for c in depois:
         assert "steps.recuo.outputs.recua != 'true'" in c, c
 

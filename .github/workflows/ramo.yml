@@ -295,8 +295,9 @@ jobs:
             uv run python -m hoquei.cli prejogo --destino ../web/static/v1/fpp/2026-27
           fi
 
-      # Um escritor só neste site, por isso compara-se com o que o balde tem e envia-se a diferença:
-      # num merge sem dados novos são umas listagens e nenhum envio.
+      # Um escritor só neste site, por isso compara-se com o que o balde tem e envia-se a diferença —
+      # e apaga-se o que o balde tem a mais, para "começar vazio" e "do zero" ficarem mesmo assim.
+      # Num merge sem dados novos são umas listagens e nenhum envio.
       - name: Os dados do site de testes, ficheiro a ficheiro no R2
         if: env.TEM_R2 == 'true'
         working-directory: scraper
@@ -307,7 +308,7 @@ jobs:
           R2_BALDE: ok4sticks-dados-testes
         run: >-
           uv run python -m hoquei.r2 enviar --raiz ../web/static
-          --prefixo v1/aplisboa/2026-27 --prefixo v1/fpp/2026-27 --tudo
+          --prefixo v1/aplisboa/2026-27 --prefixo v1/fpp/2026-27 --tudo --apagar
 
       - name: Guardar os dados do site de testes no R2
         id: guardar

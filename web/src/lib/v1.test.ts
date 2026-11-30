@@ -137,6 +137,13 @@ describe('a Function', () => {
 		expect(r.headers.get('ETag')).toBe('"e1"');
 	});
 
+	it('um endereço mal codificado é o estático, e não um 500', async () => {
+		const r = await onRequest(
+			contexto('https://hoquei.pages.dev/v1/aplisboa/%zz.json', { ASSETS, DADOS_V1: r2 })
+		);
+		expect(await r.text()).toBe('estatico');
+	});
+
 	it('o que o R2 ainda não tem vem do estático, e não um 404', async () => {
 		const r = await onRequest(
 			contexto('https://hoquei.pages.dev/v1/aplisboa/2026-27/agenda.json', { ASSETS, DADOS_V1: r2 })

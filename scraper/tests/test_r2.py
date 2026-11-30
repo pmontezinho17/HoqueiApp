@@ -116,3 +116,40 @@ def test_sem_credenciais_nao_finge_que_enviou(tmp_path, monkeypatch):
         assert "R2_CONTA" in str(e)
     else:
         raise AssertionError("devia ter parado")
+
+
+class TestOsApagados:
+    def _correr(self, tmp_path, monkeypatch, args, etiquetas=None):
+        pedidos = []
+        def responder(p: httpx.Request):
+            pedidos.append(p)
+            if p.method == "GET":
+                corpo = "".join(f"<Contents><Key>{k}</Key><ETag>\"{v}\"</ETag></Contents>"
+                                for k, v in (etiquetas or {}).items())
+                return httpx.Response(200, text='<ListBucketResult xmlns="http://s3.amazonaws.com/'
+                                      f'doc/2006-03-01/"><IsTruncated>false</IsTruncated>{corpo}'
+                                      '</ListBucketResult>')
+            return httpx.Response(204 if p.method == "DELETE" else 200)
+        balde = r2.Balde("c", "i", "s", "b", cliente=httpx.Client(transport=httpx.MockTransport(responder)))
+        monkeypatch.setattr(r2, "_balde_do_ambiente", lambda: balde)
+        assert r2.main(args) == 0
+        return [(p.method, p.url.path) for p in pedidos if p.method in ("PUT", "DELETE")]
+
+    def test_o_que_o_escritor_apagou_apaga_se_no_r2(self, tmp_path, monkeypatch):
+        raiz = _arvore(tmp_path, {"v1/a/prejogo/1.json": "x", "v1/a/prejogo/2.json": "y"})
+        antes = tmp_path / "antes.json"
+        antes.write_text(json.dumps(r2.retrato(raiz, "v1/a")))
+        (raiz / "v1/a/prejogo/1.json").unlink()
+        feitos = self._correr(tmp_path, monkeypatch,
+                              ["enviar", "--raiz", str(raiz), "--prefixo", "v1/a", "--desde", str(antes)])
+        assert feitos == [("DELETE", "/b/v1/a/prejogo/1.json")]
+
+    def test_o_que_o_balde_tem_a_mais_so_se_apaga_com_apagar(self, tmp_path, monkeypatch):
+        """No `--tudo` o que sobra no balde pode ser de outro escritor."""
+        raiz = _arvore(tmp_path, {"v1/a/x.json": "1"})
+        md5 = hashlib.md5(b"1").hexdigest()
+        extra = {"v1/a/x.json": md5, "v1/a/velho.json": "m"}
+        base = ["enviar", "--raiz", str(raiz), "--prefixo", "v1/a", "--tudo"]
+        assert self._correr(tmp_path, monkeypatch, base, extra) == []
+        assert self._correr(tmp_path, monkeypatch, base + ["--apagar"], extra) == [
+            ("DELETE", "/b/v1/a/velho.json")]

@@ -134,13 +134,20 @@ class Balde:
             except httpx.TransportError:
                 if tentativa == TENTATIVAS - 1:
                     raise
-            time.sleep(1 + tentativa)
+            # sem espera depois da última: dentro de uma volta de 30 s, 3 s a mais contam
+            if tentativa < TENTATIVAS - 1:
+                time.sleep(1 + tentativa)
         return r
 
     def por(self, chave: str, corpo: bytes, tipo: str) -> None:
         r = self._pedir("PUT", chave, corpo=corpo, tipo=tipo)
         if r.status_code != 200:
             raise RuntimeError(f"PUT {chave}: {r.status_code} {r.text[:200]}")
+
+    def apagar(self, chave: str) -> None:
+        r = self._pedir("DELETE", chave)
+        if r.status_code not in (200, 204):
+            raise RuntimeError(f"DELETE {chave}: {r.status_code} {r.text[:200]}")
 
     def etiquetas(self, prefixo: str) -> dict[str, str]:
         """Chave → md5 (o ETag de um objecto enviado de uma vez é o md5 do conteúdo)."""
@@ -215,6 +222,8 @@ def main(argv=None) -> int:
             g = s.add_mutually_exclusive_group(required=True)
             g.add_argument("--desde", help="o retrato tirado antes de mexer nos dados")
             g.add_argument("--tudo", action="store_true", help="compara com o que o R2 tem")
+            s.add_argument("--apagar", action="store_true",
+                           help="com --tudo: apaga do R2 o que não existe aqui (um escritor só)")
     a = p.parse_args(argv)
     raiz = Path(a.raiz)
     agora: dict[str, str] = {}
@@ -234,14 +243,25 @@ def main(argv=None) -> int:
     else:
         antes = json.loads(Path(a.desde).read_text())
     chaves = a_enviar(agora, antes)
-    # **Os apagados não se apagam.** Um ficheiro que desaparece da árvore de um escritor pode
-    # existir na de outro — a ronda e o ciclo ao vivo não têm a mesma —, e um apagão no R2 é
-    # um 404 num telemóvel. Conta-se, para se ver se algum dia valer a pena tratar.
+    # **O que o próprio escritor apagou apaga-se no R2** (revisão de 30/11/2026): um `prejogo/` de
+    # um jogo que saiu da agenda, ou o `.ics` de uma equipa que saiu da época, eram 404 no estático
+    # e ficavam a ser servidos do balde. No `--desde` os sumidos são os que **este** escritor
+    # tinha no retrato e já não tem — os dele. No `--tudo` são os que o balde tem a mais, que
+    # podem ser de outro escritor, e por isso só com `--apagar`, onde há um escritor só.
     sumidos = sorted(set(antes) - set(agora))
     t0 = time.monotonic()
     falhadas = enviar(balde, raiz, chaves)
-    print(f"r2 {balde.balde}: {len(chaves) - len(falhadas)} enviados, {len(falhadas)} falharam, "
-          f"{len(sumidos)} sumidos, em {time.monotonic() - t0:.1f}s")
+    apagados = 0
+    if a.desde or a.apagar:
+        for chave in sumidos:
+            try:
+                balde.apagar(chave)
+                apagados += 1
+            except Exception as e:
+                print(f"  falhou apagar {chave}: {e}", file=sys.stderr)
+                falhadas.append(chave)
+    print(f"r2 {balde.balde}: {len(chaves)} a enviar, {apagados} apagados, {len(falhadas)} falharam, "
+          f"em {time.monotonic() - t0:.1f}s")
     return 1 if falhadas else 0
 
 
