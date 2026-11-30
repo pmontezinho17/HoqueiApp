@@ -66,8 +66,8 @@
    "hora": "21:30:00",
    "casa": "CD PAÇO ARCOS B",
    "fora": "HC LOURINHÃ",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 3,
+   "golos_fora": 0,
    "recinto": "PAV. GIMNO. DA LOURINHÃ",
    "ao_vivo": false
   },
@@ -204,6 +204,20 @@
    "linhas": [
     {
      "posicao": 1,
+     "equipa": "CD PAÇO ARCOS B",
+     "logo": "/intranet/logos/7.png",
+     "jogos": 2,
+     "vitorias": 1,
+     "empates": 1,
+     "derrotas": 0,
+     "golos_marcados": 6,
+     "golos_sofridos": 3,
+     "diferenca": 3,
+     "racio": 2.0,
+     "pontos": 4
+    },
+    {
+     "posicao": 2,
      "equipa": "SL BENFICA B",
      "logo": "/intranet/logos/1.png",
      "jogos": 1,
@@ -215,20 +229,6 @@
      "diferenca": 1,
      "racio": 2.0,
      "pontos": 3
-    },
-    {
-     "posicao": 2,
-     "equipa": "CD PAÇO ARCOS B",
-     "logo": "/intranet/logos/7.png",
-     "jogos": 1,
-     "vitorias": 0,
-     "empates": 1,
-     "derrotas": 0,
-     "golos_marcados": 3,
-     "golos_sofridos": 3,
-     "diferenca": 0,
-     "racio": 1.0,
-     "pontos": 1
     },
     {
      "posicao": 3,
@@ -248,14 +248,14 @@
      "posicao": 4,
      "equipa": "HC LOURINHÃ",
      "logo": "/intranet/logos/21.png",
-     "jogos": 1,
+     "jogos": 2,
      "vitorias": 0,
      "empates": 0,
-     "derrotas": 1,
+     "derrotas": 2,
      "golos_marcados": 1,
-     "golos_sofridos": 2,
-     "diferenca": -1,
-     "racio": 0.5,
+     "golos_sofridos": 5,
+     "diferenca": -4,
+     "racio": 0.2,
      "pontos": 0
     }
    ]
