@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10267@hoquei.pages.dev
-DTSTAMP:20261129T000000Z
-DTSTART:20261129T163000Z
-DTEND:20261129T180000Z
-SUMMARY:🏑 Sub-15 🏑 CD Paço Arcos A vs SL Benfica A
-LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
-DESCRIPTION:CD Paço Arcos A 2–4 SL Benfica A\nCAMP. REG. SUB-15 - 2ª FA
- SE · Série E · SUB-15\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jo
- go/10267\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10267
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10269@hoquei.pages.dev
 DTSTAMP:20261130T000000Z
 DTSTART:20261130T220000Z

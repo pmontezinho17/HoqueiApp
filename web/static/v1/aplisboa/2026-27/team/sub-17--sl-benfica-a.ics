@@ -33,18 +33,6 @@ DESCRIPTION:SL Benfica A vs SC Tomar\nCAMP. REG. SUB-17 - 2ª FASE · Séri
 URL:https://hoquei.pages.dev/jogo/10176
 END:VEVENT
 BEGIN:VEVENT
-UID:jogo-10178@hoquei.pages.dev
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T000000Z
-DTEND:20261208T013000Z
-SUMMARY:🏑 Sub-17 🏑 SL Benfica A vs AE Fisica D A
-LOCATION:Pavilhão Desportivo de Murches
-DESCRIPTION:SL Benfica A vs AE Fisica D A\nCAMP. REG. SUB-17 - 2ª FASE · 
- Série H · SUB-17\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10178\nDad
- os da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10178
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10180@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
 DTSTART:20261212T210000Z
@@ -69,16 +57,28 @@ DESCRIPTION:SC Tomar vs SL Benfica A\nCAMP. REG. SUB-17 - 2ª FASE · Séri
 URL:https://hoquei.pages.dev/jogo/10182
 END:VEVENT
 BEGIN:VEVENT
+UID:jogo-10178@hoquei.pages.dev
+DTSTAMP:20270107T000000Z
+DTSTART:20270107T220000Z
+DTEND:20270107T233000Z
+SUMMARY:🏑 Sub-17 🏑 SL Benfica A vs AE Fisica D A
+LOCATION:Fisica Torres Vedras
+DESCRIPTION:SL Benfica A vs AE Fisica D A\nCAMP. REG. SUB-17 - 2ª FASE · 
+ Série H · SUB-17\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/j
+ ogo/10178\nDados da Associação de Patinagem de Lisboa. Site não oficial
+ .
+URL:https://hoquei.pages.dev/jogo/10178
+END:VEVENT
+BEGIN:VEVENT
 UID:jogo-10184@hoquei.pages.dev
 DTSTAMP:20270109T000000Z
 DTSTART:20270109T163000Z
 DTEND:20270109T180000Z
 SUMMARY:🏑 Sub-17 🏑 AE Fisica D A vs SL Benfica A
-LOCATION:Fisica Torres Vedras
+LOCATION:Pavilhão Desportivo de Murches
 DESCRIPTION:AE Fisica D A vs SL Benfica A\nCAMP. REG. SUB-17 - 2ª FASE · 
- Série H · SUB-17\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/j
- ogo/10184\nDados da Associação de Patinagem de Lisboa. Site não oficial
- .
+ Série H · SUB-17\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10184\nDad
+ os da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10184
 END:VEVENT
 END:VCALENDAR

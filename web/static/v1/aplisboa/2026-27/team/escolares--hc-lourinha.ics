@@ -8,17 +8,4 @@ X-WR-CALDESC:Jogos de HC Lourinhã (Escolares)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:jogo-9943@hoquei.pages.dev
-DTSTAMP:20261129T000000Z
-DTSTART:20261129T150000Z
-DTEND:20261129T163000Z
-SUMMARY:🏑 Escolares 🏑 APAC Tojal vs HC Lourinhã
-LOCATION:Hoquei Clube da Lourinhã
-DESCRIPTION:APAC Tojal 3–9 HC Lourinhã\nENCONTROS DISTRITAIS ESCOLARES -
-  1ª FASE NIVEL I · Série C · ESCOLARES\nPAV. GIMNO. DA LOURINHÃ\nhttp
- s://hoquei.pages.dev/jogo/9943\nDados da Associação de Patinagem de Lisb
- oa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9943
-END:VEVENT
 END:VCALENDAR

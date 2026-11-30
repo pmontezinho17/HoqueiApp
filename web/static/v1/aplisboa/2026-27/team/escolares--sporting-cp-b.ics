@@ -8,17 +8,4 @@ X-WR-CALDESC:Jogos de Sporting CP B (Escolares)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:jogo-9964@hoquei.pages.dev
-DTSTAMP:20261129T000000Z
-DTSTART:20261129T100000Z
-DTEND:20261129T113000Z
-SUMMARY:🏑 Escolares 🏑 SC Torres vs Sporting CP B
-LOCATION:Sporting Clube de Torres (SCT)
-DESCRIPTION:SC Torres 5–0 Sporting CP B\nENCONTROS DISTRITAIS ESCOLARES -
-  1ª FASE NIVEL II · Série D · ESCOLARES\nPAV. SC TORRES\nhttps://hoque
- i.pages.dev/jogo/9964\nDados da Associação de Patinagem de Lisboa. Site 
- não oficial.
-URL:https://hoquei.pages.dev/jogo/9964
-END:VEVENT
 END:VCALENDAR

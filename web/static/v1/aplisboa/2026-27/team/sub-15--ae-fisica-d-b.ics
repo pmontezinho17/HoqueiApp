@@ -9,19 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10291@hoquei.pages.dev
-DTSTAMP:20261129T000000Z
-DTSTART:20261129T103000Z
-DTEND:20261129T120000Z
-SUMMARY:🏑 Sub-15 🏑 AE Fisica D B vs AD Oeiras B
-LOCATION:Fisica Torres Vedras
-DESCRIPTION:AE Fisica D B 0–3 AD Oeiras B\nCAMP. REG. SUB-15 - 2ª FASE 
- · Série G · SUB-15\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.de
- v/jogo/10291\nDados da Associação de Patinagem de Lisboa. Site não ofic
- ial.
-URL:https://hoquei.pages.dev/jogo/10291
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10292@hoquei.pages.dev
 DTSTAMP:20261130T000000Z
 DTSTART:20261130T204500Z

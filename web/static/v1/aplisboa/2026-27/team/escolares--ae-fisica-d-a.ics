@@ -8,17 +8,4 @@ X-WR-CALDESC:Jogos de AE Fisica D A (Escolares)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:jogo-9923@hoquei.pages.dev
-DTSTAMP:20261129T000000Z
-DTSTART:20261129T173000Z
-DTEND:20261129T190000Z
-SUMMARY:🏑 Escolares 🏑 AE Fisica D A vs UD Vilafranquense A
-LOCATION:Fisica Torres Vedras
-DESCRIPTION:AE Fisica D A 2–2 UD Vilafranquense A\nENCONTROS DISTRITAIS E
- SCOLARES - 1ª FASE NIVEL I · Série B · ESCOLARES\nPAV. FÍSICA TORRES 
- VEDRAS\nhttps://hoquei.pages.dev/jogo/9923\nDados da Associação de Patin
- agem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9923
-END:VEVENT
 END:VCALENDAR
