@@ -8,17 +8,4 @@ X-WR-CALDESC:Jogos de A Stuart HCM B (Escolares)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:jogo-9963@hoquei.pages.dev
-DTSTAMP:20261129T000000Z
-DTSTART:20261129T144500Z
-DTEND:20261129T161500Z
-SUMMARY:🏑 Escolares 🏑 A Stuart HCM B vs CD Paço Arcos B
-LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
-DESCRIPTION:A Stuart HCM B 3–0 CD Paço Arcos B\nENCONTROS DISTRITAIS ESC
- OLARES - 1ª FASE NIVEL II · Série D · ESCOLARES\nPAV.PROF.JOÃO CAMPEL
- O\nhttps://hoquei.pages.dev/jogo/9963\nDados da Associação de Patinagem 
- de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9963
-END:VEVENT
 END:VCALENDAR

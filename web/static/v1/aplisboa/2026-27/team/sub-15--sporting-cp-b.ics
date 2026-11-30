@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10290@hoquei.pages.dev
-DTSTAMP:20261129T000000Z
-DTSTART:20261129T123000Z
-DTEND:20261129T140000Z
-SUMMARY:🏑 Sub-15 🏑 Sporting CP B vs Parede FC
-LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
-DESCRIPTION:Sporting CP B 5–1 Parede FC\nCAMP. REG. SUB-15 - 2ª FASE · 
- Série G · SUB-15\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/102
- 90\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10290
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10293@hoquei.pages.dev
 DTSTAMP:20261204T000000Z
 DTSTART:20261204T200000Z
