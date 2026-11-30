@@ -23,13 +23,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10176@hoquei.pages.dev
 DTSTAMP:20261205T000000Z
-DTSTART:20261205T200000Z
-DTEND:20261205T213000Z
+DTSTART:20261205T203000Z
+DTEND:20261205T220000Z
 SUMMARY:🏑 Sub-17 🏑 SL Benfica A vs SC Tomar
-LOCATION:Pavilhão Desportivo de Murches
+LOCATION:Pavilhão Jacome Ratton
 DESCRIPTION:SL Benfica A vs SC Tomar\nCAMP. REG. SUB-17 - 2ª FASE · Séri
- e H · SUB-17\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10176\nDados da
-  Associação de Patinagem de Lisboa. Site não oficial.
+ e H · SUB-17\nPAV.JACOME RATTON\nhttps://hoquei.pages.dev/jogo/10176\nDad
+ os da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10176
 END:VEVENT
 BEGIN:VEVENT
@@ -58,14 +58,14 @@ URL:https://hoquei.pages.dev/jogo/10181
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10182@hoquei.pages.dev
-DTSTAMP:20261219T000000Z
-DTSTART:20261219T000000Z
-DTEND:20261219T013000Z
+DTSTAMP:20261221T000000Z
+DTSTART:20261221T214500Z
+DTEND:20261221T231500Z
 SUMMARY:🏑 Sub-17 🏑 SC Tomar vs SL Benfica A
-LOCATION:Pavilhão Jacome Ratton
+LOCATION:Pavilhão Desportivo de Murches
 DESCRIPTION:SC Tomar vs SL Benfica A\nCAMP. REG. SUB-17 - 2ª FASE · Séri
- e H · SUB-17\nPAV.JACOME RATTON\nhttps://hoquei.pages.dev/jogo/10182\nDad
- os da Associação de Patinagem de Lisboa. Site não oficial.
+ e H · SUB-17\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10182\nDados da
+  Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10182
 END:VEVENT
 BEGIN:VEVENT

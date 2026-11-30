@@ -58,12 +58,12 @@
    "grupo": null,
    "jornada": "2ª JORNADA",
    "data": "2026-12-05",
-   "hora": "20:00:00",
+   "hora": "20:30:00",
    "casa": "SL BENFICA A",
    "fora": "SC TOMAR",
    "golos_casa": null,
    "golos_fora": null,
-   "recinto": "PAV. MURCHES",
+   "recinto": "PAV.JACOME RATTON",
    "ao_vivo": false
   },
   {
@@ -141,13 +141,13 @@
    "numero": "882",
    "grupo": null,
    "jornada": "5ª JORNADA",
-   "data": "2026-12-19",
-   "hora": "00:00:00",
+   "data": "2026-12-21",
+   "hora": "21:45:00",
    "casa": "SC TOMAR",
    "fora": "SL BENFICA A",
    "golos_casa": null,
    "golos_fora": null,
-   "recinto": "PAV.JACOME RATTON",
+   "recinto": "PAV. MURCHES",
    "ao_vivo": false
   },
   {
