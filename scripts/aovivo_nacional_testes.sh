@@ -59,6 +59,13 @@ publicacoes=0
 valor() { echo "$1" | sed -n "s/^$2=//p" | tail -1; }
 
 publicar() {
+  # **Com o site de testes a ler o `/v1` do R2** (fase 1 de "GitHub só código", 30/11/2026), uma
+  # publicação no Pages que não fosse também ao R2 ficava escondida atrás da cópia do balde. Aqui
+  # há um escritor só, por isso o `--tudo` — comparar com o que o balde tem — é seguro.
+  if [ -n "${R2_CHAVE_ID:-}" ]; then
+    (cd scraper && uv run python -m hoquei.r2 enviar --raiz ../web/static \
+        --prefixo "${DESTINO#web/static/}" --tudo) || echo "    o envio ao R2 falhou"
+  fi
   cp -R web/static/v1/. web/build/v1/ || return 1
   cp -R web/static/emblemas/. web/build/emblemas/ || return 1
   (cd web && npx --yes wrangler@4.149.0 pages deploy build \

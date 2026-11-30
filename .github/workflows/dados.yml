@@ -86,6 +86,9 @@ jobs:
       # O agendamento que esta corrida cumpre, venha de onde vier. Era `github.event.schedule`
       # em quatro sítios; desde 24/11/2026 quem agenda é o relógio, pela entrada `agendamento`.
       AGENDAMENTO: ${{ github.event.schedule || inputs.agendamento }}
+      # **Os dados também vão para o R2** (fase 1 de "GitHub só código", 30/11/2026): só se a
+      # chave existir, e o segredo só entra nos passos que o usam — não no `npm ci`.
+      TEM_R2: ${{ secrets.R2_CHAVE_ID != '' }}
     steps:
       # `fetch-depth: 0`, e isto é o que faz a nova tentativa de `push` funcionar (P11.12).
       #
@@ -260,6 +263,19 @@ jobs:
             echo "intervalo=1" >> "$GITHUB_OUTPUT"
           fi
 
+      # ─── Os dados no R2 (fase 1 de "GitHub só código", decisão do dono a 30/11/2026) ──────
+      #
+      # O retrato tira-se **antes** de pedir, e o envio leva só o que esta ronda mudou: comparar
+      # com o R2 diria "diferente" também quando o R2 tem a versão mais nova do ciclo ao vivo, e
+      # a ronda punha a dela por cima — o defeito de 29/11 noutra forma. Ver `hoquei/r2.py`.
+      - name: O retrato dos dados, antes de os mexer
+        if: env.TEM_R2 == 'true' && (steps.pede.outputs.correr == 'true' || env.SO_PUBLICAR == 'true')
+        working-directory: scraper
+        run: >-
+          uv run python -m hoquei.r2 retrato --raiz ../web/static
+          --prefixo v1/aplisboa/2026-27 --prefixo v1/fpp/2026-27
+          --saida "$RUNNER_TEMP/retrato.json"
+
       - name: Regenerar /v1
         if: steps.vale.outputs.correr == 'true'
         working-directory: scraper
@@ -326,6 +342,22 @@ jobs:
           git checkout -- web/static/v1/fpp web/static/emblemas 2>/dev/null || true
           git clean -fdq -- web/static/v1/fpp web/static/emblemas
           echo "### A ronda da FPP falhou — a APL publica-se na mesma" >> "$GITHUB_STEP_SUMMARY"
+
+      # **Uma falha aqui pára a ronda, e é de propósito.** Com o site a ler o `/v1` do R2, dados
+      # comitados que não chegaram ao R2 são dados que ninguém vê; parar aqui deixa o commit por
+      # fazer, e a ronda seguinte volta a ter estes ficheiros como mudados e envia-os.
+      - name: Enviar ao R2 o que esta ronda mudou
+        if: env.TEM_R2 == 'true' && steps.pede.outputs.correr == 'true'
+        working-directory: scraper
+        env:
+          R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_CHAVE_ID: ${{ secrets.R2_CHAVE_ID }}
+          R2_CHAVE_SEGREDO: ${{ secrets.R2_CHAVE_SEGREDO }}
+          R2_BALDE: ok4sticks-dados
+        run: >-
+          uv run python -m hoquei.r2 enviar --raiz ../web/static
+          --prefixo v1/aplisboa/2026-27 --prefixo v1/fpp/2026-27
+          --desde "$RUNNER_TEMP/retrato.json"
 
       - name: Comitar se houver novidade
         id: commit
@@ -474,6 +506,19 @@ jobs:
           if [ -d ../web/static/v1/fpp/2026-27 ]; then
             uv run python -m hoquei.cli prejogo --destino ../web/static/v1/fpp/2026-27
           fi
+
+      - name: Enviar ao R2 o pré-jogo refeito
+        if: env.TEM_R2 == 'true' && env.SO_PUBLICAR == 'true' && steps.recuo.outputs.recua != 'true'
+        working-directory: scraper
+        env:
+          R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_CHAVE_ID: ${{ secrets.R2_CHAVE_ID }}
+          R2_CHAVE_SEGREDO: ${{ secrets.R2_CHAVE_SEGREDO }}
+          R2_BALDE: ok4sticks-dados
+        run: >-
+          uv run python -m hoquei.r2 enviar --raiz ../web/static
+          --prefixo v1/aplisboa/2026-27 --prefixo v1/fpp/2026-27
+          --desde "$RUNNER_TEMP/retrato.json"
 
       - name: Construir a PWA
         if: (steps.pede.outputs.correr == 'true' && (steps.commit.outputs.mudou == 'true' || inputs.publicar_sempre)) || (env.SO_PUBLICAR == 'true' && steps.recuo.outputs.recua != 'true')

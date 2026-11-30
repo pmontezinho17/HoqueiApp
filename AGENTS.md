@@ -201,14 +201,17 @@ conhecimento dela. Isso impõe regras que não são negociáveis por conveniênc
   limite por pessoa, só um tecto diário global e um limite de tamanho. Um processo diário
   arquiva num repositório **privado**: palavras de outras pessoas não vão para uma issue
   pública, e o registo público de uma alteração é escrito pelas nossas.
-- **O `/v1/*` não passa pelas Pages Functions, e isso não é arrumação.** No plano grátis cada
-  invocação conta para os 100 000 pedidos diários da conta Workers, e esgotá-los faz a
-  Cloudflare **ignorar as Functions e servir só os ficheiros estáticos** — sem consola, sem
-  contador, com os links directos a dar 404 e o `/v1/*` de volta à cache por omissão. A 13/10/2026
-  isso aconteceu duas vezes num dia, porque o `_routes.json` mandava **todos** os pedidos pelas
-  Functions, incluindo cada sondagem de dados de cada telemóvel. Quem acrescentar um caminho
-  muito pedido põe-no no `exclude` do `_routes.json`; há um teste que recusa tirar o `/v1/*` de
-  lá. O preço foi o contador de "aberturas", que volta pelo lado do cliente.
+- **O `/v1/*` passa por uma Function só, a que o lê do R2, e só com o plano pago.** De 13/10 a
+  30/11/2026 a regra era o contrário: no plano grátis cada invocação conta para os 100 000 pedidos
+  diários da conta Workers, e esgotá-los faz a Cloudflare **ignorar as Functions e servir só os
+  ficheiros estáticos** — a 13/10 isso aconteceu duas vezes num dia, porque o `_routes.json`
+  mandava todos os pedidos pelas Functions. A 30/11 o dono decidiu tirar os dados da GitHub
+  (Decisão 8 em `docs/02-arquitetura-e-stack.md`), e os dados passaram a viver no R2, servidos por
+  `web/functions/v1/` no mesmo endereço, para os builds antigos. **Isto só é seguro no Workers
+  Paid**, onde passar dos 10 milhões incluídos é uma conta ($0,30 por milhão) e não uma queda: quem
+  voltar ao plano grátis tem de pôr o `/v1/*` outra vez no `exclude` do mesmo commit. E a Function
+  **cai no estático** sem a ligação `DADOS_V1` e quando o R2 não tem o ficheiro — há testes para as
+  duas. Qualquer outro caminho muito pedido continua no `exclude`.
 - **Publicar não é ter publicado: confirma-se a pedir ao site.** O
   `scripts/verificar_producao.py` corre depois de cada publicação, nos **dois** publicadores, e
   verifica nove coisas no site que está no ar — as Functions, a consola, os links directos, a
@@ -220,7 +223,9 @@ conhecimento dela. Isso impõe regras que não são negociáveis por conveniênc
   **Nenhum teste ao código apanha esta classe de avaria; só pedir ao site depois de publicar.**
   Quem acrescentar uma Function, uma regra no `_headers` ou um campo ao contrato acrescenta-lhe
   aqui a verificação no mesmo commit.
-- **Durante uma janela de jogos há dois publicadores.** Nunca fazer `wrangler pages deploy`
+- **Durante uma janela de jogos há dois publicadores** — até produção ler o `/v1` do R2 (Decisão
+  8): a partir daí um deploy do Pages só leva código, e cada escritor envia ao R2 só os ficheiros
+  que ele mudou. Nunca fazer `wrangler pages deploy`
   a partir de uma cópia local: a árvore local é a do último commit e o CDN tem o que o ciclo
   ao vivo escreveu entretanto. Já apagou resultados reais duas vezes.
 - **Publicar à mão publica a tua cópia, não o que está no GitHub — e isso vale para os
