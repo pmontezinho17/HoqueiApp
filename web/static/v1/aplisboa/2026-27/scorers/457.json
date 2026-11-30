@@ -1,11 +1,11 @@
 {
  "competicao_id": 457,
- "jogos_considerados": 24,
+ "jogos_considerados": 25,
  "jogadores": [
   {
    "nome": "TOMÁS NEVES",
    "equipa": "SL BENFICA",
-   "jogos": 8,
+   "jogos": 9,
    "numero": "8",
    "golos": 20,
    "assistencias": 7,
@@ -18,20 +18,33 @@
   {
    "nome": "DUARTE COELHO",
    "equipa": "HC TURQUEL",
-   "jogos": 8,
+   "jogos": 9,
    "numero": "8",
-   "golos": 13,
+   "golos": 14,
    "assistencias": 10,
    "defesas": 0,
-   "pontos": 23,
+   "pontos": 24,
    "amarelos": 2,
    "azuis": 2,
    "vermelhos": 0
   },
   {
+   "nome": "VASCO MOREIRA",
+   "equipa": "SL BENFICA",
+   "jogos": 5,
+   "numero": "97",
+   "golos": 13,
+   "assistencias": 3,
+   "defesas": 0,
+   "pontos": 16,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "ANDRÉ PESSANHA",
    "equipa": "HC TURQUEL",
-   "jogos": 8,
+   "jogos": 9,
    "numero": "7",
    "golos": 12,
    "assistencias": 5,
@@ -42,27 +55,14 @@
    "vermelhos": 0
   },
   {
-   "nome": "VASCO MOREIRA",
-   "equipa": "SL BENFICA",
-   "jogos": 4,
-   "numero": "97",
-   "golos": 12,
-   "assistencias": 3,
-   "defesas": 0,
-   "pontos": 15,
-   "amarelos": 0,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
    "nome": "JOSÉ FILIPE",
    "equipa": "HC TURQUEL",
-   "jogos": 8,
+   "jogos": 9,
    "numero": "9",
-   "golos": 11,
+   "golos": 12,
    "assistencias": 5,
    "defesas": 0,
-   "pontos": 16,
+   "pontos": 17,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -83,12 +83,12 @@
   {
    "nome": "SANTIAGO PEREIRA",
    "equipa": "SL BENFICA",
-   "jogos": 5,
+   "jogos": 6,
    "numero": "87",
    "golos": 10,
-   "assistencias": 2,
+   "assistencias": 3,
    "defesas": 0,
-   "pontos": 12,
+   "pontos": 13,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -96,7 +96,7 @@
   {
    "nome": "SIMÃO SEARA",
    "equipa": "HC TURQUEL",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "4",
    "golos": 9,
    "assistencias": 3,
@@ -109,7 +109,7 @@
   {
    "nome": "JOSÉ BRANCO",
    "equipa": "HC TURQUEL",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "5",
    "golos": 8,
    "assistencias": 8,
@@ -148,7 +148,7 @@
   {
    "nome": "DIOGO FONSECA",
    "equipa": "SL BENFICA",
-   "jogos": 7,
+   "jogos": 8,
    "numero": "9",
    "golos": 6,
    "assistencias": 12,
@@ -161,7 +161,7 @@
   {
    "nome": "BERNARDO SOARES",
    "equipa": "HC TURQUEL",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "3",
    "golos": 6,
    "assistencias": 2,
@@ -226,7 +226,7 @@
   {
    "nome": "TIAGO PEIXOTO",
    "equipa": "SL BENFICA",
-   "jogos": 8,
+   "jogos": 9,
    "numero": "11",
    "golos": 5,
    "assistencias": 2,
@@ -250,6 +250,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "VICENTE SOARES",
+   "equipa": "SL BENFICA",
+   "jogos": 9,
+   "numero": "6",
+   "golos": 4,
+   "assistencias": 4,
+   "defesas": 0,
+   "pontos": 8,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "SANTIAGO GONÇALVES",
    "equipa": "HC LOURINHÃ",
    "jogos": 8,
@@ -265,7 +278,7 @@
   {
    "nome": "DUARTE PAULO",
    "equipa": "HC TURQUEL",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "6",
    "golos": 4,
    "assistencias": 0,
@@ -315,23 +328,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "VICENTE SOARES",
-   "equipa": "SL BENFICA",
-   "jogos": 8,
-   "numero": "6",
-   "golos": 3,
-   "assistencias": 4,
-   "defesas": 0,
-   "pontos": 7,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "MARTIM REBELO",
    "equipa": "HC TURQUEL",
-   "jogos": 6,
-   "numero": "6",
+   "jogos": 7,
+   "numero": "2",
    "golos": 3,
    "assistencias": 3,
    "defesas": 0,
@@ -356,8 +356,8 @@
   {
    "nome": "VICENTE PERES",
    "equipa": "SL BENFICA",
-   "jogos": 2,
-   "numero": "97",
+   "jogos": 3,
+   "numero": "77",
    "golos": 3,
    "assistencias": 0,
    "defesas": 0,
@@ -640,19 +640,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "ANDRÉ ROSADO",
-   "equipa": "SL BENFICA",
-   "jogos": 1,
-   "numero": "9",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "CATARINA FIALHO",
    "equipa": "HC TURQUEL",
    "jogos": 1,
@@ -809,6 +796,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "ANDRÉ ROSADO",
+   "equipa": "SL BENFICA",
+   "jogos": 2,
+   "numero": "7",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "DIEGO MATOS",
    "equipa": "S ALENQUER BENFICA",
    "jogos": 2,
@@ -861,19 +861,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "PEDRO FONSECA",
-   "equipa": "SL BENFICA",
-   "jogos": 2,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 1,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "TIAGO FERREIRA",
    "equipa": "SL BENFICA",
    "jogos": 2,
@@ -907,6 +894,19 @@
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "PEDRO FONSECA",
+   "equipa": "SL BENFICA",
+   "jogos": 3,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 1,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -991,19 +991,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "JOÃO ANTUNES",
-   "equipa": "SL BENFICA",
-   "jogos": 4,
-   "numero": "19",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "MATEUS TORRADO",
    "equipa": "BIBLIOTECA IR",
    "jogos": 4,
@@ -1060,6 +1047,19 @@
    "equipa": "UD VILAFRANQUENSE",
    "jogos": 5,
    "numero": "15",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "JOÃO ANTUNES",
+   "equipa": "SL BENFICA",
+   "jogos": 5,
+   "numero": "19",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -1147,19 +1147,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "FRANCISCO MONTEIRO",
-   "equipa": "HC TURQUEL",
-   "jogos": 8,
-   "numero": "10",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 1,
-   "pontos": 0,
-   "amarelos": 1,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
    "nome": "GONÇALO SOUSA",
    "equipa": "HC LOURINHÃ",
    "jogos": 8,
@@ -1180,19 +1167,6 @@
    "golos": 0,
    "assistencias": 0,
    "defesas": 2,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "LOURENCO CHUMBO",
-   "equipa": "HC TURQUEL",
-   "jogos": 8,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 3,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -1235,6 +1209,32 @@
    "pontos": 0,
    "amarelos": 0,
    "azuis": 2,
+   "vermelhos": 0
+  },
+  {
+   "nome": "FRANCISCO MONTEIRO",
+   "equipa": "HC TURQUEL",
+   "jogos": 9,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 1,
+   "pontos": 0,
+   "amarelos": 1,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
+   "nome": "LOURENCO CHUMBO",
+   "equipa": "HC TURQUEL",
+   "jogos": 9,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 3,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
    "vermelhos": 0
   }
  ],

@@ -23,8 +23,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10213@hoquei.pages.dev
 DTSTAMP:20261205T000000Z
-DTSTART:20261205T000000Z
-DTEND:20261205T013000Z
+DTSTART:20261205T170000Z
+DTEND:20261205T183000Z
 SUMMARY:🏑 Sub-17 🏑 HC Portimão vs Parede FC
 LOCATION:Pavilhão Desportivo Montes de Alvor
 DESCRIPTION:HC Portimão vs Parede FC\nCAMP. REG. SUB-17 - 2ª FASE · Sér
@@ -47,13 +47,14 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10217@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
-DTSTART:20261212T000000Z
-DTEND:20261212T013000Z
+DTSTART:20261212T130000Z
+DTEND:20261212T143000Z
 SUMMARY:🏑 Sub-17 🏑 HC Portimão vs AE Fisica D B
-LOCATION:Pavilhão Desportivo Montes de Alvor
+LOCATION:Fisica Torres Vedras
 DESCRIPTION:HC Portimão vs AE Fisica D B\nCAMP. REG. SUB-17 - 2ª FASE · 
- Série K · SUB-17\nPAV. MONTES ALVOR\nhttps://hoquei.pages.dev/jogo/10217
- \nDados da Associação de Patinagem de Lisboa. Site não oficial.
+ Série K · SUB-17\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/j
+ ogo/10217\nDados da Associação de Patinagem de Lisboa. Site não oficial
+ .
 URL:https://hoquei.pages.dev/jogo/10217
 END:VEVENT
 BEGIN:VEVENT
