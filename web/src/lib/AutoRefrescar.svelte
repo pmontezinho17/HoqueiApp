@@ -63,8 +63,14 @@
 			// A agenda alimenta as listas; a ficha alimenta o ecrã do jogo, com a cronologia.
 			// Só com a agenda, quem estivesse **dentro** de um jogo a decorrer — que é onde
 			// se está numa bancada — não via nada mexer.
+			//
+			// E a competição, desde 29/11/2026: é dela que sai a classificação, e quem tinha a
+			// tabela aberta via-a parada enquanto a lista ao lado já tinha o resultado (F3). Só
+			// se pede de novo o ficheiro de competição que o ecrã aberto carregou.
 			invalidate((url) =>
-				url.pathname.endsWith('/agenda.json') || url.pathname.includes('/match/'));
+				url.pathname.endsWith('/agenda.json') ||
+				url.pathname.includes('/match/') ||
+				url.pathname.includes('/comp/'));
 		};
 
 		const t = setInterval(puxar, periodo);

@@ -733,7 +733,8 @@
 		justify-self: center; max-width: 100%; text-align: left;
 	}
 	.marcadores li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
-	.marcadores .parte, .marcadores .relogio { font-variant-numeric: tabular-nums; opacity: 0.8; }
+	/* sem `opacity`: a 0.8 punha a parte e o relógio dos marcadores a 3,33:1 no tema claro (U3) */
+	.marcadores .parte, .marcadores .relogio { font-variant-numeric: tabular-nums; }
 	.marcadores .relogio { text-align: right; }
 	.marcadores .nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

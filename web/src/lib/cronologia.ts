@@ -69,3 +69,69 @@ export function temposDaCronologia(eventos: EventoJogo[]): Map<number, TempoDoEv
 export function nomeDaParte(e: EventoJogo): string {
 	return `${e.parte ?? 1}ª parte${eProlongamento(e) ? ' do prolongamento' : ''}`;
 }
+
+/** Uma linha da cronologia, já na ordem em que se mostra. */
+export type LinhaDoTempo =
+	| { tipo: 'parte'; ordem: number; nome: string }
+	| { tipo: 'pausa'; ordem: number; nome: string; placar: [number, number] }
+	| { tipo: 'fim'; ordem: number; placar: [number, number] | null }
+	| { tipo: 'evento'; ordem: number; evento: EventoJogo };
+
+/**
+ * A cronologia na ordem em que se mostra: do mais recente para o mais antigo, **com o nome de
+ * cada parte por cima dos acontecimentos dela**.
+ *
+ * Até 29/11/2026 a ordem era só a da fonte ao contrário, e a marca "2ª parte" — que na fonte
+ * abre a parte — ficava **por baixo** dos golos da 2ª parte e por cima dos da 1ª. Quem lia de
+ * cima para baixo um jogo acabado atribuía os golos à parte errada: no `match/10024` os três
+ * golos da 1ª parte apareciam debaixo de "2ª PARTE 2–1", e debaixo de "1ª PARTE" não havia
+ * nada. A ideia era a do `HT 2-0` do Sofascore, e o que a estragou foi o nome: ali a fronteira
+ * nomeia um **momento**, aqui nomeava uma parte, e a parte nomeada estava do outro lado.
+ * Apontado pela auditoria externa de 29/11 (F5 e U6 em `docs/03-backlog.md`).
+ *
+ * Agora cada parte é um bloco: o nome por cima, os acontecimentos por baixo, e entre dois
+ * blocos o momento em que um acabou e o resultado nesse instante — "Fim da 1ª parte · 2–1".
+ * As marcas de abrir parte deixam de se mostrar, porque o nome do bloco já diz o mesmo.
+ */
+export function linhaDoTempo(eventos: EventoJogo[]): LinhaDoTempo[] {
+	type Bloco = { abre: EventoJogo | null; dentro: EventoJogo[]; fecha: EventoJogo | null; placar: [number, number] };
+	const blocos: Bloco[] = [];
+	let actual: Bloco = { abre: null, dentro: [], fecha: null, placar: [0, 0] };
+	let placar: [number, number] = [0, 0];
+	let houveGolos = false;
+
+	for (const e of eventos) {
+		if (e.tipo === 'inicio_parte') {
+			if (actual.abre || actual.dentro.length || actual.fecha) blocos.push(actual);
+			actual = { abre: e, dentro: [], fecha: null, placar };
+			continue;
+		}
+		if (e.tipo === 'fim_parte' || e.tipo === 'fim_jogo') {
+			// o fim do jogo ganha ao fim da última parte, se a fonte der os dois
+			if (!actual.fecha || e.tipo === 'fim_jogo') actual.fecha = e;
+			actual.placar = placar;
+			continue;
+		}
+		if (ESTRUTURA.has(e.tipo)) continue;
+		if (e.tipo === 'golo' && e.golos_casa !== null && e.golos_fora !== null) {
+			placar = [e.golos_casa, e.golos_fora];
+			houveGolos = true;
+		}
+		actual.dentro.push(e);
+		actual.placar = placar;
+	}
+	if (actual.abre || actual.dentro.length || actual.fecha) blocos.push(actual);
+
+	const linhas: LinhaDoTempo[] = [];
+	for (const b of [...blocos].reverse()) {
+		if (b.fecha?.tipo === 'fim_jogo') {
+			// sem nenhum golo com resultado na cronologia não se inventa um 0–0
+			linhas.push({ tipo: 'fim', ordem: b.fecha.ordem, placar: houveGolos ? b.placar : null });
+		} else if (b.fecha && b.abre) {
+			linhas.push({ tipo: 'pausa', ordem: b.fecha.ordem, nome: `Fim da ${nomeDaParte(b.abre)}`, placar: b.placar });
+		}
+		if (b.abre) linhas.push({ tipo: 'parte', ordem: b.abre.ordem, nome: nomeDaParte(b.abre) });
+		for (const e of [...b.dentro].reverse()) linhas.push({ tipo: 'evento', ordem: e.ordem, evento: e });
+	}
+	return linhas;
+}
