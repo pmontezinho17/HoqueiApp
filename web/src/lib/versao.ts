@@ -156,7 +156,7 @@ export type Novidade = {
 export const NOVIDADES: Novidade[] = [
 	{
 		versao: '1.13',
-		data: '2026-11-30',
+		data: '2026-12-01',
 		pontos: [
 			{
 				tipo: 'novo',
