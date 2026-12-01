@@ -47,7 +47,7 @@
    "hora": "17:00:00",
    "casa": "SC TOMAR",
    "fora": "AE FISICA D A",
-   "golos_casa": 1,
+   "golos_casa": 2,
    "golos_fora": 1,
    "recinto": "PAV.JACOME RATTON",
    "ao_vivo": false
@@ -85,7 +85,7 @@
    "numero": "878",
    "grupo": null,
    "jornada": "3ª JORNADA",
-   "data": "2027-01-07",
+   "data": "2026-12-07",
    "hora": "22:00:00",
    "casa": "SL BENFICA A",
    "fora": "AE FISICA D A",
@@ -213,20 +213,6 @@
     },
     {
      "posicao": 2,
-     "equipa": "AE FISICA D A",
-     "logo": "/intranet/logos/11.png",
-     "jogos": 1,
-     "vitorias": 0,
-     "empates": 1,
-     "derrotas": 0,
-     "golos_marcados": 1,
-     "golos_sofridos": 1,
-     "diferenca": 0,
-     "racio": 1.0,
-     "pontos": 1
-    },
-    {
-     "posicao": 3,
      "equipa": "AD OEIRAS A",
      "logo": "/intranet/logos/6.png",
      "jogos": 1,
@@ -237,6 +223,20 @@
      "golos_sofridos": 3,
      "diferenca": -1,
      "racio": 0.67,
+     "pontos": 0
+    },
+    {
+     "posicao": 3,
+     "equipa": "AE FISICA D A",
+     "logo": "/intranet/logos/11.png",
+     "jogos": 1,
+     "vitorias": 0,
+     "empates": 0,
+     "derrotas": 1,
+     "golos_marcados": 1,
+     "golos_sofridos": 2,
+     "diferenca": -1,
+     "racio": 0.5,
      "pontos": 0
     }
    ]

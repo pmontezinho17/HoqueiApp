@@ -66,8 +66,8 @@
    "hora": "17:30:00",
    "casa": "AE FISICA D B",
    "fora": "HC SINTRA",
-   "golos_casa": 1,
-   "golos_fora": 1,
+   "golos_casa": 2,
+   "golos_fora": 2,
    "recinto": "PAV. HC SINTRA",
    "ao_vivo": false
   },
@@ -224,8 +224,8 @@
      "vitorias": 0,
      "empates": 2,
      "derrotas": 0,
-     "golos_marcados": 5,
-     "golos_sofridos": 5,
+     "golos_marcados": 6,
+     "golos_sofridos": 6,
      "diferenca": 0,
      "racio": 1.0,
      "pontos": 2
@@ -238,8 +238,8 @@
      "vitorias": 0,
      "empates": 2,
      "derrotas": 0,
-     "golos_marcados": 1,
-     "golos_sofridos": 1,
+     "golos_marcados": 2,
+     "golos_sofridos": 2,
      "diferenca": 0,
      "racio": 1.0,
      "pontos": 2

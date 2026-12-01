@@ -47,8 +47,8 @@
    "hora": "18:00:00",
    "casa": "CD PAÇO ARCOS B",
    "fora": "CD MAFRA",
-   "golos_casa": 0,
-   "golos_fora": 0,
+   "golos_casa": 1,
+   "golos_fora": 1,
    "recinto": "PAV. PAÇO DE ARCOS",
    "ao_vivo": false
   },
@@ -135,10 +135,10 @@
      "vitorias": 0,
      "empates": 1,
      "derrotas": 0,
-     "golos_marcados": 0,
-     "golos_sofridos": 0,
+     "golos_marcados": 1,
+     "golos_sofridos": 1,
      "diferenca": 0,
-     "racio": null,
+     "racio": 1.0,
      "pontos": 1
     },
     {
@@ -149,10 +149,10 @@
      "vitorias": 0,
      "empates": 1,
      "derrotas": 1,
-     "golos_marcados": 0,
-     "golos_sofridos": 6,
+     "golos_marcados": 1,
+     "golos_sofridos": 7,
      "diferenca": -6,
-     "racio": 0.0,
+     "racio": 0.14,
      "pontos": 1
     }
    ]

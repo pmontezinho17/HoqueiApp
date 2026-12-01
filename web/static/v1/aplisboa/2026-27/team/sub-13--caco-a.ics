@@ -21,18 +21,6 @@ DESCRIPTION:Caco A 1–2 Sporting CP A\nCAMP. REG. SUB-13 - 2ª FASE · Sé
 URL:https://hoquei.pages.dev/jogo/10098
 END:VEVENT
 BEGIN:VEVENT
-UID:jogo-10099@hoquei.pages.dev
-DTSTAMP:20261205T000000Z
-DTSTART:20261205T143000Z
-DTEND:20261205T160000Z
-SUMMARY:🏑 Sub-13 🏑 UD Vilafranquense vs Caco A
-LOCATION:Pavilhão José Mário Cerejo
-DESCRIPTION:UD Vilafranquense vs Caco A\nCAMP. REG. SUB-13 - 2ª FASE · S
- érie E · SUB-13\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/jogo/1009
- 9\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10099
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10102@hoquei.pages.dev
 DTSTAMP:20261208T000000Z
 DTSTART:20261208T000000Z
@@ -55,6 +43,18 @@ DESCRIPTION:Sporting CP A vs Caco A\nCAMP. REG. SUB-13 - 2ª FASE · Série
   E · SUB-13\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/10104\nDa
  dos da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10104
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10099@hoquei.pages.dev
+DTSTAMP:20261219T000000Z
+DTSTART:20261219T183000Z
+DTEND:20261219T200000Z
+SUMMARY:🏑 Sub-13 🏑 UD Vilafranquense vs Caco A
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense vs Caco A\nCAMP. REG. SUB-13 - 2ª FASE · S
+ érie E · SUB-13\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/jogo/1009
+ 9\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10099
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10105@hoquei.pages.dev
