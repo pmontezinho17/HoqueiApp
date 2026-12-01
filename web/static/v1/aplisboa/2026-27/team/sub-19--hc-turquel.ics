@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9829@hoquei.pages.dev
-DTSTAMP:20261130T000000Z
-DTSTART:20261130T220000Z
-DTEND:20261130T233000Z
-SUMMARY:🏑 Sub-19 🏑 HC Turquel vs SL Benfica
-LOCATION:Hockey club Turquel
-DESCRIPTION:HC Turquel 2–2 SL Benfica\nCAMP. REG. SUB-19 - 1ª FASE · S
- érie A · SUB-19\nPAV. HC TURQUEL\nhttps://hoquei.pages.dev/jogo/9829\nDa
- dos da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9829
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-9830@hoquei.pages.dev
 DTSTAMP:20261206T000000Z
 DTSTART:20261206T163000Z
