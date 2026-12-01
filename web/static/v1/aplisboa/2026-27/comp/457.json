@@ -384,8 +384,8 @@
    "hora": "14:30:00",
    "casa": "UD VILAFRANQUENSE",
    "fora": "HC LOURINHÃ",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 3,
+   "golos_fora": 5,
    "recinto": "PAV. VILAFRANQUENSE",
    "ao_vivo": false
   },
@@ -510,32 +510,18 @@
      "posicao": 4,
      "equipa": "HC LOURINHÃ",
      "logo": "/intranet/logos/21.png",
-     "jogos": 8,
-     "vitorias": 3,
+     "jogos": 9,
+     "vitorias": 4,
      "empates": 0,
      "derrotas": 5,
-     "golos_marcados": 21,
-     "golos_sofridos": 45,
-     "diferenca": -24,
-     "racio": 0.47,
-     "pontos": 9
+     "golos_marcados": 26,
+     "golos_sofridos": 48,
+     "diferenca": -22,
+     "racio": 0.54,
+     "pontos": 12
     },
     {
      "posicao": 5,
-     "equipa": "UD VILAFRANQUENSE",
-     "logo": "/intranet/logos/15.png",
-     "jogos": 8,
-     "vitorias": 1,
-     "empates": 0,
-     "derrotas": 7,
-     "golos_marcados": 19,
-     "golos_sofridos": 58,
-     "diferenca": -39,
-     "racio": 0.33,
-     "pontos": 3
-    },
-    {
-     "posicao": 6,
      "equipa": "BIBLIOTECA IR",
      "logo": "/intranet/logos/22.png",
      "jogos": 8,
@@ -546,6 +532,20 @@
      "golos_sofridos": 59,
      "diferenca": -40,
      "racio": 0.32,
+     "pontos": 3
+    },
+    {
+     "posicao": 6,
+     "equipa": "UD VILAFRANQUENSE",
+     "logo": "/intranet/logos/15.png",
+     "jogos": 9,
+     "vitorias": 1,
+     "empates": 0,
+     "derrotas": 8,
+     "golos_marcados": 22,
+     "golos_sofridos": 63,
+     "diferenca": -41,
+     "racio": 0.35,
      "pontos": 3
     }
    ]

@@ -1,6 +1,6 @@
 {
  "competicao_id": 457,
- "jogos_considerados": 25,
+ "jogos_considerados": 26,
  "jogadores": [
   {
    "nome": "TOMÁS NEVES",
@@ -27,6 +27,19 @@
    "amarelos": 2,
    "azuis": 2,
    "vermelhos": 0
+  },
+  {
+   "nome": "MIGUEL TORRÃO",
+   "equipa": "HC LOURINHÃ",
+   "jogos": 8,
+   "numero": "99",
+   "golos": 14,
+   "assistencias": 4,
+   "defesas": 0,
+   "pontos": 18,
+   "amarelos": 4,
+   "azuis": 3,
+   "vermelhos": 1
   },
   {
    "nome": "VASCO MOREIRA",
@@ -66,19 +79,6 @@
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
-  },
-  {
-   "nome": "MIGUEL TORRÃO",
-   "equipa": "HC LOURINHÃ",
-   "jogos": 7,
-   "numero": "99",
-   "golos": 11,
-   "assistencias": 3,
-   "defesas": 0,
-   "pontos": 14,
-   "amarelos": 4,
-   "azuis": 2,
-   "vermelhos": 1
   },
   {
    "nome": "SANTIAGO PEREIRA",
@@ -146,6 +146,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "MIGUEL FERREIRA",
+   "equipa": "UD VILAFRANQUENSE",
+   "jogos": 6,
+   "numero": "29",
+   "golos": 7,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 7,
+   "amarelos": 1,
+   "azuis": 2,
+   "vermelhos": 0
+  },
+  {
    "nome": "DIOGO FONSECA",
    "equipa": "SL BENFICA",
    "jogos": 8,
@@ -185,6 +198,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "PEDRO GOUVEIA",
+   "equipa": "UD VILAFRANQUENSE",
+   "jogos": 9,
+   "numero": "28",
+   "golos": 5,
+   "assistencias": 4,
+   "defesas": 0,
+   "pontos": 9,
+   "amarelos": 0,
+   "azuis": 3,
+   "vermelhos": 0
+  },
+  {
    "nome": "AFONSO MAURICIO",
    "equipa": "BIBLIOTECA IR",
    "jogos": 8,
@@ -195,19 +221,6 @@
    "pontos": 8,
    "amarelos": 2,
    "azuis": 4,
-   "vermelhos": 0
-  },
-  {
-   "nome": "PEDRO GOUVEIA",
-   "equipa": "UD VILAFRANQUENSE",
-   "jogos": 8,
-   "numero": "28",
-   "golos": 5,
-   "assistencias": 3,
-   "defesas": 0,
-   "pontos": 8,
-   "amarelos": 0,
-   "azuis": 3,
    "vermelhos": 0
   },
   {
@@ -237,16 +250,16 @@
    "vermelhos": 0
   },
   {
-   "nome": "MIGUEL FERREIRA",
-   "equipa": "UD VILAFRANQUENSE",
-   "jogos": 5,
-   "numero": "29",
-   "golos": 5,
-   "assistencias": 0,
+   "nome": "SANTIAGO GONÇALVES",
+   "equipa": "HC LOURINHÃ",
+   "jogos": 9,
+   "numero": "77",
+   "golos": 4,
+   "assistencias": 4,
    "defesas": 0,
-   "pontos": 5,
-   "amarelos": 0,
-   "azuis": 1,
+   "pontos": 8,
+   "amarelos": 1,
+   "azuis": 5,
    "vermelhos": 0
   },
   {
@@ -260,19 +273,6 @@
    "pontos": 8,
    "amarelos": 0,
    "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "SANTIAGO GONÇALVES",
-   "equipa": "HC LOURINHÃ",
-   "jogos": 8,
-   "numero": "77",
-   "golos": 4,
-   "assistencias": 2,
-   "defesas": 0,
-   "pontos": 6,
-   "amarelos": 0,
-   "azuis": 4,
    "vermelhos": 0
   },
   {
@@ -315,6 +315,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "BERNARDO RIBEIRO",
+   "equipa": "UD VILAFRANQUENSE",
+   "jogos": 9,
+   "numero": "76",
+   "golos": 4,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "MARTIM PESSA",
    "equipa": "BIBLIOTECA IR",
    "jogos": 7,
@@ -338,6 +351,19 @@
    "pontos": 6,
    "amarelos": 0,
    "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARTIM COSTA",
+   "equipa": "HC LOURINHÃ",
+   "jogos": 8,
+   "numero": "18",
+   "golos": 3,
+   "assistencias": 3,
+   "defesas": 0,
+   "pontos": 6,
+   "amarelos": 1,
+   "azuis": 1,
    "vermelhos": 0
   },
   {
@@ -367,22 +393,9 @@
    "vermelhos": 0
   },
   {
-   "nome": "BERNARDO RIBEIRO",
-   "equipa": "UD VILAFRANQUENSE",
-   "jogos": 8,
-   "numero": "76",
-   "golos": 3,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 3,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "JOÃO RAMOS",
    "equipa": "UD VILAFRANQUENSE",
-   "jogos": 8,
+   "jogos": 9,
    "numero": "79",
    "golos": 3,
    "assistencias": 0,
@@ -390,19 +403,6 @@
    "pontos": 3,
    "amarelos": 0,
    "azuis": 3,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MARTIM COSTA",
-   "equipa": "HC LOURINHÃ",
-   "jogos": 7,
-   "numero": "18",
-   "golos": 2,
-   "assistencias": 3,
-   "defesas": 0,
-   "pontos": 5,
-   "amarelos": 1,
-   "azuis": 1,
    "vermelhos": 0
   },
   {
@@ -416,6 +416,19 @@
    "pontos": 3,
    "amarelos": 0,
    "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MATIAS BALTAZAR",
+   "equipa": "HC LOURINHÃ",
+   "jogos": 9,
+   "numero": "9",
+   "golos": 2,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 1,
    "vermelhos": 0
   },
   {
@@ -512,7 +525,7 @@
   {
    "nome": "LOURENÇO OLIVEIRA",
    "equipa": "HC LOURINHÃ",
-   "jogos": 8,
+   "jogos": 9,
    "numero": "74",
    "golos": 1,
    "assistencias": 1,
@@ -520,19 +533,6 @@
    "pontos": 2,
    "amarelos": 1,
    "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MATIAS BALTAZAR",
-   "equipa": "HC LOURINHÃ",
-   "jogos": 8,
-   "numero": "9",
-   "golos": 1,
-   "assistencias": 1,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
-   "azuis": 1,
    "vermelhos": 0
   },
   {
@@ -577,7 +577,7 @@
   {
    "nome": "TIAGO QUINTINO",
    "equipa": "UD VILAFRANQUENSE",
-   "jogos": 5,
+   "jogos": 6,
    "numero": "35",
    "golos": 1,
    "assistencias": 0,
@@ -603,13 +603,13 @@
   {
    "nome": "DIOGO FILIPE",
    "equipa": "UD VILAFRANQUENSE",
-   "jogos": 8,
+   "jogos": 9,
    "numero": "36",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
    "pontos": 1,
-   "amarelos": 0,
+   "amarelos": 1,
    "azuis": 1,
    "vermelhos": 0
   },
@@ -683,19 +683,6 @@
    "equipa": "HC TURQUEL",
    "jogos": 1,
    "numero": "2",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "GUILHERME MATOSO",
-   "equipa": "UD VILAFRANQUENSE",
-   "jogos": 1,
-   "numero": "12",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -835,6 +822,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "GUILHERME MATOSO",
+   "equipa": "UD VILAFRANQUENSE",
+   "jogos": 2,
+   "numero": "12",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "GUILHERME MIGUEL SOUSA",
    "equipa": "BIBLIOTECA IR",
    "jogos": 2,
@@ -874,19 +874,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "TOMÁS FLORÊNCIO",
-   "equipa": "HC LOURINHÃ",
-   "jogos": 2,
-   "numero": "31",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "AFONSO RICARDO",
    "equipa": "UD VILAFRANQUENSE",
    "jogos": 3,
@@ -913,23 +900,23 @@
    "vermelhos": 0
   },
   {
-   "nome": "TOMÁS LEITÃO",
-   "equipa": "S ALENQUER BENFICA",
+   "nome": "TOMÁS FLORÊNCIO",
+   "equipa": "HC LOURINHÃ",
    "jogos": 3,
-   "numero": "62",
+   "numero": "31",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
    "pontos": 0,
    "amarelos": 0,
-   "azuis": 1,
+   "azuis": 0,
    "vermelhos": 0
   },
   {
-   "nome": "AFONSO SANTOS",
-   "equipa": "HC LOURINHÃ",
-   "jogos": 4,
-   "numero": "27",
+   "nome": "TOMÁS LEITÃO",
+   "equipa": "S ALENQUER BENFICA",
+   "jogos": 3,
+   "numero": "62",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -1043,10 +1030,23 @@
    "vermelhos": 0
   },
   {
-   "nome": "AFONSO MATIAS",
-   "equipa": "UD VILAFRANQUENSE",
+   "nome": "AFONSO SANTOS",
+   "equipa": "HC LOURINHÃ",
    "jogos": 5,
-   "numero": "15",
+   "numero": "27",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
+   "nome": "JOÃO ANTUNES",
+   "equipa": "SL BENFICA",
+   "jogos": 5,
+   "numero": "19",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -1056,10 +1056,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "JOÃO ANTUNES",
-   "equipa": "SL BENFICA",
-   "jogos": 5,
-   "numero": "19",
+   "nome": "AFONSO MATIAS",
+   "equipa": "UD VILAFRANQUENSE",
+   "jogos": 6,
+   "numero": "15",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -1134,45 +1134,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "AFONSO BERNARDO",
-   "equipa": "UD VILAFRANQUENSE",
-   "jogos": 8,
-   "numero": "32",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 2,
-   "pontos": 0,
-   "amarelos": 1,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "GONÇALO SOUSA",
-   "equipa": "HC LOURINHÃ",
-   "jogos": 8,
-   "numero": "91",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 2,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "JOSÉ CARREIRA",
-   "equipa": "HC LOURINHÃ",
-   "jogos": 8,
-   "numero": "19",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 2,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "MATEUS GASPAR",
    "equipa": "BIBLIOTECA IR",
    "jogos": 8,
@@ -1199,16 +1160,16 @@
    "vermelhos": 0
   },
   {
-   "nome": "TOMÁS SOUSA",
-   "equipa": "HC LOURINHÃ",
-   "jogos": 8,
-   "numero": "88",
+   "nome": "AFONSO BERNARDO",
+   "equipa": "UD VILAFRANQUENSE",
+   "jogos": 9,
+   "numero": "32",
    "golos": 0,
    "assistencias": 0,
-   "defesas": 0,
+   "defesas": 4,
    "pontos": 0,
-   "amarelos": 0,
-   "azuis": 2,
+   "amarelos": 1,
+   "azuis": 0,
    "vermelhos": 0
   },
   {
@@ -1225,6 +1186,32 @@
    "vermelhos": 0
   },
   {
+   "nome": "GONÇALO SOUSA",
+   "equipa": "HC LOURINHÃ",
+   "jogos": 9,
+   "numero": "91",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 2,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "JOSÉ CARREIRA",
+   "equipa": "HC LOURINHÃ",
+   "jogos": 9,
+   "numero": "19",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 2,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "LOURENCO CHUMBO",
    "equipa": "HC TURQUEL",
    "jogos": 9,
@@ -1235,6 +1222,19 @@
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "TOMÁS SOUSA",
+   "equipa": "HC LOURINHÃ",
+   "jogos": 9,
+   "numero": "88",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 2,
    "vermelhos": 0
   }
  ],

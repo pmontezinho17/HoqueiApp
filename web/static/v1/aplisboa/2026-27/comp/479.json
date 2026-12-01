@@ -33,8 +33,8 @@
    "hora": "18:00:00",
    "casa": "CD BOLIQUEIME",
    "fora": "AD OEIRAS B",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 0,
+   "golos_fora": 0,
    "recinto": "PAV. BOLIQUEIME",
    "ao_vivo": false
   },
@@ -201,15 +201,15 @@
      "posicao": 1,
      "equipa": "AD OEIRAS B",
      "logo": "/intranet/logos/6.png",
-     "jogos": 0,
+     "jogos": 1,
      "vitorias": 0,
-     "empates": 0,
+     "empates": 1,
      "derrotas": 0,
      "golos_marcados": 0,
      "golos_sofridos": 0,
      "diferenca": 0,
      "racio": null,
-     "pontos": 0
+     "pontos": 1
     },
     {
      "posicao": 2,
