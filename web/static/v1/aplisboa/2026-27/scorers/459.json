@@ -1,16 +1,16 @@
 {
  "competicao_id": 459,
- "jogos_considerados": 27,
+ "jogos_considerados": 28,
  "jogadores": [
   {
    "nome": "JOÃO FERNANDES",
    "equipa": "CD PAÇO ARCOS A",
-   "jogos": 9,
-   "numero": "84",
-   "golos": 18,
+   "jogos": 10,
+   "numero": "8",
+   "golos": 21,
    "assistencias": 4,
    "defesas": 0,
-   "pontos": 22,
+   "pontos": 25,
    "amarelos": 1,
    "azuis": 0,
    "vermelhos": 0
@@ -55,6 +55,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "GUSTAVO ROSA",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 6,
+   "numero": "7",
+   "golos": 9,
+   "assistencias": 5,
+   "defesas": 0,
+   "pontos": 14,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "AFONSO SOARES",
    "equipa": "PAREDE FC",
    "jogos": 9,
@@ -65,6 +78,19 @@
    "pontos": 13,
    "amarelos": 1,
    "azuis": 5,
+   "vermelhos": 0
+  },
+  {
+   "nome": "JOÃO CASTRO",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 9,
+   "numero": "6",
+   "golos": 9,
+   "assistencias": 2,
+   "defesas": 0,
+   "pontos": 11,
+   "amarelos": 0,
+   "azuis": 0,
    "vermelhos": 0
   },
   {
@@ -94,19 +120,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "JOÃO CASTRO",
-   "equipa": "CD PAÇO ARCOS A",
-   "jogos": 8,
-   "numero": "6",
-   "golos": 8,
-   "assistencias": 2,
-   "defesas": 0,
-   "pontos": 10,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "MARTIM LOPES",
    "equipa": "UF ENTRONCAMENTO",
    "jogos": 9,
@@ -133,15 +146,15 @@
    "vermelhos": 0
   },
   {
-   "nome": "GUSTAVO ROSA",
-   "equipa": "CD PAÇO ARCOS A",
-   "jogos": 5,
-   "numero": "7",
+   "nome": "DANIEL SILVA",
+   "equipa": "FSE/AJ SALESIANA",
+   "jogos": 9,
+   "numero": "6",
    "golos": 7,
-   "assistencias": 4,
+   "assistencias": 5,
    "defesas": 0,
-   "pontos": 11,
-   "amarelos": 0,
+   "pontos": 12,
+   "amarelos": 1,
    "azuis": 1,
    "vermelhos": 0
   },
@@ -198,6 +211,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "DANIEL AFONSO",
+   "equipa": "FSE/AJ SALESIANA",
+   "jogos": 10,
+   "numero": "17",
+   "golos": 6,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 7,
+   "amarelos": 2,
+   "azuis": 3,
+   "vermelhos": 0
+  },
+  {
    "nome": "ANDRÉ CARREIRO",
    "equipa": "FSE/AJ SALESIANA",
    "jogos": 9,
@@ -211,22 +237,9 @@
    "vermelhos": 0
   },
   {
-   "nome": "DANIEL AFONSO",
-   "equipa": "FSE/AJ SALESIANA",
-   "jogos": 9,
-   "numero": "2",
-   "golos": 6,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 6,
-   "amarelos": 2,
-   "azuis": 3,
-   "vermelhos": 0
-  },
-  {
    "nome": "VASCO ROSA",
    "equipa": "CD PAÇO ARCOS A",
-   "jogos": 9,
+   "jogos": 10,
    "numero": "3",
    "golos": 5,
    "assistencias": 2,
@@ -263,22 +276,9 @@
    "vermelhos": 0
   },
   {
-   "nome": "DANIEL SILVA",
-   "equipa": "FSE/AJ SALESIANA",
-   "jogos": 8,
-   "numero": "78",
-   "golos": 4,
-   "assistencias": 5,
-   "defesas": 0,
-   "pontos": 9,
-   "amarelos": 1,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
    "nome": "JOSÉ PARAÍBA",
    "equipa": "FSE/AJ SALESIANA",
-   "jogos": 8,
+   "jogos": 9,
    "numero": "33",
    "golos": 4,
    "assistencias": 3,
@@ -406,6 +406,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "LOURENÇO MIGUELITO",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 3,
+   "numero": "9",
+   "golos": 3,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "CAIO HELENO",
    "equipa": "A STUART HCM",
    "jogos": 9,
@@ -460,8 +473,8 @@
   {
    "nome": "PABLO GALLETTI",
    "equipa": "FSE/AJ SALESIANA",
-   "jogos": 7,
-   "numero": "87",
+   "jogos": 8,
+   "numero": "4",
    "golos": 2,
    "assistencias": 0,
    "defesas": 0,
@@ -588,19 +601,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "LOURENÇO MIGUELITO",
-   "equipa": "CD PAÇO ARCOS A",
-   "jogos": 2,
-   "numero": "9",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "JOÃO DIAS",
    "equipa": "CACO",
    "jogos": 3,
@@ -642,8 +642,21 @@
   {
    "nome": "DANIEL ALMEIDA",
    "equipa": "FSE/AJ SALESIANA",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "3",
+   "golos": 0,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "GUILHERME CORREIA",
+   "equipa": "FSE/AJ SALESIANA",
+   "jogos": 7,
+   "numero": "5",
    "golos": 0,
    "assistencias": 1,
    "defesas": 0,
@@ -679,10 +692,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "MIGUEL GONÇALVES",
+   "nome": "GUILHERME AFONSO",
    "equipa": "FSE/AJ SALESIANA",
    "jogos": 1,
-   "numero": "4",
+   "numero": "7",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -735,6 +748,19 @@
    "equipa": "UF ENTRONCAMENTO",
    "jogos": 2,
    "numero": "7",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MIGUEL GONÇALVES",
+   "equipa": "FSE/AJ SALESIANA",
+   "jogos": 2,
+   "numero": "2",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -835,19 +861,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "GUILHERME CORREIA",
-   "equipa": "FSE/AJ SALESIANA",
-   "jogos": 6,
-   "numero": "15",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "JOSÉ GONÇALVES",
    "equipa": "A STUART HCM",
    "jogos": 6,
@@ -868,19 +881,6 @@
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "TIAGO MATEUS",
-   "equipa": "CD PAÇO ARCOS A",
-   "jogos": 6,
-   "numero": "12",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 1,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -926,13 +926,13 @@
    "vermelhos": 0
   },
   {
-   "nome": "SANTIAGO SANTOS",
+   "nome": "TIAGO MATEUS",
    "equipa": "CD PAÇO ARCOS A",
    "jogos": 7,
-   "numero": "10",
+   "numero": "12",
    "golos": 0,
    "assistencias": 0,
-   "defesas": 2,
+   "defesas": 1,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -1004,13 +1004,13 @@
    "vermelhos": 0
   },
   {
-   "nome": "DAVID SOUSA",
-   "equipa": "FSE/AJ SALESIANA",
-   "jogos": 9,
-   "numero": "1",
+   "nome": "SANTIAGO SANTOS",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 8,
+   "numero": "10",
    "golos": 0,
    "assistencias": 0,
-   "defesas": 1,
+   "defesas": 2,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -1056,9 +1056,22 @@
    "vermelhos": 0
   },
   {
+   "nome": "DAVID SOUSA",
+   "equipa": "FSE/AJ SALESIANA",
+   "jogos": 10,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 1,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "SALVADOR SANTOS",
    "equipa": "FSE/AJ SALESIANA",
-   "jogos": 9,
+   "jogos": 10,
    "numero": "10",
    "golos": 0,
    "assistencias": 0,
