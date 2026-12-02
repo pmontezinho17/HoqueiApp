@@ -22,19 +22,6 @@ DESCRIPTION:AE Fisica D A vs CD Paço Arcos A\nCAMP. REG. SUB-15 - 2ª FASE
 URL:https://hoquei.pages.dev/jogo/10271
 END:VEVENT
 BEGIN:VEVENT
-UID:jogo-10272@hoquei.pages.dev
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T194500Z
-DTEND:20261208T211500Z
-SUMMARY:🏑 Sub-15 🏑 UD Vilafranquense A vs AE Fisica D A
-LOCATION:Pavilhão José Mário Cerejo
-DESCRIPTION:UD Vilafranquense A vs AE Fisica D A\nCAMP. REG. SUB-15 - 2ª F
- ASE · Série E · SUB-15\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/j
- ogo/10272\nDados da Associação de Patinagem de Lisboa. Site não oficial
- .
-URL:https://hoquei.pages.dev/jogo/10272
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10275@hoquei.pages.dev
 DTSTAMP:20261213T000000Z
 DTSTART:20261213T000000Z
@@ -46,6 +33,19 @@ DESCRIPTION:AE Fisica D A vs SL Benfica A\nCAMP. REG. SUB-15 - 2ª FASE ·
  ogo/10275\nDados da Associação de Patinagem de Lisboa. Site não oficial
  .
 URL:https://hoquei.pages.dev/jogo/10275
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10272@hoquei.pages.dev
+DTSTAMP:20261220T000000Z
+DTSTART:20261220T163000Z
+DTEND:20261220T180000Z
+SUMMARY:🏑 Sub-15 🏑 UD Vilafranquense A vs AE Fisica D A
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense A vs AE Fisica D A\nCAMP. REG. SUB-15 - 2ª F
+ ASE · Série E · SUB-15\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/j
+ ogo/10272\nDados da Associação de Patinagem de Lisboa. Site não oficial
+ .
+URL:https://hoquei.pages.dev/jogo/10272
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10277@hoquei.pages.dev

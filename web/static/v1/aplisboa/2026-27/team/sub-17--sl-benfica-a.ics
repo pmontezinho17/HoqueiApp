@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10174@hoquei.pages.dev
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T114500Z
-DTEND:20261201T131500Z
-SUMMARY:🏑 Sub-17 🏑 AD Oeiras A vs SL Benfica A
-LOCATION:Sports Association of Oeiras
-DESCRIPTION:AD Oeiras A vs SL Benfica A\nCAMP. REG. SUB-17 - 2ª FASE · S
- érie H · SUB-17\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10174\nD
- ados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10174
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10176@hoquei.pages.dev
 DTSTAMP:20261205T000000Z
 DTSTART:20261205T203000Z
@@ -31,6 +19,19 @@ DESCRIPTION:SL Benfica A vs SC Tomar\nCAMP. REG. SUB-17 - 2ª FASE · Séri
  e H · SUB-17\nPAV.JACOME RATTON\nhttps://hoquei.pages.dev/jogo/10176\nDad
  os da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10176
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10178@hoquei.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART:20261207T220000Z
+DTEND:20261207T233000Z
+SUMMARY:🏑 Sub-17 🏑 SL Benfica A vs AE Fisica D A
+LOCATION:Fisica Torres Vedras
+DESCRIPTION:SL Benfica A vs AE Fisica D A\nCAMP. REG. SUB-17 - 2ª FASE · 
+ Série H · SUB-17\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/j
+ ogo/10178\nDados da Associação de Patinagem de Lisboa. Site não oficial
+ .
+URL:https://hoquei.pages.dev/jogo/10178
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10180@hoquei.pages.dev
@@ -55,19 +56,6 @@ DESCRIPTION:SC Tomar vs SL Benfica A\nCAMP. REG. SUB-17 - 2ª FASE · Séri
  e H · SUB-17\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10182\nDados da
   Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10182
-END:VEVENT
-BEGIN:VEVENT
-UID:jogo-10178@hoquei.pages.dev
-DTSTAMP:20270107T000000Z
-DTSTART:20270107T220000Z
-DTEND:20270107T233000Z
-SUMMARY:🏑 Sub-17 🏑 SL Benfica A vs AE Fisica D A
-LOCATION:Fisica Torres Vedras
-DESCRIPTION:SL Benfica A vs AE Fisica D A\nCAMP. REG. SUB-17 - 2ª FASE · 
- Série H · SUB-17\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/j
- ogo/10178\nDados da Associação de Patinagem de Lisboa. Site não oficial
- .
-URL:https://hoquei.pages.dev/jogo/10178
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10184@hoquei.pages.dev

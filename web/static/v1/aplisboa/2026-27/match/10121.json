@@ -1,0 +1,125 @@
+{
+ "id": 10121,
+ "competicao": "CAMP. REG. SUB-13 - 2ª FASE - SERIE G",
+ "casa": "CRIAR-T GD",
+ "fora": "SC TORRES",
+ "golos_casa": 0,
+ "golos_fora": 0,
+ "estado": "Jogo Terminado",
+ "data": "2026-12-01",
+ "hora": "11:00:00",
+ "recinto": "PAV.MUNI.LEONEL FERNANDES-G.D.CRIAR-T",
+ "arbitros": [
+  "ALEXANDRE ARAUJO"
+ ],
+ "faltas": [
+  0,
+  0
+ ],
+ "situacao": "Jogo Terminado",
+ "periodo": null,
+ "relogio": null,
+ "equipas": [],
+ "cronologia": [
+  {
+   "ordem": 0,
+   "tipo": "inicio_parte",
+   "relogio": "18:00",
+   "parte": 1,
+   "minuto": 0,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 1ª Parte"
+  },
+  {
+   "ordem": 1,
+   "tipo": "fim_parte",
+   "relogio": "0:00",
+   "parte": 1,
+   "minuto": 18,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Final da 1ª parte"
+  },
+  {
+   "ordem": 2,
+   "tipo": "inicio_parte",
+   "relogio": "18:00",
+   "parte": 2,
+   "minuto": 18,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 2ª parte"
+  },
+  {
+   "ordem": 3,
+   "tipo": "fim_jogo",
+   "relogio": "FIN",
+   "parte": 2,
+   "minuto": null,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Jogo Terminado"
+  }
+ ],
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "ALEXANDRE ARAUJO"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 0,
+    "fora": 0
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 0,
+    "fora": 0
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 0,
+    "fora": 0
+   }
+  ],
+  "faltas_casa": [
+   0,
+   0
+  ],
+  "faltas_fora": [
+   0,
+   0
+  ],
+  "inicio": [],
+  "termo": [],
+  "capitao_casa": null,
+  "capitao_fora": null
+ },
+ "competicao_id": 470,
+ "categoria": "SUB-13",
+ "jornada": "2ª JORNADA",
+ "grupo_id": "sub-13--camp-reg-sub-13-2-fase",
+ "grupo_nome": "CAMP. REG. SUB-13 - 2ª FASE",
+ "serie": "G"
+}

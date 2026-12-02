@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-9888@hoquei.pages.dev
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T160000Z
-DTEND:20261201T173000Z
-SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos A vs UF Entroncamento
-LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
-DESCRIPTION:CD Paço Arcos A vs UF Entroncamento\nCAMP. REG. SUB-19 - 1ª F
- ASE · Série C · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/j
- ogo/9888\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9888
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-9892@hoquei.pages.dev
 DTSTAMP:20261202T000000Z
 DTSTART:20261202T220000Z
