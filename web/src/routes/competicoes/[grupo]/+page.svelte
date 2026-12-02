@@ -28,7 +28,7 @@
 
 	let { data } = $props();
 
-	type Aba = 'classificacao' | 'calendario' | 'marcadores';
+	type Aba = 'classificacao' | 'calendario' | 'marcadores' | 'guarda-redes';
 	let aba = $state<Aba>('classificacao');
 
 	/**
@@ -50,18 +50,15 @@
 	const colunasEm = (a: string) => a === 'classificacao' && !temMerito;
 
 	/**
-	 * Os guarda-redes, dentro dos Marcadores e não num quarto separador: a 375px os três já
-	 * ocupam a largura, e é a mesma lista com outro número. Pedido de um utilizador por email a 01/12/2026
-	 * — só as defesas de penálti e de livre direto, que são as que a mesa
-	 * regista; ver `lib/guardaRedes.ts`. A escolha só aparece se alguém, nalguma série, defendeu.
+	 * **Os guarda-redes têm um separador só deles**, ao lado dos Marcadores. Pedido por email a
+	 * 01/12/2026, e antes disso por um pai de um guarda-redes a 09/11 (arquivo privado, #46).
+	 * A primeira versão pô-los dentro dos Marcadores, numa lista à escolha; o dono recusou-a no
+	 * mesmo dia — *"eles não são marcadores"* — e quis uma área dedicada, para eles se sentirem
+	 * valorizados. Só as defesas de penálti e de livre direto, que são as que a mesa regista
+	 * (`lib/guardaRedes.ts`). O separador só existe se alguém, nalguma série, defendeu: um
+	 * separador que abre vazio é pior do que não o ter.
 	 */
-	const QUADROS = [
-		{ valor: 'marcadores', rotulo: 'Marcadores' },
-		{ valor: 'guarda-redes', rotulo: 'Guarda-redes' }
-	];
-	let quadro = $state('marcadores');
 	const temGuardaRedes = $derived(guardaRedes(data.provas).length > 0);
-	const quadroEm = (a: string) => a === 'marcadores' && temGuardaRedes;
 
 	// cada grupo é de um só escalão (medido a 02/11/2026, nas 9 categorias publicadas)
 	const minhasEquipas = $derived(seguidasNoEscalao(favoritos.lista, data.escalao));
@@ -76,7 +73,9 @@
 	 * abre-o — ver `lib/endereco.ts`. Espera pelo router: antes dele parte a página inteira, já
 	 * aconteceu na lista de jogos. A Classificação é a aba por omissão e não se escreve.
 	 */
-	const ABAS: Aba[] = ['classificacao', 'calendario', 'marcadores'];
+	const ABAS = $derived<Aba[]>(temGuardaRedes
+		? ['classificacao', 'calendario', 'marcadores', 'guarda-redes']
+		: ['classificacao', 'calendario', 'marcadores']);
 	// só o endereço manda aqui: com o `serie` lido também, um toque em "B" voltava a "Todas"
 	// antes de a navegação chegar ao endereço
 	$effect(() => {
@@ -172,7 +171,8 @@
 		<Separadores activo={aba} escolher={(v) => (aba = v)} separadores={[
 			{ valor: 'classificacao', rotulo: 'Classificação', icone: 'tabela' },
 			{ valor: 'calendario', rotulo: 'Calendário', icone: 'data' },
-			{ valor: 'marcadores', rotulo: 'Marcadores', icone: 'marcadores' }
+			{ valor: 'marcadores', rotulo: 'Marcadores', icone: 'marcadores' },
+			...(temGuardaRedes ? [{ valor: 'guarda-redes' as const, rotulo: 'Guarda-redes', icone: 'guarda-redes' }] : [])
 		]} />
 	</div>
 </TopoFixo>
@@ -185,16 +185,13 @@
 	{#snippet pagina(a)}
 		<!-- A série e as colunas lado a lado, como o escalão e o agrupar na lista de jogos: a fila
 		     de letras e a dos dois modos eram duas linhas inteiras de botões por cima das tabelas. -->
-		{#if opcoes.length || colunasEm(a) || quadroEm(a)}
+		{#if opcoes.length || colunasEm(a)}
 			<div class="controlos">
 				{#if opcoes.length}
 					<Escolha rotulo="Série" bind:valor={serie} {opcoes} />
 				{/if}
 				{#if colunasEm(a)}
 					<Escolha rotulo="Colunas da tabela" bind:valor={completa} opcoes={COLUNAS} />
-				{/if}
-				{#if quadroEm(a)}
-					<Escolha rotulo="Quadro" bind:valor={quadro} opcoes={QUADROS} />
 				{/if}
 			</div>
 		{/if}
@@ -248,7 +245,7 @@
 					{/each}
 				</section>
 			{/each}
-		{:else if quadro === 'guarda-redes' && temGuardaRedes}
+		{:else if a === 'guarda-redes'}
 			<p class="chave">
 				Defesas de <b>penálti e de livre direto</b> — as únicas que a mesa regista — em
 				<b>{jogosContados}</b> {jogosContados === 1 ? 'jogo' : 'jogos'} com ficha publicada,

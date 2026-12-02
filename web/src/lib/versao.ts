@@ -174,7 +174,7 @@ export const NOVIDADES: Novidade[] = [
 				tipo: 'novo',
 				titulo: '🧤 As defesas dos guarda-redes',
 				texto:
-					'Em cada competição, nos Marcadores, há agora um quadro de Guarda-redes: quem mais defendeu e, por equipa, quantos penáltis e livres diretos sofreu e quantos defendeu. Na cronologia de um jogo lês "Penálti defendido" e o nome de quem o defendeu, também nos jogos já passados. São só as defesas de penálti e de livre direto, porque são as únicas que a mesa regista na ficha. Foi um pedido de quem usa a app — obrigado!'
+					'Cada competição tem agora um separador só para os guarda-redes, ao lado dos Marcadores: quem mais defendeu e, por equipa, quantos penáltis e livres diretos sofreu e quantos defendeu. Na cronologia de um jogo lês "Penálti defendido" e o nome de quem o defendeu, também nos jogos já passados. São só as defesas de penálti e de livre direto, porque são as únicas que a mesa regista na ficha. Foi um pedido de quem usa a app — obrigado!'
 			},
 		]
 	},
