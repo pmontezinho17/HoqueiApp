@@ -2,6 +2,7 @@
 	import { nomeProprio } from '$lib/formato';
 	import Bola from './Bola.svelte';
 	import { linhaDoTempo, temposDaCronologia } from './cronologia';
+	import { guardaRedesDoEvento } from './guardaRedes';
 	import type { EventoJogo } from './tipos';
 
 	let {
@@ -39,8 +40,11 @@
 		if (e.tipo === 'cartao') return `Cartão ${e.variante}${e.numero ? ` (${e.numero}º)` : ''}`;
 		if (e.tipo === 'falta_equipa') return `Falta ${e.numero}`;
 		if (e.tipo === 'desconto_tempo') return 'Desconto de tempo';
-		if (e.tipo === 'penalti_falhado') return 'Penálti falhado';
-		if (e.tipo === 'livre_direto_falhado') return 'Livre direto falhado';
+		// "falhado" sozinho lia-se como um remate para fora, mesmo quando o guarda-redes o
+		// defendeu — e a defesa é a única que a mesa regista (`guardaRedes.ts`)
+		const defendido = guardaRedesDoEvento(e) !== null;
+		if (e.tipo === 'penalti_falhado') return defendido ? 'Penálti defendido' : 'Penálti falhado';
+		if (e.tipo === 'livre_direto_falhado') return defendido ? 'Livre direto defendido' : 'Livre direto falhado';
 		return e.texto;
 	}
 
@@ -48,6 +52,12 @@
 	const lado = (e: EventoJogo) =>
 		e.equipa === casa ? 'casa' : e.equipa === fora ? 'fora' : null;
 </script>
+
+<!-- quem bateu fica do lado de quem bateu, e o guarda-redes por baixo, como uma assistência -->
+{#snippet defesa(e: EventoJogo)}
+	{@const gr = guardaRedesDoEvento(e)}
+	{#if gr}<span class="assist">defesa de {nomeProprio(gr)}</span>{/if}
+{/snippet}
 
 {#if omitidos}
 	<p class="aviso">Escalão de formação: mostramos o que aconteceu, mas não quem o fez.</p>
@@ -82,6 +92,7 @@
 						<span class="que">{descricao(e)}</span>
 						{#if e.jogador}<span class="quem">{nomeProprio(e.jogador)}</span>{/if}
 						{#if e.assistencia}<span class="assist">assist. {nomeProprio(e.assistencia)}</span>{/if}
+						{@render defesa(e)}
 					{/if}
 				</div>
 
@@ -95,7 +106,7 @@
 								style="background: {COR_CARTAO[e.variante ?? ''] ?? 'var(--suave)'}"
 							></span>
 						{:else}
-							<span class="icone" aria-hidden="true">{ICONE[e.tipo] ?? '·'}</span>
+							<span class="icone" aria-hidden="true">{guardaRedesDoEvento(e) ? '🧤' : (ICONE[e.tipo] ?? '·')}</span>
 						{/if}
 					{/if}
 				</div>
@@ -105,6 +116,7 @@
 						<span class="que">{descricao(e)}</span>
 						{#if e.jogador}<span class="quem">{nomeProprio(e.jogador)}</span>{/if}
 						{#if e.assistencia}<span class="assist">assist. {nomeProprio(e.assistencia)}</span>{/if}
+						{@render defesa(e)}
 					{:else if l === null}
 						<span class="que neutro">{descricao(e)}</span>
 					{/if}

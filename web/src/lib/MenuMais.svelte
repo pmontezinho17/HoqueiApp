@@ -27,6 +27,7 @@
 	import { tema, TEMAS } from './tema.svelte';
 	import { cor, CORES } from './cor.svelte';
 	import { escolherNatal, natal } from './natal.svelte';
+	import Interruptor from './Interruptor.svelte';
 	import { RECOLHER_FEEDBACK } from './feedback';
 	import Icone from './Icone.svelte';
 	import { partilhar, PODE_PARTILHAR_NATIVO } from './partilha';
@@ -176,9 +177,8 @@
 		{#if natal.emEpoca}
 			<label class="interruptor-natal">
 				<span class="rotulo"><Icone nome="natal" tamanho={18} />Enfeites de Natal</span>
-				<button type="button" role="switch" aria-checked={!natal.desligado}
-					aria-label="Enfeites de Natal" class:ligado={!natal.desligado}
-					onclick={() => escolherNatal(natal.desligado)}><i></i></button>
+				<Interruptor ligado={!natal.desligado} rotulo="Enfeites de Natal"
+					mudar={(ligar) => escolherNatal(ligar)} />
 			</label>
 		{/if}
 
@@ -342,17 +342,7 @@
 	.interruptor-natal { display: flex; align-items: center; justify-content: space-between;
 		min-height: 48px; padding: var(--e-2) var(--e-3); cursor: pointer; }
 	.interruptor-natal .rotulo { display: flex; align-items: center; gap: var(--e-3); }
-	/* o comprimido: 36×20, com a bolinha a deslizar; a área de toque é a linha inteira */
-	.interruptor-natal button { position: relative; width: 36px; height: 20px; flex: 0 0 auto;
-		padding: 0; border: 0; border-radius: 999px; background: var(--borda); cursor: pointer;
-		transition: background 0.2s ease; }
-	.interruptor-natal button.ligado { background: var(--acento); }
-	.interruptor-natal i { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
-		border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
-		transition: transform 0.2s ease; }
-	.interruptor-natal button.ligado i { transform: translateX(16px); }
-	.interruptor-natal button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
-	@media (prefers-reduced-motion: reduce) { .interruptor-natal button, .interruptor-natal i { transition: none; } }
+	/* o comprimido vive no `Interruptor.svelte`; a área de toque é a linha inteira */
 	.escolhas { display: flex; gap: var(--e-1); margin-top: var(--e-2); }
 	.escolhas button {
 		flex: 1;

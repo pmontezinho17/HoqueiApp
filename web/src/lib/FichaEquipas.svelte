@@ -25,6 +25,9 @@
 	const tecnicos = (e: EquipaFicha) => e.jogadores.filter((j) => j.papel);
 	// "0/0" é o caso esmagador; só vale a pena destacar quem realmente rematou
 	const usou = (v: string | null) => !!v && v !== '0/0';
+	/** Só há legenda do D quando alguém defendeu: a mesa só regista as defesas de penálti e de
+	 *  livre direto, e um "D" sem isto lia-se como todas as defesas do jogo (02/12/2026). */
+	const houveDefesas = $derived(!porComecar && equipas.some((e) => e.jogadores.some((j) => (j.defesas ?? 0) > 0)));
 
 	/**
 	 * Os cartões de quem está no banco, para a linha da equipa técnica.
@@ -69,14 +72,14 @@
 							<!-- sem a palavra "parte", a pedido do dono a 08/11/2026: é o que deixa a tabela caber -->
 							<th class="pp" scope="col"><abbr title="Períodos da 1ª e da 2ª parte">1ª · 2ª</abbr></th>
 							<th scope="col"><abbr title="Golos e assistências">G/A</abbr></th>
-							<th scope="col"><abbr title="Defesas">D</abbr></th>
+							<th scope="col"><abbr title="Defesas de penálti e de livre direto">D</abbr></th>
 							<th scope="col"><abbr title="Penalidades: convertidas/tentadas">Pe</abbr></th>
 							<th scope="col"><abbr title="Livres diretos: convertidos/tentados">LD</abbr></th>
 							<th scope="col"><span class="cartao neutro" aria-hidden="true"></span><span class="sr">Cartões</span></th>
 						{:else if !porComecar}
 						<th scope="col"><abbr title="Golos">G</abbr></th>
 						<th scope="col"><abbr title="Assistências">A</abbr></th>
-						<th scope="col"><abbr title="Defesas">D</abbr></th>
+						<th scope="col"><abbr title="Defesas de penálti e de livre direto">D</abbr></th>
 						<th scope="col"><abbr title="Penalidades: convertidas/tentadas">Pe</abbr></th>
 						<th scope="col"><abbr title="Livres diretos: convertidos/tentados">LD</abbr></th>
 						<th scope="col"><span class="cartao am" aria-hidden="true"></span><span class="sr">Cartões amarelos</span></th>
@@ -135,6 +138,9 @@
 		{/if}
 	</section>
 {/each}
+{#if houveDefesas}
+	<p class="legenda"><span><b>D</b> = defesas de penálti e de livre direto, as únicas que a mesa regista</span></p>
+{/if}
 {#if pista && !porComecar}
 	<!-- sem frases de conclusão por cima das tabelas, a pedido do dono a 08/11/2026: a legenda chega -->
 	<p class="legenda">
