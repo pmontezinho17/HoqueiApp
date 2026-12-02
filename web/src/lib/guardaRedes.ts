@@ -27,7 +27,12 @@ export function guardaRedesDoEvento(e: Pick<EventoJogo, 'tipo' | 'texto'>): stri
 
 type Prova = { quadro?: Quadro | null; competicao: { serie?: string | null } };
 export type LinhaGuardaRedes = TotaisJogador & { serie: string | null };
-export type LinhaEquipa = { equipa: string; contra: number; defendidos: number; serie: string | null };
+export type LinhaEquipa = {
+	equipa: string;
+	/** os penáltis e livres directos que sofreu; `null` num quadro de antes de 02/12/2026 */
+	contra: number | null;
+	defendidos: number; serie: string | null;
+};
 
 /** Os guarda-redes com pelo menos uma defesa, das séries visíveis, do que mais defendeu. */
 export function guardaRedes(provas: Prova[]): LinhaGuardaRedes[] {
@@ -39,18 +44,30 @@ export function guardaRedes(provas: Prova[]): LinhaGuardaRedes[] {
 }
 
 /**
- * Por equipa: os penáltis e livres directos que sofreu, e quantos defendeu.
+ * Por equipa: os penáltis e livres directos que sofreu, e quantos defendeu. Por equipa e não por
+ * guarda-redes: a ficha não diz quem estava na baliza nos que deram golo.
  *
- * `null` quando nenhum quadro traz o campo — os ficheiros de antes de 02/12/2026 não o têm, e
- * uma lista vazia ali ler-se-ia como "ninguém defendeu nada". Por equipa e não por guarda-redes:
- * a ficha não diz quem estava na baliza nos que deram golo.
+ * Num quadro de antes de 02/12/2026 não há `defesas_por_equipa`, e os sofridos só se sabem pela
+ * cronologia, que o quadro não traz. Aí somam-se as defesas dos guarda-redes de cada equipa e o
+ * `contra` fica `null`. A primeira versão devolvia `null` e o ecrã escondia o interruptor
+ * Jogador/Equipa — e o dono, no site de testes, onde os quadros ainda eram os antigos, viu os
+ * Guarda-redes sem interruptor a 02/12/2026. Em produção ia acontecer o mesmo depois de publicar,
+ * até cada prova ter uma ronda nova.
  */
-export function defesasPorEquipa(provas: Prova[]): LinhaEquipa[] | null {
-	if (!provas.some((p) => p.quadro?.defesas_por_equipa)) return null;
+export function defesasPorEquipa(provas: Prova[]): LinhaEquipa[] {
 	const linhas: LinhaEquipa[] = [];
-	for (const p of provas)
-		for (const e of p.quadro?.defesas_por_equipa ?? [])
-			if (e.contra > 0) linhas.push({ ...e, serie: p.competicao.serie ?? null });
-	return linhas.sort((a, b) => b.defendidos - a.defendidos || a.contra - b.contra
+	for (const p of provas) {
+		const serie = p.competicao.serie ?? null;
+		const por = p.quadro?.defesas_por_equipa;
+		if (por) {
+			for (const e of por) if (e.contra > 0) linhas.push({ ...e, serie });
+			continue;
+		}
+		const m = new Map<string, number>();
+		for (const j of p.quadro?.jogadores ?? [])
+			if (j.defesas > 0) m.set(j.equipa, (m.get(j.equipa) ?? 0) + j.defesas);
+		for (const [equipa, defendidos] of m) linhas.push({ equipa, contra: null, defendidos, serie });
+	}
+	return linhas.sort((a, b) => b.defendidos - a.defendidos || (a.contra ?? Infinity) - (b.contra ?? Infinity)
 		|| a.equipa.localeCompare(b.equipa));
 }
