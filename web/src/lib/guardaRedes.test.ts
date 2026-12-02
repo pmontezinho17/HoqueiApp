@@ -32,8 +32,15 @@ describe('os quadros', () => {
 		expect(l.map((j) => [j.nome, j.serie])).toEqual([['D', 'B'], ['C', 'A'], ['A', 'A']]);
 	});
 
-	it('por equipa: null nos ficheiros antigos, e sem as equipas a quem ninguém bateu', () => {
-		expect(defesasPorEquipa([{ quadro: q([]), competicao: {} }])).toBe(null);
+	it('por equipa, num quadro antigo: as defesas dos guarda-redes de cada equipa, sem os sofridos', () => {
+		const l = defesasPorEquipa([{ quadro: { ...q([['A', 2, 3], ['B', 0, 3]]), jogadores: [
+			...q([['A', 2, 3], ['B', 0, 3]]).jogadores, { ...q([['C', 1, 1]]).jogadores[0], equipa: 'F' },
+			{ ...q([['D', 2, 1]]).jogadores[0] }] }, competicao: { serie: 'A' } }]);
+		expect(l).toEqual([{ equipa: 'E', contra: null, defendidos: 4, serie: 'A' },
+			{ equipa: 'F', contra: null, defendidos: 1, serie: 'A' }]);
+	});
+
+	it('por equipa: sem as equipas a quem ninguém bateu', () => {
 		const l = defesasPorEquipa([{ quadro: q([], [{ equipa: 'X', contra: 4, defendidos: 1 },
 			{ equipa: 'Y', contra: 0, defendidos: 0 }, { equipa: 'Z', contra: 2, defendidos: 1 }]), competicao: {} }]);
 		expect(l?.map((e) => e.equipa)).toEqual(['Z', 'X']);
@@ -75,6 +82,8 @@ describe('nos dados publicados', () => {
 			const provas = comps.filter((c) => c.categoria === cat && existsSync(new URL(`scorers/${c.id}.json`, base!)))
 				.map((c) => ({ quadro: ler<Quadro>(`scorers/${c.id}.json`), competicao: {} }));
 			expect(guardaRedes(provas).length, cat).toBeGreaterThan(0);
+			// a vista Equipa também, com o quadro novo ou com o antigo
+			expect(defesasPorEquipa(provas).length, cat).toBeGreaterThan(0);
 		}
 	});
 });
