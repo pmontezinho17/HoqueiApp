@@ -16,6 +16,7 @@
 	import { caminhoEquipa } from '$lib/slug';
 	import type { Jogo, JogoAgenda, TotaisJogador } from '$lib/tipos';
 	import { meritoPorJogo } from '$lib/meritoDoJogo';
+	import { defesasPorEquipa, guardaRedes } from '$lib/guardaRedes';
 	import { opcoesDeSerie, seriesVisiveis } from '$lib/series';
 	import Separadores from '$lib/Separadores.svelte';
 	import Escolha from '$lib/Escolha.svelte';
@@ -48,10 +49,26 @@
 	// no Mérito não há colunas a escolher: a tabela é a do regulamento
 	const colunasEm = (a: string) => a === 'classificacao' && !temMerito;
 
+	/**
+	 * Os guarda-redes, dentro dos Marcadores e não num quarto separador: a 375px os três já
+	 * ocupam a largura, e é a mesma lista com outro número. Pedido de um utilizador por email a 01/12/2026
+	 * — só as defesas de penálti e de livre direto, que são as que a mesa
+	 * regista; ver `lib/guardaRedes.ts`. A escolha só aparece se alguém, nalguma série, defendeu.
+	 */
+	const QUADROS = [
+		{ valor: 'marcadores', rotulo: 'Marcadores' },
+		{ valor: 'guarda-redes', rotulo: 'Guarda-redes' }
+	];
+	let quadro = $state('marcadores');
+	const temGuardaRedes = $derived(guardaRedes(data.provas).length > 0);
+	const quadroEm = (a: string) => a === 'marcadores' && temGuardaRedes;
+
 	// cada grupo é de um só escalão (medido a 02/11/2026, nas 9 categorias publicadas)
 	const minhasEquipas = $derived(seguidasNoEscalao(favoritos.lista, data.escalao));
 	const opcoes = $derived(opcoesDeSerie(data.provas, minhasEquipas));
 	const visiveis = $derived(seriesVisiveis(data.provas, serie));
+	const listaGuardaRedes = $derived(guardaRedes(visiveis).slice(0, 40));
+	const porEquipa = $derived(defesasPorEquipa(visiveis));
 
 	/**
 	 * A série e a aba vivem no endereço, como na página da equipa: abrir um jogo do calendário
@@ -168,13 +185,16 @@
 	{#snippet pagina(a)}
 		<!-- A série e as colunas lado a lado, como o escalão e o agrupar na lista de jogos: a fila
 		     de letras e a dos dois modos eram duas linhas inteiras de botões por cima das tabelas. -->
-		{#if opcoes.length || colunasEm(a)}
+		{#if opcoes.length || colunasEm(a) || quadroEm(a)}
 			<div class="controlos">
 				{#if opcoes.length}
 					<Escolha rotulo="Série" bind:valor={serie} {opcoes} />
 				{/if}
 				{#if colunasEm(a)}
 					<Escolha rotulo="Colunas da tabela" bind:valor={completa} opcoes={COLUNAS} />
+				{/if}
+				{#if quadroEm(a)}
+					<Escolha rotulo="Quadro" bind:valor={quadro} opcoes={QUADROS} />
 				{/if}
 			</div>
 		{/if}
@@ -228,6 +248,55 @@
 					{/each}
 				</section>
 			{/each}
+		{:else if quadro === 'guarda-redes' && temGuardaRedes}
+			<p class="chave">
+				Defesas de <b>penálti e de livre direto</b> — as únicas que a mesa regista — em
+				<b>{jogosContados}</b> {jogosContados === 1 ? 'jogo' : 'jogos'} com ficha publicada,
+				e os jogos de cada guarda-redes (<b>j</b>).
+			</p>
+			{#if listaGuardaRedes.length === 0}
+				<p class="nota">Nesta série ainda nenhum guarda-redes defendeu um penálti ou um livre direto.</p>
+			{:else}
+				<ol class="marcadores">
+					{#each listaGuardaRedes as m, i (m.equipa + m.nome)}
+						<li class:minha={destaque(m.equipa)}>
+							<span class="lugar">{i + 1}</span>
+							<span class="quem">
+								<span class="nome">{nomeProprio(m.nome)}</span>
+								<span class="clube">
+									{m.equipa}{#if m.serie}<span class="ser">série {m.serie}</span>{/if}
+								</span>
+							</span>
+							<span class="numeros"><b>{m.defesas}</b><span>{m.jogos}j</span></span>
+						</li>
+					{/each}
+				</ol>
+			{/if}
+			{#if porEquipa?.length}
+				<h2 class="sub">Por equipa</h2>
+				<p class="chave">
+					Os penáltis e livres diretos que cada equipa sofreu, e quantos defendeu. Por equipa
+					e não por guarda-redes, porque a ficha não diz quem estava na baliza nos que deram golo.
+				</p>
+				<ol class="marcadores">
+					{#each porEquipa as e, i (e.equipa + (e.serie ?? ''))}
+						<li class:minha={destaque(e.equipa)}>
+							<span class="lugar">{i + 1}</span>
+							<span class="quem">
+								<span class="nome">{e.equipa}</span>
+								{#if e.serie}<span class="clube">série {e.serie}</span>{/if}
+							</span>
+							<span class="numeros"><b>{e.defendidos}</b><span>de {e.contra}</span></span>
+						</li>
+					{/each}
+				</ol>
+			{/if}
+			{#if temSeries && !serie}
+				<p class="nota">
+					Somado entre séries. Como as séries não se enfrentam, os totais não são
+					directamente comparáveis — a série de cada um está indicada.
+				</p>
+			{/if}
 		{:else}
 			{#if marcadores.length === 0}
 				<p class="nota">Ainda não há fichas de jogo publicadas nesta competição.</p>
@@ -309,4 +378,5 @@
 	.numeros span { font-size: 0.62rem; color: var(--suave); }
 
 	.nota { color: var(--suave); font-size: 0.7rem; margin-top: 0.7rem; }
+	h2.sub { margin-top: 1.3rem; }
 </style>

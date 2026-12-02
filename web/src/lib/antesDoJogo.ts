@@ -9,7 +9,7 @@
  *
  * O desenho partiu das doze capturas que o dono trouxe a 06/11/2026, de cinco apps de
  * desporto. Ficou o que os nossos dados permitem dizer com verdade — e ficou de fora o que
- * não: remates, posse de bola, defesas (só 141 das 521 fichas as registam) e tudo o que tenha
+ * não: remates, posse de bola, defesas (a mesa só regista as de penálti e de livre directo — ver `guardaRedes.ts`) e tudo o que tenha
  * a forma de uma aposta.
  */
 import { nomeProprio, nomeProva } from './formato';
