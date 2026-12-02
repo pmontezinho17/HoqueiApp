@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10156@hoquei.pages.dev
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T180000Z
-DTEND:20261201T193000Z
-SUMMARY:🏑 Sub-13 🏑 CD Paço Arcos B vs CD Mafra
-LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
-DESCRIPTION:CD Paço Arcos B 1–1 CD Mafra\nCAMP. REG. SUB-13 - 2ª FASE 
- · Série J · SUB-13\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/
- 10156\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10156
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10157@hoquei.pages.dev
 DTSTAMP:20261205T000000Z
 DTSTART:20261205T163000Z

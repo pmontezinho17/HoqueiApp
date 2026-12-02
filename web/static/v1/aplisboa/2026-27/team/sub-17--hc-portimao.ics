@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10211@hoquei.pages.dev
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T150000Z
-DTEND:20261201T163000Z
-SUMMARY:🏑 Sub-17 🏑 AE Fisica D B vs HC Portimão
-LOCATION:Pavilhão Desportivo Montes de Alvor
-DESCRIPTION:AE Fisica D B 3–2 HC Portimão\nCAMP. REG. SUB-17 - 2ª FASE 
- · Série K · SUB-17\nPAV. MONTES ALVOR\nhttps://hoquei.pages.dev/jogo/10
- 211\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10211
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10213@hoquei.pages.dev
 DTSTAMP:20261205T000000Z
 DTSTART:20261205T170000Z

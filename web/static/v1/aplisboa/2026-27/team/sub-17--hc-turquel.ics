@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10162@hoquei.pages.dev
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T180000Z
-DTEND:20261201T193000Z
-SUMMARY:🏑 Sub-17 🏑 HC Turquel vs Caco A
-LOCATION:Hockey club Turquel
-DESCRIPTION:HC Turquel 2–5 Caco A\nCAMP. REG. SUB-17 - 2ª FASE · Série
-  G · SUB-17\nPAV. HC TURQUEL\nhttps://hoquei.pages.dev/jogo/10162\nDados 
- da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10162
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10167@hoquei.pages.dev
 DTSTAMP:20261208T000000Z
 DTSTART:20261208T160000Z
