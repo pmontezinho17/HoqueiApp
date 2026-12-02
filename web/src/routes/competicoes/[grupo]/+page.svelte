@@ -77,9 +77,9 @@
 	 * jogadores, numa secção "Por equipa" que obrigava a rolar a lista inteira para lá chegar.
 	 */
 	let porEquipaVer = $state(false);
-	// nos ficheiros de antes de 02/12/2026 não há por equipa dos guarda-redes: o interruptor
-	// abriria uma lista vazia
-	const temVista = (a: string) => a === 'marcadores' || (a === 'guarda-redes' && porEquipa !== null);
+	const temVista = (a: string) => a === 'marcadores' || a === 'guarda-redes';
+	// um quadro de antes de 02/12/2026 não sabe os sofridos: ver `defesasPorEquipa`
+	const semSofridos = $derived(porEquipa.some((e) => e.contra === null));
 	const golosEquipa = $derived(golosPorEquipa(visiveis));
 
 	/**
@@ -257,14 +257,19 @@
 					{/each}
 				</section>
 			{/each}
-		{:else if a === 'guarda-redes' && porEquipaVer && porEquipa}
+		{:else if a === 'guarda-redes' && porEquipaVer}
 			<p class="chave">
-				Os penáltis e livres diretos que cada equipa sofreu, e quantos defendeu (<b>de</b>), em
-				<b>{jogosContados}</b> {jogosContados === 1 ? 'jogo' : 'jogos'} com ficha publicada. Por
-				equipa e não por guarda-redes, porque a ficha não diz quem estava na baliza nos que deram golo.
+				{#if semSofridos}
+					As defesas de <b>penálti e de livre direto</b> dos guarda-redes de cada equipa, em
+					<b>{jogosContados}</b> {jogosContados === 1 ? 'jogo' : 'jogos'} com ficha publicada.
+				{:else}
+					Os penáltis e livres diretos que cada equipa sofreu, e quantos defendeu (<b>de</b>), em
+					<b>{jogosContados}</b> {jogosContados === 1 ? 'jogo' : 'jogos'} com ficha publicada. Por
+					equipa e não por guarda-redes, porque a ficha não diz quem estava na baliza nos que deram golo.
+				{/if}
 			</p>
 			{#if porEquipa.length === 0}
-				<p class="nota">Nesta série ainda nenhuma equipa sofreu um penálti ou um livre direto.</p>
+				<p class="nota">Nesta série ainda nenhum guarda-redes defendeu um penálti ou um livre direto.</p>
 			{:else}
 				<ol class="marcadores">
 					{#each porEquipa as e, i (e.equipa + (e.serie ?? ''))}
@@ -275,7 +280,7 @@
 								<span class="nome">{e.equipa}</span>
 								{#if e.serie}<span class="clube">série {e.serie}</span>{/if}
 							</span>
-							<span class="numeros"><b>{e.defendidos}</b><span>de {e.contra}</span></span>
+							<span class="numeros"><b>{e.defendidos}</b>{#if e.contra !== null}<span>de {e.contra}</span>{/if}</span>
 						</li>
 					{/each}
 				</ol>
