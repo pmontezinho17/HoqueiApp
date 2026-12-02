@@ -21,18 +21,6 @@ DESCRIPTION:Sporting CP A vs CD Paço Arcos A\nCAMP. REG. SUB-13 - 2ª FASE
 URL:https://hoquei.pages.dev/jogo/10100
 END:VEVENT
 BEGIN:VEVENT
-UID:jogo-10102@hoquei.pages.dev
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T000000Z
-DTEND:20261208T013000Z
-SUMMARY:🏑 Sub-13 🏑 Caco A vs CD Paço Arcos A
-LOCATION:Clube Atlético de Campo de Ourique (CACO)
-DESCRIPTION:Caco A vs CD Paço Arcos A\nCAMP. REG. SUB-13 - 2ª FASE · Sé
- rie E · SUB-13\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/10102\nD
- ados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10102
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10103@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
 DTSTART:20261212T180000Z
@@ -44,6 +32,18 @@ DESCRIPTION:CD Paço Arcos A vs UD Vilafranquense\nCAMP. REG. SUB-13 - 2ª
  jogo/10103\nDados da Associação de Patinagem de Lisboa. Site não oficia
  l.
 URL:https://hoquei.pages.dev/jogo/10103
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10102@hoquei.pages.dev
+DTSTAMP:20261216T000000Z
+DTSTART:20261216T210000Z
+DTEND:20261216T223000Z
+SUMMARY:🏑 Sub-13 🏑 Caco A vs CD Paço Arcos A
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco A vs CD Paço Arcos A\nCAMP. REG. SUB-13 - 2ª FASE · Sé
+ rie E · SUB-13\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/10102\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10102
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10106@hoquei.pages.dev
