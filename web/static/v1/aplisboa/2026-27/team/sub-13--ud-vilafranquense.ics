@@ -9,31 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10097@hoquei.pages.dev
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T183000Z
-DTEND:20261201T200000Z
-SUMMARY:🏑 Sub-13 🏑 UD Vilafranquense vs CD Paço Arcos A
-LOCATION:Pavilhão José Mário Cerejo
-DESCRIPTION:UD Vilafranquense vs CD Paço Arcos A\nCAMP. REG. SUB-13 - 2ª 
- FASE · Série E · SUB-13\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/
- jogo/10097\nDados da Associação de Patinagem de Lisboa. Site não oficia
- l.
-URL:https://hoquei.pages.dev/jogo/10097
-END:VEVENT
-BEGIN:VEVENT
-UID:jogo-10099@hoquei.pages.dev
-DTSTAMP:20261205T000000Z
-DTSTART:20261205T143000Z
-DTEND:20261205T160000Z
-SUMMARY:🏑 Sub-13 🏑 UD Vilafranquense vs Caco A
-LOCATION:Pavilhão José Mário Cerejo
-DESCRIPTION:UD Vilafranquense vs Caco A\nCAMP. REG. SUB-13 - 2ª FASE · S
- érie E · SUB-13\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/jogo/1009
- 9\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10099
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10101@hoquei.pages.dev
 DTSTAMP:20261208T000000Z
 DTSTART:20261208T183000Z
@@ -57,6 +32,18 @@ DESCRIPTION:CD Paço Arcos A vs UD Vilafranquense\nCAMP. REG. SUB-13 - 2ª
  jogo/10103\nDados da Associação de Patinagem de Lisboa. Site não oficia
  l.
 URL:https://hoquei.pages.dev/jogo/10103
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10099@hoquei.pages.dev
+DTSTAMP:20261219T000000Z
+DTSTART:20261219T183000Z
+DTEND:20261219T200000Z
+SUMMARY:🏑 Sub-13 🏑 UD Vilafranquense vs Caco A
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense vs Caco A\nCAMP. REG. SUB-13 - 2ª FASE · S
+ érie E · SUB-13\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/jogo/1009
+ 9\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10099
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10105@hoquei.pages.dev

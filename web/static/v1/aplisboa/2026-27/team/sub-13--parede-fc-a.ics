@@ -9,19 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10109@hoquei.pages.dev
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T160000Z
-DTEND:20261201T173000Z
-SUMMARY:🏑 Sub-13 🏑 S Alenquer Benfica vs Parede FC A
-LOCATION:Sport Alenquer e Benfica
-DESCRIPTION:S Alenquer Benfica vs Parede FC A\nCAMP. REG. SUB-13 - 2ª FASE
-  · Série F · SUB-13\nPAV.S.ALENQUER E BENFICA\nhttps://hoquei.pages.dev
- /jogo/10109\nDados da Associação de Patinagem de Lisboa. Site não ofici
- al.
-URL:https://hoquei.pages.dev/jogo/10109
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10112@hoquei.pages.dev
 DTSTAMP:20261205T000000Z
 DTSTART:20261205T123000Z

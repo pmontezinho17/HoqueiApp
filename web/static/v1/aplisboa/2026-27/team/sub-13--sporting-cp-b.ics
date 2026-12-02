@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10133@hoquei.pages.dev
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T150000Z
-DTEND:20261201T163000Z
-SUMMARY:🏑 Sub-13 🏑 Sporting CP B vs FSE/AJ Salesiana
-LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
-DESCRIPTION:Sporting CP B vs FSE/AJ Salesiana\nCAMP. REG. SUB-13 - 2ª FASE
-  · Série H · SUB-13\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo
- /10133\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10133
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10135@hoquei.pages.dev
 DTSTAMP:20261205T000000Z
 DTSTART:20261205T110000Z

@@ -80,8 +80,8 @@
    "hora": "15:00:00",
    "casa": "SL BENFICA B",
    "fora": "CRIAR-T GD",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 12,
+   "golos_fora": 1,
    "recinto": "PAV. MURCHES",
    "ao_vivo": false
   },
@@ -204,6 +204,20 @@
    "linhas": [
     {
      "posicao": 1,
+     "equipa": "SL BENFICA B",
+     "logo": "/intranet/logos/1.png",
+     "jogos": 2,
+     "vitorias": 2,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 14,
+     "golos_sofridos": 2,
+     "diferenca": 12,
+     "racio": 7.0,
+     "pontos": 6
+    },
+    {
+     "posicao": 2,
      "equipa": "CD PAÇO ARCOS B",
      "logo": "/intranet/logos/7.png",
      "jogos": 2,
@@ -217,31 +231,17 @@
      "pontos": 4
     },
     {
-     "posicao": 2,
-     "equipa": "SL BENFICA B",
-     "logo": "/intranet/logos/1.png",
-     "jogos": 1,
-     "vitorias": 1,
-     "empates": 0,
-     "derrotas": 0,
-     "golos_marcados": 2,
-     "golos_sofridos": 1,
-     "diferenca": 1,
-     "racio": 2.0,
-     "pontos": 3
-    },
-    {
      "posicao": 3,
      "equipa": "CRIAR-T GD",
      "logo": "/intranet/logos/17.png",
-     "jogos": 1,
+     "jogos": 2,
      "vitorias": 0,
      "empates": 1,
-     "derrotas": 0,
-     "golos_marcados": 3,
-     "golos_sofridos": 3,
-     "diferenca": 0,
-     "racio": 1.0,
+     "derrotas": 1,
+     "golos_marcados": 4,
+     "golos_sofridos": 15,
+     "diferenca": -11,
+     "racio": 0.27,
      "pontos": 1
     },
     {

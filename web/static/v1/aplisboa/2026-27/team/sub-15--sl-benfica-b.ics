@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10305@hoquei.pages.dev
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T150000Z
-DTEND:20261201T163000Z
-SUMMARY:🏑 Sub-15 🏑 SL Benfica B vs Criar-T GD
-LOCATION:Pavilhão Desportivo de Murches
-DESCRIPTION:SL Benfica B vs Criar-T GD\nCAMP. REG. SUB-15 - 2ª FASE · Sé
- rie H · SUB-15\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10305\nDados 
- da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10305
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10306@hoquei.pages.dev
 DTSTAMP:20261206T000000Z
 DTSTART:20261206T150000Z
