@@ -258,6 +258,7 @@
 					{#each listaGuardaRedes as m, i (m.equipa + m.nome)}
 						<li class:minha={destaque(m.equipa)}>
 							<span class="lugar">{i + 1}</span>
+							<Emblema equipa={m.equipa} src={data.emblemas[m.equipa]} tamanho={22} />
 							<span class="quem">
 								<span class="nome">{nomeProprio(m.nome)}</span>
 								<span class="clube">
@@ -279,6 +280,7 @@
 					{#each porEquipa as e, i (e.equipa + (e.serie ?? ''))}
 						<li class:minha={destaque(e.equipa)}>
 							<span class="lugar">{i + 1}</span>
+							<Emblema equipa={e.equipa} src={data.emblemas[e.equipa]} tamanho={22} />
 							<span class="quem">
 								<span class="nome">{e.equipa}</span>
 								{#if e.serie}<span class="clube">série {e.serie}</span>{/if}
@@ -309,6 +311,7 @@
 					{#each marcadores as m, i (m.equipa + m.nome)}
 						<li class:minha={destaque(m.equipa)}>
 							<span class="lugar">{i + 1}</span>
+							<Emblema equipa={m.equipa} src={data.emblemas[m.equipa]} tamanho={22} />
 							<span class="quem">
 								<span class="nome">{nomeProprio(m.nome)}</span>
 								<span class="clube">
@@ -360,7 +363,9 @@
 	.chave b { color: var(--texto-2); font-weight: 600; }
 
 	.marcadores { list-style: none; margin: 0; padding: 0; }
-	.marcadores li { display: grid; grid-template-columns: 1.6rem 1fr auto;
+	/* o emblema antes do nome, pedido do dono a 02/12/2026: reconhece-se o clube antes de se
+	   ler o nome, como na classificação */
+	.marcadores li { display: grid; grid-template-columns: 1.6rem 22px 1fr auto;
 		align-items: center; gap: 0.5rem; padding: 0.45rem 0.2rem;
 		border-bottom: 1px solid var(--borda); }
 	.marcadores li.minha { background: var(--acento-fraco); }

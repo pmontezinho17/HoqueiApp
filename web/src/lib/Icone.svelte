@@ -114,12 +114,14 @@
 		<path d="M8 4.4h4v13H8z" />
 		<path d="M3 9.2h5v8.2H3zM12 11.6h5v5.8h-5z" />
 	{:else if nome === 'marcadores'}
-		<!-- uma pessoa e a bola: quem marcou. Uma só, para não se confundir com as duas do
-		     plantel; a bola é a mesma, cheia, do stick dos eventos. Uma baliza com a bola
-		     dentro foi a primeira ideia, e a 22px lia-se como uma caixa. -->
-		<circle cx="8" cy="6.2" r="2.7" />
-		<path d="M3.2 16.6c0-2.7 2.1-4.7 4.8-4.7s4.8 2 4.8 4.7" />
-		<circle cx="15.4" cy="14.8" r="2" fill="currentColor" stroke="none" />
+		<!-- a baliza em perspectiva, com rede, e a bola lá dentro: o golo. Até 02/12/2026 era uma
+		     pessoa e uma bola, e o dono achou que "não parece nada um ícone de jogadores que
+		     marcam golos"; escolheu este entre quatro (o remate, o stick ao lado da baliza e a
+		     camisola). Uma baliza vista de frente já tinha sido posta de parte por se ler como uma
+		     caixa a 22px — a rede e o fundo em perspectiva são o que a distingue. -->
+		<path d="M2.6 15.8V6.2h14.8v9.6" />
+		<path d="M2.6 6.2l2.6 2.6h9.6l2.6-2.6M5.2 8.8v7M14.8 8.8v7M5.2 12.2h9.6" />
+		<circle cx="10" cy="14.2" r="1.9" fill="currentColor" stroke="none" />
 	{:else if nome === 'guarda-redes'}
 		<!-- uma luva: o guarda-redes é a única posição que a usa. Quatro dedos e o polegar
 		     aberto, para não se ler como uma mão a acenar nem como o ✋ das faltas de equipa. -->
