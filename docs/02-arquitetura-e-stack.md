@@ -246,18 +246,25 @@ Functions —, e passa a estar, nas análises do Pages, a partir do primeiro dia
 
 ### Fase 1 — a activação, por esta ordem
 
-Cada passo é reversível, e nenhum mexe em produção até ao 6.
+**DEV primeiro (decisão do dono a 03/12/2026):** a arquitectura nova começa só no site de testes, e
+vai a produção depois de vários testes positivos. Os passos 1 a 4 são do DEV e não mexem em
+produção; o 5 e o 6 só depois de o dono dizer *validado*. Por isso a fase 1 já não chega a produção
+antes de 5–6/12, como estava previsto a 30/11: até à migração, o ao vivo de produção continua nas
+Actions a publicar o site.
 
-1. **O dono subscreve o Workers Paid** no painel da Cloudflare. **Nada disto vai ao `main` antes**:
-   no plano grátis, o `_routes.json` novo põe cada sondagem de dados a contar para os 100 000
-   pedidos por dia, e foi assim que caímos a 13/10.
-2. **Os dois baldes**: `ok4sticks-dados` e `ok4sticks-dados-testes`.
-3. **O dono cria uma chave do R2** limitada a esses dois baldes, com leitura e escrita de objectos, e
-   guarda-a na GitHub como `R2_CHAVE_ID` e `R2_CHAVE_SEGREDO`. A partir daqui as rondas e os ciclos
-   escrevem no R2 — e o site continua a ler o estático, porque ainda não há ligação.
-4. **O site de testes:** ligação `DADOS_V1` → `ok4sticks-dados-testes` no ambiente **Preview** do
-   Pages; o botão "DEV · Site de testes" envia os dados e publica. Valida o dono.
-5. **Produção, a semente:** o balde de produção enche-se com o que está no ar (`enviar --tudo`), num
+1. **O dono subscreve o Workers Paid** no painel da Cloudflare (feito a 03/12/2026). Era a condição
+   para isto ir ao `main`: no plano grátis, o `_routes.json` novo põe cada sondagem de dados a
+   contar para os 100 000 pedidos por dia, e foi assim que caímos a 13/10.
+2. **O balde do site de testes**, `ok4sticks-dados-testes`, sem jurisdição: o `r2.py` fala com
+   `<conta>.r2.cloudflarestorage.com`, e um balde na jurisdição da UE só responde em `.eu.`.
+3. **O dono cria uma chave do R2 só para esse balde**, com leitura e escrita de objectos, e guarda-a
+   na GitHub como `R2_TESTES_CHAVE_ID` e `R2_TESTES_CHAVE_SEGREDO`. Só o "DEV · Site de testes" a
+   usa; uma chave de testes com o nome da de produção acabaria um dia a servir a produção.
+4. **A ligação** `DADOS_V1` → `ok4sticks-dados-testes` no ambiente **Preview** do Pages, e um merge
+   no `dev` que publique — uma ligação nova só vale a partir da publicação seguinte. Valida o dono.
+5. **Produção, quando o DEV estiver validado:** o balde `ok4sticks-dados` e uma chave só para ele,
+   guardada como `R2_CHAVE_ID` e `R2_CHAVE_SEGREDO` — os nomes que a ronda e o ciclo ao vivo de
+   produção já lêem. Depois a semente: o balde de produção enche-se com o que está no ar (`enviar --tudo`), num
    dia sem jogos.
 6. **Produção:** ligação `DADOS_V1` → `ok4sticks-dados` no ambiente **Production**, e uma publicação.
    O `verificar_producao.py` confirma; o `X-Dados: r2` no `meta.json` é o sinal.

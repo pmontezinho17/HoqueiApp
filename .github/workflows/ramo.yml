@@ -137,8 +137,10 @@ jobs:
       DADOS: web/static/v1/aplisboa/2026-27
       # **O site de testes lê o `/v1` do seu próprio balde** (fase 1 de "GitHub só código",
       # 30/11/2026): `ok4sticks-dados-testes`, nunca o de produção — "não quero dependência entre
-      # ambientes" (o dono, 30/10). Só se a chave existir.
-      TEM_R2: ${{ secrets.R2_CHAVE_ID != '' }}
+      # ambientes" (o dono, 30/10). Só se a chave existir. **A chave é outra, e chama-se outra coisa**
+      # (`R2_TESTES_*`): decisão do dono a 03/12/2026, a de começar pelo DEV, com uma chave que só
+      # chega a este balde. Assim uma chave de testes nunca serve a produção por engano.
+      TEM_R2: ${{ secrets.R2_TESTES_CHAVE_ID != '' }}
     steps:
       # O botão abre no `main`, que é o ramo por omissão do GitHub; publicar o `main` no site de
       # testes era pôr produção lá e chamar-lhe testes.
@@ -303,8 +305,8 @@ jobs:
         working-directory: scraper
         env:
           R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          R2_CHAVE_ID: ${{ secrets.R2_CHAVE_ID }}
-          R2_CHAVE_SEGREDO: ${{ secrets.R2_CHAVE_SEGREDO }}
+          R2_CHAVE_ID: ${{ secrets.R2_TESTES_CHAVE_ID }}
+          R2_CHAVE_SEGREDO: ${{ secrets.R2_TESTES_CHAVE_SEGREDO }}
           R2_BALDE: ok4sticks-dados-testes
         run: >-
           uv run python -m hoquei.r2 enviar --raiz ../web/static
@@ -392,8 +394,8 @@ jobs:
           ORIGEM_RONDA: testes
           MINUTOS: 320
           R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          R2_CHAVE_ID: ${{ secrets.R2_CHAVE_ID }}
-          R2_CHAVE_SEGREDO: ${{ secrets.R2_CHAVE_SEGREDO }}
+          R2_CHAVE_ID: ${{ secrets.R2_TESTES_CHAVE_ID }}
+          R2_CHAVE_SEGREDO: ${{ secrets.R2_TESTES_CHAVE_SEGREDO }}
           R2_BALDE: ok4sticks-dados-testes
         run: ./scripts/aovivo_nacional_testes.sh
 
