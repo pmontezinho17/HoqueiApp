@@ -12,7 +12,7 @@ name: DEV · Ensaio do contentor
 
 on:
   pull_request:
-    paths: ['contentor/**', 'scraper/**', '.github/workflows/contentor.yml']
+    paths: ['contentor/**', 'scraper/**', 'worker/raspador/**', '.github/workflows/contentor.yml']
   workflow_dispatch:
 
 permissions:
@@ -49,3 +49,15 @@ jobs:
       - name: Nenhuma ronda pode ter falhado
         run: |
           python3 -c "import json,sys; [sys.exit(f'{f}: código {d[\"codigo\"]}') for f in ('frio.json','basic.json') for d in [json.load(open(f))] if d['codigo']!=0]"
+
+      # O Worker que vai lançar o contentor (etapa 2b): os testes dele, e um `deploy --dry-run`, que
+      # constrói a imagem e valida a configuração sem publicar nada nem precisar de chave.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Testes do Worker do contentor
+        working-directory: worker/raspador
+        run: node teste.mjs
+      - name: O Worker do contentor constrói-se (sem publicar)
+        working-directory: worker/raspador
+        run: npx --yes wrangler@4.150.0 deploy --dry-run --outdir "$RUNNER_TEMP/raspador"

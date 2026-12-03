@@ -1,0 +1,31 @@
+# O raspador num contentor da Cloudflare, no DEV — fase 2 de "GitHub só código" (docs/02, Decisão 8).
+#
+# Etapa 2b (03/12/2026): o Worker só sabe correr o ensaio, uma ronda contra páginas gravadas com a
+# rede fechada. Zero pedidos à APL. Publica-o o "DEV · Publicar o contentor", a partir do `dev` —
+# nunca à mão: a 16/10/2026 um `wrangler deploy` local publicou um Worker cinco commits atrás.
+name = "ok4sticks-raspador-dev"
+main = "src/index.js"
+compatibility_date = "2026-10-04"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[[containers]]
+name = "raspador"
+scheduling_policy = "durable_object"
+
+# A imagem constrói-se a partir da raiz do repositório, com o `Dockerfile` do `contentor/`: é a
+# mesma que o "DEV · Ensaio do contentor" mede no CI.
+[containers.images.base]
+dockerfile = "../../contentor/Dockerfile"
+build_context = "../.."
+
+[[durable_objects.bindings]]
+name = "RASPADOR"
+class_name = "Raspador"
+
+[exports.Raspador]
+type = "durable-object"
+storage = "sqlite"
+container = "raspador"

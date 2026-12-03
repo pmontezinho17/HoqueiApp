@@ -1,0 +1,87 @@
+name: DEV · Publicar o contentor
+
+# Etapa 2b da fase 2 de "GitHub só código" (docs/02, Decisão 8), 03/12/2026: publica o Worker
+# `ok4sticks-raspador-dev` com a imagem do raspador, a partir do `dev`, e corre lá o ensaio — uma
+# ronda contra páginas gravadas, com a internet do contentor fechada. **Zero pedidos à APL.**
+#
+# A GitHub constrói e envia a imagem, como já publica o relógio, por decisão do dono a 03/12/2026:
+# o que vai para a Cloudflare parte do repositório e não de uma cópia local (16/10/2026).
+#
+# Precisa de dois segredos, que são do dono:
+# * `CLOUDFLARE_TOKEN_CONTENTOR` — uma chave da Cloudflare com Workers Scripts e Containers;
+# * `CHAVE_CONTENTOR` — o segredo que o Worker pede a quem o quer lançar.
+# Sem eles, a corrida diz o que falta e não faz nada.
+
+on:
+  push:
+    branches: [dev]
+    paths: ['contentor/**', 'scraper/**', 'worker/raspador/**', '.github/workflows/contentor-publicar.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: contentor-dev
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TEM_CHAVES: ${{ secrets.CLOUDFLARE_TOKEN_CONTENTOR != '' && secrets.CHAVE_CONTENTOR != '' }}
+      ENDERECO: https://ok4sticks-raspador-dev.torneiopa.workers.dev
+    steps:
+      - name: Os segredos existem
+        if: env.TEM_CHAVES != 'true'
+        run: echo "::warning::Faltam os segredos CLOUDFLARE_TOKEN_CONTENTOR e/ou CHAVE_CONTENTOR — nada foi publicado."
+
+      - uses: actions/checkout@v4
+        if: env.TEM_CHAVES == 'true'
+      - uses: actions/setup-node@v4
+        if: env.TEM_CHAVES == 'true'
+        with:
+          node-version: '22'
+
+      - name: Testes do Worker do contentor
+        if: env.TEM_CHAVES == 'true'
+        working-directory: worker/raspador
+        run: node teste.mjs
+
+      - name: Publicar o Worker e a imagem
+        if: env.TEM_CHAVES == 'true'
+        uses: cloudflare/wrangler-action@v3
+        env:
+          CHAVE: ${{ secrets.CHAVE_CONTENTOR }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_TOKEN_CONTENTOR }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker/raspador
+          wranglerVersion: '4.150.0'
+          command: deploy
+          secrets: |
+            CHAVE
+
+      # Publicar não é ter publicado: pede-se ao Worker que corra o ensaio, e espera-se pelo fim.
+      - name: O ensaio corre no contentor
+        if: env.TEM_CHAVES == 'true'
+        env:
+          CHAVE: ${{ secrets.CHAVE_CONTENTOR }}
+        run: |
+          set -euo pipefail
+          auth="Authorization: Bearer $CHAVE"
+          # um Worker acabado de publicar pode demorar uns segundos a responder
+          for i in $(seq 1 12); do
+            r=$(curl -sS --max-time 30 -X POST -H "$auth" "$ENDERECO/ensaio") && break || sleep 5
+          done
+          echo "lançado: $r"
+          for i in $(seq 1 60); do
+            sleep 10
+            e=$(curl -sS --max-time 30 -H "$auth" "$ENDERECO/estado")
+            case "$e" in *'"a correr"'*) continue ;; esac
+            break
+          done
+          echo "fim: $e"
+          echo "ensaio no contentor: \`$e\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "$e" | grep -q '"estado":"acabou"' || { echo "::error::o ensaio não acabou bem — ver acima e os registos do contentor no painel"; exit 1; }

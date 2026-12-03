@@ -1,0 +1,34 @@
+import { autorizado, fimDaCorrida } from './src/regras.js';
+import assert from 'node:assert/strict';
+
+let falhas = 0;
+const t = async (nome, fn) => {
+  try { await fn(); console.log(`  ok   ${nome}`); }
+  catch (e) { falhas++; console.log(`  FALHA ${nome}\n       ${e.message}`); }
+};
+
+console.log('o Worker do contentor');
+
+await t('só a chave certa lança o contentor', async () => {
+  assert.equal(await autorizado('Bearer segredo', 'segredo'), true);
+  assert.equal(await autorizado('Bearer segredO', 'segredo'), false);
+  assert.equal(await autorizado('segredo', 'segredo'), false);
+  assert.equal(await autorizado(null, 'segredo'), false);
+});
+
+await t('sem chave configurada no Worker, ninguém entra — nem quem mande uma vazia', async () => {
+  assert.equal(await autorizado('Bearer ', ''), false);
+  assert.equal(await autorizado('Bearer x', undefined), false);
+});
+
+await t('o fim de uma corrida: código 0, código do erro, ou nenhum', () => {
+  const i = '2026-12-03T23:00:00.000Z', f = '2026-12-03T23:01:40.000Z';
+  assert.deepEqual(fimDaCorrida(i, f, undefined), { estado: 'acabou', codigo: 0, inicio: i, fim: f, segundos: 100 });
+  const e = Object.assign(new Error('saiu com 1'), { exitCode: 1 });
+  assert.equal(fimDaCorrida(i, f, e).codigo, 1);
+  assert.equal(fimDaCorrida(i, f, e).estado, 'falhou');
+  assert.equal(fimDaCorrida(i, f, new Error('morreu')).codigo, null);
+});
+
+if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }
+console.log('\ntudo certo');

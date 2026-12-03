@@ -198,7 +198,7 @@ Decisão 7, da sessão dos seniores; esta é a infraestrutura por baixo dela.
 | fase | o quê | estado |
 |---|---|---|
 | 1 | **Os dados no R2**: cada escritor envia só os ficheiros que mudou, e o `/v1` é servido do R2 por uma Function no mesmo endereço | em curso (30/11) |
-| 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions. Piloto no site de testes; um VPS na UE é a saída se o contentor não aguentar | 2a em curso (03/12) |
+| 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions. Piloto no site de testes; um VPS na UE é a saída se o contentor não aguentar | 2a feita, 2b em curso (03/12) |
 | 3 | **Os dados saem do git**: acabam os commits "Dados:"; o R2 é a fonte, a fotografia diária o histórico, e os testes lêem uma fotografia datada (T9 da auditoria de 29/11) | por fazer |
 | 4 | **A GitHub só com o CI e a app**: os segredos de produção num ambiente `producao` preso ao `main` (T2) | por fazer |
 
@@ -321,6 +321,25 @@ que o `--cpus` do Docker.
   documentação.
 - **A imagem** tem de ser `linux/amd64`. O `wrangler deploy` constrói-a com o Docker local, ou nos
   Workers Builds da Cloudflare; uma imagem já num registo dispensa o Docker.
+
+### Fase 2 — a etapa 2b: o contentor na Cloudflare, ainda sem pedidos (03/12/2026)
+
+O dono escolheu a 03/12/2026 que a imagem vai para a Cloudflare pela GitHub, como o relógio. O
+"DEV · Publicar o contentor" publica o Worker `ok4sticks-raspador-dev` a partir do `dev`, com a
+imagem do `contentor/Dockerfile`, e pede-lhe que corra o ensaio; a corrida só fica verde se o ensaio
+acabar com código 0.
+
+- **Um objecto só, e por isso um contentor de cada vez**, na jurisdição da UE
+  (`env.RASPADOR.jurisdiction('eu')`): a fonte aguenta um pedido por segundo, e dois raspadores ao
+  mesmo tempo eram o dobro.
+- **A internet do contentor fechada** (`enableInternet: false`): o ensaio não pede nada, e assim
+  nem pode. Abre-se na 2c, só para a fonte.
+- **Só quem tem a chave o lança** (`CHAVE_CONTENTOR`): o Worker está num endereço público.
+- **Dois segredos do dono:** `CLOUDFLARE_TOKEN_CONTENTOR`, uma chave da Cloudflare só para os
+  Workers e os Containers, separada da que publica o site; e o `CHAVE_CONTENTOR`. Sem eles a corrida
+  avisa e não publica nada.
+- **O que esta etapa prova:** que a imagem corre na Cloudflare, quanto demora lá o ensaio (no CI,
+  com os limites da `lite`, foram 100 s), e em que região a instância arrancou.
 
 ## Contrato de dados (v1)
 
