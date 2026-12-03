@@ -83,6 +83,16 @@ def test_todos_os_passos_de_so_publicar_obedecem_ao_recuo():
                  if linha.strip().startswith("if:") and "env.SO_PUBLICAR == 'true'" in linha]
     # a do próprio passo de verificação, e as quatro que constroem e publicam
     assert condicoes[0] == "if: env.SO_PUBLICAR == 'true'"
-    assert len(condicoes) == 5
-    for c in condicoes[1:]:
+    depois = condicoes[1:]
+    assert len(depois) == 4, depois
+    for c in depois:
         assert "steps.recuo.outputs.recua != 'true'" in c, c
+
+
+def test_com_o_site_a_ler_do_r2_nao_trava_a_entrega(monkeypatch, capsys):
+    """Publicar código já não leva dados: a verificação diz que não recua, sem ler agenda nenhuma."""
+    import hoquei.sem_recuar as m
+    monkeypatch.setattr(m, "le_do_r2", lambda url: True)
+    monkeypatch.setattr(m, "_ler", lambda url: (_ for _ in ()).throw(AssertionError("não devia ler")))
+    assert main(["--destino", str(AMOSTRAS / "2004"), "--no-ar", "https://hoquei.pages.dev/v1/x"]) == 0
+    assert "recua=false" in capsys.readouterr().out

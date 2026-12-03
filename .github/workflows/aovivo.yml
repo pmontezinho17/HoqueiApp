@@ -62,6 +62,11 @@ jobs:
           INTERVALO: ${{ inputs.intervalo || '30' }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # os ficheiros que cada volta muda vão para o R2 — ver `enviar_ao_r2` no `aovivo.sh`
+          R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_CHAVE_ID: ${{ secrets.R2_CHAVE_ID }}
+          R2_CHAVE_SEGREDO: ${{ secrets.R2_CHAVE_SEGREDO }}
+          R2_BALDE: ok4sticks-dados
           # Quem este ciclo acorda a cada ronda, além de publicar — ver o fim do `aovivo.sh`.
           OBSERVADOR: https://hoquei-observador.torneiopa.workers.dev
           # e a quem cada ronda diz o que pediu à APL, mesmo sem golos — ver `registo.py`

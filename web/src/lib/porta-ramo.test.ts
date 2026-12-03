@@ -454,8 +454,9 @@ describe('o tráfego do site de testes não conta em produção', () => {
 	it('um telemóvel a usar a app a sério não é tratado como ramo', () => {
 		/**
 		 * **Mede o `deUmSiteDeRamo` e já não o `oQueContar`.** Estes pedidos são ao
-		 * `/v1/*`, e desde 13/10/2026 o `_routes.json` exclui-o das Functions: um ficheiro de
-		 * dados já não conta nada, venha de onde vier. A promessa que este bloco guarda — o
+		 * `/v1/*`, e um ficheiro de dados não conta nada, venha de onde vier — de 13/10 a
+		 * 30/11/2026 porque o `_routes.json` o excluía das Functions, e desde então porque o
+		 * `oQueContar` o recusa (ver `contagens.test.ts`). A promessa que este bloco guarda — o
 		 * tráfego de testes não entra nas contagens reais — continua a ser guardada pelo
 		 * `deUmSiteDeRamo`, e o teste de cima verifica-a com o `oQueContar` a devolver `null`
 		 * pelas duas razões ao mesmo tempo, o que é mais fraco mas já não é evitável aqui.

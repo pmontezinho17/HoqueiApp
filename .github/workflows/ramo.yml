@@ -135,6 +135,12 @@ jobs:
       FINALIDADE: ${{ inputs.finalidade || 'só publicar o código — 0 pedidos à APL' }}
       JOGOS: ${{ inputs.jogos }}
       DADOS: web/static/v1/aplisboa/2026-27
+      # **O site de testes lê o `/v1` do seu próprio balde** (fase 1 de "GitHub só código",
+      # 30/11/2026): `ok4sticks-dados-testes`, nunca o de produção — "não quero dependência entre
+      # ambientes" (o dono, 30/10). Só se a chave existir. **A chave é outra, e chama-se outra coisa**
+      # (`R2_TESTES_*`): decisão do dono a 03/12/2026, a de começar pelo DEV, com uma chave que só
+      # chega a este balde. Assim uma chave de testes nunca serve a produção por engano.
+      TEM_R2: ${{ secrets.R2_TESTES_CHAVE_ID != '' }}
     steps:
       # O botão abre no `main`, que é o ramo por omissão do GitHub; publicar o `main` no site de
       # testes era pôr produção lá e chamar-lhe testes.
@@ -291,6 +297,21 @@ jobs:
             uv run python -m hoquei.cli prejogo --destino ../web/static/v1/fpp/2026-27
           fi
 
+      # Um escritor só neste site, por isso compara-se com o que o balde tem e envia-se a diferença —
+      # e apaga-se o que o balde tem a mais, para "começar vazio" e "do zero" ficarem mesmo assim.
+      # Num merge sem dados novos são umas listagens e nenhum envio.
+      - name: Os dados do site de testes, ficheiro a ficheiro no R2
+        if: env.TEM_R2 == 'true'
+        working-directory: scraper
+        env:
+          R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_CHAVE_ID: ${{ secrets.R2_TESTES_CHAVE_ID }}
+          R2_CHAVE_SEGREDO: ${{ secrets.R2_TESTES_CHAVE_SEGREDO }}
+          R2_BALDE: ok4sticks-dados-testes
+        run: >-
+          uv run python -m hoquei.r2 enviar --raiz ../web/static
+          --prefixo v1/aplisboa/2026-27 --prefixo v1/fpp/2026-27 --tudo --apagar
+
       - name: Guardar os dados do site de testes no R2
         id: guardar
         if: steps.origem.outputs.guardar == 'true'
@@ -372,6 +393,10 @@ jobs:
           CHAVE_RONDAS: ${{ secrets.CHAVE_RONDAS }}
           ORIGEM_RONDA: testes
           MINUTOS: 320
+          R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_CHAVE_ID: ${{ secrets.R2_TESTES_CHAVE_ID }}
+          R2_CHAVE_SEGREDO: ${{ secrets.R2_TESTES_CHAVE_SEGREDO }}
+          R2_BALDE: ok4sticks-dados-testes
         run: ./scripts/aovivo_nacional_testes.sh
 
       # Os dados do fim do ao vivo vão para o R2, senão o merge seguinte publicava os do início.

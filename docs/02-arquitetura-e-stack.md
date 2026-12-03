@@ -181,6 +181,94 @@ por dia — ver `web/src/lib/presenca.ts` — e por isso não é possível saber
 é o mesmo de ontem. É uma restrição de desenho e não uma configuração: a `/privacidade` promete
 isto por escrito.
 
+## Decisão 8 — A GitHub fica só com o código (decidida a 30/11/2026)
+
+**O que aconteceu.** A 28/11/2026 a GitHub desactivou as Actions da conta: produção ficou com os
+dados das 12:03, e às 16:52 havia oito jogos acabados sem resultado. A causa mais provável, não
+confirmada pela GitHub: os termos das Actions proíbem usá-las como parte de um serviço permanente,
+e o nosso ciclo ao vivo eram jobs de até 300 minutos, a pedir e a publicar de 30 em 30 s — ~42 h de
+runner na semana de 21 a 28/11. Os termos valem também nos planos pagos e nos runners próprios,
+por isso pagar à GitHub não resolve. A conta foi reposta a 29/11.
+
+**A decisão do dono, a 28/11 e a 30/11/2026:** a GitHub fica com o código, o CI e a publicação da
+app quando o código muda. As rondas de dados e os ciclos ao vivo saem todos — *"esta situação não
+pode acontecer"*. O desenho dos leitores do ao vivo nacional (observações, fusão, escalonador) é a
+Decisão 7, da sessão dos seniores; esta é a infraestrutura por baixo dela.
+
+| fase | o quê | estado |
+|---|---|---|
+| 1 | **Os dados no R2**: cada escritor envia só os ficheiros que mudou, e o `/v1` é servido do R2 por uma Function no mesmo endereço | em curso (30/11) |
+| 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions. Piloto no site de testes; um VPS na UE é a saída se o contentor não aguentar | por fazer |
+| 3 | **Os dados saem do git**: acabam os commits "Dados:"; o R2 é a fonte, a fotografia diária o histórico, e os testes lêem uma fotografia datada (T9 da auditoria de 29/11) | por fazer |
+| 4 | **A GitHub só com o CI e a app**: os segredos de produção num ambiente `producao` preso ao `main` (T2) | por fazer |
+
+**As decisões do dono a 30/11/2026:** subscreve o Workers Paid ($5/mês); o `/v1` passa por uma
+Function, e a regra do `AGENTS.md` foi reescrita no mesmo commit; os dados saem do git; e no
+fim-de-semana de 5–6/12, com o contentor por fazer, o ao vivo continua nas Actions, mais leve —
+com a fase 1 feita, cada volta envia meia dúzia de ficheiros em vez de reenviar o site.
+
+### Fase 1 — como funciona
+
+- **`web/functions/v1/[[caminho]].js`** lê o objecto do balde ligado como `DADOS_V1`, com os
+  cabeçalhos que o `_headers` dava ao estático (`web/src/lib/v1.js`, com testes), uma cópia de 5 s
+  em cada centro de dados, `ETag` e `304`. **Sem a ligação, ou sem o ficheiro, serve o estático**:
+  publicar a Function não muda nada até a ligação existir, e tirá-la é voltar atrás sem publicar.
+  Responde com `X-Dados: r2`, que é por onde os escritores sabem que o site já lê do R2.
+- **`scraper/src/hoquei/r2.py`** envia pela API S3 do R2, assinada à mão (com o teste dos exemplos
+  publicados pela AWS). **Cada escritor envia só o que ele próprio mudou**: tira um retrato antes de
+  trabalhar e envia o que mudou desde aí. Comparar com o R2 diria "diferente" também quando o R2 tem
+  a versão mais nova do outro escritor — o defeito de 29/11 noutra forma.
+- **O ciclo ao vivo** (`scripts/aovivo.sh`) pergunta ao site se ele já lê do R2. Enquanto não, publica
+  no Pages como sempre; a partir daí só envia ao R2, e acaba o deploy de ~17 s dentro de cada volta.
+  Um envio que falha fica pendente e repete-se na volta seguinte; três seguidos fazem a corrida sair
+  vermelha (T4), e sem a chave do R2, com o site a ler dele, nem arranca. O código novo compara-se com
+  o último trazido, e não com o `HEAD` (T5).
+- **O que fica por resolver entre os dois escritores, e é escrito.** A ronda envia os ficheiros que
+  mudou minutos depois de os ler, e alguns — o `agenda.json`, quase sempre — vão por cima de uma
+  versão do ciclo ao vivo mais nova. O ciclo, quando chegam os dados da ronda, relê os jogos sem
+  resultado e compara com o balde uma vez (`--tudo`), e o que tiver de mais novo volta a ir. A janela
+  é uma volta ou duas, como era com o Pages. Fecha-se de vez com a Decisão 7, em que um escritor só
+  decide cada ficha.
+- **O que um escritor apaga apaga-se no R2** — um `prejogo/` de um jogo que saiu da agenda —, e só o
+  que ele próprio tinha no retrato. O site de testes, que tem um escritor só, apaga o que o balde
+  tiver a mais.
+- **A ronda** (`dados.yml`) envia ao R2 antes de comitar; uma falha pára a ronda, e a seguinte volta
+  a ter os mesmos ficheiros como mudados. **Só publicar não envia nada**, nem o pré-jogo que refaz das
+  fichas commitadas, porque o balde pode ter coisas mais novas; e por isso a verificação de "não
+  recuar" do #269 deixa de travar entregas quando o site lê do R2.
+- **O site de testes** tem o seu balde, `ok4sticks-dados-testes`, ligado no ambiente Preview do
+  Pages. Lá há um escritor de cada vez, e por isso compara-se com o balde (`--tudo`).
+
+**O custo, e porque é que o plano pago vem primeiro.** Cada pedido ao `/v1` é uma invocação **logo
+que o `_routes.json` novo é publicado**, com ou sem a ligação ao balde: 10 milhões por mês incluídos no plano pago, e
+$0,30 por milhão a mais. O tráfego do `/v1` não está medido — desde 13/10 não passava pelas
+Functions —, e passa a estar, nas análises do Pages, a partir do primeiro dia.
+
+### Fase 1 — a activação, por esta ordem
+
+**DEV primeiro (decisão do dono a 03/12/2026):** a arquitectura nova começa só no site de testes, e
+vai a produção depois de vários testes positivos. Os passos 1 a 4 são do DEV e não mexem em
+produção; o 5 e o 6 só depois de o dono dizer *validado*. Por isso a fase 1 já não chega a produção
+antes de 5–6/12, como estava previsto a 30/11: até à migração, o ao vivo de produção continua nas
+Actions a publicar o site.
+
+1. **O dono subscreve o Workers Paid** no painel da Cloudflare (feito a 03/12/2026). Era a condição
+   para isto ir ao `main`: no plano grátis, o `_routes.json` novo põe cada sondagem de dados a
+   contar para os 100 000 pedidos por dia, e foi assim que caímos a 13/10.
+2. **O balde do site de testes**, `ok4sticks-dados-testes`, sem jurisdição: o `r2.py` fala com
+   `<conta>.r2.cloudflarestorage.com`, e um balde na jurisdição da UE só responde em `.eu.`.
+3. **O dono cria uma chave do R2 só para esse balde**, com leitura e escrita de objectos, e guarda-a
+   na GitHub como `R2_TESTES_CHAVE_ID` e `R2_TESTES_CHAVE_SEGREDO`. Só o "DEV · Site de testes" a
+   usa; uma chave de testes com o nome da de produção acabaria um dia a servir a produção.
+4. **A ligação** `DADOS_V1` → `ok4sticks-dados-testes` no ambiente **Preview** do Pages, e um merge
+   no `dev` que publique — uma ligação nova só vale a partir da publicação seguinte. Valida o dono.
+5. **Produção, quando o DEV estiver validado:** o balde `ok4sticks-dados` e uma chave só para ele,
+   guardada como `R2_CHAVE_ID` e `R2_CHAVE_SEGREDO` — os nomes que a ronda e o ciclo ao vivo de
+   produção já lêem. Depois a semente: o balde de produção enche-se com o que está no ar (`enviar --tudo`), num
+   dia sem jogos.
+6. **Produção:** ligação `DADOS_V1` → `ok4sticks-dados` no ambiente **Production**, e uma publicação.
+   O `verificar_producao.py` confirma; o `X-Dados: r2` no `meta.json` é o sinal.
+
 ## Contrato de dados (v1)
 
 Ficheiros estáticos, versionados por caminho para nunca quebrar clientes antigos:
