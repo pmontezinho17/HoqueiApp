@@ -280,18 +280,30 @@ outro pedido rebenta. As páginas são sempre as mesmas, por isso o que se mede 
 e de jogos de uma ronda, não o conteúdo de cada uma. Num Mac de 03/12/2026, com a amostra de 37
 provas:
 
-| ronda | páginas que pediria | CPU | memória de pico | parede a 1 pedido/s |
+| ronda | páginas que pediria | CPU | memória de pico | trabalho sem esperas |
 |---|---|---|---|---|
-| a frio, destino vazio | 300 (224 fichas) | 6,9 s | 65 MiB | ~310 s |
-| normal, sobre os 823 jogos publicados | 136 (61 fichas) | 4,3 s | 101 MiB | ~148 s |
+| a frio, destino vazio | 300 (224 fichas) | 6,9 s | 65 MiB | 10 s |
+| normal, sobre os 823 jogos publicados | 136 (61 fichas) | 4,3 s | 101 MiB | 12 s |
+
+**E dentro da imagem**, no "DEV · Ensaio do contentor", com `--network none` e os limites de cada
+instância (a ronda a frio; a imagem tem 77 MB):
+
+| instância | trabalho sem esperas | por página | memória de pico |
+|---|---|---|---|
+| `lite` (1/16 de vCPU, 256 MiB) | 100 s | 0,33 s | 54 MiB |
+| `basic` (1/4 de vCPU, 1 GiB) | 27 s | 0,09 s | 54 MiB |
+
+A `Fonte` espera um segundo **desde o pedido anterior**, e o trabalho entre dois pedidos cabe nesse
+segundo em vez de se lhe somar: a 0,33 s por página, a `lite` não atrasa a ronda, que dura o que
+dura a 1 pedido por segundo (~300 s a frio). Uma volta do ciclo ao vivo, com os 15 jogos do pico,
+são ~5 s de trabalho em 30.
 
 **O que isto quer dizer para o tamanho.** A instância mais pequena, a `lite`, tem 1/16 de vCPU,
 256 MiB e 2 GB de disco. A memória sobra duas vezes e meia, e o `/v1` inteiro ocupa 19 MB. O CPU é
-o que aperta: ~23 ms por página aqui são ~0,4 s numa 16.ª parte de um processador, e mais se o x86
-da Cloudflare for mais lento do que este. Enquanto ficar abaixo de um segundo por página, cabe
-dentro da espera de um pedido por segundo e não atrasa a ronda. **Mede-se outra vez dentro da
-imagem**, que é para isso que o ensaio está no pacote e não num script solto; se passar do
-segundo, a `basic` (1/4 de vCPU, 1 GiB) dá quatro vezes mais.
+o que aperta: ~23 ms por página no Mac davam ~0,4 s numa 16.ª parte de um processador, e dentro da
+imagem mediram-se 0,33 s (tabela acima). **A recomendação é a `lite`**, e a `basic` fica como
+saída se o trabalho por página passar do segundo — por exemplo, se a Cloudflare der menos CPU do
+que o `--cpus` do Docker.
 
 **O que a documentação dos Containers diz, lida a 03/12/2026:**
 - **Não há tempo máximo** para uma instância, mas a Cloudflare não garante nenhum: reinicia

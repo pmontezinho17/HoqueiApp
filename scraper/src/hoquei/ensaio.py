@@ -109,8 +109,11 @@ def main(argv=None) -> int:
         "por_tipo": {k: v for f in feitos for k, v in f.por_tipo.items()},
         "cpu_s": round(cpu, 2),
         "parede_sem_esperas_s": round(parede, 2),
-        # um pedido por segundo: a ronda verdadeira nunca é mais curta do que isto
-        "parede_a_1_por_segundo_s": round(parede + pedidos, 1),
+        # A `Fonte._esperar` conta o tempo desde o último pedido, e por isso o trabalho entre dois
+        # pedidos cabe dentro do segundo de espera em vez de se lhe somar. A ronda verdadeira dura
+        # o maior dos dois, mais a rede — que é o que se quer saber de uma instância lenta: se o
+        # trabalho já não cabe no segundo, é ele que manda. Até 03/12/2026 isto somava os dois.
+        "parede_a_1_por_segundo_s": round(max(parede, pedidos), 1),
         "memoria_pico_mib": round(pico_mib, 1),
         "ficheiros_escritos": sum(1 for x in destino.rglob("*") if x.is_file()),
     }, ensure_ascii=False))
