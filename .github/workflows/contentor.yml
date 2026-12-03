@@ -1,0 +1,51 @@
+name: DEV · Ensaio do contentor
+
+# Etapa 2a da fase 2 de "GitHub só código" (docs/02, Decisão 8), 03/12/2026: constrói a imagem do
+# raspador e corre lá dentro uma ronda inteira contra as páginas gravadas, **com a rede fechada** e
+# com os limites da instância mais pequena dos Containers da Cloudflare (`lite`: 1/16 de vCPU,
+# 256 MiB). Zero pedidos à APL: o `hoquei.ensaio` rebenta se alguém tentar um.
+#
+# Corre aqui e não no portátil por duas razões: o portátil não tem Docker, e o que se publica parte
+# do repositório e não de uma cópia local — a lição do Worker antigo publicado à mão a 16/10/2026.
+# É CI, que é o que a GitHub continua a fazer depois da Decisão 8. Custa ~2 min de runner, e só
+# quando a imagem ou o raspador mudam.
+
+on:
+  pull_request:
+    paths: ['contentor/**', 'scraper/**', '.github/workflows/contentor.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ensaio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir a imagem (linux/amd64)
+        run: docker build -f contentor/Dockerfile --platform linux/amd64 -t ok4sticks-raspador:ensaio .
+
+      - name: Tamanho da imagem
+        run: |
+          docker image inspect ok4sticks-raspador:ensaio --format '{{.Size}}' \
+            | awk '{printf "imagem: %.0f MB\n", $1/1e6}' | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # `--network none` fecha a rede também do lado de fora: duas portas trancadas em vez de uma.
+      - name: Ronda a frio, com os limites da lite
+        run: |
+          docker run --rm --network none --cpus 0.0625 --memory 256m --memory-swap 256m \
+            ok4sticks-raspador:ensaio 2>/dev/null | tail -1 | tee frio.json
+          echo "lite, a frio: $(cat frio.json)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: A mesma ronda com 1/4 de vCPU (basic), para comparar
+        run: |
+          docker run --rm --network none --cpus 0.25 --memory 1g \
+            ok4sticks-raspador:ensaio 2>/dev/null | tail -1 | tee basic.json
+          echo "basic, a frio: $(cat basic.json)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Nenhuma ronda pode ter falhado
+        run: |
+          python3 -c "import json,sys; [sys.exit(f'{f}: código {d[\"codigo\"]}') for f in ('frio.json','basic.json') for d in [json.load(open(f))] if d['codigo']!=0]"

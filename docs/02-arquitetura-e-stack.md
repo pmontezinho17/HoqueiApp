@@ -198,7 +198,7 @@ Decisão 7, da sessão dos seniores; esta é a infraestrutura por baixo dela.
 | fase | o quê | estado |
 |---|---|---|
 | 1 | **Os dados no R2**: cada escritor envia só os ficheiros que mudou, e o `/v1` é servido do R2 por uma Function no mesmo endereço | em curso (30/11) |
-| 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions. Piloto no site de testes; um VPS na UE é a saída se o contentor não aguentar | por fazer |
+| 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions. Piloto no site de testes; um VPS na UE é a saída se o contentor não aguentar | 2a em curso (03/12) |
 | 3 | **Os dados saem do git**: acabam os commits "Dados:"; o R2 é a fonte, a fotografia diária o histórico, e os testes lêem uma fotografia datada (T9 da auditoria de 29/11) | por fazer |
 | 4 | **A GitHub só com o CI e a app**: os segredos de produção num ambiente `producao` preso ao `main` (T2) | por fazer |
 
@@ -212,7 +212,10 @@ com a fase 1 feita, cada volta envia meia dúzia de ficheiros em vez de reenviar
 - **`web/functions/v1/[[caminho]].js`** lê o objecto do balde ligado como `DADOS_V1`, com os
   cabeçalhos que o `_headers` dava ao estático (`web/src/lib/v1.js`, com testes), uma cópia de 5 s
   em cada centro de dados, `ETag` e `304`. **Sem a ligação, ou sem o ficheiro, serve o estático**:
-  publicar a Function não muda nada até a ligação existir, e tirá-la é voltar atrás sem publicar.
+  publicar a Function não muda nada até a ligação existir. **Voltar atrás é tirar a ligação e
+  publicar outra vez** ("só publicar o código", 0 pedidos): a Cloudflare só aplica uma ligação
+  nova, ou a falta dela, a partir da publicação seguinte. Até 03/12/2026 estava aqui escrito que
+  tirá-la bastava, sem publicar; a documentação das ligações do Pages diz o contrário.
   Responde com `X-Dados: r2`, que é por onde os escritores sabem que o site já lê do R2.
 - **`scraper/src/hoquei/r2.py`** envia pela API S3 do R2, assinada à mão (com o teste dos exemplos
   publicados pela AWS). **Cada escritor envia só o que ele próprio mudou**: tira um retrato antes de
@@ -268,6 +271,44 @@ Actions a publicar o site.
    dia sem jogos.
 6. **Produção:** ligação `DADOS_V1` → `ok4sticks-dados` no ambiente **Production**, e uma publicação.
    O `verificar_producao.py` confirma; o `X-Dados: r2` no `meta.json` é o sinal.
+
+### Fase 2 — o que se mediu antes de escolher o contentor (etapa 2a, 03/12/2026)
+
+**Sem um pedido à APL.** `hoquei.ensaio` corre a ronda inteira (`publicar`) contra as páginas de
+`data-samples/paginas/`, com a rede fechada: a `Fonte` responde com páginas gravadas e qualquer
+outro pedido rebenta. As páginas são sempre as mesmas, por isso o que se mede é o número de páginas
+e de jogos de uma ronda, não o conteúdo de cada uma. Num Mac de 03/12/2026, com a amostra de 37
+provas:
+
+| ronda | páginas que pediria | CPU | memória de pico | parede a 1 pedido/s |
+|---|---|---|---|---|
+| a frio, destino vazio | 300 (224 fichas) | 6,9 s | 65 MiB | ~310 s |
+| normal, sobre os 823 jogos publicados | 136 (61 fichas) | 4,3 s | 101 MiB | ~148 s |
+
+**O que isto quer dizer para o tamanho.** A instância mais pequena, a `lite`, tem 1/16 de vCPU,
+256 MiB e 2 GB de disco. A memória sobra duas vezes e meia, e o `/v1` inteiro ocupa 19 MB. O CPU é
+o que aperta: ~23 ms por página aqui são ~0,4 s numa 16.ª parte de um processador, e mais se o x86
+da Cloudflare for mais lento do que este. Enquanto ficar abaixo de um segundo por página, cabe
+dentro da espera de um pedido por segundo e não atrasa a ronda. **Mede-se outra vez dentro da
+imagem**, que é para isso que o ensaio está no pacote e não num script solto; se passar do
+segundo, a `basic` (1/4 de vCPU, 1 GiB) dá quatro vezes mais.
+
+**O que a documentação dos Containers diz, lida a 03/12/2026:**
+- **Não há tempo máximo** para uma instância, mas a Cloudflare não garante nenhum: reinicia
+  máquinas "a um ritmo irregular", e numa paragem planeada manda SIGTERM com um tempo que a
+  documentação não diz. O disco começa vazio a cada arranque. **O estado vive no R2**, e um ciclo
+  interrompido recomeça da última volta — já era o desenho da Decisão 7.
+- **A região:** com a política `durable_object`, a instância corre onde a jurisdição do Durable
+  Object deixa; um namespace com `jurisdiction("eu")` prende-a à UE. É inferência de duas páginas,
+  não uma garantia escrita, e prova-se a correr.
+- **O IP de saída:** a documentação não diz se é fixo ou partilhado. A internet está fechada por
+  omissão (`enableInternet: false`), e abre-se só para os anfitriões das fontes.
+- **O custo:** cobra-se de 10 em 10 ms enquanto corre. O plano pago inclui 25 GiB-hora de memória,
+  375 vCPU-minuto e 200 GB-hora de disco por mês. Uma `lite` dez horas por dia, todos os dias, passa
+  o incluído em ~$0,45 de memória e ~$0,10 de disco por mês, mais o CPU — contas nossas, não da
+  documentação.
+- **A imagem** tem de ser `linux/amd64`. O `wrangler deploy` constrói-a com o Docker local, ou nos
+  Workers Builds da Cloudflare; uma imagem já num registo dispensa o Docker.
 
 ## Contrato de dados (v1)
 
