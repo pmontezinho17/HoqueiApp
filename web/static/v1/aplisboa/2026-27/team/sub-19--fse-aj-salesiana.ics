@@ -8,16 +8,4 @@ X-WR-CALDESC:Jogos de FSE/AJ Salesiana (Sub-19)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:jogo-9892@hoquei.pages.dev
-DTSTAMP:20261202T000000Z
-DTSTART:20261202T220000Z
-DTEND:20261202T233000Z
-SUMMARY:🏑 Sub-19 🏑 FSE/AJ Salesiana vs CD Paço Arcos A
-LOCATION:Salesianos do Estoril
-DESCRIPTION:FSE/AJ Salesiana 3–8 CD Paço Arcos A\nCAMP. REG. SUB-19 - 1
- ª FASE · Série C · SUB-19\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jo
- go/9892\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9892
-END:VEVENT
 END:VCALENDAR
