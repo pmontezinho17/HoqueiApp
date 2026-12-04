@@ -29,7 +29,7 @@ export function fimDaCorrida(inicio, fim, erro) {
 }
 
 /**
- * O que o ensaio mediu, lido da última linha que ele escreve — um JSON com `pedidos_que_faria`.
+ * O que a tarefa mediu, lido da última linha que ela escreve — um objecto JSON.
  *
  * Lê-se aqui, e não no painel, porque o painel não o mostrou. Medido a 04/12/2026, na primeira
  * corrida que acabou bem: os registos do contentor só tinham os eventos do Worker, e as métricas
@@ -42,11 +42,42 @@ export function medidaDoEnsaio(saida) {
   for (const l of linhas) {
     try {
       const m = JSON.parse(l);
-      if (m && typeof m === 'object' && 'pedidos_que_faria' in m) return m;
+      if (m && typeof m === 'object' && !Array.isArray(m)) return m;
     } catch { /* uma linha que não é JSON: segue-se para a anterior */ }
   }
   return null;
 }
+
+// O `exec` pode não herdar o ambiente da imagem, e a documentação não o diz: vai o mínimo, escrito.
+const BASE = { PATH: '/usr/local/bin:/usr/bin:/bin', LANG: 'C.UTF-8', HOME: '/tmp' };
+
+/**
+ * O que o contentor sabe fazer, e o que cada coisa custa à APL.
+ *
+ * * `ensaio` — uma ronda contra páginas gravadas, com a internet fechada. **0 pedidos.**
+ * * `ronda` — a ronda normal do site de testes (etapa 2c, 04/12/2026), escrita no balde de testes.
+ *   **~40 pedidos** fora de jornada (medido a 30/10/2026), a um por segundo, contados na consola
+ *   como os do botão do site de testes. A internet abre, porque a fonte e o R2 estão lá fora.
+ */
+export const TAREFAS = {
+  ensaio: {
+    internet: false,
+    comando: ['.venv/bin/python', '-m', 'hoquei.ensaio', '--destino', '/tmp/ensaio-v1'],
+    ambiente: () => ({ ...BASE }),
+  },
+  ronda: {
+    internet: true,
+    comando: ['.venv/bin/python', '-m', 'hoquei.contentor', 'ronda'],
+    ambiente: (env) => ({
+      ...BASE,
+      R2_CONTA: env.R2_CONTA, R2_CHAVE_ID: env.R2_CHAVE_ID, R2_CHAVE_SEGREDO: env.R2_CHAVE_SEGREDO,
+      // o balde de testes, escrito aqui e não num segredo: este Worker nunca escreve noutro
+      R2_BALDE: 'ok4sticks-dados-testes',
+      OBSERVADOR: 'https://hoquei-observador.torneiopa.workers.dev',
+      CHAVE_RONDAS: env.CHAVE_RONDAS, ORIGEM_RONDA: 'testes',
+    }),
+  },
+};
 
 /** O fim de uma corrida feita com `exec`, com a medida e, se falhou, o fim do que disse. */
 export function fimDoExec(inicio, fim, { exitCode, stdout, stderr }) {

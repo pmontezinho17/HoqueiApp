@@ -100,7 +100,7 @@ conhecimento dela. Isso impõe regras que não são negociáveis por conveniênc
 
 | | |
 |---|---|
-| `scraper/` | o raspador em Python (`uv`, `httpx`, `selectolax`), os *parsers* e 523 testes |
+| `scraper/` | o raspador em Python (`uv`, `httpx`, `selectolax`), os *parsers* e 530 testes |
 | `web/` | a PWA (SvelteKit 2, runes, `adapter-static`, `@vite-pwa/sveltekit`) e 827 testes |
 | `web/static/v1/` | os JSON publicados — o contrato de dados |
 | `scripts/` | o ciclo ao vivo (`aovivo.sh`) e utilitários |
@@ -161,8 +161,8 @@ conhecimento dela. Isso impõe regras que não são negociáveis por conveniênc
   30/10/2026: *"não quero dependência entre ambientes"*. De 10/10 a 30/10 o site de testes lia
   os dados de produção, e isso obrigava um ecrã novo que precisasse de um campo novo a esperar
   que o raspador fosse ao `main`. Agora os dados do site de testes vivem no R2
-  (`ok4sticks-historico/testes/v1.tar.gz`) e só mudam quando se carrega no botão do `ramo.yml`,
-  com o raspador do `dev`. **Cada finalidade do botão diz o que custa à APL**, e o botão recusa
+  (`ok4sticks-dados-testes/estado/v1.tar.gz`, desde 04/12/2026) e só mudam quando se carrega no
+  botão do `ramo.yml` ou no "DEV · Ronda no contentor", com o raspador do `dev`. **Cada finalidade do botão diz o que custa à APL**, e o botão recusa
   correr enquanto o ciclo ao vivo estiver a pedir. A idade dos dados é a do último clique, e isso
   foi escolhido: zero pedidos quando ninguém está a testar. O ciclo ao vivo não corre lá.
 

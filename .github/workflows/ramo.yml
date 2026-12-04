@@ -33,8 +33,12 @@ run-name: "DEV · ${{ github.event_name == 'push' && 'merge no dev' || inputs.fi
 # commitada e a app do site de testes lia os dados de produção — e um ecrã que precisasse de um
 # campo novo só se testava depois de o raspador ir ao `main`. Agora:
 #
-# * os dados do site de testes vivem no R2, em `ok4sticks-historico/testes/v1.tar.gz`, e não no
-#   git, para não chocarem com os que o robô comita no `main`;
+# * os dados do site de testes vivem no R2, num arquivo — em `ok4sticks-dados-testes/estado/v1.tar.gz`
+#   desde 04/12/2026, e antes em `ok4sticks-historico/testes/v1.tar.gz` —, e não no git, para não
+#   chocarem com os que o robô comita no `main`. **Mudou de balde para o contentor o poder ler e
+#   escrever** (etapa 2c): a chave de testes só chega ao balde de testes. O "DEV · Ronda no
+#   contentor" é o segundo escritor deste arquivo, e partilha com este workflow o grupo de
+#   `concurrency`, para nunca escreverem ao mesmo tempo;
 # * **um merge no `dev` não pede nada à APL**: publica o código novo com os dados do R2;
 # * quem quer dados novos carrega em **Run workflow**, escolhe o ramo `dev` e uma finalidade. Cada
 #   uma diz o que custa ao servidor da associação, contado a 30/10/2026 — uma ronda normal de
@@ -167,6 +171,23 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: '4.149.0'
           command: >-
+            r2 object get ok4sticks-dados-testes/estado/v1.tar.gz
+            --file=testes-v1.tar.gz
+            --remote
+
+      # **A passagem de 04/12/2026**: enquanto o arquivo não estiver no balde de testes, lê-se do
+      # sítio antigo, e o passo "Por onde começam os dados" guarda-o no novo nessa mesma corrida.
+      # Depois da primeira corrida isto nunca mais corre; sai quando o sítio antigo for apagado.
+      - name: Os dados do site de testes, do sítio antigo
+        id: r2_antigo
+        if: steps.r2.outcome != 'success'
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.149.0'
+          command: >-
             r2 object get ok4sticks-historico/testes/v1.tar.gz
             --file=testes-v1.tar.gz
             --remote
@@ -180,7 +201,8 @@ jobs:
         run: |
           set -euo pipefail
           tem_r2=false
-          [ "${{ steps.r2.outcome }}" = success ] && [ -s testes-v1.tar.gz ] && tem_r2=true
+          { [ "${{ steps.r2.outcome }}" = success ] || [ "${{ steps.r2_antigo.outcome }}" = success ]; } \
+            && [ -s testes-v1.tar.gz ] && tem_r2=true
           pede=false; guardar=false; fonte=aplisboa
           case "$FINALIDADE" in
             copiar*) origem=producao; guardar=true ;;
@@ -204,6 +226,8 @@ jobs:
           case "$FINALIDADE" in
             ligas\ nacionais\ do\ zero*) rm -rf web/static/v1/fpp ;;
           esac
+          # lido do sítio antigo: guarda-se no novo, mesmo num "só publicar o código"
+          [ "$origem" = r2 ] && [ "${{ steps.r2_antigo.outcome }}" = success ] && guardar=true
           echo "pede=$pede" >> "$GITHUB_OUTPUT"
           echo "fonte=$fonte" >> "$GITHUB_OUTPUT"
           case "$FINALIDADE" in
@@ -325,7 +349,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: '4.149.0'
           command: >-
-            r2 object put ok4sticks-historico/testes/v1.tar.gz
+            r2 object put ok4sticks-dados-testes/estado/v1.tar.gz
             --file=testes-v1.tar.gz
             --content-type=application/gzip
             --remote
@@ -413,7 +437,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: '4.149.0'
           command: >-
-            r2 object put ok4sticks-historico/testes/v1.tar.gz
+            r2 object put ok4sticks-dados-testes/estado/v1.tar.gz
             --file=testes-v1.tar.gz
             --content-type=application/gzip
             --remote

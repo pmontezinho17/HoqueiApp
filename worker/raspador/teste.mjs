@@ -1,4 +1,4 @@
-import { autorizado, fimDaCorrida, fimDoExec, medidaDoEnsaio } from './src/regras.js';
+import { TAREFAS, autorizado, fimDaCorrida, fimDoExec, medidaDoEnsaio } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -33,7 +33,8 @@ await t('o fim de uma corrida: código 0, código do erro, ou nenhum', () => {
 await t('a medida do ensaio é a última linha JSON que ele escreve', () => {
   const linha = '{"codigo": 0, "pedidos_que_faria": 300, "cpu_s": 6.9}';
   assert.deepEqual(medidaDoEnsaio(`aviso qualquer\n${linha}\n`), JSON.parse(linha));
-  assert.equal(medidaDoEnsaio('{"outra": 1}\nnada'), null);
+  assert.deepEqual(medidaDoEnsaio('{"ronda": {"codigo": 0}}\n'), { ronda: { codigo: 0 } });
+  assert.equal(medidaDoEnsaio('[1]\nnada'), null);
   assert.equal(medidaDoEnsaio(''), null);
   assert.equal(medidaDoEnsaio(undefined), null);
 });
@@ -49,6 +50,18 @@ await t('o fim de um exec: a medida sempre, e o que disse só quando falha', () 
   assert.equal(mal.codigo, 2);
   assert.equal(mal.medida, null);
   assert.equal(mal.saida, 'Traceback');
+});
+
+await t('só a ronda abre a internet, e escreve no balde de testes e em mais nenhum', () => {
+  assert.equal(TAREFAS.ensaio.internet, false);
+  assert.equal(TAREFAS.ronda.internet, true);
+  const env = { R2_CONTA: 'c', R2_CHAVE_ID: 'i', R2_CHAVE_SEGREDO: 's', CHAVE_RONDAS: 'k' };
+  const a = TAREFAS.ronda.ambiente(env);
+  assert.equal(a.R2_BALDE, 'ok4sticks-dados-testes');
+  assert.equal(a.ORIGEM_RONDA, 'testes');
+  assert.equal(a.R2_CHAVE_ID, 'i');
+  // o ensaio não leva chave nenhuma
+  assert.equal(Object.keys(TAREFAS.ensaio.ambiente(env)).some((k) => /CHAVE|R2_/.test(k)), false);
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }
