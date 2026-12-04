@@ -346,6 +346,15 @@ acabar com código 0.
   Cloudflare, e não do Worker; dez segundos depois o `/estado` já respondia. O passo aceitava
   qualquer resposta como lançamento, e foi esse o defeito: agora só conta a que traz o JSON do
   Worker, e tenta durante 2 minutos.
+- **A segunda, no mesmo dia, ensaiou e acabou com código 0** — e o código 0 não chegou para dar a
+  etapa por medida. O painel confirmou o que interessava: a instância arrancou em **Milão** (a
+  jurisdição da UE funciona), com **1/16 de vCPU e 256 MiB** (a `lite`), e viveu **9 s**, das
+  00:14:15 às 00:14:24 UTC. No CI, com o `docker --cpus 0.0625`, o mesmo ensaio levou 100 s. Ou a
+  `lite` não é um tecto tão duro como o do Docker, ou a ronda não correu inteira, e o painel não
+  deixou distinguir: os registos só tinham os eventos do Worker, sem a linha que o ensaio escreve, e
+  as métricas de uma vida de 9 s marcavam 0,88 MiB e 0 % de CPU. Por isso o ensaio passou a correr
+  por `exec` dentro do contentor, e a sua linha de medida volta ao Worker e aparece no resumo da
+  corrida na GitHub; sem ela, a corrida falha.
 
 ## Contrato de dados (v1)
 

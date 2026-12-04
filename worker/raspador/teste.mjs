@@ -1,4 +1,4 @@
-import { autorizado, fimDaCorrida } from './src/regras.js';
+import { autorizado, fimDaCorrida, fimDoExec, medidaDoEnsaio } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -28,6 +28,27 @@ await t('o fim de uma corrida: código 0, código do erro, ou nenhum', () => {
   assert.equal(fimDaCorrida(i, f, e).codigo, 1);
   assert.equal(fimDaCorrida(i, f, e).estado, 'falhou');
   assert.equal(fimDaCorrida(i, f, new Error('morreu')).codigo, null);
+});
+
+await t('a medida do ensaio é a última linha JSON que ele escreve', () => {
+  const linha = '{"codigo": 0, "pedidos_que_faria": 300, "cpu_s": 6.9}';
+  assert.deepEqual(medidaDoEnsaio(`aviso qualquer\n${linha}\n`), JSON.parse(linha));
+  assert.equal(medidaDoEnsaio('{"outra": 1}\nnada'), null);
+  assert.equal(medidaDoEnsaio(''), null);
+  assert.equal(medidaDoEnsaio(undefined), null);
+});
+
+await t('o fim de um exec: a medida sempre, e o que disse só quando falha', () => {
+  const i = '2026-12-04T00:14:15.000Z', f = '2026-12-04T00:14:24.000Z';
+  const bem = fimDoExec(i, f, { exitCode: 0, stdout: '{"pedidos_que_faria": 300}', stderr: 'ruído' });
+  assert.equal(bem.estado, 'acabou');
+  assert.equal(bem.medida.pedidos_que_faria, 300);
+  assert.equal('saida' in bem, false);
+  const mal = fimDoExec(i, f, { exitCode: 2, stdout: '', stderr: 'Traceback' });
+  assert.equal(mal.estado, 'falhou');
+  assert.equal(mal.codigo, 2);
+  assert.equal(mal.medida, null);
+  assert.equal(mal.saida, 'Traceback');
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }
