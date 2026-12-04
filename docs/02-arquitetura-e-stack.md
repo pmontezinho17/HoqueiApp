@@ -198,7 +198,7 @@ Decisão 7, da sessão dos seniores; esta é a infraestrutura por baixo dela.
 | fase | o quê | estado |
 |---|---|---|
 | 1 | **Os dados no R2**: cada escritor envia só os ficheiros que mudou, e o `/v1` é servido do R2 por uma Function no mesmo endereço | em curso (30/11) |
-| 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions. Piloto no site de testes; um VPS na UE é a saída se o contentor não aguentar | 2a feita, 2b em curso (03/12) |
+| 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions. Piloto no site de testes; um VPS na UE é a saída se o contentor não aguentar | 2a e 2b feitas (04/12); 2c por fazer |
 | 3 | **Os dados saem do git**: acabam os commits "Dados:"; o R2 é a fonte, a fotografia diária o histórico, e os testes lêem uma fotografia datada (T9 da auditoria de 29/11) | por fazer |
 | 4 | **A GitHub só com o CI e a app**: os segredos de produção num ambiente `producao` preso ao `main` (T2) | por fazer |
 
@@ -355,6 +355,23 @@ acabar com código 0.
   as métricas de uma vida de 9 s marcavam 0,88 MiB e 0 % de CPU. Por isso o ensaio passou a correr
   por `exec` dentro do contentor, e a sua linha de medida volta ao Worker e aparece no resumo da
   corrida na GitHub; sem ela, a corrida falha.
+- **A terceira, ainda a 04/12/2026, mediu a ronda inteira — e fecha a 2b.** No resumo da corrida:
+
+  | | na Cloudflare, `lite` | no CI, `docker --cpus 0.0625` |
+  |---|---|---|
+  | páginas que pediria (fichas) | 300 (224) | 300 (224) |
+  | CPU | 5,85 s | — |
+  | trabalho, sem as esperas | **5,96 s** | 100 s |
+  | memória de pico | **53,2 MiB** de 256 | 54 MiB |
+  | ficheiros escritos | 257 | — |
+  | da chamada ao fim, com o arranque | 12,4 s | — |
+
+  **A `lite` da Cloudflare não é um tecto de 1/16 de vCPU, pelo menos neste ensaio:** 5,85 s de
+  CPU em 5,96 s de parede é um núcleo inteiro. A documentação não diz se é um mínimo garantido com
+  folga ou uma folga que pode desaparecer, por isso a decisão não conta com ela: mesmo travada como
+  no CI, a ronda cabe na `lite`, porque é o segundo entre pedidos que manda. A ronda a frio
+  demora o que a fonte deixa, 300 s; o trabalho cabe dentro das esperas. **Fica a `lite`.**
+  A memória deixa 200 MiB de folga, e é ela, e não o tempo, que pediria a `basic`.
 
 ## Contrato de dados (v1)
 
