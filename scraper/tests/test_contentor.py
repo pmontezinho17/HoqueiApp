@@ -85,3 +85,81 @@ class TestARondaNoContentor:
         except tarfile.TarError:
             pass
         assert not (tmp_path / "fora.json").exists()
+
+
+class Relogio:
+    """O tempo dos testes: cada `dormir` avança-o, sem esperar."""
+
+    def __init__(self):
+        self.t = 0.0
+
+    def __call__(self):
+        return self.t
+
+    def dormir(self, s):
+        self.t += s
+
+
+def _volta_ao_vivo(estados):
+    """Um `cli aovivo` falso: a cada volta, o jogo 7 passa ao estado seguinte da lista."""
+    voltas = iter(estados)
+
+    def correr(argv):
+        assert "--so-jogos" in argv and argv[argv.index("--intervalo") + 1] == "2.0"
+        destino = __import__("pathlib").Path(argv[argv.index("--destino") + 1])
+        estado, decorrer, proximo = next(voltas)
+        if estado:
+            (destino / "match").mkdir(exist_ok=True)
+            (destino / "match" / "7.json").write_text(json.dumps({"estado": estado}))
+        print(f"a_decorrer={decorrer}\npor_vir=0\nproximo={proximo}")
+        return 0
+    return correr
+
+
+import json  # noqa: E402
+from datetime import datetime  # noqa: E402
+
+
+class TestOAoVivoNoContentor:
+    def _balde(self):
+        return BaldeFalso({contentor.ESTADO: _estado({f"{P}/agenda.json": "{}"})})
+
+    def test_segue_ate_o_jogo_terminar_e_envia_cada_mudanca(self, tmp_path):
+        balde, rel, avisos = self._balde(), Relogio(), []
+        m = contentor.aovivo(balde, tmp_path, [7], relogio=rel, dormir=rel.dormir, avisar=avisos.append,
+                             correr=_volta_ao_vivo([("1ª Parte", 1, ""), ("1ª Parte", 1, ""),
+                                                    ("Jogo Terminado", 0, "")]))
+        assert m["fim"] == "todos os jogos escolhidos terminaram"
+        assert m["voltas"] == 3
+        # a segunda volta não mudou nada, e não escreveu nada
+        assert balde.ordem.count(contentor.ESTADO) == 2
+        assert balde.ordem.count(f"{P}/match/7.json") == 2
+        assert avisos[-1]["terminados"] == [7]
+        # de 30 em 30 s, como o ciclo de produção
+        assert rel.t == 60
+
+    def test_um_jogo_que_so_comeca_daqui_a_uma_hora_nao_prende_o_contentor(self, tmp_path):
+        rel = Relogio()
+        m = contentor.aovivo(self._balde(), tmp_path, [7], relogio=rel, dormir=rel.dormir,
+                             agora_lisboa=lambda: datetime(2026, 12, 5, 14, 0),
+                             correr=_volta_ao_vivo([(None, 0, "15:30")]))
+        assert m["voltas"] == 1
+        assert "15:30" in m["fim"]
+
+    def test_um_jogo_daqui_a_vinte_minutos_espera_se_dentro_do_contentor(self, tmp_path):
+        rel = Relogio()
+        m = contentor.aovivo(self._balde(), tmp_path, [7], relogio=rel, dormir=rel.dormir,
+                             agora_lisboa=lambda: datetime(2026, 12, 5, 15, 10),
+                             correr=_volta_ao_vivo([(None, 0, "15:30"), ("Jogo Terminado", 0, "")]))
+        assert m["voltas"] == 2
+
+    def test_tem_tecto(self, tmp_path):
+        rel = Relogio()
+        m = contentor.aovivo(self._balde(), tmp_path, [7], relogio=rel, dormir=rel.dormir, horas_max=0.05,
+                             correr=_volta_ao_vivo([("1ª Parte", 1, "")] * 100))
+        assert m["fim"] == "o tecto da corrida"
+        assert m["voltas"] == 6
+
+    def test_sem_arquivo_nao_pede_nada(self, tmp_path):
+        m = contentor.aovivo(BaldeFalso(), tmp_path, [7], correr=lambda a: 1 / 0)
+        assert m["codigo"] == 3

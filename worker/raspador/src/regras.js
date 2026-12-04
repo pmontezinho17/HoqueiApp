@@ -51,6 +51,18 @@ export function medidaDoEnsaio(saida) {
 // O `exec` pode não herdar o ambiente da imagem, e a documentação não o diz: vai o mínimo, escrito.
 const BASE = { PATH: '/usr/local/bin:/usr/bin:/bin', LANG: 'C.UTF-8', HOME: '/tmp' };
 
+const ENDERECO = 'https://ok4sticks-raspador-dev.torneiopa.workers.dev';
+
+/** O que a ronda e o ao vivo levam: a chave do balde de testes e a da consola. */
+const DA_FONTE = (env) => ({
+  ...BASE,
+  R2_CONTA: env.R2_CONTA, R2_CHAVE_ID: env.R2_CHAVE_ID, R2_CHAVE_SEGREDO: env.R2_CHAVE_SEGREDO,
+  // o balde de testes, escrito aqui e não num segredo: este Worker nunca escreve noutro
+  R2_BALDE: 'ok4sticks-dados-testes',
+  OBSERVADOR: 'https://hoquei-observador.torneiopa.workers.dev',
+  CHAVE_RONDAS: env.CHAVE_RONDAS, ORIGEM_RONDA: 'testes',
+});
+
 /**
  * O que o contentor sabe fazer, e o que cada coisa custa à APL.
  *
@@ -58,26 +70,76 @@ const BASE = { PATH: '/usr/local/bin:/usr/bin:/bin', LANG: 'C.UTF-8', HOME: '/tm
  * * `ronda` — a ronda normal do site de testes (etapa 2c, 04/12/2026), escrita no balde de testes.
  *   **~40 pedidos** fora de jornada (medido a 30/10/2026), a um por segundo, contados na consola
  *   como os do botão do site de testes. A internet abre, porque a fonte e o R2 estão lá fora.
+ * * `aovivo` — o piloto ao vivo do site de testes (05/12/2026): só os jogos escolhidos pelo dono,
+ *   a um pedido de 2 em 2 s, ao lado do ciclo de produção. **~150 pedidos por jogo** (estimativa).
+ *
+ * `tecto` é o `sleep` em que o contentor arranca, e `inactividade` o que se dá ao
+ * `setInactivityTimeout`: os dois só servem se tudo o resto falhar, e o ao vivo dura horas.
  */
 export const TAREFAS = {
   ensaio: {
-    internet: false,
-    comando: ['.venv/bin/python', '-m', 'hoquei.ensaio', '--destino', '/tmp/ensaio-v1'],
+    internet: false, tecto: 1800, inactividade: 20 * 60 * 1000,
+    comando: () => ['.venv/bin/python', '-m', 'hoquei.ensaio', '--destino', '/tmp/ensaio-v1'],
     ambiente: () => ({ ...BASE }),
   },
   ronda: {
-    internet: true,
-    comando: ['.venv/bin/python', '-m', 'hoquei.contentor', 'ronda'],
-    ambiente: (env) => ({
-      ...BASE,
-      R2_CONTA: env.R2_CONTA, R2_CHAVE_ID: env.R2_CHAVE_ID, R2_CHAVE_SEGREDO: env.R2_CHAVE_SEGREDO,
-      // o balde de testes, escrito aqui e não num segredo: este Worker nunca escreve noutro
-      R2_BALDE: 'ok4sticks-dados-testes',
-      OBSERVADOR: 'https://hoquei-observador.torneiopa.workers.dev',
-      CHAVE_RONDAS: env.CHAVE_RONDAS, ORIGEM_RONDA: 'testes',
-    }),
+    internet: true, tecto: 1800, inactividade: 20 * 60 * 1000,
+    comando: () => ['.venv/bin/python', '-m', 'hoquei.contentor', 'ronda'],
+    ambiente: DA_FONTE,
+  },
+  aovivo: {
+    internet: true, tecto: 6 * 3600, inactividade: 6 * 3600 * 1000,
+    comando: ({ jogos }) => ['.venv/bin/python', '-m', 'hoquei.contentor', 'aovivo', '--jogos', jogos.join(',')],
+    // o contentor avisa o Worker do progresso de cada volta, com a mesma chave que o lança
+    ambiente: (env) => ({ ...DA_FONTE(env), WORKER: ENDERECO, CHAVE: env.CHAVE }),
   },
 };
+
+const MIN = 60 * 1000;
+/** a convocatória aparece ~25 min antes (medido a 04/10); o contentor arranca 5 min antes disso */
+export const ANTES_MS = 30 * MIN;
+/** a janela do `cli aovivo`: um jogo pode ter começado há 3 h e ainda contar */
+export const DEPOIS_MS = 3 * 60 * MIN;
+/** o pulso do despertador enquanto o contentor corre: vê se ele ainda está vivo */
+export const PULSO_MS = 10 * MIN;
+
+/**
+ * O plano do piloto ao vivo: os jogos escolhidos, cada um com a hora de início.
+ * Recusa-se o que não for isso, em vez de se adivinhar.
+ */
+export function planoValido(corpo) {
+  const jogos = corpo?.jogos;
+  if (!Array.isArray(jogos) || jogos.length === 0 || jogos.length > 20) {
+    throw new Error('jogos: uma lista de 1 a 20 jogos');
+  }
+  return jogos.map((j) => {
+    const id = Number(j?.id), inicio = Date.parse(j?.inicio);
+    if (!Number.isInteger(id) || id <= 0 || Number.isNaN(inicio)) {
+      throw new Error(`jogo inválido: ${JSON.stringify(j)}`);
+    }
+    return { id, inicio: new Date(inicio).toISOString() };
+  });
+}
+
+/**
+ * **O despertador: lançar o contentor agora, acordar mais tarde, ou dar o plano por acabado.**
+ *
+ * Um jogo está activo de 30 min antes do início a 3 h depois, enquanto não terminar. Se houver um
+ * activo, lança-se o contentor com todos os que ainda não terminaram — o `cli aovivo` só segue os
+ * de hoje, dentro da janela. Se não, acorda-se 30 min antes do próximo. Esperar sem contentor
+ * não custa um pedido nem um segundo de instância.
+ */
+export function decidir(jogos, terminados, agora) {
+  const fora = new Set(terminados ?? []);
+  const vivos = jogos.filter((j) => !fora.has(j.id));
+  const activo = vivos.some((j) => {
+    const t = Date.parse(j.inicio);
+    return t - ANTES_MS <= agora && agora <= t + DEPOIS_MS;
+  });
+  if (activo) return { lancar: vivos.map((j) => j.id), acordar: agora + PULSO_MS };
+  const depois = vivos.map((j) => Date.parse(j.inicio) - ANTES_MS).filter((t) => t > agora);
+  return depois.length ? { lancar: null, acordar: Math.min(...depois) } : { lancar: null, acordar: null };
+}
 
 /** O fim de uma corrida feita com `exec`, com a medida e, se falhou, o fim do que disse. */
 export function fimDoExec(inicio, fim, { exitCode, stdout, stderr }) {

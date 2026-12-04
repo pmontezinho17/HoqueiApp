@@ -1,4 +1,4 @@
-import { TAREFAS, autorizado, fimDaCorrida, fimDoExec, medidaDoEnsaio } from './src/regras.js';
+import { ANTES_MS, PULSO_MS, TAREFAS, autorizado, decidir, fimDaCorrida, fimDoExec, medidaDoEnsaio, planoValido } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -62,6 +62,39 @@ await t('só a ronda abre a internet, e escreve no balde de testes e em mais nen
   assert.equal(a.R2_CHAVE_ID, 'i');
   // o ensaio não leva chave nenhuma
   assert.equal(Object.keys(TAREFAS.ensaio.ambiente(env)).some((k) => /CHAVE|R2_/.test(k)), false);
+});
+
+await t('o ao vivo segue só os jogos escolhidos, e leva a chave para avisar o Worker', () => {
+  assert.deepEqual(TAREFAS.aovivo.comando({ jogos: [7, 8] }).slice(-2), ['--jogos', '7,8']);
+  const a = TAREFAS.aovivo.ambiente({ CHAVE: 'k' });
+  assert.equal(a.CHAVE, 'k');
+  assert.equal(a.R2_BALDE, 'ok4sticks-dados-testes');
+  // horas de vida, e não os 30 min do ensaio
+  assert.ok(TAREFAS.aovivo.tecto >= 5 * 3600 && TAREFAS.ensaio.tecto <= 1800);
+});
+
+await t('o plano: só jogos com id e hora, e no máximo 20', () => {
+  assert.deepEqual(planoValido({ jogos: [{ id: '9', inicio: '2026-12-05T15:00:00Z' }] }),
+    [{ id: 9, inicio: '2026-12-05T15:00:00.000Z' }]);
+  assert.throws(() => planoValido({ jogos: [] }));
+  assert.throws(() => planoValido({ jogos: [{ id: 9 }] }));
+  assert.throws(() => planoValido({ jogos: [{ id: -1, inicio: '2026-12-05T15:00:00Z' }] }));
+  assert.throws(() => planoValido({ jogos: Array.from({ length: 21 }, (_, i) => ({ id: i + 1, inicio: '2026-12-05T15:00:00Z' })) }));
+});
+
+await t('o despertador: acorda 30 min antes, lança na janela, e acaba quando tudo terminou', () => {
+  const h = (hhmm, dia = '05') => Date.parse(`2026-12-${dia}T${hhmm}:00Z`);
+  const jogos = [{ id: 1, inicio: '2026-12-05T15:00:00Z' }, { id: 2, inicio: '2026-12-06T16:30:00Z' }];
+  // de manhã: nada a lançar, acorda às 14:30
+  assert.deepEqual(decidir(jogos, [], h('09:00')), { lancar: null, acordar: h('15:00') - ANTES_MS });
+  // às 14:35: lança os dois que não terminaram — o `cli aovivo` só segue os de hoje
+  assert.deepEqual(decidir(jogos, [], h('14:35')), { lancar: [1, 2], acordar: h('14:35') + PULSO_MS });
+  // o de sábado terminou: dorme até domingo às 16:00
+  assert.deepEqual(decidir(jogos, [1], h('17:00')), { lancar: null, acordar: h('16:30', '06') - ANTES_MS });
+  // sábado à noite, mesmo sem a notícia do fim, a janela de 3 h fechou: dorme até domingo
+  assert.equal(decidir(jogos, [], h('18:01')).lancar, null);
+  // tudo terminado: o plano acabou
+  assert.deepEqual(decidir(jogos, [1, 2], h('19:00', '06')), { lancar: null, acordar: null });
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }

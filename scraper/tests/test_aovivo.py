@@ -708,3 +708,40 @@ def test_sem_fichas_em_disco_os_marcadores_ficam_como_estavam(tmp_path):
     (tmp_path / "match").mkdir(parents=True, exist_ok=True)
     assert cli._marcadores_do_disco(tmp_path, COMP, [{"id": 5, "golos_casa": 1, "golos_fora": 0}]) is None
     assert not (tmp_path / "scorers").exists()
+
+
+class TestSoOsJogosEscolhidos:
+    """O piloto ao vivo do site de testes (05/12/2026) segue só os jogos que o dono escolhe."""
+
+    def _fonte(self, monkeypatch):
+        feitas = []
+
+        class Contada(_FonteFalsa):
+            def __init__(self, *a, **k):
+                super().__init__(*a, **k)
+                feitas.append(k)
+        monkeypatch.setattr(cli, "Fonte", Contada)
+        monkeypatch.setattr(cli, "ficha",
+                            lambda _h, _i: _ficha(None, "1ª Parte", "3:00", "1ª Parte (3:00)", 0, 0))
+        return feitas
+
+    def test_um_jogo_fora_da_lista_nao_custa_um_pedido(self, tmp_path, monkeypatch, capsys):
+        self._fonte(monkeypatch)
+        _agenda(tmp_path)
+        assert cli.comando_aovivo(_args(tmp_path, so_jogos="1")) == 0
+        assert "a_decorrer=0" in capsys.readouterr().out
+        assert json.loads((tmp_path / "agenda.json").read_text())["jogos"][0].get("ao_vivo") is None
+
+    def test_um_jogo_da_lista_segue_se_ao_compasso_pedido(self, tmp_path, monkeypatch):
+        feitas = self._fonte(monkeypatch)
+        _agenda(tmp_path)
+        assert cli.comando_aovivo(_args(tmp_path, so_jogos=f"1,{ID}", intervalo=2.0)) == 0
+        assert feitas == [{"intervalo": 2.0}]
+        assert json.loads((tmp_path / "agenda.json").read_text())["jogos"][0]["ao_vivo"] is True
+
+    def test_sem_lista_segue_todos_ao_compasso_de_sempre(self, tmp_path, monkeypatch):
+        """O ciclo de produção não passa nenhuma das duas opções, e nada muda para ele."""
+        feitas = self._fonte(monkeypatch)
+        _agenda(tmp_path)
+        assert cli.comando_aovivo(_args(tmp_path)) == 0
+        assert feitas == [{"intervalo": 1.0}]
