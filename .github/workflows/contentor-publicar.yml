@@ -10,7 +10,11 @@ name: DEV · Publicar o contentor
 # Precisa de dois segredos, que são do dono:
 # * `CLOUDFLARE_TOKEN_CONTENTOR` — uma chave da Cloudflare com Workers Scripts e Containers;
 # * `CHAVE_CONTENTOR` — o segredo que o Worker pede a quem o quer lançar.
-# Sem eles, a corrida diz o que falta e não faz nada.
+# Sem eles, a corrida diz o que falta e não faz nada. A ronda do site de testes (2c) usa mais três
+# que já existiam: `R2_TESTES_CHAVE_ID` e `R2_TESTES_CHAVE_SEGREDO`, e `CHAVE_RONDAS`.
+#
+# **Publicar não lança a ronda**, só o ensaio: a ronda custa pedidos à APL, e só o botão
+# "DEV · Ronda no contentor" a lança.
 
 on:
   push:
@@ -54,6 +58,12 @@ jobs:
         uses: cloudflare/wrangler-action@v3
         env:
           CHAVE: ${{ secrets.CHAVE_CONTENTOR }}
+          # para a ronda do site de testes (etapa 2c, 04/12/2026): a chave do R2 que só chega ao
+          # balde de testes, e a da consola, para os pedidos contarem como os do botão
+          R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_CHAVE_ID: ${{ secrets.R2_TESTES_CHAVE_ID }}
+          R2_CHAVE_SEGREDO: ${{ secrets.R2_TESTES_CHAVE_SEGREDO }}
+          CHAVE_RONDAS: ${{ secrets.CHAVE_RONDAS }}
         with:
           apiToken: ${{ secrets.CLOUDFLARE_TOKEN_CONTENTOR }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -62,6 +72,10 @@ jobs:
           command: deploy
           secrets: |
             CHAVE
+            R2_CONTA
+            R2_CHAVE_ID
+            R2_CHAVE_SEGREDO
+            CHAVE_RONDAS
 
       # Publicar não é ter publicado: pede-se ao Worker que corra o ensaio, e espera-se pelo fim.
       - name: O ensaio corre no contentor

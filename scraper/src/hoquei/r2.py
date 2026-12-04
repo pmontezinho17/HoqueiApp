@@ -101,7 +101,7 @@ def assinar(metodo: str, anfitriao: str, caminho: str, consulta: dict[str, str],
 
 
 class Balde:
-    """Um balde do R2, pela API S3. Só o que os escritores precisam: pôr e listar."""
+    """Um balde do R2, pela API S3. Só o que os escritores precisam: pôr, listar e ler um."""
 
     def __init__(self, conta: str, chave_id: str, segredo: str, balde: str,
                  cliente: httpx.Client | None = None):
@@ -143,6 +143,16 @@ class Balde:
         r = self._pedir("PUT", chave, corpo=corpo, tipo=tipo)
         if r.status_code != 200:
             raise RuntimeError(f"PUT {chave}: {r.status_code} {r.text[:200]}")
+
+    def obter(self, chave: str) -> bytes | None:
+        """O conteúdo de um objecto, ou `None` se não existir. Para o contentor ler o estado dos
+        dados do site de testes (etapa 2c, 04/12/2026), que é um arquivo só."""
+        r = self._pedir("GET", chave)
+        if r.status_code == 404:
+            return None
+        if r.status_code != 200:
+            raise RuntimeError(f"GET {chave}: {r.status_code} {r.text[:200]}")
+        return r.content
 
     def apagar(self, chave: str) -> None:
         r = self._pedir("DELETE", chave)

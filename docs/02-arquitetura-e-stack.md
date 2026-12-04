@@ -198,7 +198,7 @@ Decisão 7, da sessão dos seniores; esta é a infraestrutura por baixo dela.
 | fase | o quê | estado |
 |---|---|---|
 | 1 | **Os dados no R2**: cada escritor envia só os ficheiros que mudou, e o `/v1` é servido do R2 por uma Function no mesmo endereço | em curso (30/11) |
-| 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions. Piloto no site de testes; um VPS na UE é a saída se o contentor não aguentar | 2a e 2b feitas (04/12); 2c por fazer |
+| 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions. Piloto no site de testes; um VPS na UE é a saída se o contentor não aguentar | 2a e 2b feitas (04/12); 2c em curso |
 | 3 | **Os dados saem do git**: acabam os commits "Dados:"; o R2 é a fonte, a fotografia diária o histórico, e os testes lêem uma fotografia datada (T9 da auditoria de 29/11) | por fazer |
 | 4 | **A GitHub só com o CI e a app**: os segredos de produção num ambiente `producao` preso ao `main` (T2) | por fazer |
 
@@ -333,7 +333,7 @@ acabar com código 0.
   (`env.RASPADOR.jurisdiction('eu')`): a fonte aguenta um pedido por segundo, e dois raspadores ao
   mesmo tempo eram o dobro.
 - **A internet do contentor fechada** (`enableInternet: false`): o ensaio não pede nada, e assim
-  nem pode. Abre-se na 2c, só para a fonte.
+  nem pode. Abre-se na 2c, só para a ronda — ver lá porque não dá para a abrir só para a fonte.
 - **Só quem tem a chave o lança** (`CHAVE_CONTENTOR`): o Worker está num endereço público.
 - **Dois segredos do dono:** `CLOUDFLARE_TOKEN_CONTENTOR`, uma chave da Cloudflare só para os
   Workers e os Containers, separada da que publica o site; e o `CHAVE_CONTENTOR`. Sem eles a corrida
@@ -372,6 +372,33 @@ acabar com código 0.
   no CI, a ronda cabe na `lite`, porque é o segundo entre pedidos que manda. A ronda a frio
   demora o que a fonte deixa, 300 s; o trabalho cabe dentro das esperas. **Fica a `lite`.**
   A memória deixa 200 MiB de folga, e é ela, e não o tempo, que pediria a `basic`.
+
+### Fase 2 — a etapa 2c: a ronda do site de testes no contentor (04/12/2026)
+
+Aprovada pelo dono a 04/12/2026. O botão **"DEV · Ronda no contentor"** manda o contentor fazer a
+ronda normal do site de testes — **~40 pedidos à APL** fora de jornada, a um por segundo, contados
+na consola como os do botão do site de testes (`ORIGEM_RONDA=testes`). Só no botão: zero pedidos
+quando ninguém está a testar. O código está em `scraper/src/hoquei/contentor.py`.
+
+- **O estado vem do balde e volta para lá.** O contentor não tem disco que fique, por isso lê o
+  arquivo do `/v1` e dos emblemas do site de testes, faz a ronda, guarda o arquivo e envia os
+  ficheiros que mudaram. O site serve-os do balde logo a seguir, **sem publicar o Pages**.
+- **O arquivo mudou de balde**, de `ok4sticks-historico/testes/v1.tar.gz` para
+  `ok4sticks-dados-testes/estado/v1.tar.gz`: a chave de testes que o contentor recebe só chega ao
+  balde de testes. Fica fora do `v1/`, e a Function não o serve. O "DEV · Site de testes" lê do
+  sítio novo, e enquanto lá não houver nada lê do antigo e guarda no novo na mesma corrida.
+- **Dois escritores do mesmo arquivo, nunca ao mesmo tempo**: os dois workflows partilham o grupo
+  de `concurrency` `ramo-dev`.
+- **O arquivo guarda-se antes dos ficheiros.** O "DEV · Site de testes" publica o balde a partir do
+  arquivo com `--tudo --apagar`; se o envio dos ficheiros falhar, o botão seguinte repara o balde.
+  Ao contrário, punha os ficheiros velhos por cima dos novos.
+- **Nunca do vazio**: sem arquivo no balde, a ronda recusa — uma ronda normal por cima de nada
+  leria a época inteira, ~560 pedidos.
+- **A internet só abre para a ronda**; o ensaio continua fechado. O que a Cloudflare oferece é
+  ligar ou desligar a internet do contentor, e não uma lista de destinos: com ela ligada, o
+  contentor chega à fonte, ao R2 e à consola, que são os três de que precisa.
+- **Os emblemas de uma equipa nova** entram no arquivo, mas o site de testes só os mostra depois da
+  publicação seguinte do Pages: são ficheiros do site, e não do `/v1`.
 
 ## Contrato de dados (v1)
 
