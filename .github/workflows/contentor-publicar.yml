@@ -95,3 +95,5 @@ jobs:
           echo "fim: $e"
           echo "ensaio no contentor: \`$e\`" >> "$GITHUB_STEP_SUMMARY"
           echo "$e" | grep -q '"estado":"acabou"' || { echo "::error::o ensaio não acabou bem — ver acima e os registos do contentor no painel"; exit 1; }
+          # o código 0 não chega: sem a linha de medida, não se sabe se a ronda correu inteira
+          echo "$e" | grep -q '"pedidos_que_faria"' || { echo "::error::o ensaio acabou sem a linha de medida"; exit 1; }
