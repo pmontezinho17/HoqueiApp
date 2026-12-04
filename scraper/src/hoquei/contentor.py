@@ -27,6 +27,7 @@ carrega no "DEV · Ronda no contentor", e esse botão recusa correr com o ciclo 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import io
 import json
 import os
@@ -35,6 +36,9 @@ import resource
 import sys
 import tarfile
 import time
+from collections import Counter
+
+import httpx
 
 from . import cli, r2
 
@@ -94,10 +98,136 @@ def ronda(balde: r2.Balde, raiz: pathlib.Path, publicar=None, prejogo=None) -> d
             "segundos": round(time.monotonic() - t0, 1)}
 
 
+#: o compasso do ciclo ao vivo de produção (`scripts/aovivo.sh`), para o site de testes ver o mesmo
+VOLTA_S = 30
+#: a espera entre pedidos no piloto: meio pedido por segundo, ao lado do de produção (05/12/2026)
+INTERVALO_PILOTO = 2.0
+#: um contentor não fica à espera de um jogo que só começa daqui a mais do que isto; sai, e o
+#: despertador do Worker volta a lançá-lo — esperar sem contentor não custa nada
+ESPERA_MAX_MIN = 35
+#: o tecto de uma corrida; a seguinte começa no despertador
+HORAS_MAX = 5.0
+
+
+def _linhas_do_aovivo(saida: str) -> dict:
+    """As três linhas que o `cli aovivo` escreve para quem o corre em ciclo."""
+    fora = {"a_decorrer": 0, "por_vir": 0, "proximo": ""}
+    for l in saida.splitlines():
+        k, _, v = l.partition("=")
+        if k in ("a_decorrer", "por_vir"):
+            fora[k] = int(v or 0)
+        elif k == "proximo":
+            fora[k] = v.strip()
+    return fora
+
+
+def _minutos_ate(hora: str, agora) -> float | None:
+    try:
+        h, m = (int(x) for x in hora.split(":"))
+    except ValueError:
+        return None
+    return h * 60 + m - (agora.hour * 60 + agora.minute + agora.second / 60)
+
+
+def _terminados(destino: pathlib.Path, ids: list[int]) -> list[int]:
+    fora = []
+    for i in ids:
+        try:
+            if json.loads((destino / "match" / f"{i}.json").read_text()).get("estado") == "Jogo Terminado":
+                fora.append(i)
+        except (OSError, json.JSONDecodeError):
+            pass
+    return fora
+
+
+def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=None,
+           relogio=time.monotonic, dormir=time.sleep, agora_lisboa=None,
+           horas_max: float = HORAS_MAX) -> dict:
+    """**O ciclo ao vivo do site de testes, só dos jogos escolhidos** — o piloto de 05/12/2026.
+
+    O mesmo que o `scripts/aovivo.sh` de produção faz, sem git nem publicação do Pages: de 30 em
+    30 s, o `cli aovivo` com `--so-jogos` e `--intervalo 2`, e o que mudou vai para o balde, que
+    o site de testes serve logo. **Custo à APL: ~150 pedidos por jogo seguido** (estimativa de
+    04/12/2026: um pedido por volta durante o jogo e a convocatória antes).
+
+    O arquivo guarda-se em cada volta que mudou alguma coisa e antes dos ficheiros, pela mesma
+    razão da `ronda`: se o botão do site de testes correr a meio, parte do mais recente.
+    """
+    correr = correr or cli.main
+    avisar = avisar or (lambda _: None)
+    agora_lisboa = agora_lisboa or cli._agora
+    arquivo = balde.obter(ESTADO)
+    if arquivo is None:
+        medida = {"codigo": 3, "fim": "sem arquivo", "erro": f"o balde não tem {ESTADO} — corre primeiro a ronda"}
+        avisar(medida)
+        return medida
+    abrir(arquivo, raiz)
+    destino = raiz / PREFIXO
+    so = ",".join(str(i) for i in jogos)
+    t0, volta, enviados, vazias = relogio(), 0, 0, 0
+    fim = "o tecto da corrida"
+    while relogio() - t0 < horas_max * 3600:
+        volta += 1
+        v0 = relogio()
+        antes = r2.retrato(raiz, PREFIXO)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            codigo = correr(["aovivo", "--tenant", "aplisboa", "--destino", str(destino),
+                             "--ronda", str(volta), "--so-jogos", so,
+                             "--intervalo", str(INTERVALO_PILOTO)])
+        linhas = _linhas_do_aovivo(buf.getvalue())
+        depois = r2.retrato(raiz, PREFIXO)
+        mudaram = r2.a_enviar(depois, antes)
+        if mudaram:
+            balde.por(ESTADO, fechar(raiz), "application/gzip")
+            falhados = r2.enviar(balde, raiz, mudaram)
+            enviados += len(mudaram) - len(falhados)
+        terminados = _terminados(destino, jogos)
+        avisar({"volta": volta, "codigo": codigo, **linhas, "mudaram": len(mudaram),
+                "terminados": terminados})
+        if set(terminados) >= set(jogos):
+            fim = "todos os jogos escolhidos terminaram"
+            break
+        if linhas["a_decorrer"] == 0:
+            faltam = _minutos_ate(linhas["proximo"], agora_lisboa()) if linhas["proximo"] else None
+            if faltam is not None and faltam > ESPERA_MAX_MIN:
+                fim = f"o próximo é às {linhas['proximo']}: o despertador volta a lançar"
+                break
+            if not linhas["proximo"]:
+                vazias += 1
+                # três voltas sem nada a decorrer e nada por começar hoje: o dia acabou
+                if vazias >= 3:
+                    fim = "nada a decorrer e nada por começar hoje"
+                    break
+        else:
+            vazias = 0
+        dormir(max(0.0, VOLTA_S - (relogio() - v0)))
+    medida = {"codigo": 0, "voltas": volta, "enviados": enviados, "fim": fim,
+              "terminados": _terminados(destino, jogos), "segundos": round(relogio() - t0, 1)}
+    # o aviso final: é por ele que o despertador sabe que a corrida acabou, mesmo que o objecto
+    # tenha sido despejado e ninguém tenha recebido o fim do `exec`
+    avisar(medida)
+    return medida
+
+
+def _avisar_o_worker(estado: dict) -> None:
+    """O progresso de cada volta, para o `/estado` do Worker. Uma corrida de horas não pode
+    depender de o Worker ficar à espera da saída do `exec` até ao fim."""
+    base, chave = os.environ.get("WORKER"), os.environ.get("CHAVE")
+    if not (base and chave):
+        return
+    try:
+        httpx.post(f"{base}/progresso", json=estado, timeout=10,
+                   headers={"Authorization": f"Bearer {chave}"})
+    except httpx.HTTPError:
+        pass                                    # o progresso é um aviso; a volta seguinte repete
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="hoquei.contentor", description=__doc__.splitlines()[0])
-    p.add_argument("tarefa", choices=["ronda"])
+    p.add_argument("tarefa", choices=["ronda", "aovivo"])
     p.add_argument("--raiz", default="/tmp/static")
+    p.add_argument("--jogos", default="", help="no `aovivo`: os ids a seguir, separados por vírgulas")
     a = p.parse_args(argv)
     raiz = pathlib.Path(a.raiz)
     raiz.mkdir(parents=True, exist_ok=True)
@@ -111,18 +241,24 @@ def main(argv=None) -> int:
         return entrar(self)
     cli.Fonte.__enter__ = guardar  # type: ignore[method-assign]
     try:
-        medida = ronda(r2._balde_do_ambiente(), raiz)
+        if a.tarefa == "ronda":
+            medida = ronda(r2._balde_do_ambiente(), raiz)
+        else:
+            ids = [int(x) for x in a.jogos.split(",") if x.strip()]
+            medida = (aovivo(r2._balde_do_ambiente(), raiz, ids, avisar=_avisar_o_worker) if ids
+                      else {"codigo": 2, "erro": "sem jogos escolhidos"})
     except Exception as e:                      # rede, credenciais, R2: a linha de medida diz o quê
         medida = {"codigo": 1, "erro": f"{type(e).__name__}: {e}"}
     finally:
         cli.Fonte.__enter__ = entrar  # type: ignore[method-assign]
     medida["pedidos"] = sum(f.pedidos for f in fontes)
-    medida["por_tipo"] = {k: v for f in fontes for k, v in f.por_tipo.items()}
+    # somados: no ciclo ao vivo há uma `Fonte` por volta
+    medida["por_tipo"] = dict(sum((Counter(f.por_tipo) for f in fontes), Counter()))
     pico = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     medida["memoria_pico_mib"] = round(pico / 2**20 if sys.platform == "darwin" else pico / 2**10, 1)
     medida["origem_ronda"] = os.environ.get("ORIGEM_RONDA")
     # a última linha é a medida, que o Worker lê (`medidaDoEnsaio`, em `worker/raspador`)
-    print(json.dumps({"ronda": medida}, ensure_ascii=False))
+    print(json.dumps({a.tarefa: medida}, ensure_ascii=False))
     return medida["codigo"]
 
 

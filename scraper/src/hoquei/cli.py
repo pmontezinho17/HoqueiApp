@@ -562,6 +562,13 @@ def comando_aovivo(args) -> int:
 
     agora = _agora()
     hoje = agora.date().isoformat()
+    # **Só os jogos pedidos**, quando há lista (`--so-jogos`): o piloto ao vivo do site de
+    # testes, de 05/12/2026, segue uns poucos jogos escolhidos pelo dono para custar ~150
+    # pedidos por jogo em vez de duplicar o ao vivo inteiro. A agenda fica toda — é ela que se
+    # reescreve no fim — e a escolha só decide quem se vai buscar.
+    so = {int(x) for x in (getattr(args, "so_jogos", None) or "").split(",") if x.strip()}
+    escolhido = (lambda j: j.get("id") in so) if so else (lambda j: True)
+
     def a_decorrer(j: dict) -> bool:
         """Começou, ainda não acabou.
 
@@ -570,7 +577,7 @@ def comando_aovivo(args) -> int:
         no momento em que ele se tornava interessante. O que marca o fim é o estado que a
         fonte põe na ficha.
         """
-        if j["data"] != hoje or not j.get("id") or not j.get("hora"):
+        if j["data"] != hoje or not j.get("id") or not j.get("hora") or not escolhido(j):
             return False
         # `--antes` minutos antes da hora marcada: é quando a mesa lança a convocatória,
         # e é a única janela em que ela existe na fonte. Medido a 04/10: três horas antes,
@@ -618,7 +625,7 @@ def comando_aovivo(args) -> int:
         nunca terá resultado, e sem o segundo limite ficaríamos a perguntar por ele até à
         meia-noite.
         """
-        if j["data"] != hoje or not j.get("id") or not j.get("hora"):
+        if j["data"] != hoje or not j.get("id") or not j.get("hora") or not escolhido(j):
             return False
         try:
             hora = datetime.strptime(j["hora"][:5], "%H:%M").time()
@@ -646,14 +653,15 @@ def comando_aovivo(args) -> int:
     # deixou o das 11:00 sem cobertura nenhuma. "Não há nada a decorrer" não é o mesmo que
     # "o dia acabou".
     por_vir = sum(1 for j in agenda
-                  if j["data"] == hoje and j.get("hora")
+                  if j["data"] == hoje and j.get("hora") and escolhido(j)
                   and j["hora"][:5] > agora.strftime("%H:%M"))
+    seguidos = [j for j in agenda if escolhido(j)]
 
     if not acorda:
         # linhas lidas pelo ciclo que corre isto em CI: é por elas que sabe quando parar
         print("a_decorrer=0")
         print(f"por_vir={por_vir}")
-        print(f"proximo={_proxima_hora(agenda, hoje, agora) or ''}")
+        print(f"proximo={_proxima_hora(seguidos, hoje, agora) or ''}")
         print(f"nenhum jogo a decorrer, {por_vir} ainda por começar hoje", file=sys.stderr)
         return 0
 
@@ -661,7 +669,7 @@ def comando_aovivo(args) -> int:
     mudou = 0
     por_fechar = 0
     provas_tocadas: set[int] = set()
-    with Fonte(args.tenant) as fonte:
+    with Fonte(args.tenant, intervalo=getattr(args, "intervalo", 1.0)) as fonte:
         for j in acorda:
             pagina = fonte.jogo(j["id"]).html
             fx = ficha(pagina, j["id"])
@@ -805,7 +813,7 @@ def comando_aovivo(args) -> int:
     # minutos, e desligar aí era desligar a meio do jogo.
     print(f"a_decorrer={por_fechar}")
     print(f"por_vir={por_vir}")
-    print(f"proximo={_proxima_hora(agenda, hoje, agora) or ''}")
+    print(f"proximo={_proxima_hora(seguidos, hoje, agora) or ''}")
     print(f"{len(acorda)} jogos sondados, {mudou} com novidade, "
           f"{por_fechar} a decorrer, {por_vir} por começar"
           + (f", {len(atrasados)} em atraso" if atrasados else ""), file=sys.stderr)
@@ -1412,6 +1420,12 @@ def main(argv=None) -> int:
     v.add_argument("--cada-atraso", type=int, default=10, metavar="N",
                    help="de quantas em quantas rondas se vai buscar os jogos de hoje que "
                         "ficaram sem resultado (default 10, ou 5 min a 30 s por ronda)")
+    v.add_argument("--so-jogos", default=None, metavar="IDS",
+                   help="seguir só estes jogos, ids separados por vírgulas (o piloto do site de "
+                        "testes, 05/12/2026); sem isto, todos")
+    v.add_argument("--intervalo", type=float, default=1.0, metavar="SEGUNDOS",
+                   help="espera mínima entre pedidos (default 1). O piloto do site de testes usa "
+                        "2, para caber ao lado do ciclo de produção: meio pedido por segundo de cada")
     v.add_argument("--atraso-max", type=float, default=8.0, metavar="H",
                    help="até quantas horas depois da hora marcada ainda se insiste num "
                         "jogo sem resultado (default 8)")

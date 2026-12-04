@@ -400,6 +400,34 @@ quando ninguém está a testar. O código está em `scraper/src/hoquei/contentor
 - **Os emblemas de uma equipa nova** entram no arquivo, mas o site de testes só os mostra depois da
   publicação seguinte do Pages: são ficheiros do site, e não do `/v1`.
 
+### Fase 2 — o piloto ao vivo no site de testes (05–06/12/2026)
+
+**Decisão do dono a 04/12/2026**, entre três opções com o custo escrito: seguir ao vivo no site de
+testes **uns poucos jogos escolhidos por ele**, lidos pelo contentor, ao lado do ciclo de produção.
+As outras duas eram seguir todos (~5 000 pedidos a mais no sábado) ou esperar pelo leitor único.
+
+- **Custo à APL: ~150 pedidos por jogo seguido** — estimativa, não medida: um pedido por volta de
+  30 s durante o jogo e a convocatória antes. Quatro jogos por dia são ~600.
+- **A meio ritmo**: um pedido de 2 em 2 s (`--intervalo 2`). É a conta das ligas nacionais ao lado
+  do ao vivo: meio pedido por segundo de cada leitor.
+- **Só os escolhidos** (`cli aovivo --so-jogos`). A agenda fica inteira; a escolha só decide quem
+  se vai buscar. Produção não passa nenhuma das duas opções, e nada muda para ela.
+- **O despertador é da Cloudflare**: o dono entrega o plano (ids e horas) uma vez, e o Durable
+  Object acorda 30 min antes de cada jogo, lança o contentor e, enquanto ele corre, acorda de 10
+  em 10 min para ver se continua vivo. Esperar sem contentor não custa nada. É o primeiro passo do
+  que a fase 4 faz em grande: a GitHub fora da decisão de quando trabalhar.
+- **Dez minutos entre duas corridas, no mínimo**, para um contentor que saia logo não ser
+  relançado de 5 em 5 s a noite inteira.
+- **O contentor avisa o Worker em cada volta** (`/progresso`), e é pelo aviso final que o
+  despertador sabe que a corrida acabou, mesmo que o objecto tenha sido despejado a meio.
+- **Não se funde nada no `scraper/` nem no `worker/raspador/` durante o piloto**: o "DEV · Publicar
+  o contentor" publica a cada merge, e publicar com o contentor a correr interrompe-o.
+
+**O que tira este segundo leitor é o leitor único**, proposto ao dono a 04/12/2026 e ainda por
+decidir: uma leitura da APL, e o que se reparte entre ambientes é a página lida e não o JSON, para
+cada um a interpretar com o seu código — senão o site de testes voltava a depender do raspador de
+produção, que é o que o dono recusou a 30/10/2026.
+
 ## Contrato de dados (v1)
 
 Ficheiros estáticos, versionados por caminho para nunca quebrar clientes antigos:
