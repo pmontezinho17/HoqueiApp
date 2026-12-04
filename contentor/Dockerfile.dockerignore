@@ -1,0 +1,6 @@
+**
+!scraper/pyproject.toml
+!scraper/uv.lock
+!scraper/src/**
+!data-samples/paginas/**
+!web/static/emblemas/0.webp
