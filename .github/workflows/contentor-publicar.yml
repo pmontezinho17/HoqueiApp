@@ -71,16 +71,26 @@ jobs:
         run: |
           set -euo pipefail
           auth="Authorization: Bearer $CHAVE"
-          # um Worker acabado de publicar pode demorar uns segundos a responder
-          for i in $(seq 1 12); do
-            r=$(curl -sS --max-time 30 -X POST -H "$auth" "$ENDERECO/ensaio") && break || sleep 5
+          # Um Worker acabado de publicar demora uns segundos a responder, e nesse intervalo a
+          # Cloudflare responde ela própria, com um texto de erro e não com o JSON do Worker. Medido
+          # a 04/12/2026, na primeira publicação: o pedido saiu 0,1 s depois do deploy, recebeu
+          # `error code: 1042`, e o `/estado` dez segundos depois já respondia. A primeira versão
+          # deste passo aceitava qualquer resposta como "lançado", e por isso não voltou a tentar.
+          # Só conta a resposta que traz o campo `estado`, que só o Worker escreve.
+          r=''
+          for i in $(seq 1 24); do
+            r=$(curl -sS --max-time 30 -X POST -H "$auth" "$ENDERECO/ensaio" || true)
+            case "$r" in *'"estado"'*) break ;; esac
+            echo "ainda não: $r"
+            sleep 5
           done
           echo "lançado: $r"
+          case "$r" in *'"estado"'*) ;; *) echo "::error::o Worker não respondeu ao fim de 2 min"; exit 1 ;; esac
           for i in $(seq 1 60); do
             sleep 10
-            e=$(curl -sS --max-time 30 -H "$auth" "$ENDERECO/estado")
-            case "$e" in *'"a correr"'*) continue ;; esac
-            break
+            e=$(curl -sS --max-time 30 -H "$auth" "$ENDERECO/estado" || true)
+            # "a correr", ou um erro passageiro sem o JSON do Worker: espera-se mais um bocado
+            case "$e" in *'"a correr"'*) continue ;; *'"estado"'*) break ;; esac
           done
           echo "fim: $e"
           echo "ensaio no contentor: \`$e\`" >> "$GITHUB_STEP_SUMMARY"
