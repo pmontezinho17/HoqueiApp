@@ -340,6 +340,12 @@ acabar com código 0.
   avisa e não publica nada.
 - **O que esta etapa prova:** que a imagem corre na Cloudflare, quanto demora lá o ensaio (no CI,
   com os limites da `lite`, foram 100 s), e em que região a instância arrancou.
+- **A primeira publicação, a 04/12/2026, publicou e não ensaiou.** O token chegou: a imagem
+  (77 MB) foi para o registo da Cloudflare e o Worker publicou com o wrangler 4.150.0, sem
+  permissões em falta. O pedido de ensaio saiu 0,1 s depois e recebeu `error code: 1042` da própria
+  Cloudflare, e não do Worker; dez segundos depois o `/estado` já respondia. O passo aceitava
+  qualquer resposta como lançamento, e foi esse o defeito: agora só conta a que traz o JSON do
+  Worker, e tenta durante 2 minutos.
 
 ## Contrato de dados (v1)
 
