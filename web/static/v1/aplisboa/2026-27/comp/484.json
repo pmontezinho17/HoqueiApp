@@ -80,7 +80,7 @@
    "hora": "20:00:00",
    "casa": "AD OEIRAS B",
    "fora": "SPORTING CP B",
-   "golos_casa": 2,
+   "golos_casa": 3,
    "golos_fora": 0,
    "recinto": "PAV.G.S.SACAVENENSE",
    "ao_vivo": false
@@ -210,9 +210,9 @@
      "vitorias": 2,
      "empates": 0,
      "derrotas": 0,
-     "golos_marcados": 5,
+     "golos_marcados": 6,
      "golos_sofridos": 0,
-     "diferenca": 5,
+     "diferenca": 6,
      "racio": null,
      "pontos": 6
     },
@@ -225,9 +225,9 @@
      "empates": 0,
      "derrotas": 1,
      "golos_marcados": 5,
-     "golos_sofridos": 3,
-     "diferenca": 2,
-     "racio": 1.67,
+     "golos_sofridos": 4,
+     "diferenca": 1,
+     "racio": 1.25,
      "pontos": 3
     },
     {

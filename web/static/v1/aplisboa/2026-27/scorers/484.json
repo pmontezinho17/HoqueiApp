@@ -133,6 +133,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "VICENTE SILVA",
+   "equipa": "AD OEIRAS B",
+   "jogos": 2,
+   "numero": "08",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "RÚBEN MACHADO",
    "equipa": "PAREDE FC",
    "jogos": 2,
@@ -618,19 +631,6 @@
    "equipa": "AE FISICA D B",
    "jogos": 2,
    "numero": "8",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "VICENTE SILVA",
-   "equipa": "AD OEIRAS B",
-   "jogos": 2,
-   "numero": "08",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
