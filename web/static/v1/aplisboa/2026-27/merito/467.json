@@ -1,8 +1,8 @@
 {
  "competicao_id": 467,
  "nome": "ENCONTROS DISTRITAIS BENJAMINS - 1ª FASE NIVEL II - SERIE C",
- "jogos_lidos": 26,
- "jogos_sem_boletim": 1,
+ "jogos_lidos": 27,
+ "jogos_sem_boletim": 0,
  "linhas": [
   {
    "posicao": 1,
@@ -29,23 +29,23 @@
   {
    "posicao": 3,
    "equipa": "HC LOURINHÃ",
-   "jogos": 8,
-   "participantes": 73,
-   "bonificacao": 82,
+   "jogos": 9,
+   "participantes": 83,
+   "bonificacao": 96,
    "penalizacao": -7,
-   "pontos": 75,
-   "media": 9.38,
+   "pontos": 89,
+   "media": 9.89,
    "por_confirmar": 0
   },
   {
    "posicao": 4,
    "equipa": "CACO B",
-   "jogos": 8,
-   "participantes": 74,
-   "bonificacao": 79,
+   "jogos": 9,
+   "participantes": 84,
+   "bonificacao": 90,
    "penalizacao": -10,
-   "pontos": 69,
-   "media": 8.62,
+   "pontos": 80,
+   "media": 8.89,
    "por_confirmar": 0
   },
   {
