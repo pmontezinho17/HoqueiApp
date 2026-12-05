@@ -1,17 +1,17 @@
 {
  "competicao_id": 465,
  "nome": "ENCONTROS DISTRITAIS BENJAMINS - 1ª FASE NIVEL I - SERIE A",
- "jogos_lidos": 45,
- "jogos_sem_boletim": 1,
+ "jogos_lidos": 46,
+ "jogos_sem_boletim": 2,
  "linhas": [
   {
    "posicao": 1,
    "equipa": "AD OEIRAS A",
-   "jogos": 11,
-   "participantes": 110,
-   "bonificacao": 154,
+   "jogos": 12,
+   "participantes": 120,
+   "bonificacao": 168,
    "penalizacao": 0,
-   "pontos": 154,
+   "pontos": 168,
    "media": 14.0,
    "por_confirmar": 0
   },
@@ -84,12 +84,12 @@
   {
    "posicao": 8,
    "equipa": "CD PAÇO ARCOS A",
-   "jogos": 11,
-   "participantes": 86,
-   "bonificacao": 99,
-   "penalizacao": -25,
-   "pontos": 74,
-   "media": 6.73,
+   "jogos": 12,
+   "participantes": 94,
+   "bonificacao": 107,
+   "penalizacao": -26,
+   "pontos": 81,
+   "media": 6.75,
    "por_confirmar": 0
   }
  ]

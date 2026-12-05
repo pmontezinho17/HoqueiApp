@@ -1,24 +1,50 @@
 {
  "competicao_id": 468,
- "jogos_considerados": 4,
+ "jogos_considerados": 5,
  "jogadores": [
   {
    "nome": "FRANCISCO FATELA",
    "equipa": "CD PAÇO ARCOS A",
-   "jogos": 2,
+   "jogos": 3,
    "numero": "8",
    "golos": 8,
-   "assistencias": 0,
+   "assistencias": 1,
    "defesas": 0,
-   "pontos": 8,
+   "pontos": 9,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
   },
   {
+   "nome": "FRANCISCO SIMÕES",
+   "equipa": "SPORTING CP A",
+   "jogos": 3,
+   "numero": "2",
+   "golos": 4,
+   "assistencias": 5,
+   "defesas": 0,
+   "pontos": 9,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "IVO MATOS",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 3,
+   "numero": "7",
+   "golos": 4,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "VICENTE CARVALHO",
    "equipa": "SPORTING CP A",
-   "jogos": 2,
+   "jogos": 3,
    "numero": "3",
    "golos": 4,
    "assistencias": 0,
@@ -29,40 +55,14 @@
    "vermelhos": 0
   },
   {
-   "nome": "FRANCISCO SIMÕES",
-   "equipa": "SPORTING CP A",
-   "jogos": 2,
-   "numero": "2",
-   "golos": 3,
-   "assistencias": 4,
-   "defesas": 0,
-   "pontos": 7,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "IVO MATOS",
-   "equipa": "CD PAÇO ARCOS A",
-   "jogos": 2,
-   "numero": "7",
-   "golos": 3,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 3,
-   "amarelos": 0,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
    "nome": "CARLOS ROCHA",
    "equipa": "CD PAÇO ARCOS A",
-   "jogos": 2,
+   "jogos": 3,
    "numero": "6",
    "golos": 2,
-   "assistencias": 2,
+   "assistencias": 4,
    "defesas": 0,
-   "pontos": 4,
+   "pontos": 6,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -83,7 +83,7 @@
   {
    "nome": "MANUEL ANDRADE",
    "equipa": "SPORTING CP A",
-   "jogos": 2,
+   "jogos": 3,
    "numero": "7",
    "golos": 2,
    "assistencias": 0,
@@ -94,14 +94,27 @@
    "vermelhos": 0
   },
   {
-   "nome": "ALEXANDRE ABRANTES",
-   "equipa": "SPORTING CP A",
-   "jogos": 2,
+   "nome": "HENRIQUE GONÇALVES",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 3,
    "numero": "4",
    "golos": 1,
-   "assistencias": 0,
+   "assistencias": 2,
    "defesas": 0,
-   "pontos": 1,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "VERA REIS",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 3,
+   "numero": "5",
+   "golos": 1,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 2,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -146,23 +159,36 @@
    "vermelhos": 0
   },
   {
-   "nome": "FRANCISCO SOUSA",
-   "equipa": "UD VILAFRANQUENSE",
-   "jogos": 2,
-   "numero": "9",
-   "golos": 0,
-   "assistencias": 2,
+   "nome": "ALEXANDRE ABRANTES",
+   "equipa": "SPORTING CP A",
+   "jogos": 3,
+   "numero": "4",
+   "golos": 1,
+   "assistencias": 0,
    "defesas": 0,
-   "pontos": 2,
+   "pontos": 1,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
   },
   {
-   "nome": "HENRIQUE GONÇALVES",
-   "equipa": "CD PAÇO ARCOS A",
+   "nome": "DAVID MONTEIRO",
+   "equipa": "SPORTING CP A",
+   "jogos": 3,
+   "numero": "8",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
+   "nome": "FRANCISCO SOUSA",
+   "equipa": "UD VILAFRANQUENSE",
    "jogos": 2,
-   "numero": "4",
+   "numero": "9",
    "golos": 0,
    "assistencias": 2,
    "defesas": 0,
@@ -200,21 +226,8 @@
   {
    "nome": "SANTIAGO BANDEIRAS",
    "equipa": "SPORTING CP A",
-   "jogos": 2,
+   "jogos": 3,
    "numero": "6",
-   "golos": 0,
-   "assistencias": 1,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "VERA REIS",
-   "equipa": "CD PAÇO ARCOS A",
-   "jogos": 2,
-   "numero": "5",
    "golos": 0,
    "assistencias": 1,
    "defesas": 0,
@@ -237,49 +250,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "GUILHERME ANTUNES",
-   "equipa": "SPORTING CP A",
-   "jogos": 1,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "GUILHERME PORFIRIO",
    "equipa": "SPORTING CP A",
    "jogos": 1,
    "numero": "5",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "JOSÉ SILVA",
-   "equipa": "SPORTING CP A",
-   "jogos": 1,
-   "numero": "5",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "PEDRO BRIGANTIN",
-   "equipa": "SPORTING CP A",
-   "jogos": 1,
-   "numero": "10",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -328,19 +302,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "DAVID MONTEIRO",
-   "equipa": "SPORTING CP A",
-   "jogos": 2,
-   "numero": "8",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
    "nome": "DUARTE NEVES",
    "equipa": "CACO A",
    "jogos": 2,
@@ -367,10 +328,23 @@
    "vermelhos": 0
   },
   {
-   "nome": "JOÃO REIS",
+   "nome": "GUILHERME ANTUNES",
    "equipa": "SPORTING CP A",
    "jogos": 2,
-   "numero": "9",
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "JOSÉ SILVA",
+   "equipa": "SPORTING CP A",
+   "jogos": 2,
+   "numero": "5",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -393,10 +367,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "PEDRO LUZ",
+   "nome": "PEDRO BRIGANTIN",
    "equipa": "SPORTING CP A",
    "jogos": 2,
-   "numero": "1",
+   "numero": "10",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -406,10 +380,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "RAPHAEL SILVA",
-   "equipa": "CD PAÇO ARCOS A",
+   "nome": "PEDRO LUZ",
+   "equipa": "SPORTING CP A",
    "jogos": 2,
-   "numero": "10",
+   "numero": "1",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -471,19 +445,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "TIAGO SILVA",
-   "equipa": "CD PAÇO ARCOS A",
-   "jogos": 2,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "TIAGO SOUSA",
    "equipa": "CACO A",
    "jogos": 2,
@@ -497,9 +458,48 @@
    "vermelhos": 0
   },
   {
+   "nome": "JOÃO REIS",
+   "equipa": "SPORTING CP A",
+   "jogos": 3,
+   "numero": "9",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "RAPHAEL SILVA",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 3,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "TIAGO SILVA",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 3,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 1,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "TOMAS SANTOS",
    "equipa": "CD PAÇO ARCOS A",
-   "jogos": 2,
+   "jogos": 3,
    "numero": "3",
    "golos": 0,
    "assistencias": 0,
@@ -510,5 +510,5 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": false
+ "tem_defesas": true
 }
