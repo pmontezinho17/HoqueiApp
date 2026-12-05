@@ -108,8 +108,8 @@
    "hora": "16:00:00",
    "casa": "APAC TOJAL",
    "fora": "HC SINTRA",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 8,
+   "golos_fora": 1,
    "recinto": "PAV. A.P.A.C.TOJAL",
    "ao_vivo": false
   },
@@ -206,15 +206,15 @@
      "posicao": 1,
      "equipa": "APAC TOJAL",
      "logo": "/intranet/logos/12.png",
-     "jogos": 2,
-     "vitorias": 1,
+     "jogos": 3,
+     "vitorias": 2,
      "empates": 1,
      "derrotas": 0,
-     "golos_marcados": 7,
-     "golos_sofridos": 6,
-     "diferenca": 1,
-     "racio": 1.17,
-     "pontos": 4
+     "golos_marcados": 15,
+     "golos_sofridos": 7,
+     "diferenca": 8,
+     "racio": 2.14,
+     "pontos": 7
     },
     {
      "posicao": 2,
@@ -232,20 +232,6 @@
     },
     {
      "posicao": 3,
-     "equipa": "HC SINTRA",
-     "logo": "/intranet/logos/8.png",
-     "jogos": 2,
-     "vitorias": 0,
-     "empates": 2,
-     "derrotas": 0,
-     "golos_marcados": 2,
-     "golos_sofridos": 2,
-     "diferenca": 0,
-     "racio": 1.0,
-     "pontos": 2
-    },
-    {
-     "posicao": 4,
      "equipa": "CACO B",
      "logo": "/intranet/logos/26.png",
      "jogos": 3,
@@ -256,6 +242,20 @@
      "golos_sofridos": 4,
      "diferenca": -1,
      "racio": 0.75,
+     "pontos": 2
+    },
+    {
+     "posicao": 4,
+     "equipa": "HC SINTRA",
+     "logo": "/intranet/logos/8.png",
+     "jogos": 3,
+     "vitorias": 0,
+     "empates": 2,
+     "derrotas": 1,
+     "golos_marcados": 3,
+     "golos_sofridos": 10,
+     "diferenca": -7,
+     "racio": 0.3,
      "pontos": 2
     }
    ]

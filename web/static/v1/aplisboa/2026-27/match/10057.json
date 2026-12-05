@@ -3,9 +3,9 @@
  "competicao": "ENCONTROS DISTRITAIS BENJAMINS - 1ª FASE NIVEL II - SERIE B",
  "casa": "AD OEIRAS B",
  "fora": "AE FISICA D B",
- "golos_casa": 3,
- "golos_fora": 1,
- "estado": null,
+ "golos_casa": 5,
+ "golos_fora": 3,
+ "estado": "Jogo Terminado",
  "data": "2026-12-05",
  "hora": "15:15:00",
  "recinto": "PAV. A.D.OEIRAS",
@@ -13,11 +13,11 @@
   "CLAUDIO REIS"
  ],
  "faltas": [
-  3,
+  4,
   0
  ],
- "situacao": "Intervalo 3º",
- "periodo": "Intervalo 3º",
+ "situacao": "Jogo Terminado",
+ "periodo": null,
  "relogio": null,
  "equipas": [
   {
@@ -69,7 +69,7 @@
      "numero": "4",
      "nome": "GUILHERME ALMEIDA",
      "titular": false,
-     "golos": 1,
+     "golos": 2,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -125,7 +125,7 @@
      "numero": "8",
      "nome": "DIOGO SEVERINO",
      "titular": false,
-     "golos": 2,
+     "golos": 3,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -242,7 +242,7 @@
      "numero": "3",
      "nome": "JOSÉ D´ALMEIDA",
      "titular": true,
-     "golos": 0,
+     "golos": 2,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -534,11 +534,516 @@
    "golos_casa": null,
    "golos_fora": null,
    "texto": "Final da 3ª parte"
+  },
+  {
+   "ordem": 13,
+   "tipo": "inicio_parte",
+   "relogio": "8:00",
+   "parte": 4,
+   "minuto": 24,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 4ª parte"
+  },
+  {
+   "ordem": 14,
+   "tipo": "golo",
+   "relogio": "7:28",
+   "parte": 4,
+   "minuto": 24,
+   "equipa": "AE FISICA D B",
+   "jogador": "JOSÉ D´ALMEIDA",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 3,
+   "golos_fora": 2,
+   "texto": "Golo para AE FISICA D B | JOSÉ D´ALMEIDA"
+  },
+  {
+   "ordem": 15,
+   "tipo": "golo",
+   "relogio": "6:21",
+   "parte": 4,
+   "minuto": 25,
+   "equipa": "AE FISICA D B",
+   "jogador": "JOSÉ D´ALMEIDA",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 3,
+   "golos_fora": 3,
+   "texto": "Golo para AE FISICA D B | JOSÉ D´ALMEIDA"
+  },
+  {
+   "ordem": 16,
+   "tipo": "golo",
+   "relogio": "4:42",
+   "parte": 4,
+   "minuto": 27,
+   "equipa": "AD OEIRAS B",
+   "jogador": "GUILHERME ALMEIDA",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 4,
+   "golos_fora": 3,
+   "texto": "Golo para AD OEIRAS B | GUILHERME ALMEIDA"
+  },
+  {
+   "ordem": 17,
+   "tipo": "golo",
+   "relogio": "2:46",
+   "parte": 4,
+   "minuto": 29,
+   "equipa": "AD OEIRAS B",
+   "jogador": "DIOGO SEVERINO",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 5,
+   "golos_fora": 3,
+   "texto": "Golo para AD OEIRAS B | DIOGO SEVERINO"
+  },
+  {
+   "ordem": 18,
+   "tipo": "falta_equipa",
+   "relogio": "1:54",
+   "parte": 4,
+   "minuto": 30,
+   "equipa": "AD OEIRAS B",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 4,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 4 para AD OEIRAS B"
+  },
+  {
+   "ordem": 19,
+   "tipo": "fim_jogo",
+   "relogio": "FIN",
+   "parte": 4,
+   "minuto": null,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
- "merito": null,
- "em_pista": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "CLAUDIO REIS",
+   "Árbitro Auxiliar": "TATIANA CLIM",
+   "Cronometrista": "FILIPA FERREIRA",
+   "Diretor de campo": "FREDERICO RAMOS",
+   "Gestor de segurança": "LUISA ROBALO"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 3,
+    "fora": 1
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 2,
+    "fora": 2
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 5,
+    "fora": 3
+   }
+  ],
+  "faltas_casa": [
+   2,
+   2
+  ],
+  "faltas_fora": [
+   0,
+   0
+  ],
+  "inicio": [
+   "15:26",
+   "15:53"
+  ],
+  "termo": [
+   "15:48",
+   "16:15"
+  ],
+  "capitao_casa": null,
+  "capitao_fora": null
+ },
+ "merito": [
+  {
+   "equipa": "AD OEIRAS B",
+   "atletas": 10,
+   "guardas_redes": 2,
+   "participantes": 10,
+   "completa": true,
+   "bonificacao": 14,
+   "penalizacao": 0,
+   "total": 14,
+   "parcelas": [
+    {
+     "regra": "3.1",
+     "texto": "10 atletas participantes",
+     "pontos": 10
+    },
+    {
+     "regra": "3.2",
+     "texto": "marcou mais golos",
+     "pontos": 3
+    },
+    {
+     "regra": "3.4",
+     "texto": "equipa completa (2 GR e 8 JC)",
+     "pontos": 1
+    }
+   ],
+   "avisos": []
+  },
+  {
+   "equipa": "AE FISICA D B",
+   "atletas": 7,
+   "guardas_redes": 1,
+   "participantes": 7,
+   "completa": false,
+   "bonificacao": 7,
+   "penalizacao": -2,
+   "total": 5,
+   "parcelas": [
+    {
+     "regra": "3.1",
+     "texto": "7 atletas participantes",
+     "pontos": 7
+    },
+    {
+     "regra": "4.1.1",
+     "texto": "apresentou 7 atletas",
+     "pontos": -1
+    },
+    {
+     "regra": "4.1.2",
+     "texto": "só um guarda-redes",
+     "pontos": -1
+    }
+   ],
+   "avisos": []
+  }
+ ],
+ "em_pista": [
+  {
+   "equipa": "AD OEIRAS B",
+   "atletas": [
+    {
+     "numero": "1",
+     "nome": "FRANCISCO RAMOS",
+     "gr": true,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "2",
+     "nome": "PEDRO RODRIGUES",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "3",
+     "nome": "LOURENÇO SIMÔES",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "4",
+     "nome": "GUILHERME ALMEIDA",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "numero": "5",
+     "nome": "LOURENÇO POSSIDONIO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "6",
+     "nome": "LEONOR FREIRE",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "7",
+     "nome": "DAVID MARCELINO",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "8",
+     "nome": "DIOGO SEVERINO",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "numero": "9",
+     "nome": "SILVA XAVIER",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "10",
+     "nome": "MARIA ROLLIS",
+     "gr": true,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "equipa": "AE FISICA D B",
+   "atletas": [
+    {
+     "numero": "1",
+     "nome": "GABRIEL CLIM",
+     "gr": true,
+     "marcas": [
+      "X",
+      "X",
+      "X",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "2",
+     "nome": "MARIA RODRIGUES",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "3",
+     "nome": "JOSÉ D´ALMEIDA",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      2
+     ]
+    },
+    {
+     "numero": "4",
+     "nome": "VICENTE CRUZ",
+     "gr": false,
+     "marcas": [
+      "X",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "7",
+     "nome": "MANUEL D´ALMEIDA",
+     "gr": false,
+     "marcas": [
+      "X",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "8",
+     "nome": "DUARTE FERNANDES",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "9",
+     "nome": "PEDRO AMARO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
  "competicao_id": 466,
  "categoria": "BENJAMINS",
  "jornada": "9ª JORNADA",

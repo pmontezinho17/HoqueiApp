@@ -3,9 +3,9 @@
  "competicao": "ENCONTROS DISTRITAIS BENJAMINS - 1ª FASE NIVEL I - SERIE A",
  "casa": "CACO A",
  "fora": "A STUART HCM",
- "golos_casa": 13,
- "golos_fora": 2,
- "estado": null,
+ "golos_casa": 18,
+ "golos_fora": 3,
+ "estado": "Jogo Terminado",
  "data": "2026-12-05",
  "hora": "15:30:00",
  "recinto": "PAV.C.A.C.OURIQUE",
@@ -16,8 +16,8 @@
   0,
   0
  ],
- "situacao": "Intervalo 2º",
- "periodo": "Intervalo 2º",
+ "situacao": "Jogo Terminado",
+ "periodo": null,
  "relogio": null,
  "equipas": [
   {
@@ -40,8 +40,8 @@
     {
      "numero": "7",
      "nome": "LUCA COSTA",
-     "titular": false,
-     "golos": 2,
+     "titular": true,
+     "golos": 3,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -55,7 +55,7 @@
      "numero": "10",
      "nome": "DJERIDANE KAMIL",
      "titular": false,
-     "golos": 3,
+     "golos": 4,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -97,7 +97,7 @@
      "numero": "23",
      "nome": "LOURENÇO ESTEVES",
      "titular": false,
-     "golos": 2,
+     "golos": 3,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -110,8 +110,8 @@
     {
      "numero": "39",
      "nome": "MARTIM RODRIGUES",
-     "titular": false,
-     "golos": 1,
+     "titular": true,
+     "golos": 2,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -124,7 +124,7 @@
     {
      "numero": "59",
      "nome": "GASPAR SILVA",
-     "titular": false,
+     "titular": true,
      "golos": 0,
      "assistencias": 0,
      "defesas": 0,
@@ -138,8 +138,8 @@
     {
      "numero": "75",
      "nome": "TOMAS MALHEIRO",
-     "titular": false,
-     "golos": 1,
+     "titular": true,
+     "golos": 2,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -152,7 +152,7 @@
     {
      "numero": "92",
      "nome": "VICENTE ROQUE",
-     "titular": false,
+     "titular": true,
      "golos": 0,
      "assistencias": 0,
      "defesas": 0,
@@ -283,7 +283,7 @@
     {
      "numero": "19",
      "nome": "SARA DIAS",
-     "titular": false,
+     "titular": true,
      "golos": 1,
      "assistencias": 0,
      "defesas": 0,
@@ -297,8 +297,8 @@
     {
      "numero": "21",
      "nome": "DINIS COSTA",
-     "titular": false,
-     "golos": 0,
+     "titular": true,
+     "golos": 1,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -311,7 +311,7 @@
     {
      "numero": "38",
      "nome": "AFONSO LEITAO",
-     "titular": false,
+     "titular": true,
      "golos": 0,
      "assistencias": 0,
      "defesas": 0,
@@ -325,7 +325,7 @@
     {
      "numero": "80",
      "nome": "VICENTE BARROS",
-     "titular": false,
+     "titular": true,
      "golos": 0,
      "assistencias": 0,
      "defesas": 0,
@@ -652,11 +652,573 @@
    "golos_casa": null,
    "golos_fora": null,
    "texto": "Final da 2ª parte"
+  },
+  {
+   "ordem": 19,
+   "tipo": "inicio_parte",
+   "relogio": "8:00",
+   "parte": 3,
+   "minuto": 16,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 3ª parte"
+  },
+  {
+   "ordem": 20,
+   "tipo": "golo",
+   "relogio": "2:25",
+   "parte": 3,
+   "minuto": 21,
+   "equipa": "CACO A",
+   "jogador": "MARTIM RODRIGUES",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 14,
+   "golos_fora": 2,
+   "texto": "Golo para CACO A | MARTIM RODRIGUES"
+  },
+  {
+   "ordem": 21,
+   "tipo": "golo",
+   "relogio": "1:52",
+   "parte": 3,
+   "minuto": 22,
+   "equipa": "CACO A",
+   "jogador": "TOMAS MALHEIRO",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 15,
+   "golos_fora": 2,
+   "texto": "Golo para CACO A | TOMAS MALHEIRO"
+  },
+  {
+   "ordem": 22,
+   "tipo": "golo",
+   "relogio": "1:14",
+   "parte": 3,
+   "minuto": 22,
+   "equipa": "CACO A",
+   "jogador": "LUCA COSTA",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 16,
+   "golos_fora": 2,
+   "texto": "Golo para CACO A | LUCA COSTA"
+  },
+  {
+   "ordem": 23,
+   "tipo": "golo",
+   "relogio": "0:36",
+   "parte": 3,
+   "minuto": 23,
+   "equipa": "A STUART HCM",
+   "jogador": "DINIS COSTA",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 16,
+   "golos_fora": 3,
+   "texto": "Golo para A STUART HCM | DINIS COSTA"
+  },
+  {
+   "ordem": 24,
+   "tipo": "fim_parte",
+   "relogio": "0:00",
+   "parte": 3,
+   "minuto": 24,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Final da 3ª parte"
+  },
+  {
+   "ordem": 25,
+   "tipo": "inicio_parte",
+   "relogio": "8:00",
+   "parte": 4,
+   "minuto": 24,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 4ª parte"
+  },
+  {
+   "ordem": 26,
+   "tipo": "golo",
+   "relogio": "7:43",
+   "parte": 4,
+   "minuto": 24,
+   "equipa": "CACO A",
+   "jogador": "DJERIDANE KAMIL",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 17,
+   "golos_fora": 3,
+   "texto": "Golo para CACO A | DJERIDANE KAMIL"
+  },
+  {
+   "ordem": 27,
+   "tipo": "golo",
+   "relogio": "3:58",
+   "parte": 4,
+   "minuto": 28,
+   "equipa": "CACO A",
+   "jogador": "LOURENÇO ESTEVES",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 18,
+   "golos_fora": 3,
+   "texto": "Golo para CACO A | LOURENÇO ESTEVES"
+  },
+  {
+   "ordem": 28,
+   "tipo": "fim_jogo",
+   "relogio": "FIN",
+   "parte": 4,
+   "minuto": null,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
- "merito": null,
- "em_pista": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "VASCO FERREIRA",
+   "Árbitro Auxiliar": "RICARDO DIAS",
+   "Cronometrista": "ARLETE SANTOS",
+   "Diretor de campo": "SÓNIA MOREIRA",
+   "Gestor de segurança": "MARCO PÓVOA"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 13,
+    "fora": 2
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 5,
+    "fora": 1
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 18,
+    "fora": 3
+   }
+  ],
+  "faltas_casa": [
+   0,
+   0
+  ],
+  "faltas_fora": [
+   0,
+   0
+  ],
+  "inicio": [
+   "15:30",
+   "16:05"
+  ],
+  "termo": [
+   "16:00",
+   "16:29"
+  ],
+  "capitao_casa": null,
+  "capitao_fora": null
+ },
+ "merito": [
+  {
+   "equipa": "CACO A",
+   "atletas": 10,
+   "guardas_redes": 2,
+   "participantes": 10,
+   "completa": true,
+   "bonificacao": 14,
+   "penalizacao": 0,
+   "total": 14,
+   "parcelas": [
+    {
+     "regra": "3.1",
+     "texto": "10 atletas participantes",
+     "pontos": 10
+    },
+    {
+     "regra": "3.2",
+     "texto": "marcou mais golos",
+     "pontos": 3
+    },
+    {
+     "regra": "3.4",
+     "texto": "equipa completa (2 GR e 8 JC)",
+     "pontos": 1
+    }
+   ],
+   "avisos": []
+  },
+  {
+   "equipa": "A STUART HCM",
+   "atletas": 8,
+   "guardas_redes": 1,
+   "participantes": 8,
+   "completa": false,
+   "bonificacao": 8,
+   "penalizacao": -1,
+   "total": 7,
+   "parcelas": [
+    {
+     "regra": "3.1",
+     "texto": "8 atletas participantes",
+     "pontos": 8
+    },
+    {
+     "regra": "4.1.2",
+     "texto": "só um guarda-redes",
+     "pontos": -1
+    }
+   ],
+   "avisos": []
+  }
+ ],
+ "em_pista": [
+  {
+   "equipa": "CACO A",
+   "atletas": [
+    {
+     "numero": "80",
+     "nome": "VICENTE CABRITA",
+     "gr": true,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "7",
+     "nome": "LUCA COSTA",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      2,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "numero": "10",
+     "nome": "DJERIDANE KAMIL",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      3,
+      0,
+      1
+     ]
+    },
+    {
+     "numero": "16",
+     "nome": "HENRIQUE BAIRRAS",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "18",
+     "nome": "FRANCISCO FIGUEIREDO",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      4,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "23",
+     "nome": "LOURENÇO ESTEVES",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "numero": "39",
+     "nome": "MARTIM RODRIGUES",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "numero": "59",
+     "nome": "GASPAR SILVA",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "75",
+     "nome": "TOMAS MALHEIRO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "numero": "92",
+     "nome": "VICENTE ROQUE",
+     "gr": true,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "equipa": "A STUART HCM",
+   "atletas": [
+    {
+     "numero": "10",
+     "nome": "GUSTAVO MAURICIO",
+     "gr": true,
+     "marcas": [
+      "X",
+      "X",
+      "X",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "2",
+     "nome": "FRANCISCO FORMIGA",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "8",
+     "nome": "TIAGO FORMIGA",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "12",
+     "nome": "SANTIAGO SANTOS",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "19",
+     "nome": "SARA DIAS",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "21",
+     "nome": "DINIS COSTA",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "numero": "38",
+     "nome": "AFONSO LEITAO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "80",
+     "nome": "VICENTE BARROS",
+     "gr": false,
+     "marcas": [
+      "X",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
  "competicao_id": 465,
  "categoria": "BENJAMINS",
  "jornada": "12ª JORNADA",
