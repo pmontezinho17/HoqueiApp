@@ -25,6 +25,39 @@ export function guardaRedesDoEvento(e: Pick<EventoJogo, 'tipo' | 'texto'>): stri
 	return m ? m[1].trim() || null : null;
 }
 
+/**
+ * **Um penálti defendido conta-se do lado de quem o defendeu.** Pedido do dono a 05/12/2026,
+ * a ver a cronologia de um jogo: *"está a dar muita ênfase ao jogador que falhou e não ao
+ * jogador que defendeu"*. Até aí o lance ficava do lado de quem bateu, com o nome dele em
+ * destaque e o guarda-redes por baixo, como uma assistência.
+ *
+ * Agora fica do lado da equipa do guarda-redes, com o nome dele em destaque e quem bateu por
+ * baixo. O lado sai da equipa do lance, que é a de quem bateu: o guarda-redes é sempre da
+ * outra, e o teste "nos dados publicados" confirma-o ficha a ficha.
+ *
+ * `null` quando não há "Defendido por": um remate para fora, ou a formação anonimizada, que
+ * fica como estava, do lado de quem bateu.
+ */
+export type DefesaNaCronologia = {
+	lado: 'casa' | 'fora' | null;
+	que: 'Penálti defendido' | 'Livre direto defendido';
+	guardaRedes: string;
+	batedor: string | null;
+};
+
+export function defesaNaCronologia(
+	e: Pick<EventoJogo, 'tipo' | 'texto' | 'equipa' | 'jogador'>, casa: string, fora: string
+): DefesaNaCronologia | null {
+	const gr = guardaRedesDoEvento(e);
+	if (!gr) return null;
+	return {
+		lado: e.equipa === casa ? 'fora' : e.equipa === fora ? 'casa' : null,
+		que: e.tipo === 'penalti_falhado' ? 'Penálti defendido' : 'Livre direto defendido',
+		guardaRedes: gr,
+		batedor: e.jogador
+	};
+}
+
 type Prova = { quadro?: Quadro | null; competicao: { serie?: string | null } };
 export type LinhaGuardaRedes = TotaisJogador & { serie: string | null };
 export type LinhaEquipa = {
