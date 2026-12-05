@@ -1,18 +1,18 @@
 {
  "competicao_id": 466,
  "nome": "ENCONTROS DISTRITAIS BENJAMINS - 1ª FASE NIVEL II - SERIE B",
- "jogos_lidos": 16,
- "jogos_sem_boletim": 1,
+ "jogos_lidos": 17,
+ "jogos_sem_boletim": 0,
  "linhas": [
   {
    "posicao": 1,
    "equipa": "S ALENQUER BENFICA",
-   "jogos": 6,
-   "participantes": 60,
-   "bonificacao": 81,
+   "jogos": 7,
+   "participantes": 70,
+   "bonificacao": 92,
    "penalizacao": -1,
-   "pontos": 80,
-   "media": 13.33,
+   "pontos": 91,
+   "media": 13.0,
    "por_confirmar": 1
   },
   {
@@ -40,12 +40,12 @@
   {
    "posicao": 4,
    "equipa": "CRIAR-T GD",
-   "jogos": 6,
-   "participantes": 35,
-   "bonificacao": 53,
-   "penalizacao": -54,
-   "pontos": -1,
-   "media": -0.17,
+   "jogos": 7,
+   "participantes": 41,
+   "bonificacao": 62,
+   "penalizacao": -62,
+   "pontos": 0,
+   "media": 0.0,
    "por_confirmar": 0
   },
   {

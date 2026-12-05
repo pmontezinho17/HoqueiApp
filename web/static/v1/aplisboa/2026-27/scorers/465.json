@@ -42,6 +42,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "RODRIGO MESTRE",
+   "equipa": "HC SINTRA",
+   "jogos": 12,
+   "numero": "8",
+   "golos": 27,
+   "assistencias": 2,
+   "defesas": 0,
+   "pontos": 29,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "MIGUEL NEVES",
    "equipa": "FSE/AJ SALESIANA",
    "jogos": 8,
@@ -63,19 +76,6 @@
    "assistencias": 9,
    "defesas": 0,
    "pontos": 34,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "RODRIGO MESTRE",
-   "equipa": "HC SINTRA",
-   "jogos": 12,
-   "numero": "8",
-   "golos": 24,
-   "assistencias": 2,
-   "defesas": 0,
-   "pontos": 26,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -202,10 +202,10 @@
    "equipa": "SC TORRES",
    "jogos": 12,
    "numero": "4",
-   "golos": 12,
+   "golos": 13,
    "assistencias": 0,
    "defesas": 0,
-   "pontos": 12,
+   "pontos": 13,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -279,7 +279,7 @@
    "nome": "RODRIGO PEDRO",
    "equipa": "SC TORRES",
    "jogos": 11,
-   "numero": "0",
+   "numero": "9",
    "golos": 8,
    "assistencias": 3,
    "defesas": 0,
@@ -328,6 +328,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "ZE SANTOS",
+   "equipa": "SC TORRES",
+   "jogos": 12,
+   "numero": "6",
+   "golos": 7,
+   "assistencias": 3,
+   "defesas": 0,
+   "pontos": 10,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "DINIS COSTA",
    "equipa": "A STUART HCM",
    "jogos": 8,
@@ -349,19 +362,6 @@
    "assistencias": 0,
    "defesas": 0,
    "pontos": 7,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "ZE SANTOS",
-   "equipa": "SC TORRES",
-   "jogos": 12,
-   "numero": "6",
-   "golos": 6,
-   "assistencias": 3,
-   "defesas": 0,
-   "pontos": 9,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -471,6 +471,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "MIGUEL TAVARES",
+   "equipa": "SC TORRES",
+   "jogos": 12,
+   "numero": "2",
+   "golos": 4,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "ALICE ALVES",
    "equipa": "AE FISICA D A",
    "jogos": 4,
@@ -501,19 +514,6 @@
    "equipa": "A STUART HCM",
    "jogos": 10,
    "numero": "8",
-   "golos": 3,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 3,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MIGUEL TAVARES",
-   "equipa": "SC TORRES",
-   "jogos": 12,
-   "numero": "2",
    "golos": 3,
    "assistencias": 0,
    "defesas": 0,
