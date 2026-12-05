@@ -1,11 +1,24 @@
 {
  "competicao_id": 465,
- "jogos_considerados": 45,
+ "jogos_considerados": 46,
  "jogadores": [
+  {
+   "nome": "ANTÓNIO GOMES",
+   "equipa": "AD OEIRAS A",
+   "jogos": 12,
+   "numero": "6",
+   "golos": 52,
+   "assistencias": 14,
+   "defesas": 0,
+   "pontos": 66,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
   {
    "nome": "JOÃO PEREIRA",
    "equipa": "AD OEIRAS A",
-   "jogos": 11,
+   "jogos": 12,
    "numero": "9",
    "golos": 52,
    "assistencias": 2,
@@ -16,22 +29,9 @@
    "vermelhos": 0
   },
   {
-   "nome": "ANTÓNIO GOMES",
-   "equipa": "AD OEIRAS A",
-   "jogos": 11,
-   "numero": "6",
-   "golos": 49,
-   "assistencias": 14,
-   "defesas": 0,
-   "pontos": 63,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "MARTIM GOMES",
    "equipa": "AD OEIRAS A",
-   "jogos": 11,
+   "jogos": 12,
    "numero": "7",
    "golos": 35,
    "assistencias": 7,
@@ -70,7 +70,7 @@
   {
    "nome": "JOANA DUARTE",
    "equipa": "AD OEIRAS A",
-   "jogos": 11,
+   "jogos": 12,
    "numero": "5",
    "golos": 25,
    "assistencias": 9,
@@ -83,7 +83,7 @@
   {
    "nome": "MATEUS TEIXEIRA",
    "equipa": "AD OEIRAS A",
-   "jogos": 11,
+   "jogos": 12,
    "numero": "3",
    "golos": 22,
    "assistencias": 9,
@@ -96,7 +96,7 @@
   {
    "nome": "MIGUEL PAULINO",
    "equipa": "CD PAÇO ARCOS A",
-   "jogos": 10,
+   "jogos": 11,
    "numero": "6",
    "golos": 21,
    "assistencias": 1,
@@ -122,7 +122,7 @@
   {
    "nome": "LOURENÇO CARVALHO",
    "equipa": "AD OEIRAS A",
-   "jogos": 11,
+   "jogos": 12,
    "numero": "2",
    "golos": 17,
    "assistencias": 8,
@@ -146,10 +146,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "AFONSO RODRIGUES",
-   "equipa": "CD PAÇO ARCOS A",
+   "nome": "FRANCISCO FIGUEIREDO",
+   "equipa": "CACO A",
    "jogos": 11,
-   "numero": "9",
+   "numero": "18",
    "golos": 16,
    "assistencias": 1,
    "defesas": 0,
@@ -159,10 +159,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "FRANCISCO FIGUEIREDO",
-   "equipa": "CACO A",
-   "jogos": 11,
-   "numero": "18",
+   "nome": "AFONSO RODRIGUES",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 12,
+   "numero": "9",
    "golos": 16,
    "assistencias": 1,
    "defesas": 0,
@@ -213,7 +213,7 @@
   {
    "nome": "VASCO SILVA",
    "equipa": "AD OEIRAS A",
-   "jogos": 10,
+   "jogos": 11,
    "numero": "4",
    "golos": 11,
    "assistencias": 1,
@@ -382,7 +382,7 @@
   {
    "nome": "RICARDO SANTOS",
    "equipa": "CD PAÇO ARCOS A",
-   "jogos": 11,
+   "jogos": 12,
    "numero": "5",
    "golos": 6,
    "assistencias": 0,
@@ -395,12 +395,12 @@
   {
    "nome": "GASPAR LOPES",
    "equipa": "AD OEIRAS A",
-   "jogos": 11,
+   "jogos": 12,
    "numero": "8",
    "golos": 5,
-   "assistencias": 1,
+   "assistencias": 2,
    "defesas": 0,
-   "pontos": 6,
+   "pontos": 7,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -408,7 +408,7 @@
   {
    "nome": "DINIS NEVES",
    "equipa": "CD PAÇO ARCOS A",
-   "jogos": 11,
+   "jogos": 12,
    "numero": "7",
    "golos": 5,
    "assistencias": 0,
@@ -692,32 +692,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "PACO TAVARES",
-   "equipa": "CD PAÇO ARCOS A",
-   "jogos": 11,
-   "numero": "4",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "RAÚL VILÃO",
-   "equipa": "CD PAÇO ARCOS A",
-   "jogos": 11,
-   "numero": "2",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "SANTIAGO CANDEIAS",
    "equipa": "HC SINTRA",
    "jogos": 11,
@@ -748,6 +722,32 @@
    "equipa": "HC SINTRA",
    "jogos": 12,
    "numero": "3",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "PACO TAVARES",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 12,
+   "numero": "4",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "RAÚL VILÃO",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 12,
+   "numero": "2",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -978,19 +978,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "ANTÓNIO ANDRADE",
-   "equipa": "CD PAÇO ARCOS A",
-   "jogos": 10,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "EMANUEL VAZ",
    "equipa": "A STUART HCM",
    "jogos": 10,
@@ -1030,10 +1017,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "CARLOTA GONÇALVES",
-   "equipa": "AE FISICA D A",
+   "nome": "ANTÓNIO ANDRADE",
+   "equipa": "CD PAÇO ARCOS A",
    "jogos": 11,
-   "numero": "4",
+   "numero": "1",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -1043,10 +1030,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "FRANCISCO RAMOS",
-   "equipa": "AD OEIRAS A",
+   "nome": "CARLOTA GONÇALVES",
+   "equipa": "AE FISICA D A",
    "jogos": 11,
-   "numero": "1",
+   "numero": "4",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -1108,32 +1095,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "MARGARIDA VALENTE",
-   "equipa": "CD PAÇO ARCOS A",
-   "jogos": 11,
-   "numero": "8",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MARTIM P. GOMES",
-   "equipa": "AD OEIRAS A",
-   "jogos": 11,
-   "numero": "10",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "RODRIGO VENTURA",
    "equipa": "FSE/AJ SALESIANA",
    "jogos": 11,
@@ -1151,6 +1112,45 @@
    "equipa": "HC SINTRA",
    "jogos": 11,
    "numero": "7",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "FRANCISCO RAMOS",
+   "equipa": "AD OEIRAS A",
+   "jogos": 12,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARGARIDA VALENTE",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 12,
+   "numero": "8",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARTIM P. GOMES",
+   "equipa": "AD OEIRAS A",
+   "jogos": 12,
+   "numero": "10",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
