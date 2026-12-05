@@ -57,3 +57,33 @@ def test_ordenado_por_golos_e_depois_assistencias():
 def test_tem_defesas_so_quando_alguem_defendeu():
     assert agregar([ficha([("A", [jog("ANA", golos=1)])])], 1).tem_defesas is False
     assert agregar([ficha([("A", [jog("GR", defesas=7)])])], 1).tem_defesas is True
+
+
+def test_por_equipa_os_lances_contra_e_os_defendidos():
+    """Os penáltis e livres directos contam contra quem os sofre, e as defesas a quem defendeu."""
+    f = ficha([("A", [jog("GR A", defesas=1)]), ("B", [jog("GR B")])])
+    f.update(casa="A", fora="B", cronologia=[
+        {"tipo": "penalti_falhado", "equipa": "B"},            # B bate, A defende
+        {"tipo": "golo", "variante": "livre_direto", "equipa": "B"},
+        {"tipo": "golo", "variante": "penalti", "equipa": "A"},
+        {"tipo": "golo", "variante": None, "equipa": "A"},     # um golo de bola corrida não conta
+        {"tipo": "livre_direto_falhado", "equipa": "X"},        # equipa que não é do jogo
+    ])
+    q = agregar([f], 1)
+    assert q.defesas_por_equipa == [
+        {"equipa": "A", "contra": 2, "defendidos": 1},
+        {"equipa": "B", "contra": 1, "defendidos": 0},
+    ]
+
+
+def test_por_equipa_numa_ficha_verdadeira():
+    """A ficha de amostra tem um livre directo e um penálti defendidos, um a cada equipa."""
+    import pathlib
+    from dataclasses import asdict
+    from hoquei.parsers.jogo import ficha as ler_ficha
+    html = (pathlib.Path(__file__).parents[2] / "data-samples/paginas/apl-ficha-cartao-ao-banco.html"
+            ).read_text(encoding="utf-8", errors="ignore")
+    q = agregar([asdict(ler_ficha(html, 1))], 1)
+    defendidos = {e["equipa"]: e["defendidos"] for e in q.defesas_por_equipa}
+    assert sum(defendidos.values()) == 2
+    assert all(e["defendidos"] <= e["contra"] for e in q.defesas_por_equipa)

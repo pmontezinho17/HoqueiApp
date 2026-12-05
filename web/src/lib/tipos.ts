@@ -338,8 +338,10 @@ export interface Quadro {
 	competicao_id: number;
 	jogos_considerados: number;
 	jogadores: TotaisJogador[];
-	/** a fonte só regista defesas numa minoria das fichas */
+	/** alguém defendeu alguma coisa nesta prova? (só penáltis e livres directos — `guardaRedes.ts`) */
 	tem_defesas: boolean;
+	/** por equipa, os penáltis e livres directos que sofreu e os que defendeu; desde 02/12/2026 */
+	defesas_por_equipa?: { equipa: string; contra: number; defendidos: number }[];
 }
 
 export interface Meta {

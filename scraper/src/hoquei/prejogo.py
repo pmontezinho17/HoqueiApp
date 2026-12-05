@@ -26,8 +26,10 @@ O que fica de fora, de propósito:
 * **Torneios Particulares** — jogos-treino e torneios de convite, com equipas de escalões
   diferentes debaixo do mesmo nome. Uma forma que mistura um treino de pré-época com o
   campeonato não diz nada sobre o campeonato.
-* **As defesas dos guarda-redes** — só 141 das 521 fichas oficiais as registam (medido a
-  06/11/2026). Uma percentagem feita com um quarto dos jogos parecia um número e não era.
+* **As defesas dos guarda-redes** — a mesa só regista as de penálti e de livre directo. A
+  06/11/2026 li "141 de 521 fichas" como uma mesa que se esquecia, e estava errado: uma
+  ficha sem defesas é um jogo em que nenhum foi defendido (medido a 02/12/2026, S23). Ficam
+  fora na mesma, porque contam lances raros e não o trabalho do guarda-redes no jogo.
 """
 from __future__ import annotations
 
