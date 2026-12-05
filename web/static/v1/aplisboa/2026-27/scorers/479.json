@@ -1,11 +1,11 @@
 {
  "competicao_id": 479,
- "jogos_considerados": 2,
+ "jogos_considerados": 3,
  "jogadores": [
   {
    "nome": "MARTIM NEVES",
    "equipa": "CACO B",
-   "jogos": 1,
+   "jogos": 2,
    "numero": "22",
    "golos": 2,
    "assistencias": 0,
@@ -18,13 +18,13 @@
   {
    "nome": "RAFAEL MATOS",
    "equipa": "CD BOLIQUEIME",
-   "jogos": 1,
+   "jogos": 2,
    "numero": "9",
    "golos": 2,
    "assistencias": 0,
    "defesas": 0,
    "pontos": 2,
-   "amarelos": 0,
+   "amarelos": 1,
    "azuis": 1,
    "vermelhos": 0
   },
@@ -57,7 +57,7 @@
   {
    "nome": "JOÃO LOURENÇO",
    "equipa": "CACO B",
-   "jogos": 1,
+   "jogos": 2,
    "numero": "8",
    "golos": 0,
    "assistencias": 1,
@@ -70,7 +70,7 @@
   {
    "nome": "SANTIAGO EUSÉBIO",
    "equipa": "CD BOLIQUEIME",
-   "jogos": 1,
+   "jogos": 2,
    "numero": "5",
    "golos": 0,
    "assistencias": 1,
@@ -83,12 +83,25 @@
   {
    "nome": "TIAGO POETA",
    "equipa": "CACO B",
-   "jogos": 1,
+   "jogos": 2,
    "numero": "6",
    "golos": 0,
    "assistencias": 1,
    "defesas": 0,
    "pontos": 1,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
+   "nome": "ALANA MACHADO",
+   "equipa": "CD BOLIQUEIME",
+   "jogos": 1,
+   "numero": "8",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
    "amarelos": 0,
    "azuis": 1,
    "vermelhos": 0
@@ -107,19 +120,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "ALEXANDRE VIEGAS",
-   "equipa": "CD BOLIQUEIME",
-   "jogos": 1,
-   "numero": "3",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 1,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "ANDRÉ LOPES",
    "equipa": "AD OEIRAS B",
    "jogos": 1,
@@ -133,23 +133,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "ANDRÉ PENISGA",
+   "nome": "DANIEL COELHO",
    "equipa": "CD BOLIQUEIME",
    "jogos": 1,
-   "numero": "4",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "CAROLINA MOLHA",
-   "equipa": "CD BOLIQUEIME",
-   "jogos": 1,
-   "numero": "6",
+   "numero": "2",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -198,10 +185,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "FREDERICO PEDRO",
+   "nome": "FRANCISCO ESPADINHA",
    "equipa": "CACO B",
    "jogos": 1,
-   "numero": "23",
+   "numero": "11",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -226,19 +213,6 @@
   {
    "nome": "GONÇALO CARVALHO",
    "equipa": "AD OEIRAS B",
-   "jogos": 1,
-   "numero": "2",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "GONÇALO PIRES",
-   "equipa": "CACO B",
    "jogos": 1,
    "numero": "2",
    "golos": 0,
@@ -289,6 +263,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "JOÃO DIAS",
+   "equipa": "CACO B",
+   "jogos": 1,
+   "numero": "45",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "KEVIN TIMAS",
    "equipa": "AD OEIRAS B",
    "jogos": 1,
@@ -315,19 +302,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "LOURENÇO LEITE",
-   "equipa": "CACO B",
-   "jogos": 1,
-   "numero": "61",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "MANUEL HENRIQUES",
    "equipa": "AD OEIRAS B",
    "jogos": 1,
@@ -341,10 +315,23 @@
    "vermelhos": 0
   },
   {
-   "nome": "MARIANA LOURENÇO",
+   "nome": "MARIANA VIEGAS",
    "equipa": "CD BOLIQUEIME",
    "jogos": 1,
-   "numero": "7",
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MATILDE COSTA",
+   "equipa": "CACO B",
+   "jogos": 1,
+   "numero": "20",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -393,19 +380,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "TOMÁS COELHO",
-   "equipa": "CD BOLIQUEIME",
-   "jogos": 1,
-   "numero": "10",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "TOMÁS FERNANDES",
    "equipa": "UD VILAFRANQUENSE",
    "jogos": 1,
@@ -419,9 +393,113 @@
    "vermelhos": 0
   },
   {
+   "nome": "ALEXANDRE VIEGAS",
+   "equipa": "CD BOLIQUEIME",
+   "jogos": 2,
+   "numero": "3",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 1,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "ANDRÉ PENISGA",
+   "equipa": "CD BOLIQUEIME",
+   "jogos": 2,
+   "numero": "4",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "CAROLINA MOLHA",
+   "equipa": "CD BOLIQUEIME",
+   "jogos": 2,
+   "numero": "6",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "FREDERICO PEDRO",
+   "equipa": "CACO B",
+   "jogos": 2,
+   "numero": "23",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "GONÇALO PIRES",
+   "equipa": "CACO B",
+   "jogos": 2,
+   "numero": "2",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "LOURENÇO LEITE",
+   "equipa": "CACO B",
+   "jogos": 2,
+   "numero": "61",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARIANA LOURENÇO",
+   "equipa": "CD BOLIQUEIME",
+   "jogos": 2,
+   "numero": "7",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "TOMÁS COELHO",
+   "equipa": "CD BOLIQUEIME",
+   "jogos": 2,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "TOMÁS LOBO",
    "equipa": "CACO B",
-   "jogos": 1,
+   "jogos": 2,
    "numero": "91",
    "golos": 0,
    "assistencias": 0,

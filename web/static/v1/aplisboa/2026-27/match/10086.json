@@ -5,7 +5,7 @@
  "fora": "UD VILAFRANQUENSE",
  "golos_casa": 6,
  "golos_fora": 19,
- "estado": null,
+ "estado": "Jogo Terminado",
  "data": "2026-12-05",
  "hora": "14:30:00",
  "recinto": "PAV. A.P.A.C.TOJAL",
@@ -16,8 +16,8 @@
   0,
   0
  ],
- "situacao": "Intervalo 2º",
- "periodo": "Intervalo 2º",
+ "situacao": "Jogo Terminado",
+ "periodo": null,
  "relogio": null,
  "equipas": [
   {
@@ -96,22 +96,8 @@
     {
      "numero": "10",
      "nome": "FRANCISCO MIRANDA",
-     "titular": false,
-     "golos": 0,
-     "assistencias": 0,
-     "defesas": 0,
-     "penalidades": "0/0",
-     "livres_diretos": "0/0",
-     "cartoes_amarelos": 0,
-     "cartoes_azuis": 0,
-     "cartoes_vermelhos": 0,
-     "papel": null
-    },
-    {
-     "numero": "11",
-     "nome": "BENJAMIN LOPES",
      "titular": true,
-     "golos": 1,
+     "golos": 0,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -124,7 +110,7 @@
     {
      "numero": "27",
      "nome": "LEONOR FERNANDES",
-     "titular": true,
+     "titular": false,
      "golos": 3,
      "assistencias": 0,
      "defesas": 0,
@@ -152,6 +138,20 @@
     {
      "numero": "67",
      "nome": "MARIANA CAMPOS",
+     "titular": true,
+     "golos": 1,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "11",
+     "nome": "BENJAMIN LOPES",
      "titular": true,
      "golos": 1,
      "assistencias": 0,
@@ -225,6 +225,20 @@
    "nome": "UD VILAFRANQUENSE",
    "jogadores": [
     {
+     "numero": "24",
+     "nome": "MARGARIDA MONTEIRO",
+     "titular": true,
+     "golos": 3,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/1",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
      "numero": "3",
      "nome": "MARIA MORGADO",
      "titular": true,
@@ -255,7 +269,7 @@
     {
      "numero": "17",
      "nome": "JOANA ANDRADE",
-     "titular": true,
+     "titular": false,
      "golos": 5,
      "assistencias": 0,
      "defesas": 0,
@@ -269,7 +283,7 @@
     {
      "numero": "18",
      "nome": "MARTINHO PADINHA",
-     "titular": true,
+     "titular": false,
      "golos": 0,
      "assistencias": 0,
      "defesas": 0,
@@ -281,23 +295,9 @@
      "papel": null
     },
     {
-     "numero": "24",
-     "nome": "MARGARIDA MONTEIRO",
-     "titular": false,
-     "golos": 3,
-     "assistencias": 0,
-     "defesas": 0,
-     "penalidades": "0/1",
-     "livres_diretos": "0/0",
-     "cartoes_amarelos": 0,
-     "cartoes_azuis": 0,
-     "cartoes_vermelhos": 0,
-     "papel": null
-    },
-    {
      "numero": "27",
      "nome": "TIAGO JESUS",
-     "titular": false,
+     "titular": true,
      "golos": 0,
      "assistencias": 0,
      "defesas": 0,
@@ -641,10 +641,25 @@
   },
   {
    "ordem": 19,
+   "tipo": "inicio_parte",
+   "relogio": "8:00",
+   "parte": 3,
+   "minuto": 16,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 3ª parte"
+  },
+  {
+   "ordem": 20,
    "tipo": "golo",
    "relogio": "6:10",
-   "parte": 2,
-   "minuto": 9,
+   "parte": 3,
+   "minuto": 17,
    "equipa": "APAC TOJAL",
    "jogador": "LOURENÇO FRANCISCO",
    "assistencia": null,
@@ -655,11 +670,11 @@
    "texto": "Golo para APAC TOJAL | LOURENÇO FRANCISCO"
   },
   {
-   "ordem": 20,
+   "ordem": 21,
    "tipo": "golo",
    "relogio": "3:39",
-   "parte": 2,
-   "minuto": 12,
+   "parte": 3,
+   "minuto": 20,
    "equipa": "UD VILAFRANQUENSE",
    "jogador": "MARGARIDA MONTEIRO",
    "assistencia": null,
@@ -670,11 +685,11 @@
    "texto": "Golo para UD VILAFRANQUENSE | MARGARIDA MONTEIRO"
   },
   {
-   "ordem": 21,
+   "ordem": 22,
    "tipo": "golo",
    "relogio": "1:42",
-   "parte": 2,
-   "minuto": 14,
+   "parte": 3,
+   "minuto": 22,
    "equipa": "UD VILAFRANQUENSE",
    "jogador": "MARIA MORGADO",
    "assistencia": null,
@@ -685,11 +700,41 @@
    "texto": "Golo para UD VILAFRANQUENSE | MARIA MORGADO"
   },
   {
-   "ordem": 22,
+   "ordem": 23,
+   "tipo": "fim_parte",
+   "relogio": "0:00",
+   "parte": 3,
+   "minuto": 24,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Final da 3ª parte"
+  },
+  {
+   "ordem": 24,
+   "tipo": "inicio_parte",
+   "relogio": "8:00",
+   "parte": 4,
+   "minuto": 24,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 4ª parte"
+  },
+  {
+   "ordem": 25,
    "tipo": "golo",
    "relogio": "7:13",
-   "parte": 2,
-   "minuto": 8,
+   "parte": 4,
+   "minuto": 24,
    "equipa": "APAC TOJAL",
    "jogador": "LEONOR FERNANDES",
    "assistencia": null,
@@ -700,11 +745,11 @@
    "texto": "Golo para APAC TOJAL | LEONOR FERNANDES"
   },
   {
-   "ordem": 23,
+   "ordem": 26,
    "tipo": "golo",
    "relogio": "6:43",
-   "parte": 2,
-   "minuto": 9,
+   "parte": 4,
+   "minuto": 25,
    "equipa": "UD VILAFRANQUENSE",
    "jogador": "GONÇALO VICENTE",
    "assistencia": null,
@@ -715,11 +760,11 @@
    "texto": "Golo para UD VILAFRANQUENSE | GONÇALO VICENTE"
   },
   {
-   "ordem": 24,
+   "ordem": 27,
    "tipo": "golo",
    "relogio": "6:21",
-   "parte": 2,
-   "minuto": 9,
+   "parte": 4,
+   "minuto": 25,
    "equipa": "UD VILAFRANQUENSE",
    "jogador": "JOANA ANDRADE",
    "assistencia": null,
@@ -730,11 +775,11 @@
    "texto": "Golo para UD VILAFRANQUENSE | JOANA ANDRADE"
   },
   {
-   "ordem": 25,
+   "ordem": 28,
    "tipo": "golo",
    "relogio": "3:34",
-   "parte": 2,
-   "minuto": 12,
+   "parte": 4,
+   "minuto": 28,
    "equipa": "UD VILAFRANQUENSE",
    "jogador": "VASCO DUARTE",
    "assistencia": null,
@@ -745,11 +790,11 @@
    "texto": "Golo para UD VILAFRANQUENSE | VASCO DUARTE"
   },
   {
-   "ordem": 26,
+   "ordem": 29,
    "tipo": "golo",
    "relogio": "2:22",
-   "parte": 2,
-   "minuto": 13,
+   "parte": 4,
+   "minuto": 29,
    "equipa": "UD VILAFRANQUENSE",
    "jogador": "VASCO DUARTE",
    "assistencia": null,
@@ -760,11 +805,11 @@
    "texto": "Golo para UD VILAFRANQUENSE | VASCO DUARTE"
   },
   {
-   "ordem": 27,
+   "ordem": 30,
    "tipo": "golo",
    "relogio": "2:02",
-   "parte": 2,
-   "minuto": 13,
+   "parte": 4,
+   "minuto": 29,
    "equipa": "APAC TOJAL",
    "jogador": "LEONOR FERNANDES",
    "assistencia": null,
@@ -775,11 +820,11 @@
    "texto": "Golo para APAC TOJAL | LEONOR FERNANDES"
   },
   {
-   "ordem": 28,
+   "ordem": 31,
    "tipo": "golo",
    "relogio": "1:08",
-   "parte": 2,
-   "minuto": 14,
+   "parte": 4,
+   "minuto": 30,
    "equipa": "UD VILAFRANQUENSE",
    "jogador": "GONÇALO VICENTE",
    "assistencia": null,
@@ -790,11 +835,11 @@
    "texto": "Golo para UD VILAFRANQUENSE | GONÇALO VICENTE"
   },
   {
-   "ordem": 29,
+   "ordem": 32,
    "tipo": "golo",
    "relogio": "0:30",
-   "parte": 2,
-   "minuto": 15,
+   "parte": 4,
+   "minuto": 31,
    "equipa": "UD VILAFRANQUENSE",
    "jogador": "GONÇALO VICENTE",
    "assistencia": null,
@@ -803,11 +848,426 @@
    "golos_casa": 6,
    "golos_fora": 19,
    "texto": "Golo para UD VILAFRANQUENSE | GONÇALO VICENTE"
+  },
+  {
+   "ordem": 33,
+   "tipo": "fim_jogo",
+   "relogio": "FIN",
+   "parte": 4,
+   "minuto": null,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
- "merito": null,
- "em_pista": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "ARB CLUBE 1",
+   "Árbitro Auxiliar": "TANIA MORGADO",
+   "Cronometrista": "ANA ALVES",
+   "Diretor de campo": "ANDREIA RIBEIRO",
+   "Gestor de segurança": "ARMANDO FONSECA"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 3,
+    "fora": 11
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 3,
+    "fora": 8
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 6,
+    "fora": 19
+   }
+  ],
+  "faltas_casa": [
+   0,
+   0
+  ],
+  "faltas_fora": [
+   0,
+   0
+  ],
+  "inicio": [
+   "15:45",
+   "15:03"
+  ],
+  "termo": [
+   "15:51",
+   "15:29"
+  ],
+  "capitao_casa": null,
+  "capitao_fora": null
+ },
+ "merito": [
+  {
+   "equipa": "APAC TOJAL",
+   "atletas": 10,
+   "guardas_redes": 2,
+   "participantes": 10,
+   "completa": true,
+   "bonificacao": 11,
+   "penalizacao": 0,
+   "total": 11,
+   "parcelas": [
+    {
+     "regra": "3.1",
+     "texto": "10 atletas participantes",
+     "pontos": 10
+    },
+    {
+     "regra": "3.4",
+     "texto": "equipa completa (2 GR e 8 JC)",
+     "pontos": 1
+    }
+   ],
+   "avisos": []
+  },
+  {
+   "equipa": "UD VILAFRANQUENSE",
+   "atletas": 7,
+   "guardas_redes": 1,
+   "participantes": 7,
+   "completa": false,
+   "bonificacao": 10,
+   "penalizacao": -2,
+   "total": 8,
+   "parcelas": [
+    {
+     "regra": "3.1",
+     "texto": "7 atletas participantes",
+     "pontos": 7
+    },
+    {
+     "regra": "3.2",
+     "texto": "marcou mais golos",
+     "pontos": 3
+    },
+    {
+     "regra": "4.1.1",
+     "texto": "apresentou 7 atletas",
+     "pontos": -1
+    },
+    {
+     "regra": "4.1.2",
+     "texto": "só um guarda-redes",
+     "pontos": -1
+    }
+   ],
+   "avisos": []
+  }
+ ],
+ "em_pista": [
+  {
+   "equipa": "APAC TOJAL",
+   "atletas": [
+    {
+     "numero": "1",
+     "nome": "DUARTE LOURO",
+     "gr": true,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "2",
+     "nome": "MADALENA FALCÃO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "7",
+     "nome": "LOURENÇO COSTA",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "8",
+     "nome": "LOURENÇO FRANCISCO",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "numero": "9",
+     "nome": "DIOGO SANTOS",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "10",
+     "nome": "FRANCISCO MIRANDA",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "27",
+     "nome": "LEONOR FERNANDES",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      ""
+     ],
+     "golos": [
+      1,
+      0,
+      0,
+      2
+     ]
+    },
+    {
+     "numero": "28",
+     "nome": "ISABELLA ALVES",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "67",
+     "nome": "MARIANA CAMPOS",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "",
+      "X"
+     ],
+     "golos": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "11",
+     "nome": "BENJAMIN LOPES",
+     "gr": true,
+     "marcas": [
+      "X",
+      "",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      1,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "equipa": "UD VILAFRANQUENSE",
+   "atletas": [
+    {
+     "numero": "24",
+     "nome": "MARGARIDA MONTEIRO",
+     "gr": true,
+     "marcas": [
+      "X",
+      "X",
+      "X",
+      "X"
+     ],
+     "golos": [
+      0,
+      2,
+      1,
+      0
+     ]
+    },
+    {
+     "numero": "3",
+     "nome": "MARIA MORGADO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      "X"
+     ],
+     "golos": [
+      2,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "numero": "5",
+     "nome": "GONÇALO VICENTE",
+     "gr": false,
+     "marcas": [
+      "X",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      3
+     ]
+    },
+    {
+     "numero": "17",
+     "nome": "JOANA ANDRADE",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      ""
+     ],
+     "golos": [
+      2,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "numero": "18",
+     "nome": "MARTINHO PADINHA",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "27",
+     "nome": "TIAGO JESUS",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "88",
+     "nome": "VASCO DUARTE",
+     "gr": false,
+     "marcas": [
+      "X",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      3,
+      0,
+      0,
+      2
+     ]
+    }
+   ]
+  }
+ ],
  "competicao_id": 467,
  "categoria": "BENJAMINS",
  "jornada": "9ª JORNADA",

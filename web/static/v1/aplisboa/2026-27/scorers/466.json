@@ -55,6 +55,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "JOSÉ D´ALMEIDA",
+   "equipa": "AE FISICA D B",
+   "jogos": 8,
+   "numero": "3",
+   "golos": 15,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 15,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "DINIS GOMES",
    "equipa": "S ALENQUER BENFICA",
    "jogos": 7,
@@ -94,25 +107,25 @@
    "vermelhos": 0
   },
   {
-   "nome": "JOSÉ D´ALMEIDA",
-   "equipa": "AE FISICA D B",
-   "jogos": 8,
-   "numero": "3",
-   "golos": 13,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 13,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "LOURENÇO FERREIRA",
    "equipa": "S ALENQUER BENFICA",
    "jogos": 7,
    "numero": "86",
    "golos": 11,
    "assistencias": 1,
+   "defesas": 0,
+   "pontos": 12,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DIOGO SEVERINO",
+   "equipa": "AD OEIRAS B",
+   "jogos": 5,
+   "numero": "8",
+   "golos": 10,
+   "assistencias": 2,
    "defesas": 0,
    "pontos": 12,
    "amarelos": 0,
@@ -133,19 +146,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "DIOGO SEVERINO",
-   "equipa": "AD OEIRAS B",
-   "jogos": 5,
-   "numero": "8",
-   "golos": 9,
-   "assistencias": 2,
-   "defesas": 0,
-   "pontos": 11,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "LOURENÇO SIMÔES",
    "equipa": "AD OEIRAS B",
    "jogos": 7,
@@ -159,25 +159,25 @@
    "vermelhos": 0
   },
   {
+   "nome": "GUILHERME ALMEIDA",
+   "equipa": "AD OEIRAS B",
+   "jogos": 7,
+   "numero": "4",
+   "golos": 8,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 9,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "DINIS TOMÉ",
    "equipa": "S ALENQUER BENFICA",
    "jogos": 7,
    "numero": "55",
    "golos": 8,
    "assistencias": 0,
-   "defesas": 0,
-   "pontos": 8,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "GUILHERME ALMEIDA",
-   "equipa": "AD OEIRAS B",
-   "jogos": 7,
-   "numero": "4",
-   "golos": 7,
-   "assistencias": 1,
    "defesas": 0,
    "pontos": 8,
    "amarelos": 0,

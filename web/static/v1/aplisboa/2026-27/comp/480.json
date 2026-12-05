@@ -57,8 +57,8 @@
    "hora": "16:15:00",
    "casa": "A STUART HCM",
    "fora": "CF ESTREMOZ",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 3,
+   "golos_fora": 0,
    "recinto": "PAV.PROF.JOÃO CAMPELO",
    "ao_vivo": false
   },
@@ -323,15 +323,15 @@
      "posicao": 1,
      "equipa": "A STUART HCM",
      "logo": "/intranet/logos/10.png",
-     "jogos": 0,
-     "vitorias": 0,
+     "jogos": 1,
+     "vitorias": 1,
      "empates": 0,
      "derrotas": 0,
-     "golos_marcados": 0,
+     "golos_marcados": 3,
      "golos_sofridos": 0,
-     "diferenca": 0,
+     "diferenca": 3,
      "racio": null,
-     "pontos": 0
+     "pontos": 3
     },
     {
      "posicao": 2,
@@ -363,8 +363,8 @@
     },
     {
      "posicao": 4,
-     "equipa": "CF ESTREMOZ",
-     "logo": "/intranet/logos/0.png",
+     "equipa": "CRIAR-T GD",
+     "logo": "/intranet/logos/17.png",
      "jogos": 0,
      "vitorias": 0,
      "empates": 0,
@@ -377,16 +377,16 @@
     },
     {
      "posicao": 5,
-     "equipa": "CRIAR-T GD",
-     "logo": "/intranet/logos/17.png",
-     "jogos": 0,
+     "equipa": "CF ESTREMOZ",
+     "logo": "/intranet/logos/0.png",
+     "jogos": 1,
      "vitorias": 0,
      "empates": 0,
-     "derrotas": 0,
+     "derrotas": 1,
      "golos_marcados": 0,
-     "golos_sofridos": 0,
-     "diferenca": 0,
-     "racio": null,
+     "golos_sofridos": 3,
+     "diferenca": -3,
+     "racio": 0.0,
      "pontos": 0
     }
    ]
