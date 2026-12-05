@@ -8,6 +8,7 @@
 	import LinhaJogo from '$lib/LinhaJogo.svelte';
 	import TabelaClassificacao from '$lib/TabelaClassificacao.svelte';
 	import TabelaMerito from '$lib/TabelaMerito.svelte';
+	import { equipasSemBoletim } from '$lib/semBoletim';
 	import ChapeuMerito from '$lib/ChapeuMerito.svelte';
 	import LegendaMerito from '$lib/LegendaMerito.svelte';
 	import RegrasMerito from '$lib/RegrasMerito.svelte';
@@ -216,7 +217,8 @@
 						{#if p.competicao.serie}<h2>Série {p.competicao.serie}</h2>{/if}
 						<TabelaMerito
 							linhas={p.merito.linhas} emblemas={data.emblemas}
-							categoria={p.competicao.categoria} {destaque} />
+							categoria={p.competicao.categoria} {destaque}
+							emFalta={equipasSemBoletim(p.dados.jogos, p.merito)} />
 					</section>
 				{/if}
 			{/each}
