@@ -61,8 +61,8 @@
    "hora": "20:30:00",
    "casa": "AD OEIRAS B",
    "fora": "UD VILAFRANQUENSE",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 6,
+   "golos_fora": 0,
    "recinto": "PAV. A.D.OEIRAS",
    "ao_vivo": false
   },
@@ -199,6 +199,20 @@
    "linhas": [
     {
      "posicao": 1,
+     "equipa": "AD OEIRAS B",
+     "logo": "/intranet/logos/6.png",
+     "jogos": 2,
+     "vitorias": 1,
+     "empates": 0,
+     "derrotas": 1,
+     "golos_marcados": 6,
+     "golos_sofridos": 2,
+     "diferenca": 4,
+     "racio": 3.0,
+     "pontos": 3
+    },
+    {
+     "posicao": 2,
      "equipa": "CACO B",
      "logo": "/intranet/logos/26.png",
      "jogos": 2,
@@ -212,32 +226,18 @@
      "pontos": 2
     },
     {
-     "posicao": 2,
+     "posicao": 3,
      "equipa": "UD VILAFRANQUENSE",
      "logo": "/intranet/logos/15.png",
-     "jogos": 1,
+     "jogos": 2,
      "vitorias": 0,
      "empates": 1,
-     "derrotas": 0,
-     "golos_marcados": 2,
-     "golos_sofridos": 2,
-     "diferenca": 0,
-     "racio": 1.0,
-     "pontos": 1
-    },
-    {
-     "posicao": 3,
-     "equipa": "AD OEIRAS B",
-     "logo": "/intranet/logos/6.png",
-     "jogos": 1,
-     "vitorias": 0,
-     "empates": 0,
      "derrotas": 1,
-     "golos_marcados": 0,
-     "golos_sofridos": 2,
-     "diferenca": -2,
-     "racio": 0.0,
-     "pontos": 0
+     "golos_marcados": 2,
+     "golos_sofridos": 8,
+     "diferenca": -6,
+     "racio": 0.25,
+     "pontos": 1
     }
    ]
   }
