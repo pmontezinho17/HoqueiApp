@@ -1,16 +1,42 @@
 {
  "competicao_id": 478,
- "jogos_considerados": 2,
+ "jogos_considerados": 3,
  "jogadores": [
+  {
+   "nome": "FRANCISCO GRAÇA",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 2,
+   "numero": "7",
+   "golos": 3,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 1,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "AFONSO PRATT",
+   "equipa": "AE FISICA D B",
+   "jogos": 2,
+   "numero": "11",
+   "golos": 3,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
   {
    "nome": "ANDRÉ GOMES",
    "equipa": "AE FISICA D B",
-   "jogos": 1,
+   "jogos": 2,
    "numero": "4",
-   "golos": 2,
+   "golos": 3,
    "assistencias": 0,
    "defesas": 0,
-   "pontos": 2,
+   "pontos": 3,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -42,32 +68,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "MÁRIO FRANCISCO",
-   "equipa": "CD PAÇO ARCOS B",
-   "jogos": 1,
-   "numero": "5",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "RODRIGO GODINHO",
-   "equipa": "AE FISICA D B",
-   "jogos": 1,
-   "numero": "6",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "RODRIGO PINTO",
    "equipa": "PAREDE FC",
    "jogos": 1,
@@ -81,9 +81,48 @@
    "vermelhos": 0
   },
   {
+   "nome": "LEONARDO ABRANTES",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 2,
+   "numero": "3",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 1,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MÁRIO FRANCISCO",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 2,
+   "numero": "5",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "RODRIGO GODINHO",
+   "equipa": "AE FISICA D B",
+   "jogos": 2,
+   "numero": "6",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "TOMÁS ALEIXO",
    "equipa": "CD PAÇO ARCOS B",
-   "jogos": 1,
+   "jogos": 2,
    "numero": "2",
    "golos": 1,
    "assistencias": 0,
@@ -92,6 +131,19 @@
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
+  },
+  {
+   "nome": "TOMÁS ROSÁRIO",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 2,
+   "numero": "8",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 1
   },
   {
    "nome": "ALEXANDRE PILÃO",
@@ -107,22 +159,9 @@
    "vermelhos": 0
   },
   {
-   "nome": "FRANCISCO GRAÇA",
-   "equipa": "CD PAÇO ARCOS B",
-   "jogos": 1,
-   "numero": "7",
-   "golos": 0,
-   "assistencias": 1,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "LEONARDO JALECO",
    "equipa": "AE FISICA D B",
-   "jogos": 1,
+   "jogos": 2,
    "numero": "7",
    "golos": 0,
    "assistencias": 1,
@@ -146,36 +185,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "AFONSO PRATT",
-   "equipa": "AE FISICA D B",
-   "jogos": 1,
-   "numero": "11",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "ALEXANDRE FONSECA",
    "equipa": "AE FISICA D B",
    "jogos": 1,
    "numero": "5",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "ANDRÉ COSTA",
-   "equipa": "AE FISICA D B",
-   "jogos": 1,
-   "numero": "8",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -276,32 +289,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "GONÇALO HERMENEGILDO",
-   "equipa": "CD PAÇO ARCOS B",
-   "jogos": 1,
-   "numero": "10",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "LEONARDO ABRANTES",
-   "equipa": "CD PAÇO ARCOS B",
-   "jogos": 1,
-   "numero": "3",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 1,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "LUCAS MONTEIRO",
    "equipa": "HC PORTIMÃO",
    "jogos": 1,
@@ -354,32 +341,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "RICARDO SILVA",
-   "equipa": "AE FISICA D B",
-   "jogos": 1,
-   "numero": "3",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "RODRIGO SANTOS",
-   "equipa": "AE FISICA D B",
-   "jogos": 1,
-   "numero": "10",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "RODRIGO SILVA",
    "equipa": "HC PORTIMÃO",
    "jogos": 1,
@@ -397,19 +358,6 @@
    "equipa": "PAREDE FC",
    "jogos": 1,
    "numero": "5",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "SALVADOR BIZARRO",
-   "equipa": "AE FISICA D B",
-   "jogos": 1,
-   "numero": "9",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -445,10 +393,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "TIAGO FERREIRA",
+   "nome": "TOMÁS CABRAL",
    "equipa": "CD PAÇO ARCOS B",
    "jogos": 1,
-   "numero": "1",
+   "numero": "9",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -458,23 +406,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "TOMÁS ANTUNES",
+   "nome": "TOMÁS CAMACHO",
    "equipa": "AE FISICA D B",
    "jogos": 1,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "TOMÁS ROSÁRIO",
-   "equipa": "CD PAÇO ARCOS B",
-   "jogos": 1,
-   "numero": "8",
+   "numero": "2",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -495,7 +430,98 @@
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
+  },
+  {
+   "nome": "ANDRÉ COSTA",
+   "equipa": "AE FISICA D B",
+   "jogos": 2,
+   "numero": "8",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "GONÇALO HERMENEGILDO",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 2,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 1,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "RICARDO SILVA",
+   "equipa": "AE FISICA D B",
+   "jogos": 2,
+   "numero": "3",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "RODRIGO SANTOS",
+   "equipa": "AE FISICA D B",
+   "jogos": 2,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "SALVADOR BIZARRO",
+   "equipa": "AE FISICA D B",
+   "jogos": 2,
+   "numero": "9",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "TIAGO FERREIRA",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 2,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "TOMÁS ANTUNES",
+   "equipa": "AE FISICA D B",
+   "jogos": 2,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
   }
  ],
- "tem_defesas": false
+ "tem_defesas": true
 }

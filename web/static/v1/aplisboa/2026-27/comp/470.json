@@ -108,7 +108,7 @@
    "hora": "11:30:00",
    "casa": "A STUART HCM",
    "fora": "SC TORRES",
-   "golos_casa": 0,
+   "golos_casa": 2,
    "golos_fora": 4,
    "recinto": "PAV. SC TORRES",
    "ao_vivo": false
@@ -218,6 +218,20 @@
     },
     {
      "posicao": 2,
+     "equipa": "A STUART HCM",
+     "logo": "/intranet/logos/10.png",
+     "jogos": 3,
+     "vitorias": 1,
+     "empates": 1,
+     "derrotas": 1,
+     "golos_marcados": 5,
+     "golos_sofridos": 6,
+     "diferenca": -1,
+     "racio": 0.83,
+     "pontos": 4
+    },
+    {
+     "posicao": 3,
      "equipa": "SC TORRES",
      "logo": "/intranet/logos/25.png",
      "jogos": 3,
@@ -225,23 +239,9 @@
      "empates": 1,
      "derrotas": 1,
      "golos_marcados": 6,
-     "golos_sofridos": 8,
-     "diferenca": -2,
-     "racio": 0.75,
-     "pontos": 4
-    },
-    {
-     "posicao": 3,
-     "equipa": "A STUART HCM",
-     "logo": "/intranet/logos/10.png",
-     "jogos": 3,
-     "vitorias": 1,
-     "empates": 1,
-     "derrotas": 1,
-     "golos_marcados": 3,
-     "golos_sofridos": 6,
-     "diferenca": -3,
-     "racio": 0.5,
+     "golos_sofridos": 10,
+     "diferenca": -4,
+     "racio": 0.6,
      "pontos": 4
     },
     {
