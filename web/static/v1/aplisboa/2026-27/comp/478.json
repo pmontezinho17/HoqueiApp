@@ -80,7 +80,7 @@
    "hora": "17:00:00",
    "casa": "HC PORTIMÃO",
    "fora": "PAREDE FC",
-   "golos_casa": 1,
+   "golos_casa": 2,
    "golos_fora": 3,
    "recinto": "PAV. MONTES ALVOR",
    "ao_vivo": false
@@ -218,20 +218,6 @@
     },
     {
      "posicao": 2,
-     "equipa": "PAREDE FC",
-     "logo": "/intranet/logos/3.png",
-     "jogos": 2,
-     "vitorias": 1,
-     "empates": 0,
-     "derrotas": 1,
-     "golos_marcados": 4,
-     "golos_sofridos": 3,
-     "diferenca": 1,
-     "racio": 1.33,
-     "pontos": 3
-    },
-    {
-     "posicao": 3,
      "equipa": "AE FISICA D B",
      "logo": "/intranet/logos/11.png",
      "jogos": 2,
@@ -245,6 +231,20 @@
      "pontos": 3
     },
     {
+     "posicao": 3,
+     "equipa": "PAREDE FC",
+     "logo": "/intranet/logos/3.png",
+     "jogos": 2,
+     "vitorias": 1,
+     "empates": 0,
+     "derrotas": 1,
+     "golos_marcados": 4,
+     "golos_sofridos": 4,
+     "diferenca": 0,
+     "racio": 1.0,
+     "pontos": 3
+    },
+    {
      "posicao": 4,
      "equipa": "HC PORTIMÃO",
      "logo": "/intranet/logos/62.png",
@@ -252,10 +252,10 @@
      "vitorias": 0,
      "empates": 0,
      "derrotas": 2,
-     "golos_marcados": 3,
+     "golos_marcados": 4,
      "golos_sofridos": 6,
-     "diferenca": -3,
-     "racio": 0.5,
+     "diferenca": -2,
+     "racio": 0.67,
      "pontos": 0
     }
    ]
