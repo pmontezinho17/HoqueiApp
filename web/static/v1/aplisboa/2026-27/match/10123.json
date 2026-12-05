@@ -684,7 +684,49 @@
    "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "MARTIM GONÇALVES",
+   "Árbitro Auxiliar": "JOANA PINTO",
+   "Cronometrista": "ISABEL GOMES",
+   "Gestor de segurança": "BRUNO PEREIRA"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 0,
+    "fora": 1
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 0,
+    "fora": 4
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 0,
+    "fora": 5
+   }
+  ],
+  "faltas_casa": [
+   2,
+   5
+  ],
+  "faltas_fora": [
+   0,
+   0
+  ],
+  "inicio": [
+   "15:00",
+   "15:32"
+  ],
+  "termo": [
+   "15:22",
+   "15:58"
+  ],
+  "capitao_casa": "ANDRE FARIA",
+  "capitao_fora": "HENRIQUE RIBEIRO"
+ },
  "competicao_id": 470,
  "categoria": "SUB-13",
  "jornada": "3ª JORNADA",

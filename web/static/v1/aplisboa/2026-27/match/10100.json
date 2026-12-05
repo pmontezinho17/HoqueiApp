@@ -788,7 +788,50 @@
    "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "MARCO LOPES",
+   "Árbitro Auxiliar": "JOANA BALOLA",
+   "Cronometrista": "DAVIDE REIS",
+   "Diretor de campo": "MIGUEL MONTEIRO",
+   "Gestor de segurança": "DANIEL SANTIAGO"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 0,
+    "fora": 2
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 2,
+    "fora": 1
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 2,
+    "fora": 3
+   }
+  ],
+  "faltas_casa": [
+   1,
+   4
+  ],
+  "faltas_fora": [
+   3,
+   5
+  ],
+  "inicio": [
+   "15:00",
+   "15:29"
+  ],
+  "termo": [
+   "15:19",
+   "15:58"
+  ],
+  "capitao_casa": "FRANCISCO SIMÕES",
+  "capitao_fora": "TIAGO SILVA"
+ },
  "competicao_id": 468,
  "categoria": "SUB-13",
  "jornada": "3ª JORNADA",
