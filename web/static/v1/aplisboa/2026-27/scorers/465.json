@@ -1,6 +1,6 @@
 {
  "competicao_id": 465,
- "jogos_considerados": 44,
+ "jogos_considerados": 45,
  "jogadores": [
   {
    "nome": "JOÃO PEREIRA",
@@ -70,7 +70,7 @@
   {
    "nome": "RODRIGO MESTRE",
    "equipa": "HC SINTRA",
-   "jogos": 11,
+   "jogos": 12,
    "numero": "8",
    "golos": 24,
    "assistencias": 2,
@@ -200,7 +200,7 @@
   {
    "nome": "VICENTE SERRANO",
    "equipa": "SC TORRES",
-   "jogos": 11,
+   "jogos": 12,
    "numero": "4",
    "golos": 12,
    "assistencias": 0,
@@ -263,10 +263,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "RODRIGO PEDRO",
-   "equipa": "SC TORRES",
-   "jogos": 10,
-   "numero": "9",
+   "nome": "ANTÓNIO LUÍS",
+   "equipa": "FSE/AJ SALESIANA",
+   "jogos": 11,
+   "numero": "4",
    "golos": 8,
    "assistencias": 3,
    "defesas": 0,
@@ -276,10 +276,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "ANTÓNIO LUÍS",
-   "equipa": "FSE/AJ SALESIANA",
+   "nome": "RODRIGO PEDRO",
+   "equipa": "SC TORRES",
    "jogos": 11,
-   "numero": "4",
+   "numero": "0",
    "golos": 8,
    "assistencias": 3,
    "defesas": 0,
@@ -343,8 +343,8 @@
   {
    "nome": "EDUARDO SOUSA",
    "equipa": "HC SINTRA",
-   "jogos": 7,
-   "numero": "4",
+   "jogos": 8,
+   "numero": "7",
    "golos": 7,
    "assistencias": 0,
    "defesas": 0,
@@ -356,7 +356,7 @@
   {
    "nome": "ZE SANTOS",
    "equipa": "SC TORRES",
-   "jogos": 11,
+   "jogos": 12,
    "numero": "6",
    "golos": 6,
    "assistencias": 3,
@@ -445,19 +445,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "MARTIM RAMALHO",
-   "equipa": "HC SINTRA",
-   "jogos": 10,
-   "numero": "1",
-   "golos": 4,
-   "assistencias": 0,
-   "defesas": 1,
-   "pontos": 4,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "JOAO NEVES",
    "equipa": "AE FISICA D A",
    "jogos": 11,
@@ -465,6 +452,19 @@
    "golos": 4,
    "assistencias": 0,
    "defesas": 0,
+   "pontos": 4,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARTIM RAMALHO",
+   "equipa": "HC SINTRA",
+   "jogos": 11,
+   "numero": "1",
+   "golos": 4,
+   "assistencias": 0,
+   "defesas": 1,
    "pontos": 4,
    "amarelos": 0,
    "azuis": 0,
@@ -512,7 +512,7 @@
   {
    "nome": "MIGUEL TAVARES",
    "equipa": "SC TORRES",
-   "jogos": 11,
+   "jogos": 12,
    "numero": "2",
    "golos": 3,
    "assistencias": 0,
@@ -551,7 +551,7 @@
   {
    "nome": "VALENTIM PINTO",
    "equipa": "SC TORRES",
-   "jogos": 11,
+   "jogos": 12,
    "numero": "7",
    "golos": 2,
    "assistencias": 1,
@@ -603,7 +603,7 @@
   {
    "nome": "VICENTE NOGUEIRA",
    "equipa": "HC SINTRA",
-   "jogos": 10,
+   "jogos": 11,
    "numero": "5",
    "golos": 2,
    "assistencias": 0,
@@ -616,7 +616,7 @@
   {
    "nome": "VICENTE VILHENA",
    "equipa": "SC TORRES",
-   "jogos": 11,
+   "jogos": 12,
    "numero": "3",
    "golos": 2,
    "assistencias": 0,
@@ -653,19 +653,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "RAFAEL OCTICIO",
-   "equipa": "SC TORRES",
-   "jogos": 9,
-   "numero": "5",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "MIGUEL CARDADOR",
    "equipa": "AE FISICA D A",
    "jogos": 10,
@@ -679,36 +666,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "SANTIAGO CANDEIAS",
-   "equipa": "HC SINTRA",
+   "nome": "RAFAEL OCTICIO",
+   "equipa": "SC TORRES",
    "jogos": 10,
-   "numero": "4",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "DUARTE ALMEIDA",
-   "equipa": "HC SINTRA",
-   "jogos": 11,
-   "numero": "6",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "DUARTE MARQUES",
-   "equipa": "HC SINTRA",
-   "jogos": 11,
-   "numero": "3",
+   "numero": "5",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -757,9 +718,48 @@
    "vermelhos": 0
   },
   {
+   "nome": "SANTIAGO CANDEIAS",
+   "equipa": "HC SINTRA",
+   "jogos": 11,
+   "numero": "4",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DUARTE ALMEIDA",
+   "equipa": "HC SINTRA",
+   "jogos": 12,
+   "numero": "6",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DUARTE MARQUES",
+   "equipa": "HC SINTRA",
+   "jogos": 12,
+   "numero": "3",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "GUSTAVO SANTOS",
    "equipa": "SC TORRES",
-   "jogos": 8,
+   "jogos": 9,
    "numero": "8",
    "golos": 0,
    "assistencias": 1,
@@ -1004,19 +1004,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "LEONARDO MARQUES",
-   "equipa": "HC SINTRA",
-   "jogos": 10,
-   "numero": "10",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 1,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "TOMÁS COSTA",
    "equipa": "FSE/AJ SALESIANA",
    "jogos": 10,
@@ -1108,6 +1095,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "LEONARDO MARQUES",
+   "equipa": "HC SINTRA",
+   "jogos": 11,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 1,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "MARGARIDA VALENTE",
    "equipa": "CD PAÇO ARCOS A",
    "jogos": 11,
@@ -1162,7 +1162,7 @@
   {
    "nome": "VASCO GOMES",
    "equipa": "SC TORRES",
-   "jogos": 11,
+   "jogos": 12,
    "numero": "10",
    "golos": 0,
    "assistencias": 0,
