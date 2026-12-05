@@ -1,6 +1,6 @@
 {
  "competicao_id": 466,
- "jogos_considerados": 17,
+ "jogos_considerados": 18,
  "jogadores": [
   {
    "nome": "RODRIGO SANTOS",
@@ -81,10 +81,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "JOSÉ D´ALMEIDA",
-   "equipa": "AE FISICA D B",
+   "nome": "TOMÁS LUCAS",
+   "equipa": "S ALENQUER BENFICA",
    "jogos": 7,
-   "numero": "3",
+   "numero": "1",
    "golos": 13,
    "assistencias": 0,
    "defesas": 0,
@@ -94,10 +94,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "TOMÁS LUCAS",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 7,
-   "numero": "1",
+   "nome": "JOSÉ D´ALMEIDA",
+   "equipa": "AE FISICA D B",
+   "jogos": 8,
+   "numero": "3",
    "golos": 13,
    "assistencias": 0,
    "defesas": 0,
@@ -133,9 +133,22 @@
    "vermelhos": 0
   },
   {
+   "nome": "DIOGO SEVERINO",
+   "equipa": "AD OEIRAS B",
+   "jogos": 5,
+   "numero": "8",
+   "golos": 9,
+   "assistencias": 2,
+   "defesas": 0,
+   "pontos": 11,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "LOURENÇO SIMÔES",
    "equipa": "AD OEIRAS B",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "3",
    "golos": 9,
    "assistencias": 0,
@@ -159,27 +172,14 @@
    "vermelhos": 0
   },
   {
-   "nome": "DIOGO SEVERINO",
-   "equipa": "AD OEIRAS B",
-   "jogos": 4,
-   "numero": "8",
-   "golos": 7,
-   "assistencias": 2,
-   "defesas": 0,
-   "pontos": 9,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "GUILHERME ALMEIDA",
    "equipa": "AD OEIRAS B",
-   "jogos": 6,
+   "jogos": 7,
    "numero": "4",
-   "golos": 6,
+   "golos": 7,
    "assistencias": 1,
    "defesas": 0,
-   "pontos": 7,
+   "pontos": 8,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -226,8 +226,21 @@
   {
    "nome": "PEDRO RODRIGUES",
    "equipa": "AD OEIRAS B",
-   "jogos": 2,
+   "jogos": 3,
    "numero": "2",
+   "golos": 3,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "VICENTE CRUZ",
+   "equipa": "AE FISICA D B",
+   "jogos": 8,
+   "numero": "4",
    "golos": 3,
    "assistencias": 0,
    "defesas": 0,
@@ -276,19 +289,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "VICENTE CRUZ",
-   "equipa": "AE FISICA D B",
-   "jogos": 7,
-   "numero": "4",
-   "golos": 2,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "VICENTE SIMONS",
    "equipa": "AD OEIRAS B",
    "jogos": 1,
@@ -304,7 +304,7 @@
   {
    "nome": "LOURENÇO POSSIDONIO",
    "equipa": "AD OEIRAS B",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "5",
    "golos": 1,
    "assistencias": 0,
@@ -328,10 +328,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "LEONOR FREIRE",
-   "equipa": "AD OEIRAS B",
-   "jogos": 6,
-   "numero": "6",
+   "nome": "JOÃO PINHEIRO",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 7,
+   "numero": "9",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -341,10 +341,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "JOÃO PINHEIRO",
-   "equipa": "CD PAÇO ARCOS B",
+   "nome": "LEONOR FREIRE",
+   "equipa": "AD OEIRAS B",
    "jogos": 7,
-   "numero": "9",
+   "numero": "6",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -380,19 +380,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "FRANCISCO RAMOS",
-   "equipa": "AD OEIRAS B",
-   "jogos": 1,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "MARTIM P. GOMES",
    "equipa": "AD OEIRAS B",
    "jogos": 1,
@@ -406,35 +393,22 @@
    "vermelhos": 0
   },
   {
+   "nome": "FRANCISCO RAMOS",
+   "equipa": "AD OEIRAS B",
+   "jogos": 2,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "DUARTE RAMOS",
    "equipa": "AE FISICA D B",
    "jogos": 3,
-   "numero": "8",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "DAVID MARCELINO",
-   "equipa": "AD OEIRAS B",
-   "jogos": 4,
-   "numero": "7",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "DUARTE FERNANDES",
-   "equipa": "AE FISICA D B",
-   "jogos": 4,
    "numero": "8",
    "golos": 0,
    "assistencias": 0,
@@ -458,10 +432,36 @@
    "vermelhos": 0
   },
   {
-   "nome": "MARIA ROLLIS",
+   "nome": "DAVID MARCELINO",
    "equipa": "AD OEIRAS B",
    "jogos": 5,
-   "numero": "1",
+   "numero": "7",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DUARTE FERNANDES",
+   "equipa": "AE FISICA D B",
+   "jogos": 5,
+   "numero": "8",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARIA ROLLIS",
+   "equipa": "AD OEIRAS B",
+   "jogos": 6,
+   "numero": "10",
    "golos": 0,
    "assistencias": 0,
    "defesas": 1,
@@ -473,34 +473,8 @@
   {
    "nome": "SILVA XAVIER",
    "equipa": "AD OEIRAS B",
-   "jogos": 5,
-   "numero": "7",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MANUEL D´ALMEIDA",
-   "equipa": "AE FISICA D B",
    "jogos": 6,
-   "numero": "7",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MARIA RODRIGUES",
-   "equipa": "AE FISICA D B",
-   "jogos": 6,
-   "numero": "2",
+   "numero": "9",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -536,19 +510,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "GABRIEL CLIM",
-   "equipa": "AE FISICA D B",
-   "jogos": 7,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "GONÇALO PEREIRA",
    "equipa": "CD PAÇO ARCOS B",
    "jogos": 7,
@@ -562,10 +523,23 @@
    "vermelhos": 0
   },
   {
-   "nome": "PEDRO AMARO",
+   "nome": "MANUEL D´ALMEIDA",
    "equipa": "AE FISICA D B",
    "jogos": 7,
-   "numero": "9",
+   "numero": "7",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARIA RODRIGUES",
+   "equipa": "AE FISICA D B",
+   "jogos": 7,
+   "numero": "2",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -592,6 +566,32 @@
    "equipa": "CD PAÇO ARCOS B",
    "jogos": 7,
    "numero": "8",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "GABRIEL CLIM",
+   "equipa": "AE FISICA D B",
+   "jogos": 8,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "PEDRO AMARO",
+   "equipa": "AE FISICA D B",
+   "jogos": 8,
+   "numero": "9",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,

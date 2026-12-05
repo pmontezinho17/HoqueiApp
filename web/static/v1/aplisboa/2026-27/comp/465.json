@@ -674,8 +674,8 @@
    "hora": "15:00:00",
    "casa": "FSE/AJ SALESIANA",
    "fora": "AE FISICA D A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 9,
+   "golos_fora": 2,
    "recinto": "PAV. SALESIANA",
    "ao_vivo": false
   },
@@ -688,8 +688,8 @@
    "hora": "14:00:00",
    "casa": "AD OEIRAS A",
    "fora": "CD PAÇO ARCOS A",
-   "golos_casa": 3,
-   "golos_fora": 0,
+   "golos_casa": 22,
+   "golos_fora": 5,
    "recinto": "PAV. A.D.OEIRAS",
    "ao_vivo": false
   },
@@ -716,8 +716,8 @@
    "hora": "15:30:00",
    "casa": "CACO A",
    "fora": "A STUART HCM",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 13,
+   "golos_fora": 2,
    "recinto": "PAV.C.A.C.OURIQUE",
    "ao_vivo": false
   },

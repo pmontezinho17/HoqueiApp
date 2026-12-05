@@ -1,11 +1,22 @@
 {
  "competicao_id": 467,
  "nome": "ENCONTROS DISTRITAIS BENJAMINS - 1ª FASE NIVEL II - SERIE C",
- "jogos_lidos": 24,
- "jogos_sem_boletim": 0,
+ "jogos_lidos": 25,
+ "jogos_sem_boletim": 2,
  "linhas": [
   {
    "posicao": 1,
+   "equipa": "PAREDE FC",
+   "jogos": 9,
+   "participantes": 90,
+   "bonificacao": 108,
+   "penalizacao": 0,
+   "pontos": 108,
+   "media": 12.0,
+   "por_confirmar": 0
+  },
+  {
+   "posicao": 2,
    "equipa": "APAC TOJAL",
    "jogos": 8,
    "participantes": 80,
@@ -13,17 +24,6 @@
    "penalizacao": 0,
    "pontos": 103,
    "media": 12.88,
-   "por_confirmar": 0
-  },
-  {
-   "posicao": 2,
-   "equipa": "PAREDE FC",
-   "jogos": 8,
-   "participantes": 80,
-   "bonificacao": 97,
-   "penalizacao": 0,
-   "pontos": 97,
-   "media": 12.12,
    "por_confirmar": 0
   },
   {
@@ -50,6 +50,17 @@
   },
   {
    "posicao": 5,
+   "equipa": "SPORTING CP",
+   "jogos": 9,
+   "participantes": 67,
+   "bonificacao": 89,
+   "penalizacao": -73,
+   "pontos": 16,
+   "media": 1.78,
+   "por_confirmar": 0
+  },
+  {
+   "posicao": 6,
    "equipa": "UD VILAFRANQUENSE",
    "jogos": 8,
    "participantes": 50,
@@ -57,17 +68,6 @@
    "penalizacao": -57,
    "pontos": 15,
    "media": 1.88,
-   "por_confirmar": 0
-  },
-  {
-   "posicao": 6,
-   "equipa": "SPORTING CP",
-   "jogos": 8,
-   "participantes": 59,
-   "bonificacao": 78,
-   "penalizacao": -72,
-   "pontos": 6,
-   "media": 0.75,
    "por_confirmar": 0
   }
  ]

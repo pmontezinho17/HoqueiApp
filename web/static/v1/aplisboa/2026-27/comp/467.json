@@ -384,8 +384,8 @@
    "hora": "14:45:00",
    "casa": "PAREDE FC",
    "fora": "SPORTING CP",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 1,
+   "golos_fora": 5,
    "recinto": "PAV. PAREDE",
    "ao_vivo": false
   },
@@ -398,8 +398,8 @@
    "hora": "14:30:00",
    "casa": "APAC TOJAL",
    "fora": "UD VILAFRANQUENSE",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 6,
+   "golos_fora": 19,
    "recinto": "PAV. A.P.A.C.TOJAL",
    "ao_vivo": false
   },
@@ -412,8 +412,8 @@
    "hora": "15:00:00",
    "casa": "HC LOURINHÃ",
    "fora": "CACO B",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 10,
+   "golos_fora": 5,
    "recinto": "PAV. GIMNO. DA LOURINHÃ",
    "ao_vivo": false
   },
