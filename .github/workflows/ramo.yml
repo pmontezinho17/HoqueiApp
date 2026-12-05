@@ -321,11 +321,39 @@ jobs:
             uv run python -m hoquei.cli prejogo --destino ../web/static/v1/fpp/2026-27
           fi
 
-      # Um escritor só neste site, por isso compara-se com o que o balde tem e envia-se a diferença —
-      # e apaga-se o que o balde tem a mais, para "começar vazio" e "do zero" ficarem mesmo assim.
-      # Num merge sem dados novos são umas listagens e nenhum envio.
+      # **Este já não é o único escritor do balde**: desde 04/12/2026 o contentor da Cloudflare
+      # também escreve nele (`scraper/src/hoquei/contentor.py`), com o piloto ao vivo acordado pelo
+      # despertador e não pela GitHub — e por isso o grupo `ramo-dev` não o faz esperar. Um merge
+      # no `dev` lê o arquivo no início e envia-o com `--apagar` uns minutos depois; se o contentor
+      # escrever entretanto, o merge repunha a ficha da volta anterior e apagava o que fosse novo.
+      # Os merges no `dev` são de duas em duas horas num dia de jogos, com o "Merge branch 'main'"
+      # dos dados (contado a 05/12/2026: cinco entre as 10:04 e as 18:04).
+      #
+      # Por isso, num merge, pergunta-se ao contentor, que não custa nada à APL. A correr, os dados
+      # não se enviam: o balde já tem os do contentor, que são mais novos, e o código publica-se na
+      # mesma. Fica uma janela de segundos — o despertador a lançar entre esta pergunta e o envio —,
+      # e essa aceita-se: o contentor envia o que mudou a cada volta de 30 s. O botão não pergunta,
+      # porque quem carrega nele está a escolher escrever.
+      - name: O contentor está a escrever no balde?
+        id: contentor
+        if: env.TEM_R2 == 'true' && github.event_name == 'push'
+        env:
+          CHAVE: ${{ secrets.CHAVE_CONTENTOR }}
+        run: |
+          e=$(curl -sS --max-time 20 -H "Authorization: Bearer $CHAVE" \
+            https://ok4sticks-raspador-dev.torneiopa.workers.dev/estado || true)
+          case "$e" in
+            *'"estado":"a correr"'*)
+              echo "::warning::O contentor está a escrever no balde: os dados ficam como ele os deixou, e publica-se só o código."
+              echo "livre=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "livre=true" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      # Compara-se com o que o balde tem e envia-se a diferença — e apaga-se o que o balde tem a
+      # mais, para "começar vazio" e "do zero" ficarem mesmo assim. Num merge sem dados novos são
+      # umas listagens e nenhum envio.
       - name: Os dados do site de testes, ficheiro a ficheiro no R2
-        if: env.TEM_R2 == 'true'
+        if: env.TEM_R2 == 'true' && steps.contentor.outputs.livre != 'false'
         working-directory: scraper
         env:
           R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
