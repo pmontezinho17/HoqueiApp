@@ -423,7 +423,7 @@
 								<th scope="col"><abbr title="Jogos">J</abbr></th>
 								<th scope="col"><abbr title="Golos">G</abbr></th>
 								<th scope="col"><abbr title="Assistências">A</abbr></th>
-								<th scope="col"><abbr title="Defesas">D</abbr></th>
+								<th scope="col"><abbr title="Defesas de penálti e de livre direto">D</abbr></th>
 								<th scope="col"><span class="cartao am" aria-hidden="true"></span><span class="sr">Cartões amarelos</span></th>
 								<th scope="col"><span class="cartao az" aria-hidden="true"></span><span class="sr">Cartões azuis</span></th>
 								<th scope="col"><span class="cartao vm" aria-hidden="true"></span><span class="sr">Cartões vermelhos</span></th>
@@ -449,6 +449,9 @@
 					{provaPlantel
 						? 'Desta prova, a partir das fichas de jogo publicadas.'
 						: 'Somado entre as provas do escalão — um atleta que tenha mudado de equipa entre provas aparece aqui com os dois períodos juntos.'}
+					{#if plantel.some((j) => j.defesas > 0)}
+						<b>D</b> são as defesas de penálti e de livre direto, as únicas que a mesa regista.
+					{/if}
 				</p>
 			{/if}
 		{/if}

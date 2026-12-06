@@ -42,7 +42,7 @@
  * segunda saísse também como `1.0`, a caixa não apareceria a ninguém e os seis pontos que o
  * dono reviu nunca seriam lidos. Daí 1.1.
  */
-export const VERSAO = '1.13';
+export const VERSAO = '1.14';
 
 /**
  * **O número que se vê sobe uma vez por entrega; o site de testes ganha uma marca por cima.**
@@ -154,6 +154,18 @@ export type Novidade = {
  * simples: se não se nota a usar, não entra aqui.
  */
 export const NOVIDADES: Novidade[] = [
+	{
+		versao: '1.14',
+		data: '2026-12-07',
+		pontos: [
+			{
+				tipo: 'novo',
+				titulo: '🧤 As defesas dos guarda-redes',
+				texto:
+					'Cada competição tem agora um separador só para os guarda-redes, ao lado dos Marcadores: quem mais defendeu e, por equipa, quantos penáltis e livres diretos sofreu e quantos defendeu. Nos Marcadores e nos Guarda-redes, um interruptor troca entre jogadores e equipas — nos Marcadores, os golos de cada equipa. Na cronologia de um jogo lês "Penálti defendido" e o nome de quem o defendeu, também nos jogos já passados. São só as defesas de penálti e de livre direto, porque são as únicas que a mesa regista na ficha. Foi um pedido de quem usa a app — obrigado!'
+			},
+		]
+	},
 	{
 		versao: '1.13',
 		data: '2026-12-01',
