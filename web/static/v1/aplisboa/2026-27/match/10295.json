@@ -848,7 +848,50 @@
    "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "EVA VIEIRA",
+   "Árbitro Auxiliar": "JOÃO DIAS",
+   "Cronometrista": "TANIA BOTAS",
+   "Diretor de campo": "VÂNIA GOMES",
+   "Gestor de segurança": "DANIEL SANTIAGO"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 2,
+    "fora": 0
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 10,
+    "fora": 0
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 12,
+    "fora": 0
+   }
+  ],
+  "faltas_casa": [
+   5,
+   3
+  ],
+  "faltas_fora": [
+   2,
+   1
+  ],
+  "inicio": [
+   "14:45",
+   "15:23"
+  ],
+  "termo": [
+   "15:13",
+   "15:54"
+  ],
+  "capitao_casa": "JOÃO NEGRÃO",
+  "capitao_fora": "MIGUEL REIMÃO"
+ },
  "competicao_id": 484,
  "categoria": "SUB-15",
  "jornada": "3ª JORNADA",
