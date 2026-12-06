@@ -108,7 +108,7 @@
    "hora": "12:00:00",
    "casa": "AE FISICA D A",
    "fora": "CD PAÇO ARCOS A",
-   "golos_casa": 0,
+   "golos_casa": 3,
    "golos_fora": 0,
    "recinto": "PAV. FÍSICA TORRES VEDRAS",
    "ao_vivo": false
@@ -204,6 +204,20 @@
    "linhas": [
     {
      "posicao": 1,
+     "equipa": "AE FISICA D A",
+     "logo": "/intranet/logos/11.png",
+     "jogos": 3,
+     "vitorias": 2,
+     "empates": 0,
+     "derrotas": 1,
+     "golos_marcados": 15,
+     "golos_sofridos": 4,
+     "diferenca": 11,
+     "racio": 3.75,
+     "pontos": 6
+    },
+    {
+     "posicao": 2,
      "equipa": "SL BENFICA A",
      "logo": "/intranet/logos/1.png",
      "jogos": 2,
@@ -217,32 +231,18 @@
      "pontos": 6
     },
     {
-     "posicao": 2,
-     "equipa": "AE FISICA D A",
-     "logo": "/intranet/logos/11.png",
-     "jogos": 3,
-     "vitorias": 1,
-     "empates": 1,
-     "derrotas": 1,
-     "golos_marcados": 12,
-     "golos_sofridos": 4,
-     "diferenca": 8,
-     "racio": 3.0,
-     "pontos": 4
-    },
-    {
      "posicao": 3,
      "equipa": "CD PAÇO ARCOS A",
      "logo": "/intranet/logos/7.png",
      "jogos": 3,
      "vitorias": 1,
-     "empates": 1,
-     "derrotas": 1,
+     "empates": 0,
+     "derrotas": 2,
      "golos_marcados": 9,
-     "golos_sofridos": 4,
-     "diferenca": 5,
-     "racio": 2.25,
-     "pontos": 4
+     "golos_sofridos": 7,
+     "diferenca": 2,
+     "racio": 1.29,
+     "pontos": 3
     },
     {
      "posicao": 4,
