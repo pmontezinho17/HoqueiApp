@@ -24,9 +24,23 @@
    "nome": "PAREDE FC B",
    "jogadores": [
     {
+     "numero": "47",
+     "nome": "HENRIQUE ANTUNES",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
      "numero": "16",
      "nome": "VASCO SANTOS",
-     "titular": false,
+     "titular": true,
      "golos": 0,
      "assistencias": 0,
      "defesas": 0,
@@ -122,20 +136,6 @@
      "papel": null
     },
     {
-     "numero": "47",
-     "nome": "HENRIQUE ANTUNES",
-     "titular": true,
-     "golos": 0,
-     "assistencias": 0,
-     "defesas": 0,
-     "penalidades": "0/0",
-     "livres_diretos": "0/0",
-     "cartoes_amarelos": 0,
-     "cartoes_azuis": 0,
-     "cartoes_vermelhos": 0,
-     "papel": null
-    },
-    {
      "numero": "67",
      "nome": "TOMAS MARÇAL",
      "titular": true,
@@ -196,6 +196,20 @@
   {
    "nome": "AE FISICA D B",
    "jogadores": [
+    {
+     "numero": "10",
+     "nome": "GONÇALO POVOA",
+     "titular": true,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
     {
      "numero": "2",
      "nome": "ALICE ALVES",
@@ -299,20 +313,6 @@
      "nome": "RODRIGO GONÇALVES",
      "titular": true,
      "golos": 3,
-     "assistencias": 0,
-     "defesas": 0,
-     "penalidades": "0/0",
-     "livres_diretos": "0/0",
-     "cartoes_amarelos": 0,
-     "cartoes_azuis": 0,
-     "cartoes_vermelhos": 0,
-     "papel": null
-    },
-    {
-     "numero": "10",
-     "nome": "GONÇALO POVOA",
-     "titular": true,
-     "golos": 0,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -692,19 +692,37 @@
    "avisos": []
   }
  ],
+ "merito_revisto": "2026-12-06",
  "em_pista": [
   {
    "equipa": "PAREDE FC B",
    "atletas": [
     {
-     "numero": "16",
-     "nome": "VASCO SANTOS",
+     "numero": "47",
+     "nome": "HENRIQUE ANTUNES",
      "gr": true,
      "marcas": [
       "",
       "X",
       "",
       "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "16",
+     "nome": "VASCO SANTOS",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
      ],
      "golos": [
       0,
@@ -816,23 +834,6 @@
      ]
     },
     {
-     "numero": "47",
-     "nome": "HENRIQUE ANTUNES",
-     "gr": false,
-     "marcas": [
-      "X",
-      "",
-      "X",
-      ""
-     ],
-     "golos": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    {
      "numero": "67",
      "nome": "TOMAS MARÇAL",
      "gr": true,
@@ -855,14 +856,31 @@
    "equipa": "AE FISICA D B",
    "atletas": [
     {
-     "numero": "2",
-     "nome": "ALICE ALVES",
+     "numero": "10",
+     "nome": "GONÇALO POVOA",
      "gr": true,
      "marcas": [
       "X",
       "X",
       "X",
       "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "2",
+     "nome": "ALICE ALVES",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
      ],
      "golos": [
       0,
@@ -987,23 +1005,6 @@
       1,
       0,
       2,
-      0
-     ]
-    },
-    {
-     "numero": "10",
-     "nome": "GONÇALO POVOA",
-     "gr": false,
-     "marcas": [
-      "X",
-      "",
-      "X",
-      ""
-     ],
-     "golos": [
-      0,
-      0,
-      0,
       0
      ]
     }

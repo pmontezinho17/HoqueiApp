@@ -38,20 +38,6 @@
      "papel": null
     },
     {
-     "numero": "1",
-     "nome": "ANTÓNIO ANDRADE",
-     "titular": false,
-     "golos": 0,
-     "assistencias": 0,
-     "defesas": 1,
-     "penalidades": "0/0",
-     "livres_diretos": "0/0",
-     "cartoes_amarelos": 0,
-     "cartoes_azuis": 0,
-     "cartoes_vermelhos": 0,
-     "papel": null
-    },
-    {
      "numero": "2",
      "nome": "PEDRO MONTEIRO",
      "titular": true,
@@ -128,6 +114,20 @@
      "golos": 1,
      "assistencias": 0,
      "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "1",
+     "nome": "ANTÓNIO ANDRADE",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 1,
      "penalidades": "0/0",
      "livres_diretos": "0/0",
      "cartoes_amarelos": 0,
@@ -778,22 +778,17 @@
   {
    "equipa": "CD PAÇO ARCOS B",
    "atletas": 8,
-   "guardas_redes": 1,
+   "guardas_redes": 2,
    "participantes": 8,
    "completa": false,
    "bonificacao": 8,
-   "penalizacao": -1,
-   "total": 7,
+   "penalizacao": 0,
+   "total": 8,
    "parcelas": [
     {
      "regra": "3.1",
      "texto": "8 atletas participantes",
      "pontos": 8
-    },
-    {
-     "regra": "4.1.2",
-     "texto": "só um guarda-redes",
-     "pontos": -1
     }
    ],
    "avisos": []
@@ -827,7 +822,7 @@
    "avisos": []
   }
  ],
- "merito_revisto": "2026-11-29",
+ "merito_revisto": "2026-12-06",
  "em_pista": [
   {
    "equipa": "CD PAÇO ARCOS B",
@@ -841,23 +836,6 @@
       "",
       "X",
       ""
-     ],
-     "golos": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "numero": "1",
-     "nome": "ANTÓNIO ANDRADE",
-     "gr": false,
-     "marcas": [
-      "",
-      "X",
-      "",
-      "X"
      ],
      "golos": [
       0,
@@ -966,6 +944,23 @@
       0,
       0,
       1
+     ]
+    },
+    {
+     "numero": "1",
+     "nome": "ANTÓNIO ANDRADE",
+     "gr": true,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
      ]
     }
    ]

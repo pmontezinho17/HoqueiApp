@@ -823,8 +823,8 @@
    "participantes": 10,
    "completa": true,
    "bonificacao": 11,
-   "penalizacao": -3,
-   "total": 8,
+   "penalizacao": 0,
+   "total": 11,
    "parcelas": [
     {
      "regra": "3.1",
@@ -835,21 +835,9 @@
      "regra": "3.4",
      "texto": "equipa completa (2 GR e 8 JC)",
      "pontos": 1
-    },
-    {
-     "regra": "4.1.4",
-     "texto": "1 com 3 meias partes",
-     "pontos": -1
-    },
-    {
-     "regra": "4.1.5",
-     "texto": "1 com 3 meias partes seguidas",
-     "pontos": -2
     }
    ],
-   "avisos": [
-    "1 atleta(s) com um só período — o 4.1.7 penaliza em 6 pontos e retira as bonificações, salvo lesão comprovada pelo árbitro, que o boletim publicado não mostra. Fica por confirmar e não está descontado."
-   ]
+   "avisos": []
   },
   {
    "equipa": "HC LOURINHÃ",
@@ -880,6 +868,7 @@
    "avisos": []
   }
  ],
+ "merito_revisto": "2026-12-06",
  "em_pista": [
   {
    "equipa": "APAC TOJAL",
@@ -925,7 +914,7 @@
      "marcas": [
       "",
       "X",
-      "X",
+      "",
       "X"
      ],
      "golos": [
@@ -960,7 +949,7 @@
       "",
       "X",
       "",
-      ""
+      "X"
      ],
      "golos": [
       0,
@@ -976,8 +965,8 @@
      "marcas": [
       "",
       "X",
-      "",
-      "X"
+      "X",
+      ""
      ],
      "golos": [
       0,
