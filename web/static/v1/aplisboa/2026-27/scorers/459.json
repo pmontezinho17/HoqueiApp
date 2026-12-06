@@ -55,6 +55,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "AFONSO SOARES",
+   "equipa": "PAREDE FC",
+   "jogos": 10,
+   "numero": "9",
+   "golos": 11,
+   "assistencias": 4,
+   "defesas": 0,
+   "pontos": 15,
+   "amarelos": 1,
+   "azuis": 5,
+   "vermelhos": 0
+  },
+  {
    "nome": "LOURENÇO SANTOS",
    "equipa": "UF ENTRONCAMENTO",
    "jogos": 9,
@@ -65,19 +78,6 @@
    "pontos": 18,
    "amarelos": 2,
    "azuis": 1,
-   "vermelhos": 0
-  },
-  {
-   "nome": "AFONSO SOARES",
-   "equipa": "PAREDE FC",
-   "jogos": 10,
-   "numero": "9",
-   "golos": 10,
-   "assistencias": 4,
-   "defesas": 0,
-   "pontos": 14,
-   "amarelos": 1,
-   "azuis": 5,
    "vermelhos": 0
   },
   {
@@ -159,6 +159,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "HENRIQUE PILÃO",
+   "equipa": "PAREDE FC",
+   "jogos": 10,
+   "numero": "5",
+   "golos": 7,
+   "assistencias": 4,
+   "defesas": 0,
+   "pontos": 11,
+   "amarelos": 0,
+   "azuis": 3,
+   "vermelhos": 0
+  },
+  {
    "nome": "DAVI OLIVEIRA",
    "equipa": "CACO",
    "jogos": 8,
@@ -169,19 +182,6 @@
    "pontos": 10,
    "amarelos": 0,
    "azuis": 2,
-   "vermelhos": 0
-  },
-  {
-   "nome": "HENRIQUE PILÃO",
-   "equipa": "PAREDE FC",
-   "jogos": 10,
-   "numero": "5",
-   "golos": 7,
-   "assistencias": 3,
-   "defesas": 0,
-   "pontos": 10,
-   "amarelos": 0,
-   "azuis": 3,
    "vermelhos": 0
   },
   {
@@ -289,6 +289,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "AFONSO VIEIRA",
+   "equipa": "A STUART HCM",
+   "jogos": 9,
+   "numero": "77",
+   "golos": 5,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 6,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "HUGO MATOS",
    "equipa": "UF ENTRONCAMENTO",
    "jogos": 9,
@@ -337,7 +350,7 @@
    "defesas": 0,
    "pontos": 6,
    "amarelos": 0,
-   "azuis": 3,
+   "azuis": 4,
    "vermelhos": 0
   },
   {
@@ -351,19 +364,6 @@
    "pontos": 5,
    "amarelos": 0,
    "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "AFONSO VIEIRA",
-   "equipa": "A STUART HCM",
-   "jogos": 9,
-   "numero": "77",
-   "golos": 4,
-   "assistencias": 1,
-   "defesas": 0,
-   "pontos": 5,
-   "amarelos": 0,
-   "azuis": 1,
    "vermelhos": 0
   },
   {
@@ -670,6 +670,19 @@
    "equipa": "A STUART HCM",
    "jogos": 8,
    "numero": "9",
+   "golos": 0,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MATEUS MARQUES",
+   "equipa": "A STUART HCM",
+   "jogos": 9,
+   "numero": "4",
    "golos": 0,
    "assistencias": 1,
    "defesas": 0,
@@ -995,19 +1008,6 @@
    "equipa": "UF ENTRONCAMENTO",
    "jogos": 9,
    "numero": "29",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MATEUS MARQUES",
-   "equipa": "A STUART HCM",
-   "jogos": 9,
-   "numero": "4",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
