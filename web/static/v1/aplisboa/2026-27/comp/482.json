@@ -94,8 +94,8 @@
    "hora": "14:30:00",
    "casa": "UD VILAFRANQUENSE A",
    "fora": "SL BENFICA A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 0,
+   "golos_fora": 9,
    "recinto": "PAV. VILAFRANQUENSE",
    "ao_vivo": false
   },
@@ -204,6 +204,20 @@
    "linhas": [
     {
      "posicao": 1,
+     "equipa": "SL BENFICA A",
+     "logo": "/intranet/logos/1.png",
+     "jogos": 3,
+     "vitorias": 3,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 17,
+     "golos_sofridos": 3,
+     "diferenca": 14,
+     "racio": 5.67,
+     "pontos": 9
+    },
+    {
+     "posicao": 2,
      "equipa": "AE FISICA D A",
      "logo": "/intranet/logos/11.png",
      "jogos": 3,
@@ -214,20 +228,6 @@
      "golos_sofridos": 4,
      "diferenca": 11,
      "racio": 3.75,
-     "pontos": 6
-    },
-    {
-     "posicao": 2,
-     "equipa": "SL BENFICA A",
-     "logo": "/intranet/logos/1.png",
-     "jogos": 2,
-     "vitorias": 2,
-     "empates": 0,
-     "derrotas": 0,
-     "golos_marcados": 8,
-     "golos_sofridos": 3,
-     "diferenca": 5,
-     "racio": 2.67,
      "pontos": 6
     },
     {
@@ -248,13 +248,13 @@
      "posicao": 4,
      "equipa": "UD VILAFRANQUENSE A",
      "logo": "/intranet/logos/15.png",
-     "jogos": 2,
+     "jogos": 3,
      "vitorias": 0,
      "empates": 0,
-     "derrotas": 2,
+     "derrotas": 3,
      "golos_marcados": 0,
-     "golos_sofridos": 18,
-     "diferenca": -18,
+     "golos_sofridos": 27,
+     "diferenca": -27,
      "racio": 0.0,
      "pontos": 0
     }
