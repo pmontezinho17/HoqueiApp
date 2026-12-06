@@ -12,6 +12,7 @@
 	import LegendaMerito from '$lib/LegendaMerito.svelte';
 	import RegrasMerito from '$lib/RegrasMerito.svelte';
 	import TabelaMerito from '$lib/TabelaMerito.svelte';
+	import { equipasSemBoletim } from '$lib/semBoletim';
 	import Emblema from '$lib/Emblema.svelte';
 	import FormaRecente from '$lib/FormaRecente.svelte';
 	import LinhaJogo from '$lib/LinhaJogo.svelte';
@@ -120,7 +121,10 @@
 				classificacao: tabelasDe(p.dados).grupos,
 				calculada: tabelasDe(p.dados).calculada,
 				quadro: p.quadro,
-				merito: p.merito
+				merito: p.merito,
+				// com o calendário inteiro da prova, e não só os jogos desta equipa: a conta
+				// confere que cada boletim em falta tira um jogo a duas equipas
+				emFalta: equipasSemBoletim(p.dados.jogos, p.merito)
 			};
 		})
 	);
@@ -376,6 +380,7 @@
 						emblemas={data.emblemas}
 						categoria={data.categoria}
 						{destaque}
+						emFalta={p.emFalta}
 					/>
 				</section>
 			{/each}
