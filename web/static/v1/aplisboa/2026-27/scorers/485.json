@@ -29,23 +29,23 @@
    "vermelhos": 0
   },
   {
-   "nome": "DIOGO VILELA",
-   "equipa": "SL BENFICA B",
+   "nome": "RAFAEL CARAPINHA",
+   "equipa": "CRIAR-T GD",
    "jogos": 3,
-   "numero": "5",
+   "numero": "7",
    "golos": 4,
-   "assistencias": 1,
+   "assistencias": 2,
    "defesas": 0,
-   "pontos": 5,
+   "pontos": 6,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
   },
   {
-   "nome": "RAFAEL CARAPINHA",
-   "equipa": "CRIAR-T GD",
+   "nome": "DIOGO VILELA",
+   "equipa": "SL BENFICA B",
    "jogos": 3,
-   "numero": "7",
+   "numero": "5",
    "golos": 4,
    "assistencias": 1,
    "defesas": 0,
@@ -81,6 +81,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "FÁBIO COSTA",
+   "equipa": "CRIAR-T GD",
+   "jogos": 3,
+   "numero": "3",
+   "golos": 3,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "SANTIAGO DIAS",
    "equipa": "CD PAÇO ARCOS B",
    "jogos": 3,
@@ -89,19 +102,6 @@
    "assistencias": 1,
    "defesas": 0,
    "pontos": 3,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "FÁBIO COSTA",
-   "equipa": "CRIAR-T GD",
-   "jogos": 3,
-   "numero": "3",
-   "golos": 2,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 2,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
