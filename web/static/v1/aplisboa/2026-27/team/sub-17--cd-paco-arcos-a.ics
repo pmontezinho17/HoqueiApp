@@ -9,19 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10188@hoquei.pages.dev
-DTSTAMP:20261205T000000Z
-DTSTART:20261205T190000Z
-DTEND:20261205T203000Z
-SUMMARY:🏑 Sub-17 🏑 Sporting CP A vs CD Paço Arcos A
-LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
-DESCRIPTION:Sporting CP A 8–1 CD Paço Arcos A\nCAMP. REG. SUB-17 - 2ª F
- ASE · Série I · SUB-17\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/j
- ogo/10188\nDados da Associação de Patinagem de Lisboa. Site não oficial
- .
-URL:https://hoquei.pages.dev/jogo/10188
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10191@hoquei.pages.dev
 DTSTAMP:20261208T000000Z
 DTSTART:20261208T150000Z

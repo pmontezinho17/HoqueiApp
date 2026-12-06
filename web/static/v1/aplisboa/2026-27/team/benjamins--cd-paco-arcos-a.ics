@@ -9,19 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10030@hoquei.pages.dev
-DTSTAMP:20261205T000000Z
-DTSTART:20261205T140000Z
-DTEND:20261205T153000Z
-SUMMARY:🏑 Benjamins 🏑 AD Oeiras A vs CD Paço Arcos A
-LOCATION:Sports Association of Oeiras
-DESCRIPTION:AD Oeiras A 22–5 CD Paço Arcos A\nENCONTROS DISTRITAIS BENJA
- MINS - 1ª FASE NIVEL I · Série A · BENJAMINS\nPAV. A.D.OEIRAS\nhttps:/
- /hoquei.pages.dev/jogo/10030\nDados da Associação de Patinagem de Lisboa
- . Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10030
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10035@hoquei.pages.dev
 DTSTAMP:20261208T000000Z
 DTSTART:20261208T143000Z

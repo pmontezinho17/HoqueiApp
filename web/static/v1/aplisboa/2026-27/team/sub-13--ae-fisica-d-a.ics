@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10135@hoquei.pages.dev
-DTSTAMP:20261205T000000Z
-DTSTART:20261205T110000Z
-DTEND:20261205T123000Z
-SUMMARY:🏑 Sub-13 🏑 Sporting CP B vs AE Fisica D A
-LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
-DESCRIPTION:Sporting CP B 3–0 AE Fisica D A\nCAMP. REG. SUB-13 - 2ª FASE
-  · Série H · SUB-13\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo
- /10135\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10135
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10138@hoquei.pages.dev
 DTSTAMP:20261208T000000Z
 DTSTART:20261208T123000Z
