@@ -108,8 +108,8 @@
    "hora": "14:45:00",
    "casa": "SPORTING CP B",
    "fora": "AE FISICA D B",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 12,
+   "golos_fora": 0,
    "recinto": "PAV.G.S.SACAVENENSE",
    "ao_vivo": false
   },
@@ -204,6 +204,20 @@
    "linhas": [
     {
      "posicao": 1,
+     "equipa": "SPORTING CP B",
+     "logo": "/intranet/logos/2.png",
+     "jogos": 3,
+     "vitorias": 2,
+     "empates": 0,
+     "derrotas": 1,
+     "golos_marcados": 17,
+     "golos_sofridos": 4,
+     "diferenca": 13,
+     "racio": 4.25,
+     "pontos": 6
+    },
+    {
+     "posicao": 2,
      "equipa": "AD OEIRAS B",
      "logo": "/intranet/logos/6.png",
      "jogos": 2,
@@ -215,20 +229,6 @@
      "diferenca": 6,
      "racio": null,
      "pontos": 6
-    },
-    {
-     "posicao": 2,
-     "equipa": "SPORTING CP B",
-     "logo": "/intranet/logos/2.png",
-     "jogos": 2,
-     "vitorias": 1,
-     "empates": 0,
-     "derrotas": 1,
-     "golos_marcados": 5,
-     "golos_sofridos": 4,
-     "diferenca": 1,
-     "racio": 1.25,
-     "pontos": 3
     },
     {
      "posicao": 3,
@@ -248,14 +248,14 @@
      "posicao": 4,
      "equipa": "AE FISICA D B",
      "logo": "/intranet/logos/11.png",
-     "jogos": 2,
+     "jogos": 3,
      "vitorias": 0,
      "empates": 0,
-     "derrotas": 2,
+     "derrotas": 3,
      "golos_marcados": 1,
-     "golos_sofridos": 5,
-     "diferenca": -4,
-     "racio": 0.2,
+     "golos_sofridos": 17,
+     "diferenca": -16,
+     "racio": 0.06,
      "pontos": 0
     }
    ]
