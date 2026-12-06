@@ -37,6 +37,7 @@ import sys
 import tarfile
 import time
 from collections import Counter
+from datetime import date, datetime, timedelta, timezone
 
 import httpx
 
@@ -63,22 +64,39 @@ def fechar(raiz: pathlib.Path) -> bytes:
     return b.getvalue()
 
 
-def ronda(balde: r2.Balde, raiz: pathlib.Path, publicar=None, prejogo=None) -> dict:
-    """A ronda inteira. `publicar` e `prejogo` são o `cli.main`, trocáveis nos testes."""
-    publicar = publicar or cli.main
-    prejogo = prejogo or cli.main
-    t0 = time.monotonic()
+def ronda(balde: r2.Balde, raiz: pathlib.Path, publicar=None, prejogo=None, *,
+          noite: bool = False, agora=None) -> dict:
+    """A ronda inteira. `publicar` e `prejogo` são o `cli.main`, trocáveis nos testes.
+
+    `noite` é a ronda das 23:30 do modo automático: a mesma que o fecho de produção faz, com o
+    `--rever-boletins` e o `--rever-merito`, e a única do dia que lê os 57 calendários sem haver
+    um jogo que acabou de acabar. É dela que sai o `plano` de amanhã (ver `plano_da_agenda`).
+    """
     arquivo = balde.obter(ESTADO)
     if arquivo is None:
         # **Nunca começar do vazio**: uma ronda normal por cima de nada lia a época inteira,
         # ~560 pedidos, e o arquivo a guardar seria o de uma árvore incompleta.
         return {"codigo": 3, "erro": f"o balde não tem {ESTADO} — corre primeiro o botão do site de testes"}
     abrir(arquivo, raiz)
+    medida = ronda_na_arvore(balde, raiz, publicar, prejogo, noite=noite)
+    if medida["codigo"] in (0, 1):
+        medida["plano"] = plano_da_agenda(raiz / PREFIXO, (agora or cli._agora)())
+    return medida
+
+
+def ronda_na_arvore(balde: r2.Balde, raiz: pathlib.Path, publicar=None, prejogo=None, *,
+                    noite: bool = False) -> dict:
+    """A ronda sobre a árvore que já está aberta em `raiz` — a da `ronda`, ou a do ciclo ao vivo,
+    que a abriu no arranque e a foi mudando volta a volta."""
+    publicar = publicar or cli.main
+    prejogo = prejogo or cli.main
+    t0 = time.monotonic()
     destino = raiz / PREFIXO
     antes = r2.retrato(raiz, PREFIXO)
 
     codigo = publicar(["publicar", "--tenant", "aplisboa", "--destino", str(destino),
-                       "--rondas", str(raiz / "rondas.jsonl")])
+                       "--rondas", str(raiz / "rondas.jsonl"),
+                       *(["--rever-boletins", "--rever-merito"] if noite else [])])
     if codigo == 0:
         codigo = prejogo(["prejogo", "--destino", str(destino)])
     if codigo != 0:
@@ -98,6 +116,46 @@ def ronda(balde: r2.Balde, raiz: pathlib.Path, publicar=None, prejogo=None) -> d
             "segundos": round(time.monotonic() - t0, 1)}
 
 
+#: quanto à frente olha o plano que a ronda deixa ao Worker: o resto de hoje e amanhã inteiro
+PLANO_HORAS = 36
+
+
+def plano_da_agenda(destino: pathlib.Path, agora) -> list[dict]:
+    """**Os jogos que o despertador do Worker vai seguir**, tirados da agenda que a ronda escreveu.
+
+    É o desenho do dono a 06/12/2026: *"uma ronda noturna para identificar as provas, e depois
+    para cada prova, as chamadas de 30 em 30 segundos"*. Até aí a lista era escolhida à mão para
+    o piloto. Vão os jogos com hora marcada entre agora e daqui a `PLANO_HORAS`, sem os que a
+    ficha já dá por terminados. Zero pedidos: é a agenda em disco.
+
+    O custo de confiar na agenda da noite, medido de 01/10 a 06/12/2026: dos 692 jogos jogados,
+    691 estavam na agenda da manhã com o dia e a hora certos; um mudou de dia sem a agenda o
+    mostrar, e esse ficaria sem directo e com o resultado na ronda da noite seguinte.
+    """
+    try:
+        agenda = json.loads((destino / "agenda.json").read_text())["jogos"]
+    except (OSError, json.JSONDecodeError, KeyError):
+        return []
+    fim = agora + timedelta(hours=PLANO_HORAS)
+    plano = []
+    for j in agenda:
+        if not j.get("id") or not j.get("hora") or not j.get("data"):
+            continue
+        try:
+            inicio = datetime.combine(date.fromisoformat(j["data"]),
+                                      datetime.strptime(j["hora"][:5], "%H:%M").time(),
+                                      tzinfo=cli.LISBOA)
+        except ValueError:
+            continue
+        # um jogo que começou há pouco ainda conta: o despertador segue-o até 3 h depois
+        if not (agora - timedelta(hours=3) <= inicio <= fim):
+            continue
+        if j["id"] in _terminados(destino, [j["id"]]):
+            continue
+        plano.append({"id": j["id"], "inicio": inicio.astimezone(timezone.utc).isoformat()})
+    return sorted(plano, key=lambda x: (x["inicio"], x["id"]))
+
+
 #: o compasso do ciclo ao vivo de produção (`scripts/aovivo.sh`), para o site de testes ver o mesmo
 VOLTA_S = 30
 #: a espera entre pedidos no piloto: meio pedido por segundo, ao lado do de produção (05/12/2026)
@@ -105,6 +163,11 @@ INTERVALO_PILOTO = 2.0
 #: um contentor não fica à espera de um jogo que só começa daqui a mais do que isto; sai, e o
 #: despertador do Worker volta a lançá-lo — esperar sem contentor não custa nada
 ESPERA_MAX_MIN = 35
+#: quanto depois do fim de um jogo se faz a ronda que lhe traz o boletim (modo automático)
+DEPOIS_DO_JOGO_S = 40 * 60
+#: o intervalo mínimo entre duas rondas depois dos jogos: o mesmo da grelha de produção ao
+#: fim-de-semana, e por isso um sábado cheio não pede mais do que pedia
+ENTRE_RONDAS_S = 2 * 3600
 #: o tecto de uma corrida; a seguinte começa no despertador
 HORAS_MAX = 5.0
 
@@ -142,7 +205,7 @@ def _terminados(destino: pathlib.Path, ids: list[int]) -> list[int]:
 
 def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=None,
            relogio=time.monotonic, dormir=time.sleep, agora_lisboa=None,
-           horas_max: float = HORAS_MAX) -> dict:
+           horas_max: float = HORAS_MAX, rondas: bool = False, fazer_ronda=None) -> dict:
     """**O ciclo ao vivo do site de testes, só dos jogos escolhidos** — o piloto de 05/12/2026.
 
     O mesmo que o `scripts/aovivo.sh` de produção faz, sem git nem publicação do Pages: de 30 em
@@ -153,8 +216,20 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
 
     O arquivo guarda-se em cada volta que mudou alguma coisa e antes dos ficheiros, pela mesma
     razão da `ronda`: se o botão do site de testes correr a meio, parte do mais recente.
+
+    **`rondas`: a ronda depois dos jogos, no modo automático** (06/12/2026). O boletim do jogo,
+    de onde sai o Mérito e os árbitros, só chega uns minutos depois do apito, e a última ficha do
+    ciclo ao vivo vem quase sempre sem ele. Em produção é a grelha de 2 em 2 h que o vai buscar;
+    aqui faz-se uma ronda `DEPOIS_DO_JOGO_S` depois de um jogo acabar, dentro do mesmo contentor
+    — ele é o único, e uma ronda à parte teria de esperar que o ao vivo acabasse, o que num
+    sábado cheio é à noite. Entre duas destas rondas passam pelo menos `ENTRE_RONDAS_S`, e por
+    isso um dia com um jogo faz uma, e um sábado cheio não faz mais do que a grelha fazia.
+    **Custo: ~59 pedidos por ronda.** Enquanto ela corre o ao vivo pára ~1 min, e é o preço de
+    não haver dois raspadores ao mesmo tempo contra a fonte. A corrida não sai com uma destas
+    rondas por fazer.
     """
     correr = correr or cli.main
+    fazer_ronda = fazer_ronda or ronda_na_arvore
     avisar = avisar or (lambda _: None)
     agora_lisboa = agora_lisboa or cli._agora
     arquivo = balde.obter(ESTADO)
@@ -167,6 +242,16 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
     so = ",".join(str(i) for i in jogos)
     t0, volta, enviados, vazias = relogio(), 0, 0, 0
     fim = "o tecto da corrida"
+    # os que já vinham terminados de uma corrida anterior: essa tratou deles
+    ja = set(_terminados(destino, jogos))
+    fins: dict[int, float] = {}
+    cobertos: set[int] = set()
+    ultima_ronda: float | None = None
+    feitas = 0
+
+    def ronda_por_fazer() -> bool:
+        return rondas and any(i not in cobertos for i in fins)
+
     while relogio() - t0 < horas_max * 3600:
         volta += 1
         v0 = relogio()
@@ -184,8 +269,32 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
             falhados = r2.enviar(balde, raiz, mudaram)
             enviados += len(mudaram) - len(falhados)
         terminados = _terminados(destino, jogos)
+        for i in terminados:
+            if i not in ja and i not in fins:
+                fins[i] = relogio()
+        if ronda_por_fazer():
+            por_cobrir = [t for i, t in fins.items() if i not in cobertos]
+            # espera pelo último jogo do bloco, para dois jogos à mesma hora custarem uma ronda e
+            # não duas — mas não mais do que `ENTRE_RONDAS_S` depois do primeiro, senão num
+            # sábado em que os jogos acabam uns atrás dos outros ela nunca chegava
+            devida = min(max(por_cobrir) + DEPOIS_DO_JOGO_S, min(por_cobrir) + ENTRE_RONDAS_S)
+            if ultima_ronda is not None:
+                devida = max(devida, ultima_ronda + ENTRE_RONDAS_S)
+            if relogio() >= devida:
+                r0 = relogio()
+                r = fazer_ronda(balde, raiz)
+                ultima_ronda, feitas = r0, feitas + 1
+                # cobre os que acabaram há tempo bastante para o boletim já lá estar
+                cobertos |= {i for i, t in fins.items() if t + DEPOIS_DO_JOGO_S <= r0}
+                avisar({"volta": volta, "ronda_depois_dos_jogos": r.get("codigo"),
+                        "mudaram": r.get("mudaram")})
         avisar({"volta": volta, "codigo": codigo, **linhas, "mudaram": len(mudaram),
                 "terminados": terminados})
+        if ronda_por_fazer():
+            # nada de sair com o boletim por ir buscar; as voltas seguintes não pedem nada
+            # à fonte por jogos terminados, e por isso esperar custa só tempo de contentor
+            dormir(max(0.0, VOLTA_S - (relogio() - v0)))
+            continue
         if set(terminados) >= set(jogos):
             fim = "todos os jogos escolhidos terminaram"
             break
@@ -204,7 +313,8 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
             vazias = 0
         dormir(max(0.0, VOLTA_S - (relogio() - v0)))
     medida = {"codigo": 0, "voltas": volta, "enviados": enviados, "fim": fim,
-              "terminados": _terminados(destino, jogos), "segundos": round(relogio() - t0, 1)}
+              "terminados": _terminados(destino, jogos), "rondas_depois_dos_jogos": feitas,
+              "segundos": round(relogio() - t0, 1)}
     # o aviso final: é por ele que o despertador sabe que a corrida acabou, mesmo que o objecto
     # tenha sido despejado e ninguém tenha recebido o fim do `exec`
     avisar(medida)
@@ -229,6 +339,10 @@ def main(argv=None) -> int:
     p.add_argument("tarefa", choices=["ronda", "aovivo"])
     p.add_argument("--raiz", default="/tmp/static")
     p.add_argument("--jogos", default="", help="no `aovivo`: os ids a seguir, separados por vírgulas")
+    p.add_argument("--noite", action="store_true",
+                   help="na `ronda`: a da noite do modo automático, com os boletins e o Mérito a rever")
+    p.add_argument("--rondas", action="store_true",
+                   help="no `aovivo`: fazer a ronda depois dos jogos (modo automático)")
     a = p.parse_args(argv)
     raiz = pathlib.Path(a.raiz)
     raiz.mkdir(parents=True, exist_ok=True)
@@ -252,10 +366,11 @@ def main(argv=None) -> int:
     cli.Fonte.__exit__ = contar  # type: ignore[method-assign]
     try:
         if a.tarefa == "ronda":
-            medida = ronda(r2._balde_do_ambiente(), raiz)
+            medida = ronda(r2._balde_do_ambiente(), raiz, noite=a.noite)
         else:
             ids = [int(x) for x in a.jogos.split(",") if x.strip()]
-            medida = (aovivo(r2._balde_do_ambiente(), raiz, ids, avisar=_avisar_o_worker) if ids
+            medida = (aovivo(r2._balde_do_ambiente(), raiz, ids, avisar=_avisar_o_worker,
+                              rondas=a.rondas) if ids
                       else {"codigo": 2, "erro": "sem jogos escolhidos"})
     except Exception as e:                      # rede, credenciais, R2: a linha de medida diz o quê
         medida = {"codigo": 1, "erro": f"{type(e).__name__}: {e}"}

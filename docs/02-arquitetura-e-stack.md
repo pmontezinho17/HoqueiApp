@@ -423,6 +423,42 @@ As outras duas eram seguir todos (~5 000 pedidos a mais no sábado) ou esperar p
 - **Não se funde nada no `scraper/` nem no `worker/raspador/` durante o piloto**: o "DEV · Publicar
   o contentor" publica a cada merge, e publicar com o contentor a correr interrompe-o.
 
+### Fase 2 — o modo automático: rondas marcadas pelos jogos (06/12/2026)
+
+**Pedido do dono a 06/12/2026**, depois de ver o diagrama de todas as idas à APL num dia com um
+jogo: *"uma ronda noturna para identificar as provas, e depois para cada prova, as chamadas de 30
+em 30 segundos"*. Hoje produção faz a grelha do relógio — uma ronda de 2 em 2 h ao fim-de-semana,
+de 6 em 6 h à semana —, e num dia com um jogo às 14:00 isso dá ~700 pedidos, a maior parte em
+rondas marcadas pelo relógio e não pelos jogos. O contentor passa a fazer o desenho que ele descreveu, e mede-se
+no site de testes **antes** de tocar no relógio de produção.
+
+- **Uma ronda às 23:30** (o `cron` do `worker/raspador`), a mesma hora do fecho de produção, com
+  a revisita dos boletins e do Mérito (`--noite`). Se um jogo das 22:00 ainda estiver a ser
+  seguido, fica pendente e corre quando o contentor ficar livre.
+- **O plano sai dessa ronda** (`contentor.plano_da_agenda`): os jogos com hora entre 3 h atrás e
+  36 h à frente, sem os terminados. O dono deixa de o entregar à mão. Medido de 01/10 a 06/12: a
+  agenda da noite acertou em 691 de 692 jogos — um mudou de dia, e 6 foram adiados, que o
+  pré-jogo de 5 em 5 min (B9.34) larga sozinho.
+- **O ao vivo de cada jogo** é o que já era: o despertador acorda 30 min antes e lança o contentor.
+- **Uma ronda 40 min depois do último jogo de cada bloco**, dentro da mesma corrida, e nunca mais
+  de 2 h depois do primeiro. É ela que traz a classificação, o boletim e os jogos que não se
+  seguiram. Dois jogos às 14:00 e um às 14:30 dão **uma** ronda, às ~16:10, e não três.
+- **Os terminados acumulam-se entre avisos**, e o `fim` de uma corrida antiga já não passa para a
+  seguinte: no piloto, a lista do domingo perdia os jogos de sábado, e um `fim` velho podia dar
+  por acabada uma corrida nova.
+- **Um histórico das últimas 40 corridas** no `/estado`, para a medição se ler sem consola.
+
+**Desligado por omissão** (`POST /automatico {"ligado": true}` liga-o). Ligado, e enquanto
+produção correr ao lado, **a APL recebe os pedidos do site de testes além dos de produção**: ~59
+à noite, ~95 a 135 por jogo seguido e ~59 por bloco. Num dia com um jogo são ~210 a 250 pedidos a
+mais; com três jogos em bloco, ~400 a 520. Por isso liga-se para uma medição com data, decidida pelo dono, e
+desliga-se a seguir. O que se mede é o que faz a troca valer: quantos pedidos, se a ronda depois
+do bloco traz tudo o que a grelha trazia, e quanto tempo de contentor custa.
+
+**O que fica para a fase seguinte:** a ronda depois do bloco é a completa, as 59 páginas, e não só
+as provas que jogaram. Pedir só essas pede que o `publicar` aceite uma lista de provas, e isso
+mexe no raspador de produção. Faz-se depois de a medição dizer que o desenho serve.
+
 **O que tira este segundo leitor é o leitor único**, proposto ao dono a 04/12/2026 e ainda por
 decidir: uma leitura da APL, e o que se reparte entre ambientes é a página lida e não o JSON, para
 cada um a interpretar com o seu código — senão o site de testes voltava a depender do raspador de

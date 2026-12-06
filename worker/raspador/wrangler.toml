@@ -7,6 +7,11 @@ name = "ok4sticks-raspador-dev"
 main = "src/index.js"
 compatibility_date = "2026-10-04"
 
+# A ronda das 23:30 do modo automático (06/12/2026). Corre sempre, e o Worker só lança alguma
+# coisa se o modo estiver ligado (`POST /automatico`); desligado custa zero pedidos à APL.
+[triggers]
+crons = ["30 23 * * *"]
+
 [observability]
 enabled = true
 head_sampling_rate = 1

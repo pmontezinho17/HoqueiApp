@@ -2,6 +2,8 @@
 import io
 import tarfile
 
+import pytest
+
 from hoquei import contentor
 
 
@@ -70,6 +72,25 @@ class TestARondaNoContentor:
         assert f"{P}/match/2.json" in nomes and "emblemas/1.webp" in nomes
         assert f"{P}/velho.json" not in nomes
         assert not any(n.endswith("rondas.jsonl") for n in nomes)
+
+    def test_a_ronda_da_noite_reve_os_boletins_e_deixa_o_plano(self, tmp_path):
+        """A das 23:30 do modo automático faz o que o fecho de produção faz, e diz ao Worker o que
+        seguir amanhã."""
+        from zoneinfo import ZoneInfo
+        agenda = '{"jogos": [{"id": 5, "data": "2026-12-06", "hora": "14:00"}]}'
+        balde = BaldeFalso({contentor.ESTADO: _estado({f"{P}/agenda.json": agenda})})
+        pedidos = []
+        m = contentor.ronda(balde, tmp_path, publicar=lambda a: pedidos.append(a) or 0,
+                            prejogo=lambda a: 0, noite=True,
+                            agora=lambda: datetime(2026, 12, 5, 23, 30, tzinfo=ZoneInfo("Europe/Lisbon")))
+        assert "--rever-boletins" in pedidos[0] and "--rever-merito" in pedidos[0]
+        assert m["plano"] == [{"id": 5, "inicio": "2026-12-06T14:00:00+00:00"}]
+
+    def test_a_ronda_de_dia_nao_reve_os_boletins(self, tmp_path):
+        balde = BaldeFalso({contentor.ESTADO: _estado({f"{P}/agenda.json": '{"jogos": []}'})})
+        pedidos = []
+        contentor.ronda(balde, tmp_path, publicar=lambda a: pedidos.append(a) or 0, prejogo=lambda a: 0)
+        assert "--rever-boletins" not in pedidos[0]
 
     def test_uma_ronda_que_falha_nao_escreve_nada(self, tmp_path):
         balde = BaldeFalso({contentor.ESTADO: _estado({f"{P}/meta.json": "{}"})})
@@ -177,7 +198,7 @@ class TestAMedidaNaoPrendeAsFontes:
         from hoquei import cli
         vivas = []
 
-        def tres_voltas(_balde, _raiz):
+        def tres_voltas(_balde, _raiz, **_):
             for n in (2, 3, 4):
                 f = cli.Fonte("aplisboa")
                 with f:
@@ -197,3 +218,99 @@ class TestAMedidaNaoPrendeAsFontes:
         assert medida["pedidos"] == 9 and medida["por_tipo"] == {"ficha": 9}
         # e a classe volta a ser a de antes, para não contar a dobrar na corrida seguinte
         assert cli.Fonte.__exit__.__name__ == "__exit__"
+
+
+def _voltas_de_varios(fins_por_volta: dict[int, list[int]], decorrer=1):
+    """Um `cli aovivo` falso para vários jogos: na volta N terminam os jogos de `fins_por_volta[N]`."""
+    estado = {"volta": 0}
+
+    def correr(argv):
+        destino = __import__("pathlib").Path(argv[argv.index("--destino") + 1])
+        estado["volta"] += 1
+        (destino / "match").mkdir(exist_ok=True)
+        for i in fins_por_volta.get(estado["volta"], []):
+            (destino / "match" / f"{i}.json").write_text(json.dumps({"estado": "Jogo Terminado"}))
+        print(f"a_decorrer={decorrer}\npor_vir=0\nproximo=")
+        return 0
+    return correr
+
+
+class TestARondaDepoisDosJogos:
+    """O modo automático (06/12/2026): o boletim chega minutos depois do apito, e é uma ronda
+    40 min depois do fim que o vai buscar — dentro do mesmo contentor, que é o único."""
+
+    def _balde(self):
+        return BaldeFalso({contentor.ESTADO: _estado({f"{P}/agenda.json": "{}"})})
+
+    def test_um_jogo_faz_uma_ronda_40_minutos_depois_e_so_depois_sai(self, tmp_path):
+        rel, feitas = Relogio(), []
+        m = contentor.aovivo(self._balde(), tmp_path, [7], relogio=rel, dormir=rel.dormir, rondas=True,
+                             correr=_voltas_de_varios({3: [7]}),
+                             fazer_ronda=lambda b, r: feitas.append(rel.t) or {"codigo": 0})
+        assert m["fim"] == "todos os jogos escolhidos terminaram"
+        assert m["rondas_depois_dos_jogos"] == 1 and len(feitas) == 1
+        # terminou na 3.ª volta (t=60 s); a ronda vem 40 min depois, não antes
+        assert feitas[0] >= 60 + contentor.DEPOIS_DO_JOGO_S
+        assert feitas[0] < 60 + contentor.DEPOIS_DO_JOGO_S + contentor.VOLTA_S
+
+    def test_dois_jogos_do_mesmo_bloco_custam_uma_ronda_e_nao_duas(self, tmp_path):
+        rel, feitas = Relogio(), []
+        # o 7 acaba na volta 3, o 8 vinte voltas depois (10 min)
+        m = contentor.aovivo(self._balde(), tmp_path, [7, 8], relogio=rel, dormir=rel.dormir, rondas=True,
+                             correr=_voltas_de_varios({3: [7], 23: [8]}),
+                             fazer_ronda=lambda b, r: feitas.append(rel.t) or {"codigo": 0})
+        assert len(feitas) == 1, feitas
+        assert feitas[0] >= 660 + contentor.DEPOIS_DO_JOGO_S   # 40 min depois do último
+
+    def test_sem_o_modo_automatico_nao_ha_ronda_e_sai_logo(self, tmp_path):
+        rel = Relogio()
+        m = contentor.aovivo(self._balde(), tmp_path, [7], relogio=rel, dormir=rel.dormir,
+                             correr=_voltas_de_varios({3: [7]}),
+                             fazer_ronda=lambda b, r: pytest.fail("não devia fazer ronda"))
+        assert m["voltas"] == 3 and m["rondas_depois_dos_jogos"] == 0
+
+    def test_um_jogo_que_ja_vinha_terminado_nao_pede_ronda_outra_vez(self, tmp_path):
+        balde = BaldeFalso({contentor.ESTADO: _estado({
+            f"{P}/agenda.json": "{}", f"{P}/match/7.json": '{"estado": "Jogo Terminado"}'})})
+        rel = Relogio()
+        m = contentor.aovivo(balde, tmp_path, [7, 8], relogio=rel, dormir=rel.dormir, rondas=True,
+                             correr=_voltas_de_varios({2: [8]}),
+                             fazer_ronda=lambda b, r: {"codigo": 0})
+        assert m["rondas_depois_dos_jogos"] == 1
+
+
+class TestOPlanoDaAgenda:
+    """A ronda da noite deixa ao Worker os jogos a seguir: o desenho do dono a 06/12/2026."""
+
+    def _agenda(self, tmp_path, jogos, terminados=()):
+        d = tmp_path / "v1"
+        (d / "match").mkdir(parents=True)
+        (d / "agenda.json").write_text(json.dumps({"jogos": jogos}))
+        for i in terminados:
+            (d / "match" / f"{i}.json").write_text('{"estado": "Jogo Terminado"}')
+        return d
+
+    def test_os_jogos_de_amanha_com_a_hora_em_utc_e_sem_os_terminados(self, tmp_path):
+        from zoneinfo import ZoneInfo
+        agora = datetime(2026, 12, 5, 23, 30, tzinfo=ZoneInfo("Europe/Lisbon"))
+        d = self._agenda(tmp_path, [
+            {"id": 1, "data": "2026-12-06", "hora": "14:30"},
+            {"id": 2, "data": "2026-12-06", "hora": "10:00"},
+            {"id": 3, "data": "2026-12-05", "hora": "21:30"},          # terminado
+            {"id": 4, "data": "2026-12-08", "hora": "20:00"},          # para lá das 36 h
+            {"id": 5, "data": "2026-12-06", "hora": None},             # sem hora: não se segue
+            {"id": 6, "data": "2026-07-06", "hora": "14:30"},          # horário de verão, passado
+        ], terminados=[3])
+        assert contentor.plano_da_agenda(d, agora) == [
+            {"id": 2, "inicio": "2026-12-06T10:00:00+00:00"},
+            {"id": 1, "inicio": "2026-12-06T14:30:00+00:00"},
+        ]
+
+    def test_no_verao_a_hora_de_lisboa_e_uma_hora_a_mais_que_a_utc(self, tmp_path):
+        from zoneinfo import ZoneInfo
+        agora = datetime(2027, 4, 2, 23, 30, tzinfo=ZoneInfo("Europe/Lisbon"))
+        d = self._agenda(tmp_path, [{"id": 9, "data": "2027-04-03", "hora": "15:00"}])
+        assert contentor.plano_da_agenda(d, agora) == [{"id": 9, "inicio": "2027-04-03T14:00:00+00:00"}]
+
+    def test_sem_agenda_o_plano_e_vazio_e_nao_rebenta(self, tmp_path):
+        assert contentor.plano_da_agenda(tmp_path, datetime(2026, 12, 5, 23, 30)) == []
