@@ -108,7 +108,7 @@
    "hora": "15:00:00",
    "casa": "CRIAR-T GD",
    "fora": "HC LOURINHÃ",
-   "golos_casa": 4,
+   "golos_casa": 5,
    "golos_fora": 1,
    "recinto": "PAV.MUNI.LEONEL FERNANDES-G.D.CRIAR-T",
    "ao_vivo": false
@@ -238,10 +238,10 @@
      "vitorias": 1,
      "empates": 1,
      "derrotas": 1,
-     "golos_marcados": 8,
+     "golos_marcados": 9,
      "golos_sofridos": 16,
-     "diferenca": -8,
-     "racio": 0.5,
+     "diferenca": -7,
+     "racio": 0.56,
      "pontos": 4
     },
     {
@@ -253,9 +253,9 @@
      "empates": 0,
      "derrotas": 3,
      "golos_marcados": 2,
-     "golos_sofridos": 9,
-     "diferenca": -7,
-     "racio": 0.22,
+     "golos_sofridos": 10,
+     "diferenca": -8,
+     "racio": 0.2,
      "pontos": 0
     }
    ]
