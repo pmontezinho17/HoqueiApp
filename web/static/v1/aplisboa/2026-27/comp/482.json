@@ -108,8 +108,8 @@
    "hora": "12:00:00",
    "casa": "AE FISICA D A",
    "fora": "CD PAÇO ARCOS A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 0,
+   "golos_fora": 0,
    "recinto": "PAV. FÍSICA TORRES VEDRAS",
    "ao_vivo": false
   },
@@ -220,29 +220,29 @@
      "posicao": 2,
      "equipa": "AE FISICA D A",
      "logo": "/intranet/logos/11.png",
-     "jogos": 2,
+     "jogos": 3,
      "vitorias": 1,
-     "empates": 0,
+     "empates": 1,
      "derrotas": 1,
      "golos_marcados": 12,
      "golos_sofridos": 4,
      "diferenca": 8,
      "racio": 3.0,
-     "pontos": 3
+     "pontos": 4
     },
     {
      "posicao": 3,
      "equipa": "CD PAÇO ARCOS A",
      "logo": "/intranet/logos/7.png",
-     "jogos": 2,
+     "jogos": 3,
      "vitorias": 1,
-     "empates": 0,
+     "empates": 1,
      "derrotas": 1,
      "golos_marcados": 9,
      "golos_sofridos": 4,
      "diferenca": 5,
      "racio": 2.25,
-     "pontos": 3
+     "pontos": 4
     },
     {
      "posicao": 4,
