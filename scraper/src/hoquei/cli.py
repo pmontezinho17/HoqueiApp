@@ -545,6 +545,69 @@ def _agora() -> datetime:
     return datetime.now(LISBOA)
 
 
+#: De quantas em quantas voltas se pede a ficha de um jogo que ainda não começou: dez voltas de
+#: 30 s, cinco minutos.
+PREJOGO_CADA = 10
+#: Até quanto tempo depois da hora marcada um jogo que não começou se continua a pedir em todas
+#: as voltas, para o apito inicial aparecer logo.
+TOLERANCIA_DO_APITO = timedelta(minutes=15)
+#: A partir de quando um jogo que continua "sem começar" se dá por adiado e deixa de se pedir.
+ADIADO_DEPOIS = timedelta(hours=2)
+#: O que se escreve na ficha de um jogo enquanto a mesa não dá o apito inicial.
+SEM_COMECAR = "Jogo sem começar"
+
+
+def _convocatoria_completa(guardada: dict) -> bool:
+    """As duas equipas já têm jogadores na ficha — cinco em pista, no mínimo.
+
+    A fonte preenche a convocatória de uma vez, quando a mesa a lança (medido a 04/10/2026: três
+    horas antes a ficha está vazia, e 25 minutos antes já tem as duas listas).
+    """
+    equipas = guardada.get("equipas") or []
+    return len(equipas) == 2 and all(len(e.get("jogadores") or []) >= 5 for e in equipas)
+
+
+def _vale_a_ficha(guardada: dict | None, inicio: datetime, agora: datetime, ronda: int) -> bool:
+    """**Se esta volta pede a ficha de um jogo que está dentro da janela ao vivo.**
+
+    Até 06/12/2026 pedia-se a ficha de 30 em 30 s desde 25 min antes da hora marcada, e o dono
+    perguntou porquê: *"não me faz sentido estar a pedir de 30 em 30 segundos a ficha de jogo
+    quando o mesmo ainda não começou"*. Não fazia. Eram ~47 fichas por jogo antes do apito
+    (25 min a uma volta de ~32 s, medida no piloto de 05 e 06/12), perto de um terço do que um
+    jogo custava à APL, para apanhar uma convocatória que chega de uma vez só.
+
+    A regra, decidida com ele nesse dia:
+
+    * **antes da hora marcada**, de 5 em 5 min, e só até a convocatória estar completa — depois
+      disso não há nada a ganhar até ao apito. **1 a 5 fichas por jogo, em vez de ~47**;
+    * **da hora marcada até 15 min depois**, em todas as voltas, para o início aparecer logo
+      mesmo num jogo que comece atrasado;
+    * **depois disso, ainda sem começar**, de 5 em 5 min; e **duas horas depois** dá-se por
+      adiado e deixa de se pedir. Um jogo adiado custava até 3 h de voltas, ~360 fichas; agora
+      custa ~50. Medido de 01/10 a 06/12/2026: 6 jogos em 692 estavam na agenda da manhã e não
+      se jogaram nesse dia.
+
+    Um jogo a decorrer pede-se em todas as voltas, como sempre: é aí que estão os golos.
+    `ronda % PREJOGO_CADA == 1` dá a primeira volta de cada corrida, e por isso um jogo é visto
+    logo que uma corrida arranca.
+    """
+    if guardada is None:
+        return True                                  # nunca a vimos: é a primeira
+    estado = guardada.get("estado")
+    if estado == "Jogo Terminado":
+        return False
+    if estado != SEM_COMECAR:
+        return True                                  # a decorrer, ou ao intervalo
+    de_vez = PREJOGO_CADA <= 1 or ronda % PREJOGO_CADA == 1
+    if agora < inicio:
+        return de_vez and not _convocatoria_completa(guardada)
+    if agora - inicio <= TOLERANCIA_DO_APITO:
+        return True
+    if agora - inicio > ADIADO_DEPOIS:
+        return False
+    return de_vez
+
+
 def comando_aovivo(args) -> int:
     """Actualiza só os jogos que estão a decorrer (B9.17).
 
@@ -568,6 +631,13 @@ def comando_aovivo(args) -> int:
     # reescreve no fim — e a escolha só decide quem se vai buscar.
     so = {int(x) for x in (getattr(args, "so_jogos", None) or "").split(",") if x.strip()}
     escolhido = (lambda j: j.get("id") in so) if so else (lambda j: True)
+
+    def guardada(id_jogo: int) -> dict | None:
+        """A ficha que publicámos deste jogo, ou `None` se ainda não há, ou não se lê."""
+        try:
+            return json.loads((destino / "match" / f"{id_jogo}.json").read_text())
+        except (OSError, json.JSONDecodeError):
+            return None
 
     def a_decorrer(j: dict) -> bool:
         """Começou, ainda não acabou.
@@ -597,13 +667,7 @@ def comando_aovivo(args) -> int:
             return False
         if args.todos:
             return True
-        guardada = destino / "match" / f"{j['id']}.json"
-        if not guardada.exists():
-            return True
-        try:
-            return json.loads(guardada.read_text()).get("estado") != "Jogo Terminado"
-        except (OSError, json.JSONDecodeError):
-            return True
+        return _vale_a_ficha(guardada(j["id"]), inicio_jogo, agora, args.ronda)
 
     def em_atraso(j: dict) -> bool:
         """Hoje, a hora já passou há muito, e continuamos sem o resultado final.
@@ -636,6 +700,12 @@ def comando_aovivo(args) -> int:
         if inicio_jogo >= agora - timedelta(hours=args.janela):
             return False
         if agora - inicio_jogo > timedelta(hours=args.atraso_max):
+            return False
+        # Um jogo que a ficha ainda dá por começar, três horas depois da hora marcada, é um jogo
+        # adiado: o `_vale_a_ficha` deixou de o pedir às duas horas, e a recolha não o retoma.
+        # O resultado, se o houver, vem do calendário na ronda completa, não desta ficha.
+        g = guardada(j["id"])
+        if g is not None and g.get("estado") == SEM_COMECAR:
             return False
         # sem resultado, ou ainda com a marca de "a decorrer" acesa muito depois do fim
         return j.get("gc") is None or bool(j.get("ao_vivo"))
