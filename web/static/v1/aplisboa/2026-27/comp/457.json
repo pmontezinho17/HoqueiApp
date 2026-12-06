@@ -440,7 +440,7 @@
    "hora": "16:30:00",
    "casa": "BIBLIOTECA IR",
    "fora": "UD VILAFRANQUENSE",
-   "golos_casa": 6,
+   "golos_casa": 7,
    "golos_fora": 1,
    "recinto": "PAV. VALADO DE FRADES",
    "ao_vivo": false
@@ -528,10 +528,10 @@
      "vitorias": 2,
      "empates": 1,
      "derrotas": 7,
-     "golos_marcados": 28,
+     "golos_marcados": 29,
      "golos_sofridos": 63,
-     "diferenca": -35,
-     "racio": 0.44,
+     "diferenca": -34,
+     "racio": 0.46,
      "pontos": 7
     },
     {
@@ -543,8 +543,8 @@
      "empates": 0,
      "derrotas": 9,
      "golos_marcados": 23,
-     "golos_sofridos": 69,
-     "diferenca": -46,
+     "golos_sofridos": 70,
+     "diferenca": -47,
      "racio": 0.33,
      "pontos": 3
     }

@@ -1,6 +1,6 @@
 {
  "competicao_id": 486,
- "jogos_considerados": 2,
+ "jogos_considerados": 3,
  "jogadores": [
   {
    "nome": "LOURENÇO OLIVEIRA",
@@ -107,6 +107,32 @@
    "vermelhos": 0
   },
   {
+   "nome": "AFONSO MASSANO",
+   "equipa": "APAC TOJAL",
+   "jogos": 1,
+   "numero": "9",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DANIEL DIAS",
+   "equipa": "APAC TOJAL",
+   "jogos": 1,
+   "numero": "7",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "DINIS LOPES",
    "equipa": "FSE/AJ SALESIANA",
    "jogos": 1,
@@ -124,6 +150,19 @@
    "equipa": "CACO B",
    "jogos": 1,
    "numero": "7",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "GUILHERME SANTOS",
+   "equipa": "A STUART HCM B",
+   "jogos": 1,
+   "numero": "29",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -159,6 +198,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "JOAO ROCHA",
+   "equipa": "APAC TOJAL",
+   "jogos": 1,
+   "numero": "23",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "LEONARDO DUARTE",
    "equipa": "CACO B",
    "jogos": 1,
@@ -176,6 +228,19 @@
    "equipa": "FSE/AJ SALESIANA",
    "jogos": 1,
    "numero": "3",
+   "golos": 0,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DUARTE AFONSO",
+   "equipa": "A STUART HCM B",
+   "jogos": 1,
+   "numero": "76",
    "golos": 0,
    "assistencias": 1,
    "defesas": 0,
@@ -224,10 +289,49 @@
    "vermelhos": 0
   },
   {
+   "nome": "ANA RODRIGUES",
+   "equipa": "A STUART HCM B",
+   "jogos": 1,
+   "numero": "84",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "ARTUR FARIA",
    "equipa": "HC SINTRA",
    "jogos": 1,
    "numero": "28",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "BRUNA STABILE",
+   "equipa": "A STUART HCM B",
+   "jogos": 1,
+   "numero": "11",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DANIEL BORGES",
+   "equipa": "APAC TOJAL",
+   "jogos": 1,
+   "numero": "2",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -276,6 +380,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "DUARTE HENRIQUES",
+   "equipa": "APAC TOJAL",
+   "jogos": 1,
+   "numero": "3",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "DUARTE VEIGA",
    "equipa": "UD VILAFRANQUENSE B",
    "jogos": 1,
@@ -315,6 +432,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "GUSTAVO VEIGA",
+   "equipa": "A STUART HCM B",
+   "jogos": 1,
+   "numero": "71",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "JOÃO SILVESTRE",
    "equipa": "CACO B",
    "jogos": 1,
@@ -328,10 +458,49 @@
    "vermelhos": 0
   },
   {
+   "nome": "LUKAS SOUSA",
+   "equipa": "APAC TOJAL",
+   "jogos": 1,
+   "numero": "8",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARTIM JANEIRO",
+   "equipa": "A STUART HCM B",
+   "jogos": 1,
+   "numero": "9",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "MARTIM MARQUES",
    "equipa": "HC SINTRA",
    "jogos": 1,
    "numero": "35",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARTIM NUNES",
+   "equipa": "APAC TOJAL",
+   "jogos": 1,
+   "numero": "66",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -419,6 +588,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "RAFAEL LOURENÇO",
+   "equipa": "APAC TOJAL",
+   "jogos": 1,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "RITA GONÇALVES",
    "equipa": "UD VILAFRANQUENSE B",
    "jogos": 1,
@@ -445,6 +627,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "RUI SILVA",
+   "equipa": "A STUART HCM B",
+   "jogos": 1,
+   "numero": "7",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "SAMUEL SEQUEIRA",
    "equipa": "FSE/AJ SALESIANA",
    "jogos": 1,
@@ -458,10 +653,75 @@
    "vermelhos": 0
   },
   {
+   "nome": "SANTIAGO CÂNDIDO",
+   "equipa": "A STUART HCM B",
+   "jogos": 1,
+   "numero": "19",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "SANTIAGO NICOLAU",
+   "equipa": "APAC TOJAL",
+   "jogos": 1,
+   "numero": "4",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "SANTIAGO RODRIGUES",
+   "equipa": "A STUART HCM B",
+   "jogos": 1,
+   "numero": "18",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "SOFIA VELOSO",
+   "equipa": "APAC TOJAL",
+   "jogos": 1,
+   "numero": "32",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "TOMÁS FERNANDES",
    "equipa": "UD VILAFRANQUENSE B",
    "jogos": 1,
    "numero": "20",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "TOMÁS GRÃOS",
+   "equipa": "A STUART HCM B",
+   "jogos": 1,
+   "numero": "16",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,

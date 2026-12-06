@@ -181,7 +181,7 @@
    "defesas": 0,
    "pontos": 7,
    "amarelos": 0,
-   "azuis": 0,
+   "azuis": 1,
    "vermelhos": 0
   },
   {
@@ -1101,7 +1101,7 @@
    "numero": "20",
    "golos": 0,
    "assistencias": 0,
-   "defesas": 3,
+   "defesas": 4,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,

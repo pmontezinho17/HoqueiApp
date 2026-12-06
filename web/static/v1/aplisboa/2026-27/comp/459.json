@@ -426,8 +426,8 @@
    "hora": "16:30:00",
    "casa": "A STUART HCM",
    "fora": "PAREDE FC",
-   "golos_casa": 3,
-   "golos_fora": 5,
+   "golos_casa": 4,
+   "golos_fora": 6,
    "recinto": "PAV.PROF.JOÃO CAMPELO",
    "ao_vivo": false
   },
@@ -514,10 +514,10 @@
      "vitorias": 2,
      "empates": 1,
      "derrotas": 7,
-     "golos_marcados": 36,
-     "golos_sofridos": 60,
+     "golos_marcados": 37,
+     "golos_sofridos": 61,
      "diferenca": -24,
-     "racio": 0.6,
+     "racio": 0.61,
      "pontos": 7
     },
     {
@@ -528,10 +528,10 @@
      "vitorias": 2,
      "empates": 0,
      "derrotas": 8,
-     "golos_marcados": 18,
-     "golos_sofridos": 56,
+     "golos_marcados": 19,
+     "golos_sofridos": 57,
      "diferenca": -38,
-     "racio": 0.32,
+     "racio": 0.33,
      "pontos": 6
     },
     {
