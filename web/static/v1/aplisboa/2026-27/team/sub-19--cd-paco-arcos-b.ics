@@ -13,12 +13,12 @@ UID:jogo-10375@hoquei.pages.dev
 DTSTAMP:20261213T000000Z
 DTSTART:20261213T000000Z
 DTEND:20261213T013000Z
-SUMMARY:🏑 Sub-19 🏑 S Alenquer Benfica vs CD Paço Arcos B
-LOCATION:Sport Alenquer e Benfica
-DESCRIPTION:S Alenquer Benfica vs CD Paço Arcos B\nCAMP. REG. SUB-19 - 2ª
-  FASE · Série F · SUB-19\nPAV.S.ALENQUER E BENFICA\nhttps://hoquei.page
- s.dev/jogo/10375\nDados da Associação de Patinagem de Lisboa. Site não 
- oficial.
+SUMMARY:🏑 Sub-19 🏑 HC Lourinhã vs CD Paço Arcos B
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Lourinhã vs CD Paço Arcos B\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série F · SUB-19\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/
+ jogo/10375\nDados da Associação de Patinagem de Lisboa. Site não oficia
+ l.
 URL:https://hoquei.pages.dev/jogo/10375
 END:VEVENT
 BEGIN:VEVENT
@@ -63,11 +63,12 @@ UID:jogo-10387@hoquei.pages.dev
 DTSTAMP:20270124T000000Z
 DTSTART:20270124T000000Z
 DTEND:20270124T013000Z
-SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos B vs HC Lourinhã
+SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos B vs S Alenquer Benfica
 LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
-DESCRIPTION:CD Paço Arcos B vs HC Lourinhã\nCAMP. REG. SUB-19 - 2ª FASE 
- · Série F · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/
- 10387\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+DESCRIPTION:CD Paço Arcos B vs S Alenquer Benfica\nCAMP. REG. SUB-19 - 2ª
+  FASE · Série F · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev
+ /jogo/10387\nDados da Associação de Patinagem de Lisboa. Site não ofici
+ al.
 URL:https://hoquei.pages.dev/jogo/10387
 END:VEVENT
 BEGIN:VEVENT
@@ -75,12 +76,11 @@ UID:jogo-10390@hoquei.pages.dev
 DTSTAMP:20270130T000000Z
 DTSTART:20270130T000000Z
 DTEND:20270130T013000Z
-SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos B vs S Alenquer Benfica
+SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos B vs HC Lourinhã
 LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
-DESCRIPTION:CD Paço Arcos B vs S Alenquer Benfica\nCAMP. REG. SUB-19 - 2ª
-  FASE · Série F · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev
- /jogo/10390\nDados da Associação de Patinagem de Lisboa. Site não ofici
- al.
+DESCRIPTION:CD Paço Arcos B vs HC Lourinhã\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série F · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/
+ 10390\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10390
 END:VEVENT
 BEGIN:VEVENT
@@ -124,12 +124,12 @@ UID:jogo-10402@hoquei.pages.dev
 DTSTAMP:20270221T000000Z
 DTSTART:20270221T163000Z
 DTEND:20270221T180000Z
-SUMMARY:🏑 Sub-19 🏑 HC Lourinhã vs CD Paço Arcos B
-LOCATION:Hoquei Clube da Lourinhã
-DESCRIPTION:HC Lourinhã vs CD Paço Arcos B\nCAMP. REG. SUB-19 - 2ª FASE 
- · Série F · SUB-19\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/
- jogo/10402\nDados da Associação de Patinagem de Lisboa. Site não oficia
- l.
+SUMMARY:🏑 Sub-19 🏑 S Alenquer Benfica vs CD Paço Arcos B
+LOCATION:Sport Alenquer e Benfica
+DESCRIPTION:S Alenquer Benfica vs CD Paço Arcos B\nCAMP. REG. SUB-19 - 2ª
+  FASE · Série F · SUB-19\nPAV.S.ALENQUER E BENFICA\nhttps://hoquei.page
+ s.dev/jogo/10402\nDados da Associação de Patinagem de Lisboa. Site não 
+ oficial.
 URL:https://hoquei.pages.dev/jogo/10402
 END:VEVENT
 END:VCALENDAR

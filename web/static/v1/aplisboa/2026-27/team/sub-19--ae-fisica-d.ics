@@ -13,11 +13,12 @@ UID:jogo-10374@hoquei.pages.dev
 DTSTAMP:20261213T000000Z
 DTSTART:20261213T000000Z
 DTEND:20261213T013000Z
-SUMMARY:🏑 Sub-19 🏑 HC Lourinhã vs AE Fisica D
-LOCATION:Hoquei Clube da Lourinhã
-DESCRIPTION:HC Lourinhã vs AE Fisica D\nCAMP. REG. SUB-19 - 2ª FASE · S
- érie F · SUB-19\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jogo
- /10374\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+SUMMARY:🏑 Sub-19 🏑 S Alenquer Benfica vs AE Fisica D
+LOCATION:Sport Alenquer e Benfica
+DESCRIPTION:S Alenquer Benfica vs AE Fisica D\nCAMP. REG. SUB-19 - 2ª FASE
+  · Série F · SUB-19\nPAV.S.ALENQUER E BENFICA\nhttps://hoquei.pages.dev
+ /jogo/10374\nDados da Associação de Patinagem de Lisboa. Site não ofici
+ al.
 URL:https://hoquei.pages.dev/jogo/10374
 END:VEVENT
 BEGIN:VEVENT
@@ -25,12 +26,11 @@ UID:jogo-10377@hoquei.pages.dev
 DTSTAMP:20261220T000000Z
 DTSTART:20261220T000000Z
 DTEND:20261220T013000Z
-SUMMARY:🏑 Sub-19 🏑 AE Fisica D vs S Alenquer Benfica
+SUMMARY:🏑 Sub-19 🏑 AE Fisica D vs HC Lourinhã
 LOCATION:Fisica Torres Vedras
-DESCRIPTION:AE Fisica D vs S Alenquer Benfica\nCAMP. REG. SUB-19 - 2ª FASE
-  · Série F · SUB-19\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.d
- ev/jogo/10377\nDados da Associação de Patinagem de Lisboa. Site não ofi
- cial.
+DESCRIPTION:AE Fisica D vs HC Lourinhã\nCAMP. REG. SUB-19 - 2ª FASE · S
+ érie F · SUB-19\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/jo
+ go/10377\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10377
 END:VEVENT
 BEGIN:VEVENT
@@ -75,11 +75,12 @@ UID:jogo-10389@hoquei.pages.dev
 DTSTAMP:20270130T000000Z
 DTSTART:20270130T000000Z
 DTEND:20270130T013000Z
-SUMMARY:🏑 Sub-19 🏑 AE Fisica D vs HC Lourinhã
+SUMMARY:🏑 Sub-19 🏑 AE Fisica D vs S Alenquer Benfica
 LOCATION:Fisica Torres Vedras
-DESCRIPTION:AE Fisica D vs HC Lourinhã\nCAMP. REG. SUB-19 - 2ª FASE · S
- érie F · SUB-19\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/jo
- go/10389\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+DESCRIPTION:AE Fisica D vs S Alenquer Benfica\nCAMP. REG. SUB-19 - 2ª FASE
+  · Série F · SUB-19\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.d
+ ev/jogo/10389\nDados da Associação de Patinagem de Lisboa. Site não ofi
+ cial.
 URL:https://hoquei.pages.dev/jogo/10389
 END:VEVENT
 BEGIN:VEVENT
@@ -87,12 +88,11 @@ UID:jogo-10392@hoquei.pages.dev
 DTSTAMP:20270131T000000Z
 DTSTART:20270131T000000Z
 DTEND:20270131T013000Z
-SUMMARY:🏑 Sub-19 🏑 S Alenquer Benfica vs AE Fisica D
-LOCATION:Sport Alenquer e Benfica
-DESCRIPTION:S Alenquer Benfica vs AE Fisica D\nCAMP. REG. SUB-19 - 2ª FASE
-  · Série F · SUB-19\nPAV.S.ALENQUER E BENFICA\nhttps://hoquei.pages.dev
- /jogo/10392\nDados da Associação de Patinagem de Lisboa. Site não ofici
- al.
+SUMMARY:🏑 Sub-19 🏑 HC Lourinhã vs AE Fisica D
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Lourinhã vs AE Fisica D\nCAMP. REG. SUB-19 - 2ª FASE · S
+ érie F · SUB-19\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jogo
+ /10392\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10392
 END:VEVENT
 BEGIN:VEVENT

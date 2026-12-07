@@ -49,11 +49,11 @@ UID:jogo-10384@hoquei.pages.dev
 DTSTAMP:20270117T000000Z
 DTSTART:20270117T000000Z
 DTEND:20270117T013000Z
-SUMMARY:🏑 Sub-19 🏑 HC Lourinhã vs Caco
-LOCATION:Hoquei Clube da Lourinhã
-DESCRIPTION:HC Lourinhã vs Caco\nCAMP. REG. SUB-19 - 2ª FASE · Série F 
- · SUB-19\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jogo/10384\n
- Dados da Associação de Patinagem de Lisboa. Site não oficial.
+SUMMARY:🏑 Sub-19 🏑 S Alenquer Benfica vs Caco
+LOCATION:Sport Alenquer e Benfica
+DESCRIPTION:S Alenquer Benfica vs Caco\nCAMP. REG. SUB-19 - 2ª FASE · Sé
+ rie F · SUB-19\nPAV.S.ALENQUER E BENFICA\nhttps://hoquei.pages.dev/jogo/1
+ 0384\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10384
 END:VEVENT
 BEGIN:VEVENT
@@ -61,11 +61,11 @@ UID:jogo-10388@hoquei.pages.dev
 DTSTAMP:20270124T000000Z
 DTSTART:20270124T000000Z
 DTEND:20270124T013000Z
-SUMMARY:🏑 Sub-19 🏑 Caco vs S Alenquer Benfica
+SUMMARY:🏑 Sub-19 🏑 Caco vs HC Lourinhã
 LOCATION:Clube Atlético de Campo de Ourique (CACO)
-DESCRIPTION:Caco vs S Alenquer Benfica\nCAMP. REG. SUB-19 - 2ª FASE · Sé
- rie F · SUB-19\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/10388\nD
- ados da Associação de Patinagem de Lisboa. Site não oficial.
+DESCRIPTION:Caco vs HC Lourinhã\nCAMP. REG. SUB-19 - 2ª FASE · Série F 
+ · SUB-19\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/10388\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10388
 END:VEVENT
 BEGIN:VEVENT
@@ -109,11 +109,11 @@ UID:jogo-10399@hoquei.pages.dev
 DTSTAMP:20270214T000000Z
 DTSTART:20270214T000000Z
 DTEND:20270214T013000Z
-SUMMARY:🏑 Sub-19 🏑 Caco vs HC Lourinhã
+SUMMARY:🏑 Sub-19 🏑 Caco vs S Alenquer Benfica
 LOCATION:Clube Atlético de Campo de Ourique (CACO)
-DESCRIPTION:Caco vs HC Lourinhã\nCAMP. REG. SUB-19 - 2ª FASE · Série F 
- · SUB-19\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/10399\nDados d
- a Associação de Patinagem de Lisboa. Site não oficial.
+DESCRIPTION:Caco vs S Alenquer Benfica\nCAMP. REG. SUB-19 - 2ª FASE · Sé
+ rie F · SUB-19\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/10399\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10399
 END:VEVENT
 BEGIN:VEVENT
@@ -121,11 +121,11 @@ UID:jogo-10403@hoquei.pages.dev
 DTSTAMP:20270221T000000Z
 DTSTART:20270221T163000Z
 DTEND:20270221T180000Z
-SUMMARY:🏑 Sub-19 🏑 S Alenquer Benfica vs Caco
-LOCATION:Sport Alenquer e Benfica
-DESCRIPTION:S Alenquer Benfica vs Caco\nCAMP. REG. SUB-19 - 2ª FASE · Sé
- rie F · SUB-19\nPAV.S.ALENQUER E BENFICA\nhttps://hoquei.pages.dev/jogo/1
- 0403\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+SUMMARY:🏑 Sub-19 🏑 HC Lourinhã vs Caco
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Lourinhã vs Caco\nCAMP. REG. SUB-19 - 2ª FASE · Série F 
+ · SUB-19\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jogo/10403\n
+ Dados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10403
 END:VEVENT
 END:VCALENDAR
