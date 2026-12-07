@@ -745,3 +745,97 @@ class TestSoOsJogosEscolhidos:
         _agenda(tmp_path)
         assert cli.comando_aovivo(_args(tmp_path)) == 0
         assert feitas == [{"intervalo": 1.0}]
+
+
+# ── O pré-jogo de 5 em 5 minutos (06/12/2026) ────────────────────────────────────────────────
+#
+# Antes pedia-se a ficha de 30 em 30 s desde 25 min antes da hora: ~47 fichas por jogo antes do
+# apito, para apanhar uma convocatória que chega de uma vez. Ver `cli._vale_a_ficha`.
+
+INICIO = AGORA.replace(minute=0)   # o jogo das 19:00; o AGORA é 19:30
+
+
+def _guardada(estado, jogadores=(0, 0), tecnicos=0):
+    def lista(n):
+        return ([{"numero": str(i)} for i in range(n)]
+                + [{"numero": None, "papel": "T"} for _ in range(tecnicos)])
+    return {"estado": estado, "equipas": [
+        {"nome": "A", "jogadores": lista(jogadores[0])},
+        {"nome": "B", "jogadores": lista(jogadores[1])}]}
+
+
+@pytest.mark.parametrize("estado, jogadores, minutos, ronda, pede", [
+    # antes da hora: de 5 em 5 min, e só enquanto a convocatória não está completa
+    (cli.SEM_COMECAR, (0, 0), -20, 1, True),
+    (cli.SEM_COMECAR, (0, 0), -20, 2, False),
+    (cli.SEM_COMECAR, (0, 0), -15, 11, True),
+    (cli.SEM_COMECAR, (10, 4), -10, 11, True),     # uma equipa ainda sem cinco: não está completa
+    (cli.SEM_COMECAR, (10, 9), -10, 11, False),    # completa: nada a ganhar até ao apito
+    # da hora marcada até 15 min depois: todas as voltas, para o apito aparecer logo
+    (cli.SEM_COMECAR, (10, 9), 0, 2, True),
+    (cli.SEM_COMECAR, (10, 9), 15, 7, True),
+    # atrasado: de novo de 5 em 5 min
+    (cli.SEM_COMECAR, (10, 9), 30, 7, False),
+    (cli.SEM_COMECAR, (10, 9), 30, 21, True),
+    # duas horas depois ainda sem começar: continua de 5 em 5 min até a janela fechar, porque a
+    # ficha em disco pode ser de antes de o ciclo cair (revisão de 06/12/2026)
+    (cli.SEM_COMECAR, (10, 9), 125, 1, True),
+    (cli.SEM_COMECAR, (10, 9), 125, 2, False),
+    # adiado ou suspenso pela própria fonte: de 5 em 5 min, e não em todas as voltas
+    ("Jogo Adiado", (10, 9), 20, 7, False),
+    ("Jogo Suspendido", (10, 9), 20, 11, True),
+    # a decorrer: todas as voltas, como sempre
+    (None, (10, 9), 20, 7, True),
+    ("Jogo Terminado", (10, 9), 80, 1, False),
+])
+def test_o_pre_jogo_pede_de_5_em_5_minutos_e_para_com_a_convocatoria(estado, jogadores, minutos,
+                                                                      ronda, pede):
+    agora = INICIO + timedelta(minutes=minutos)
+    assert cli._vale_a_ficha(_guardada(estado, jogadores), INICIO, agora, ronda) is pede
+
+
+def test_a_equipa_tecnica_nao_completa_a_convocatoria():
+    """Três jogadores com o delegado e o treinador não são cinco em pista."""
+    agora = INICIO - timedelta(minutes=10)
+    assert cli._vale_a_ficha(_guardada(cli.SEM_COMECAR, (3, 3), tecnicos=2), INICIO, agora, 11)
+    assert not cli._vale_a_ficha(_guardada(cli.SEM_COMECAR, (5, 5), tecnicos=2), INICIO, agora, 11)
+
+
+def test_um_jogo_atrasado_que_a_volta_salta_mantem_o_ciclo_de_pe(tmp_path, monkeypatch, capsys):
+    """O último jogo do dia, 20 min depois da hora e ainda por começar, não se pede nesta volta
+    — mas continua aberto. Antes da revisão de 06/12/2026 saía `a_decorrer=0 por_vir=0`, e o
+    ciclo desligava com o apito ainda por dar."""
+    _agenda_com(tmp_path, _jogo(20 / 60))
+    (tmp_path / "match" / f"{ID}.json").write_text(json.dumps(_guardada(cli.SEM_COMECAR, (10, 9))))
+    monkeypatch.setattr(cli, "Fonte", _FonteFalsa)
+    monkeypatch.setattr(cli, "ficha", lambda _h, _i: pytest.fail("não devia ter sido pedido"))
+    for ronda in (2, 3, 4, 5):
+        assert cli.comando_aovivo(_args(tmp_path, ronda=ronda)) == 0
+    saida = capsys.readouterr().out
+    assert saida.count("a_decorrer=1") == 4 and "a_decorrer=0" not in saida
+
+
+def test_um_jogo_nunca_visto_pede_se_logo(tmp_path, monkeypatch):
+    """Sem ficha guardada não há convocatória para avaliar: pede-se em qualquer volta."""
+    assert cli._vale_a_ficha(None, INICIO, INICIO - timedelta(minutes=20), 4) is True
+
+
+def test_com_a_convocatoria_completa_a_ronda_nao_pede_nada_antes_do_apito(tmp_path, monkeypatch,
+                                                                         capsys):
+    """O comando inteiro, e não só a regra: a ficha guardada decide, e a fonte não é tocada."""
+    _agenda_com(tmp_path, _jogo(-0.25))           # começa daqui a 15 min
+    (tmp_path / "match" / f"{ID}.json").write_text(json.dumps(_guardada(cli.SEM_COMECAR, (10, 9))))
+    monkeypatch.setattr(cli, "Fonte", _FonteFalsa)
+    monkeypatch.setattr(cli, "ficha", lambda _h, _i: pytest.fail("não devia ter sido pedido"))
+    assert cli.comando_aovivo(_args(tmp_path, ronda=1)) == 0
+    # e o ciclo sabe que há um jogo à espera do apito
+    assert "a_decorrer=1" in capsys.readouterr().out
+
+
+def test_um_adiado_nao_volta_pela_recolha_dos_atrasados(tmp_path, monkeypatch):
+    """Às 4 h já está fora da janela; a recolha dos atrasados também o deixa em paz."""
+    _agenda_com(tmp_path, _jogo(4))
+    (tmp_path / "match" / f"{ID}.json").write_text(json.dumps(_guardada(cli.SEM_COMECAR, (10, 9))))
+    monkeypatch.setattr(cli, "Fonte", _FonteFalsa)
+    monkeypatch.setattr(cli, "ficha", lambda _h, _i: pytest.fail("não devia ter sido pedido"))
+    assert cli.comando_aovivo(_args(tmp_path, ronda=1)) == 0

@@ -147,8 +147,9 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
 
     O mesmo que o `scripts/aovivo.sh` de produção faz, sem git nem publicação do Pages: de 30 em
     30 s, o `cli aovivo` com `--so-jogos` e `--intervalo 2`, e o que mudou vai para o balde, que
-    o site de testes serve logo. **Custo à APL: ~150 pedidos por jogo seguido** (estimativa de
-    04/12/2026: um pedido por volta durante o jogo e a convocatória antes).
+    o site de testes serve logo. **Custo à APL: ~95 a 135 pedidos por jogo seguido.** Medido no
+    piloto de 05 e 06/12/2026: 138 a 175, dos quais ~47 antes do apito; com o pré-jogo de 5 em 5
+    minutos (`cli._vale_a_ficha`, 06/12) esses passam a 1 a 5.
 
     O arquivo guarda-se em cada volta que mudou alguma coisa e antes dos ficheiros, pela mesma
     razão da `ronda`: se o botão do site de testes correr a meio, parte do mais recente.
@@ -231,15 +232,24 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
     raiz = pathlib.Path(a.raiz)
     raiz.mkdir(parents=True, exist_ok=True)
-    # os pedidos contam-se nas `Fonte` que a ronda abrir, como no `ensaio`; os emblemas ficam
-    # fora, como ficam da `Fonte` (ver `cli._buscar_emblema`), e a consola conta-os à parte
-    fontes: list = []
-    entrar = cli.Fonte.__enter__
+    # Os pedidos contam-se nas `Fonte` que a tarefa abrir, à saída de cada uma; os emblemas ficam
+    # fora, como ficam da `Fonte` (ver `cli._buscar_emblema`), e a consola conta-os à parte.
+    #
+    # **Guardam-se os números, e não a `Fonte`.** Até 06/12/2026 guardava-se cada `Fonte` numa
+    # lista para somar no fim, e no ciclo ao vivo há uma por volta — com o cliente `httpx` dela,
+    # e o contexto SSL do cliente, presos à lista até a corrida acabar. No piloto de 05 e 06/12 a
+    # memória subiu 0,7 MiB por volta (161 MiB em 154 voltas, 183 MiB em 184, fosse qual fosse o
+    # número de jogos), e os 256 MiB do contentor `lite` enchiam-se perto das 280 voltas, duas
+    # horas e meia. Medido no portátil nesse dia: 184 `Fonte` guardadas, +129 MiB; só os números,
+    # +5 MiB.
+    contagem = {"pedidos": 0, "por_tipo": Counter()}
+    sair = cli.Fonte.__exit__
 
-    def guardar(self):
-        fontes.append(self)
-        return entrar(self)
-    cli.Fonte.__enter__ = guardar  # type: ignore[method-assign]
+    def contar(self, *exc):
+        contagem["pedidos"] += self.pedidos
+        contagem["por_tipo"].update(self.por_tipo)
+        return sair(self, *exc)
+    cli.Fonte.__exit__ = contar  # type: ignore[method-assign]
     try:
         if a.tarefa == "ronda":
             medida = ronda(r2._balde_do_ambiente(), raiz)
@@ -250,10 +260,10 @@ def main(argv=None) -> int:
     except Exception as e:                      # rede, credenciais, R2: a linha de medida diz o quê
         medida = {"codigo": 1, "erro": f"{type(e).__name__}: {e}"}
     finally:
-        cli.Fonte.__enter__ = entrar  # type: ignore[method-assign]
-    medida["pedidos"] = sum(f.pedidos for f in fontes)
+        cli.Fonte.__exit__ = sair  # type: ignore[method-assign]
+    medida["pedidos"] = contagem["pedidos"]
     # somados: no ciclo ao vivo há uma `Fonte` por volta
-    medida["por_tipo"] = dict(sum((Counter(f.por_tipo) for f in fontes), Counter()))
+    medida["por_tipo"] = dict(contagem["por_tipo"])
     pico = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     medida["memoria_pico_mib"] = round(pico / 2**20 if sys.platform == "darwin" else pico / 2**10, 1)
     medida["origem_ronda"] = os.environ.get("ORIGEM_RONDA")

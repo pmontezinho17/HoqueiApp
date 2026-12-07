@@ -163,3 +163,37 @@ class TestOAoVivoNoContentor:
     def test_sem_arquivo_nao_pede_nada(self, tmp_path):
         m = contentor.aovivo(BaldeFalso(), tmp_path, [7], correr=lambda a: 1 / 0)
         assert m["codigo"] == 3
+
+
+class TestAMedidaNaoPrendeAsFontes:
+    """Até 06/12/2026 o `main` guardava cada `Fonte` para somar os pedidos no fim — uma por volta
+    no ciclo ao vivo, cada uma com o seu cliente `httpx`. No piloto a memória subiu 0,7 MiB por
+    volta. Conta-se à saída, e a `Fonte` fica livre para o coletor."""
+
+    def test_soma_os_pedidos_de_todas_as_voltas_sem_guardar_nenhuma(self, tmp_path, monkeypatch, capsys):
+        import gc
+        import weakref
+
+        from hoquei import cli
+        vivas = []
+
+        def tres_voltas(_balde, _raiz):
+            for n in (2, 3, 4):
+                f = cli.Fonte("aplisboa")
+                with f:
+                    f.pedidos = n
+                    f.por_tipo = {"ficha": n}
+                vivas.append(weakref.ref(f))
+                del f
+                # ainda dentro da corrida, que é onde a memória se acumulava
+                gc.collect()
+                assert vivas[-1]() is None, "a Fonte da volta ficou presa durante a corrida"
+            return {"codigo": 0}
+
+        monkeypatch.setattr(contentor, "ronda", tres_voltas)
+        monkeypatch.setattr(contentor.r2, "_balde_do_ambiente", lambda: None)
+        assert contentor.main(["ronda", "--raiz", str(tmp_path)]) == 0
+        medida = json.loads(capsys.readouterr().out.strip().splitlines()[-1])["ronda"]
+        assert medida["pedidos"] == 9 and medida["por_tipo"] == {"ficha": 9}
+        # e a classe volta a ser a de antes, para não contar a dobrar na corrida seguinte
+        assert cli.Fonte.__exit__.__name__ == "__exit__"
