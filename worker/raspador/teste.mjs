@@ -1,4 +1,4 @@
-import { ANTES_MS, PULSO_MS, TAREFAS, autorizado, decidir, fimDaCorrida, fimDoExec, medidaDoEnsaio, planoValido } from './src/regras.js';
+import { ANTES_MS, PULSO_MS, TAREFAS, autorizado, decidir, fimDaCorrida, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaRonda, planoValido, resumoDaCorrida } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -95,6 +95,39 @@ await t('o despertador: acorda 30 min antes, lança na janela, e acaba quando tu
   assert.equal(decidir(jogos, [], h('18:01')).lancar, null);
   // tudo terminado: o plano acabou
   assert.deepEqual(decidir(jogos, [1, 2], h('19:00', '06')), { lancar: null, acordar: null });
+});
+
+
+await t('modo automático: a ronda da noite pede o --noite, e o ao vivo o --rondas', () => {
+  assert.deepEqual(TAREFAS.ronda.comando().slice(-1), ['ronda']);
+  assert.deepEqual(TAREFAS.ronda.comando({ noite: true }).slice(-2), ['ronda', '--noite']);
+  assert.equal(TAREFAS.aovivo.comando({ jogos: [1, 2] }).includes('--rondas'), false);
+  assert.deepEqual(TAREFAS.aovivo.comando({ jogos: [1, 2], rondas: true }).slice(-3), ['--jogos', '1,2', '--rondas']);
+});
+
+await t('o plano da ronda: lista vazia vale, sem plano fica o que havia', () => {
+  assert.equal(planoDaRonda({ ronda: { codigo: 0 } }), null);
+  assert.equal(planoDaRonda(null), null);
+  assert.deepEqual(planoDaRonda({ ronda: { plano: [] } }), []);
+  assert.deepEqual(planoDaRonda({ ronda: { plano: [
+    { id: 5, inicio: '2026-12-06T14:00:00+00:00' }, { id: 'x', inicio: 'amanhã' }, { id: 6 }] } }),
+  [{ id: 5, inicio: '2026-12-06T14:00:00.000Z' }]);
+});
+
+await t('os terminados acumulam-se de corrida para corrida', () => {
+  // o piloto: a das 15:00 deixou [10100]; a das 20:00, sem ele, os da manhã e os da noite
+  assert.deepEqual(juntarTerminados([10100], [10031, 10058, 10176]), [10031, 10058, 10100, 10176]);
+  assert.deepEqual(juntarTerminados(undefined, [3, 3, 1]), [1, 3]);
+  assert.deepEqual(juntarTerminados([2], undefined), [2]);
+});
+
+await t('o histórico guarda pedidos e memória de cada corrida', () => {
+  const r = { estado: 'acabou', codigo: 0, inicio: 'i', fim: 'f',
+    medida: { aovivo: { pedidos: 175, por_tipo: { ficha: 174 }, memoria_pico_mib: 182.1, voltas: 184, rondas_depois_dos_jogos: 1 } } };
+  assert.deepEqual(resumoDaCorrida('aovivo', r), { tarefa: 'aovivo', inicio: 'i', fim: 'f', estado: 'acabou', codigo: 0,
+    pedidos: 175, por_tipo: { ficha: 174 }, memoria_pico_mib: 182.1, voltas: 184, rondas_depois_dos_jogos: 1 });
+  assert.equal(resumoDaCorrida('ronda', { estado: 'falhou', medida: null }).pedidos, null);
+  assert.equal(resumoDaCorrida('ronda', { medida: { ronda: { plano: [{}, {}] } } }).jogos_no_plano, 2);
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }

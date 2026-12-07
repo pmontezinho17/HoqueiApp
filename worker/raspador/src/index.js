@@ -1,5 +1,8 @@
 import { DurableObject } from 'cloudflare:workers';
-import { PULSO_MS, TAREFAS, autorizado, decidir, fimDoExec, planoValido } from './regras.js';
+import {
+  HISTORICO_MAX, PULSO_MS, TAREFAS, autorizado, decidir, fimDoExec, juntarTerminados, planoDaRonda,
+  planoValido, resumoDaCorrida,
+} from './regras.js';
 
 /**
  * Um só objecto, e por isso um só contentor de cada vez: a fonte aguenta um pedido por segundo, e
@@ -50,10 +53,48 @@ export class Raspador extends DurableObject {
         erro: String(e?.message ?? e) };
     }
     await this.ctx.storage.put('ultimo', { ...r, tarefa: nome });
+    const historico = (await this.ctx.storage.get('historico')) ?? [];
+    await this.ctx.storage.put('historico', [...historico, resumoDaCorrida(nome, r)].slice(-HISTORICO_MAX));
     // acabada a tarefa, não há razão para pagar mais um segundo de contentor
     await c.destroy().catch(() => undefined);
+    // **No modo automático, a ronda deixa o plano dos jogos a seguir.** Uma ronda que falhou não
+    // deixa nenhum, e fica o que havia; uma lista vazia é um dia sem jogos, e vale.
+    if (nome === 'ronda' && (await this.ctx.storage.get('automatico'))) {
+      const plano = planoDaRonda(r.medida);
+      if (plano?.length) await this.planear(plano);
+      else if (plano) await this.ctx.storage.delete('plano');
+    }
     // e o despertador decide já o que vem a seguir, em vez de esperar pelo pulso
-    if (nome === 'aovivo') await this.ctx.storage.setAlarm(Date.now() + 5000);
+    if (nome === 'aovivo' || (await this.ctx.storage.get('noite_pendente'))) {
+      await this.ctx.storage.setAlarm(Date.now() + 5000);
+    }
+  }
+
+  /**
+   * **O modo automático** (06/12/2026): uma ronda às 23:30, o plano dos jogos tirado dela, o ao
+   * vivo de cada jogo e a ronda 40 min depois de cada bloco. Desligado por omissão, e desligado
+   * custa zero pedidos — é o que o site de testes custava até aqui, por decisão do dono a 30/10.
+   *
+   * **Ligado, a APL recebe os jogos do site de testes além dos de produção**, enquanto os dois
+   * correrem lado a lado: ~59 pedidos à noite, ~95 a 135 por jogo e ~59 por bloco de jogos. Por
+   * isso liga-se para uma medição com data, como o piloto de 05/12, e desliga-se a seguir.
+   */
+  async automatico(ligado) {
+    await this.ctx.storage.put('automatico', ligado);
+    if (!ligado) await this.ctx.storage.delete('noite_pendente');
+    return { automatico: ligado };
+  }
+
+  /** A ronda das 23:30, lançada pelo `cron` do Worker. Com o contentor ocupado, fica para depois. */
+  async noite() {
+    if (!(await this.ctx.storage.get('automatico'))) return { estado: 'desligado' };
+    if (this.ctx.container.running) {
+      // um jogo das 22:00 ainda pode estar a ser seguido: a ronda corre quando ele acabar
+      await this.ctx.storage.put('noite_pendente', true);
+      return { estado: 'pendente' };
+    }
+    await this.ctx.storage.delete('noite_pendente');
+    return this.lancar('ronda', { noite: true });
   }
 
   /** O plano do piloto ao vivo: guarda-o e acorda já, para decidir. */
@@ -72,7 +113,11 @@ export class Raspador extends DurableObject {
   }
 
   async progresso(p) {
-    await this.ctx.storage.put('progresso', { ...p, em: new Date().toISOString() });
+    // só os terminados passam de um aviso para o seguinte: o `fim` de uma corrida antiga, se
+    // passasse, fazia o despertador dar por acabada a corrida nova
+    const antes = (await this.ctx.storage.get('progresso')) ?? {};
+    await this.ctx.storage.put('progresso', { ...p, terminados: juntarTerminados(antes.terminados, p.terminados),
+      em: new Date().toISOString() });
   }
 
   /**
@@ -81,9 +126,13 @@ export class Raspador extends DurableObject {
    * contentor corre, e 30 min antes do próximo jogo quando não corre.
    */
   async alarm() {
+    const c = this.ctx.container;
+    if (!c.running && (await this.ctx.storage.get('noite_pendente'))) {
+      await this.noite();
+      return;
+    }
     const plano = await this.ctx.storage.get('plano');
     if (!plano) return;
-    const c = this.ctx.container;
     const prog = (await this.ctx.storage.get('progresso')) ?? {};
     if (c.running) {
       // Se o objecto tiver sido despejado a meio, ninguém recebeu o fim do `exec` e o contentor
@@ -107,18 +156,22 @@ export class Raspador extends DurableObject {
       await this.ctx.storage.setAlarm(pausa);
       return;
     }
-    if (d.lancar) await this.lancar('aovivo', { jogos: d.lancar });
+    if (d.lancar) {
+      await this.lancar('aovivo', { jogos: d.lancar, rondas: !!(await this.ctx.storage.get('automatico')) });
+    }
     if (d.acordar) await this.ctx.storage.setAlarm(d.acordar);
     else await this.ctx.storage.put('plano', { ...plano, acabou: new Date().toISOString() });
   }
 
   async ultimo() {
-    const [ultimo, plano, progresso, alarme] = await Promise.all([
+    const [ultimo, plano, progresso, alarme, automatico, historico] = await Promise.all([
       this.ctx.storage.get('ultimo'), this.ctx.storage.get('plano'),
       this.ctx.storage.get('progresso'), this.ctx.storage.getAlarm(),
+      this.ctx.storage.get('automatico'), this.ctx.storage.get('historico'),
     ]);
-    return { ...(ultimo ?? { estado: 'nunca correu' }),
-      ...(plano && { plano, progresso, acorda: alarme && new Date(alarme).toISOString() }) };
+    return { ...(ultimo ?? { estado: 'nunca correu' }), automatico: !!automatico,
+      ...(plano && { plano, progresso, acorda: alarme && new Date(alarme).toISOString() }),
+      historico: historico ?? [] };
   }
 }
 
@@ -134,7 +187,7 @@ export default {
     if (!(await autorizado(pedido.headers.get('Authorization'), env.CHAVE))) {
       return new Response('sem chave\n', { status: 401 });
     }
-    const raspador = env.RASPADOR.get(env.RASPADOR.jurisdiction('eu').idFromName('dev'));
+    const raspador = oRaspador(env);
     const { pathname } = new URL(pedido.url);
     const post = pedido.method === 'POST';
     if (post && pathname === '/aovivo') {
@@ -144,6 +197,13 @@ export default {
       return Response.json(await raspador.planear(jogos));
     }
     if (post && pathname === '/aovivo/cancelar') return Response.json(await raspador.cancelar());
+    if (post && pathname === '/automatico') {
+      const corpo = await pedido.json().catch(() => null);
+      if (typeof corpo?.ligado !== 'boolean') {
+        return Response.json({ erro: 'corpo: {"ligado": true} ou {"ligado": false}' }, { status: 400 });
+      }
+      return Response.json(await raspador.automatico(corpo.ligado));
+    }
     if (post && pathname === '/progresso') {
       await raspador.progresso(await pedido.json());
       return new Response(null, { status: 204 });
@@ -153,4 +213,17 @@ export default {
     if (pathname === '/estado') return Response.json(await raspador.ultimo());
     return new Response('nada aqui\n', { status: 404 });
   },
+
+  /**
+   * O `cron` das 23:30 UTC, a mesma hora do fecho de produção (`RONDAS` do `worker/relogio`). Só
+   * faz alguma coisa com o modo automático ligado; desligado, não custa um pedido.
+   */
+  async scheduled(_evento, env, ctx) {
+    ctx.waitUntil(oRaspador(env).noite());
+  },
 };
+
+/** o único objecto, na UE: um contentor de cada vez contra a fonte */
+function oRaspador(env) {
+  return env.RASPADOR.get(env.RASPADOR.jurisdiction('eu').idFromName('dev'));
+}

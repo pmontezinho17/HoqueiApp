@@ -84,12 +84,15 @@ export const TAREFAS = {
   },
   ronda: {
     internet: true, tecto: 1800, inactividade: 20 * 60 * 1000,
-    comando: () => ['.venv/bin/python', '-m', 'hoquei.contentor', 'ronda'],
+    // `noite`: a das 23:30 do modo automático, com os boletins e o Mérito a rever
+    comando: ({ noite } = {}) => ['.venv/bin/python', '-m', 'hoquei.contentor', 'ronda', ...(noite ? ['--noite'] : [])],
     ambiente: DA_FONTE,
   },
   aovivo: {
     internet: true, tecto: 6 * 3600, inactividade: 6 * 3600 * 1000,
-    comando: ({ jogos }) => ['.venv/bin/python', '-m', 'hoquei.contentor', 'aovivo', '--jogos', jogos.join(',')],
+    // `rondas`: no modo automático, a ronda 40 min depois dos jogos, para o boletim
+    comando: ({ jogos, rondas }) => ['.venv/bin/python', '-m', 'hoquei.contentor', 'aovivo', '--jogos', jogos.join(','),
+      ...(rondas ? ['--rondas'] : [])],
     // o contentor avisa o Worker do progresso de cada volta, com a mesma chave que o lança
     ambiente: (env) => ({ ...DA_FONTE(env), WORKER: ENDERECO, CHAVE: env.CHAVE }),
   },
@@ -147,4 +150,58 @@ export function fimDoExec(inicio, fim, { exitCode, stdout, stderr }) {
   const r = { ...fimDaCorrida(inicio, fim, erro), medida: medidaDoEnsaio(stdout) };
   if (erro) r.saida = String(stderr ?? '').slice(-800);
   return r;
+}
+
+/** quantos jogos pode ter o plano que a ronda deixa: um sábado cheio tem ~40, e há folga */
+export const PLANO_MAX = 150;
+
+/**
+ * **O plano que a ronda deixou**, no modo automático (06/12/2026): os jogos das próximas 36 h,
+ * cada um com a hora de início, lidos da última linha da ronda. É o desenho do dono: uma ronda à
+ * noite identifica os jogos, e o despertador acorda 30 min antes de cada um.
+ *
+ * `null` quando a ronda não deixou plano nenhum (falhou, ou é uma versão antiga do contentor) —
+ * aí fica o que havia. Uma lista vazia quer dizer "amanhã não há jogos", e vale.
+ */
+export function planoDaRonda(medida) {
+  const plano = medida?.ronda?.plano;
+  if (!Array.isArray(plano)) return null;
+  const bons = [];
+  for (const j of plano.slice(0, PLANO_MAX)) {
+    const id = Number(j?.id), inicio = Date.parse(j?.inicio);
+    if (Number.isInteger(id) && id > 0 && !Number.isNaN(inicio)) bons.push({ id, inicio: new Date(inicio).toISOString() });
+  }
+  return bons;
+}
+
+/**
+ * Os terminados acumulam-se de corrida para corrida.
+ *
+ * Até 06/12/2026 cada aviso de progresso substituía a lista, e cada corrida só conhecia os jogos
+ * que lhe tinham dado. No piloto, a corrida das 15:00 de sábado deixou `[10100]`, e a das 20:00,
+ * lançada com os outros nove, deixou os da manhã e os da noite — sem o 10100. O despertador
+ * voltava a contar com jogos já acabados. Não custou pedidos, porque o `cli aovivo` não pede um
+ * jogo terminado; mas o `/estado` mentia.
+ */
+export function juntarTerminados(antes, agora) {
+  return [...new Set([...(antes ?? []), ...(agora ?? [])])].sort((a, b) => a - b);
+}
+
+/** quantas corridas o `/estado` lembra: um fim de semana inteiro cabe com folga */
+export const HISTORICO_MAX = 40;
+
+/**
+ * O resumo de uma corrida para o histórico do `/estado`. Até 06/12/2026 só ficava a última, e as
+ * corridas da tarde do piloto perderam-se debaixo das da noite: os pedidos e a memória delas não
+ * se mediram.
+ */
+export function resumoDaCorrida(nome, r) {
+  const m = r?.medida?.[nome] ?? {};
+  return {
+    tarefa: nome, inicio: r?.inicio, fim: r?.fim, estado: r?.estado, codigo: r?.codigo,
+    pedidos: m.pedidos ?? null, por_tipo: m.por_tipo ?? null, memoria_pico_mib: m.memoria_pico_mib ?? null,
+    ...(m.voltas !== undefined && { voltas: m.voltas }),
+    ...(m.rondas_depois_dos_jogos !== undefined && { rondas_depois_dos_jogos: m.rondas_depois_dos_jogos }),
+    ...(m.plano && { jogos_no_plano: m.plano.length }),
+  };
 }
