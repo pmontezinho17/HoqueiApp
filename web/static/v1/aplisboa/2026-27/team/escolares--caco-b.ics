@@ -8,4 +8,134 @@ X-WR-CALDESC:Jogos de Caco B (Escolares)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10525@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T013000Z
+SUMMARY:🏑 Escolares 🏑 A Stuart HCM B vs Caco B
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM B vs Caco B\nENCONTROS DISTRITAIS ESCOLARES - 2ª 
+ FASE NIVEL II B- SERIE I · ESCOLARES\nPAV.PROF.JOÃO CAMPELO\nhttps://hoq
+ uei.pages.dev/jogo/10525\nDados da Associação de Patinagem de Lisboa. Si
+ te não oficial.
+URL:https://hoquei.pages.dev/jogo/10525
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10529@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T013000Z
+SUMMARY:🏑 Escolares 🏑 Caco B vs Sporting CP B
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco B vs Sporting CP B\nENCONTROS DISTRITAIS ESCOLARES - 2ª F
+ ASE NIVEL II B- SERIE I · ESCOLARES\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pa
+ ges.dev/jogo/10529\nDados da Associação de Patinagem de Lisboa. Site nã
+ o oficial.
+URL:https://hoquei.pages.dev/jogo/10529
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10532@hoquei.pages.dev
+DTSTAMP:20270117T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T013000Z
+SUMMARY:🏑 Escolares 🏑 UD Vilafranquense B vs Caco B
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense B vs Caco B\nENCONTROS DISTRITAIS ESCOLARES -
+  2ª FASE NIVEL II B- SERIE I · ESCOLARES\nPAV. VILAFRANQUENSE\nhttps://h
+ oquei.pages.dev/jogo/10532\nDados da Associação de Patinagem de Lisboa. 
+ Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10532
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10533@hoquei.pages.dev
+DTSTAMP:20270124T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T013000Z
+SUMMARY:🏑 Escolares 🏑 CD Paço Arcos B vs Caco B
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+DESCRIPTION:CD Paço Arcos B vs Caco B\nENCONTROS DISTRITAIS ESCOLARES - 2
+ ª FASE NIVEL II B- SERIE I · ESCOLARES\nPAV. PAÇO DE ARCOS\nhttps://hoq
+ uei.pages.dev/jogo/10533\nDados da Associação de Patinagem de Lisboa. Si
+ te não oficial.
+URL:https://hoquei.pages.dev/jogo/10533
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10537@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T013000Z
+SUMMARY:🏑 Escolares 🏑 Caco B vs Parede FC B
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco B vs Parede FC B\nENCONTROS DISTRITAIS ESCOLARES - 2ª FAS
+ E NIVEL II B- SERIE I · ESCOLARES\nPAV.C.A.C.OURIQUE\nhttps://hoquei.page
+ s.dev/jogo/10537\nDados da Associação de Patinagem de Lisboa. Site não 
+ oficial.
+URL:https://hoquei.pages.dev/jogo/10537
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10540@hoquei.pages.dev
+DTSTAMP:20270207T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T013000Z
+SUMMARY:🏑 Escolares 🏑 Caco B vs A Stuart HCM B
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco B vs A Stuart HCM B\nENCONTROS DISTRITAIS ESCOLARES - 2ª 
+ FASE NIVEL II B- SERIE I · ESCOLARES\nPAV.C.A.C.OURIQUE\nhttps://hoquei.p
+ ages.dev/jogo/10540\nDados da Associação de Patinagem de Lisboa. Site n
+ ão oficial.
+URL:https://hoquei.pages.dev/jogo/10540
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10544@hoquei.pages.dev
+DTSTAMP:20270214T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T013000Z
+SUMMARY:🏑 Escolares 🏑 Sporting CP B vs Caco B
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP B vs Caco B\nENCONTROS DISTRITAIS ESCOLARES - 2ª F
+ ASE NIVEL II B- SERIE I · ESCOLARES\nPAV.G.S.SACAVENENSE\nhttps://hoquei.
+ pages.dev/jogo/10544\nDados da Associação de Patinagem de Lisboa. Site n
+ ão oficial.
+URL:https://hoquei.pages.dev/jogo/10544
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10547@hoquei.pages.dev
+DTSTAMP:20270221T000000Z
+DTSTART:20270221T000000Z
+DTEND:20270221T013000Z
+SUMMARY:🏑 Escolares 🏑 Caco B vs UD Vilafranquense B
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco B vs UD Vilafranquense B\nENCONTROS DISTRITAIS ESCOLARES -
+  2ª FASE NIVEL II B- SERIE I · ESCOLARES\nPAV.C.A.C.OURIQUE\nhttps://hoq
+ uei.pages.dev/jogo/10547\nDados da Associação de Patinagem de Lisboa. Si
+ te não oficial.
+URL:https://hoquei.pages.dev/jogo/10547
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10548@hoquei.pages.dev
+DTSTAMP:20270228T000000Z
+DTSTART:20270228T000000Z
+DTEND:20270228T013000Z
+SUMMARY:🏑 Escolares 🏑 Caco B vs CD Paço Arcos B
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco B vs CD Paço Arcos B\nENCONTROS DISTRITAIS ESCOLARES - 2
+ ª FASE NIVEL II B- SERIE I · ESCOLARES\nPAV.C.A.C.OURIQUE\nhttps://hoque
+ i.pages.dev/jogo/10548\nDados da Associação de Patinagem de Lisboa. Site
+  não oficial.
+URL:https://hoquei.pages.dev/jogo/10548
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10552@hoquei.pages.dev
+DTSTAMP:20270307T000000Z
+DTSTART:20270307T163000Z
+DTEND:20270307T180000Z
+SUMMARY:🏑 Escolares 🏑 Parede FC B vs Caco B
+LOCATION:Pavilhão Parede F.C.
+DESCRIPTION:Parede FC B vs Caco B\nENCONTROS DISTRITAIS ESCOLARES - 2ª FAS
+ E NIVEL II B- SERIE I · ESCOLARES\nPAV. PAREDE\nhttps://hoquei.pages.dev/
+ jogo/10552\nDados da Associação de Patinagem de Lisboa. Site não oficia
+ l.
+URL:https://hoquei.pages.dev/jogo/10552
+END:VEVENT
 END:VCALENDAR

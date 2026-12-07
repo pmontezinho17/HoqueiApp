@@ -8,4 +8,130 @@ X-WR-CALDESC:Jogos de UF Entroncamento (Sub-19)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10346@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T013000Z
+SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos A vs UF Entroncamento
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+DESCRIPTION:CD Paço Arcos A vs UF Entroncamento\nCAMP. REG. SUB-19 - 2ª F
+ ASE · Série E · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/j
+ ogo/10346\nDados da Associação de Patinagem de Lisboa. Site não oficial
+ .
+URL:https://hoquei.pages.dev/jogo/10346
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10348@hoquei.pages.dev
+DTSTAMP:20261220T000000Z
+DTSTART:20261220T000000Z
+DTEND:20261220T013000Z
+SUMMARY:🏑 Sub-19 🏑 UF Entroncamento vs HC Turquel
+LOCATION:Pavilhão Albano Mateus
+DESCRIPTION:UF Entroncamento vs HC Turquel\nCAMP. REG. SUB-19 - 2ª FASE ·
+  Série E · SUB-19\nPAV. A. MATEUS- ENTRONCAMENTO\nhttps://hoquei.pages.d
+ ev/jogo/10348\nDados da Associação de Patinagem de Lisboa. Site não ofi
+ cial.
+URL:https://hoquei.pages.dev/jogo/10348
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10352@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T013000Z
+SUMMARY:🏑 Sub-19 🏑 UF Entroncamento vs AD Oeiras
+LOCATION:Pavilhão Albano Mateus
+DESCRIPTION:UF Entroncamento vs AD Oeiras\nCAMP. REG. SUB-19 - 2ª FASE · 
+ Série E · SUB-19\nPAV. A. MATEUS- ENTRONCAMENTO\nhttps://hoquei.pages.de
+ v/jogo/10352\nDados da Associação de Patinagem de Lisboa. Site não ofic
+ ial.
+URL:https://hoquei.pages.dev/jogo/10352
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10355@hoquei.pages.dev
+DTSTAMP:20270117T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T013000Z
+SUMMARY:🏑 Sub-19 🏑 SL Benfica vs UF Entroncamento
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica vs UF Entroncamento\nCAMP. REG. SUB-19 - 2ª FASE ·
+  Série E · SUB-19\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10355\nDa
+ dos da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10355
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10356@hoquei.pages.dev
+DTSTAMP:20270124T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T013000Z
+SUMMARY:🏑 Sub-19 🏑 UF Entroncamento vs Sporting CP
+LOCATION:Pavilhão Albano Mateus
+DESCRIPTION:UF Entroncamento vs Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série E · SUB-19\nPAV. A. MATEUS- ENTRONCAMENTO\nhttps://hoquei.pages
+ .dev/jogo/10356\nDados da Associação de Patinagem de Lisboa. Site não o
+ ficial.
+URL:https://hoquei.pages.dev/jogo/10356
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10361@hoquei.pages.dev
+DTSTAMP:20270130T000000Z
+DTSTART:20270130T000000Z
+DTEND:20270130T013000Z
+SUMMARY:🏑 Sub-19 🏑 UF Entroncamento vs CD Paço Arcos A
+LOCATION:Pavilhão Albano Mateus
+DESCRIPTION:UF Entroncamento vs CD Paço Arcos A\nCAMP. REG. SUB-19 - 2ª F
+ ASE · Série E · SUB-19\nPAV. A. MATEUS- ENTRONCAMENTO\nhttps://hoquei.p
+ ages.dev/jogo/10361\nDados da Associação de Patinagem de Lisboa. Site n
+ ão oficial.
+URL:https://hoquei.pages.dev/jogo/10361
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10363@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T013000Z
+SUMMARY:🏑 Sub-19 🏑 HC Turquel vs UF Entroncamento
+LOCATION:Hockey club Turquel
+DESCRIPTION:HC Turquel vs UF Entroncamento\nCAMP. REG. SUB-19 - 2ª FASE ·
+  Série E · SUB-19\nPAV. HC TURQUEL\nhttps://hoquei.pages.dev/jogo/10363\
+ nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10363
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10367@hoquei.pages.dev
+DTSTAMP:20270207T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T013000Z
+SUMMARY:🏑 Sub-19 🏑 AD Oeiras vs UF Entroncamento
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras vs UF Entroncamento\nCAMP. REG. SUB-19 - 2ª FASE · 
+ Série E · SUB-19\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10367\n
+ Dados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10367
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10370@hoquei.pages.dev
+DTSTAMP:20270214T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T013000Z
+SUMMARY:🏑 Sub-19 🏑 UF Entroncamento vs SL Benfica
+LOCATION:Pavilhão Albano Mateus
+DESCRIPTION:UF Entroncamento vs SL Benfica\nCAMP. REG. SUB-19 - 2ª FASE ·
+  Série E · SUB-19\nPAV. A. MATEUS- ENTRONCAMENTO\nhttps://hoquei.pages.d
+ ev/jogo/10370\nDados da Associação de Patinagem de Lisboa. Site não ofi
+ cial.
+URL:https://hoquei.pages.dev/jogo/10370
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10371@hoquei.pages.dev
+DTSTAMP:20270221T000000Z
+DTSTART:20270221T163000Z
+DTEND:20270221T180000Z
+SUMMARY:🏑 Sub-19 🏑 Sporting CP vs UF Entroncamento
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP vs UF Entroncamento\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série E · SUB-19\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/
+ 10371\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10371
+END:VEVENT
 END:VCALENDAR

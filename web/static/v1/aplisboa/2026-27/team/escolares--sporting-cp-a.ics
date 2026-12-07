@@ -8,4 +8,134 @@ X-WR-CALDESC:Jogos de Sporting CP A (Escolares)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10436@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T013000Z
+SUMMARY:🏑 Escolares 🏑 Sporting CP A vs Parede FC A
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP A vs Parede FC A\nENCONTROS DISTRITAIS ESCOLARES - 
+ 2ª FASE NIVEL I · Série F · ESCOLARES\nPAV.G.S.SACAVENENSE\nhttps://ho
+ quei.pages.dev/jogo/10436\nDados da Associação de Patinagem de Lisboa. S
+ ite não oficial.
+URL:https://hoquei.pages.dev/jogo/10436
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10439@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T013000Z
+SUMMARY:🏑 Escolares 🏑 AE Fisica D A vs Sporting CP A
+LOCATION:Fisica Torres Vedras
+DESCRIPTION:AE Fisica D A vs Sporting CP A\nENCONTROS DISTRITAIS ESCOLARES 
+ - 2ª FASE NIVEL I · Série F · ESCOLARES\nPAV. FÍSICA TORRES VEDRAS\nh
+ ttps://hoquei.pages.dev/jogo/10439\nDados da Associação de Patinagem de 
+ Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10439
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10440@hoquei.pages.dev
+DTSTAMP:20270117T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T013000Z
+SUMMARY:🏑 Escolares 🏑 Sporting CP A vs HC Lourinhã
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP A vs HC Lourinhã\nENCONTROS DISTRITAIS ESCOLARES -
+  2ª FASE NIVEL I · Série F · ESCOLARES\nPAV.G.S.SACAVENENSE\nhttps://h
+ oquei.pages.dev/jogo/10440\nDados da Associação de Patinagem de Lisboa. 
+ Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10440
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10444@hoquei.pages.dev
+DTSTAMP:20270124T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T013000Z
+SUMMARY:🏑 Escolares 🏑 Caco A vs Sporting CP A
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco A vs Sporting CP A\nENCONTROS DISTRITAIS ESCOLARES - 2ª F
+ ASE NIVEL I · Série F · ESCOLARES\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pa
+ ges.dev/jogo/10444\nDados da Associação de Patinagem de Lisboa. Site nã
+ o oficial.
+URL:https://hoquei.pages.dev/jogo/10444
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10448@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T013000Z
+SUMMARY:🏑 Escolares 🏑 Sporting CP A vs AD Oeiras A
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP A vs AD Oeiras A\nENCONTROS DISTRITAIS ESCOLARES - 
+ 2ª FASE NIVEL I · Série F · ESCOLARES\nPAV.G.S.SACAVENENSE\nhttps://ho
+ quei.pages.dev/jogo/10448\nDados da Associação de Patinagem de Lisboa. S
+ ite não oficial.
+URL:https://hoquei.pages.dev/jogo/10448
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10451@hoquei.pages.dev
+DTSTAMP:20270207T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T013000Z
+SUMMARY:🏑 Escolares 🏑 Parede FC A vs Sporting CP A
+LOCATION:Pavilhão Parede F.C.
+DESCRIPTION:Parede FC A vs Sporting CP A\nENCONTROS DISTRITAIS ESCOLARES - 
+ 2ª FASE NIVEL I · Série F · ESCOLARES\nPAV. PAREDE\nhttps://hoquei.pag
+ es.dev/jogo/10451\nDados da Associação de Patinagem de Lisboa. Site não
+  oficial.
+URL:https://hoquei.pages.dev/jogo/10451
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10454@hoquei.pages.dev
+DTSTAMP:20270214T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T013000Z
+SUMMARY:🏑 Escolares 🏑 Sporting CP A vs AE Fisica D A
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP A vs AE Fisica D A\nENCONTROS DISTRITAIS ESCOLARES 
+ - 2ª FASE NIVEL I · Série F · ESCOLARES\nPAV.G.S.SACAVENENSE\nhttps://
+ hoquei.pages.dev/jogo/10454\nDados da Associação de Patinagem de Lisboa.
+  Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10454
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10455@hoquei.pages.dev
+DTSTAMP:20270221T000000Z
+DTSTART:20270221T000000Z
+DTEND:20270221T013000Z
+SUMMARY:🏑 Escolares 🏑 HC Lourinhã vs Sporting CP A
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Lourinhã vs Sporting CP A\nENCONTROS DISTRITAIS ESCOLARES -
+  2ª FASE NIVEL I · Série F · ESCOLARES\nPAV. GIMNO. DA LOURINHÃ\nhttp
+ s://hoquei.pages.dev/jogo/10455\nDados da Associação de Patinagem de Lis
+ boa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10455
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10459@hoquei.pages.dev
+DTSTAMP:20270228T000000Z
+DTSTART:20270228T000000Z
+DTEND:20270228T013000Z
+SUMMARY:🏑 Escolares 🏑 Sporting CP A vs Caco A
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP A vs Caco A\nENCONTROS DISTRITAIS ESCOLARES - 2ª F
+ ASE NIVEL I · Série F · ESCOLARES\nPAV.G.S.SACAVENENSE\nhttps://hoquei.
+ pages.dev/jogo/10459\nDados da Associação de Patinagem de Lisboa. Site n
+ ão oficial.
+URL:https://hoquei.pages.dev/jogo/10459
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10463@hoquei.pages.dev
+DTSTAMP:20270307T000000Z
+DTSTART:20270307T163000Z
+DTEND:20270307T180000Z
+SUMMARY:🏑 Escolares 🏑 AD Oeiras A vs Sporting CP A
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras A vs Sporting CP A\nENCONTROS DISTRITAIS ESCOLARES - 
+ 2ª FASE NIVEL I · Série F · ESCOLARES\nPAV. A.D.OEIRAS\nhttps://hoquei
+ .pages.dev/jogo/10463\nDados da Associação de Patinagem de Lisboa. Site 
+ não oficial.
+URL:https://hoquei.pages.dev/jogo/10463
+END:VEVENT
 END:VCALENDAR

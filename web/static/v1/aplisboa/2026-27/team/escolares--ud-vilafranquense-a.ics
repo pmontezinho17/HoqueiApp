@@ -8,4 +8,134 @@ X-WR-CALDESC:Jogos de UD Vilafranquense A (Escolares)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10464@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T013000Z
+SUMMARY:🏑 Escolares 🏑 UD Vilafranquense A vs APAC Tojal
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense A vs APAC Tojal\nENCONTROS DISTRITAIS ESCOLAR
+ ES - 2ª FASE NIVEL I B · Série G · ESCOLARES\nPAV. VILAFRANQUENSE\nhtt
+ ps://hoquei.pages.dev/jogo/10464\nDados da Associação de Patinagem de Li
+ sboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10464
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10468@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T013000Z
+SUMMARY:🏑 Escolares 🏑 Criar-T GD vs UD Vilafranquense A
+LOCATION:Pavilhão de Hóquei do CRIAR-T
+DESCRIPTION:Criar-T GD vs UD Vilafranquense A\nENCONTROS DISTRITAIS ESCOLAR
+ ES - 2ª FASE NIVEL I B · Série G · ESCOLARES\nPAV.MUNI.LEONEL FERNANDE
+ S-G.D.CRIAR-T\nhttps://hoquei.pages.dev/jogo/10468\nDados da Associação 
+ de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10468
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10471@hoquei.pages.dev
+DTSTAMP:20270117T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T013000Z
+SUMMARY:🏑 Escolares 🏑 S Alenquer Benfica vs UD Vilafranquense A
+LOCATION:Sport Alenquer e Benfica
+DESCRIPTION:S Alenquer Benfica vs UD Vilafranquense A\nENCONTROS DISTRITAIS
+  ESCOLARES - 2ª FASE NIVEL I B · Série G · ESCOLARES\nPAV.S.ALENQUER E
+  BENFICA\nhttps://hoquei.pages.dev/jogo/10471\nDados da Associação de Pa
+ tinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10471
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10474@hoquei.pages.dev
+DTSTAMP:20270124T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T013000Z
+SUMMARY:🏑 Escolares 🏑 UD Vilafranquense A vs FSE/AJ Salesiana A
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense A vs FSE/AJ Salesiana A\nENCONTROS DISTRITAIS
+  ESCOLARES - 2ª FASE NIVEL I B · Série G · ESCOLARES\nPAV. VILAFRANQUE
+ NSE\nhttps://hoquei.pages.dev/jogo/10474\nDados da Associação de Patinag
+ em de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10474
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10477@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T013000Z
+SUMMARY:🏑 Escolares 🏑 HC Sintra vs UD Vilafranquense A
+LOCATION:Hockey Club de Sintra
+DESCRIPTION:HC Sintra vs UD Vilafranquense A\nENCONTROS DISTRITAIS ESCOLARE
+ S - 2ª FASE NIVEL I B · Série G · ESCOLARES\nPAV. HC SINTRA\nhttps://h
+ oquei.pages.dev/jogo/10477\nDados da Associação de Patinagem de Lisboa. 
+ Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10477
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10479@hoquei.pages.dev
+DTSTAMP:20270207T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T013000Z
+SUMMARY:🏑 Escolares 🏑 APAC Tojal vs UD Vilafranquense A
+LOCATION:APAC Tojal - Associação de Patinagem Atlético Clube do Tojal
+DESCRIPTION:APAC Tojal vs UD Vilafranquense A\nENCONTROS DISTRITAIS ESCOLAR
+ ES - 2ª FASE NIVEL I B · Série G · ESCOLARES\nPAV. A.P.A.C.TOJAL\nhttp
+ s://hoquei.pages.dev/jogo/10479\nDados da Associação de Patinagem de Lis
+ boa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10479
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10483@hoquei.pages.dev
+DTSTAMP:20270214T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T013000Z
+SUMMARY:🏑 Escolares 🏑 UD Vilafranquense A vs Criar-T GD
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense A vs Criar-T GD\nENCONTROS DISTRITAIS ESCOLAR
+ ES - 2ª FASE NIVEL I B · Série G · ESCOLARES\nPAV. VILAFRANQUENSE\nhtt
+ ps://hoquei.pages.dev/jogo/10483\nDados da Associação de Patinagem de Li
+ sboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10483
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10486@hoquei.pages.dev
+DTSTAMP:20270221T000000Z
+DTSTART:20270221T000000Z
+DTEND:20270221T013000Z
+SUMMARY:🏑 Escolares 🏑 UD Vilafranquense A vs S Alenquer Benfica
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense A vs S Alenquer Benfica\nENCONTROS DISTRITAIS
+  ESCOLARES - 2ª FASE NIVEL I B · Série G · ESCOLARES\nPAV. VILAFRANQUE
+ NSE\nhttps://hoquei.pages.dev/jogo/10486\nDados da Associação de Patinag
+ em de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10486
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10489@hoquei.pages.dev
+DTSTAMP:20270228T000000Z
+DTSTART:20270228T000000Z
+DTEND:20270228T013000Z
+SUMMARY:🏑 Escolares 🏑 FSE/AJ Salesiana A vs UD Vilafranquense A
+LOCATION:Salesianos do Estoril
+DESCRIPTION:FSE/AJ Salesiana A vs UD Vilafranquense A\nENCONTROS DISTRITAIS
+  ESCOLARES - 2ª FASE NIVEL I B · Série G · ESCOLARES\nPAV. SALESIANA\n
+ https://hoquei.pages.dev/jogo/10489\nDados da Associação de Patinagem de
+  Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10489
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10492@hoquei.pages.dev
+DTSTAMP:20270307T000000Z
+DTSTART:20270307T163000Z
+DTEND:20270307T180000Z
+SUMMARY:🏑 Escolares 🏑 UD Vilafranquense A vs HC Sintra
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense A vs HC Sintra\nENCONTROS DISTRITAIS ESCOLARE
+ S - 2ª FASE NIVEL I B · Série G · ESCOLARES\nPAV. VILAFRANQUENSE\nhttp
+ s://hoquei.pages.dev/jogo/10492\nDados da Associação de Patinagem de Lis
+ boa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10492
+END:VEVENT
 END:VCALENDAR

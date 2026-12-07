@@ -8,4 +8,127 @@ X-WR-CALDESC:Jogos de UD Vilafranquense (Sub-19)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10404@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T013000Z
+SUMMARY:🏑 Sub-19 🏑 UD Vilafranquense vs GD Sesimbra
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense vs GD Sesimbra\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série G · SUB-19\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/jogo/
+ 10404\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10404
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10408@hoquei.pages.dev
+DTSTAMP:20261220T000000Z
+DTSTART:20261220T000000Z
+DTEND:20261220T013000Z
+SUMMARY:🏑 Sub-19 🏑 FSE/AJ Salesiana vs UD Vilafranquense
+LOCATION:Salesianos do Estoril
+DESCRIPTION:FSE/AJ Salesiana vs UD Vilafranquense\nCAMP. REG. SUB-19 - 2ª 
+ FASE · Série G · SUB-19\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/
+ 10408\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10408
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10411@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T013000Z
+SUMMARY:🏑 Sub-19 🏑 Biblioteca IR vs UD Vilafranquense
+LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
+DESCRIPTION:Biblioteca IR vs UD Vilafranquense\nCAMP. REG. SUB-19 - 2ª FAS
+ E · Série G · SUB-19\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.dev/j
+ ogo/10411\nDados da Associação de Patinagem de Lisboa. Site não oficial
+ .
+URL:https://hoquei.pages.dev/jogo/10411
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10414@hoquei.pages.dev
+DTSTAMP:20270117T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T013000Z
+SUMMARY:🏑 Sub-19 🏑 UD Vilafranquense vs A Stuart HCM
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense vs A Stuart HCM\nCAMP. REG. SUB-19 - 2ª FASE
+  · Série G · SUB-19\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/jogo
+ /10414\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10414
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10417@hoquei.pages.dev
+DTSTAMP:20270124T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T013000Z
+SUMMARY:🏑 Sub-19 🏑 APAC Tojal vs UD Vilafranquense
+LOCATION:APAC Tojal - Associação de Patinagem Atlético Clube do Tojal
+DESCRIPTION:APAC Tojal vs UD Vilafranquense\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série G · SUB-19\nPAV. A.P.A.C.TOJAL\nhttps://hoquei.pages.dev/jogo/1
+ 0417\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10417
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10419@hoquei.pages.dev
+DTSTAMP:20270130T000000Z
+DTSTART:20270130T000000Z
+DTEND:20270130T013000Z
+SUMMARY:🏑 Sub-19 🏑 GD Sesimbra vs UD Vilafranquense
+LOCATION:Pavilhão Desportivo De Sesimbra
+DESCRIPTION:GD Sesimbra vs UD Vilafranquense\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série G · SUB-19\nPAV. SESIMBRA\nhttps://hoquei.pages.dev/jogo/10419\
+ nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10419
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10423@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T013000Z
+SUMMARY:🏑 Sub-19 🏑 UD Vilafranquense vs FSE/AJ Salesiana
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense vs FSE/AJ Salesiana\nCAMP. REG. SUB-19 - 2ª 
+ FASE · Série G · SUB-19\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/
+ jogo/10423\nDados da Associação de Patinagem de Lisboa. Site não oficia
+ l.
+URL:https://hoquei.pages.dev/jogo/10423
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10426@hoquei.pages.dev
+DTSTAMP:20270207T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T013000Z
+SUMMARY:🏑 Sub-19 🏑 UD Vilafranquense vs Biblioteca IR
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense vs Biblioteca IR\nCAMP. REG. SUB-19 - 2ª FAS
+ E · Série G · SUB-19\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/jog
+ o/10426\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10426
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10429@hoquei.pages.dev
+DTSTAMP:20270214T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T013000Z
+SUMMARY:🏑 Sub-19 🏑 A Stuart HCM vs UD Vilafranquense
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM vs UD Vilafranquense\nCAMP. REG. SUB-19 - 2ª FASE
+  · Série G · SUB-19\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/j
+ ogo/10429\nDados da Associação de Patinagem de Lisboa. Site não oficial
+ .
+URL:https://hoquei.pages.dev/jogo/10429
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10432@hoquei.pages.dev
+DTSTAMP:20270221T000000Z
+DTSTART:20270221T163000Z
+DTEND:20270221T180000Z
+SUMMARY:🏑 Sub-19 🏑 UD Vilafranquense vs APAC Tojal
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense vs APAC Tojal\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série G · SUB-19\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/jogo/
+ 10432\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10432
+END:VEVENT
 END:VCALENDAR

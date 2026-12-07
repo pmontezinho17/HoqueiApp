@@ -8,4 +8,126 @@ X-WR-CALDESC:Jogos de CD Paço Arcos A (Sub-19)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10346@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T013000Z
+SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos A vs UF Entroncamento
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+DESCRIPTION:CD Paço Arcos A vs UF Entroncamento\nCAMP. REG. SUB-19 - 2ª F
+ ASE · Série E · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/j
+ ogo/10346\nDados da Associação de Patinagem de Lisboa. Site não oficial
+ .
+URL:https://hoquei.pages.dev/jogo/10346
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10349@hoquei.pages.dev
+DTSTAMP:20261220T000000Z
+DTSTART:20261220T000000Z
+DTEND:20261220T013000Z
+SUMMARY:🏑 Sub-19 🏑 AD Oeiras vs CD Paço Arcos A
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras vs CD Paço Arcos A\nCAMP. REG. SUB-19 - 2ª FASE · 
+ Série E · SUB-19\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10349\n
+ Dados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10349
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10350@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T013000Z
+SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos A vs Sporting CP
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+DESCRIPTION:CD Paço Arcos A vs Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série E · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/
+ 10350\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10350
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10354@hoquei.pages.dev
+DTSTAMP:20270117T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T013000Z
+SUMMARY:🏑 Sub-19 🏑 HC Turquel vs CD Paço Arcos A
+LOCATION:Hockey club Turquel
+DESCRIPTION:HC Turquel vs CD Paço Arcos A\nCAMP. REG. SUB-19 - 2ª FASE ·
+  Série E · SUB-19\nPAV. HC TURQUEL\nhttps://hoquei.pages.dev/jogo/10354\
+ nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10354
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10358@hoquei.pages.dev
+DTSTAMP:20270124T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T013000Z
+SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos A vs SL Benfica
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+DESCRIPTION:CD Paço Arcos A vs SL Benfica\nCAMP. REG. SUB-19 - 2ª FASE ·
+  Série E · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/10
+ 358\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10358
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10361@hoquei.pages.dev
+DTSTAMP:20270130T000000Z
+DTSTART:20270130T000000Z
+DTEND:20270130T013000Z
+SUMMARY:🏑 Sub-19 🏑 UF Entroncamento vs CD Paço Arcos A
+LOCATION:Pavilhão Albano Mateus
+DESCRIPTION:UF Entroncamento vs CD Paço Arcos A\nCAMP. REG. SUB-19 - 2ª F
+ ASE · Série E · SUB-19\nPAV. A. MATEUS- ENTRONCAMENTO\nhttps://hoquei.p
+ ages.dev/jogo/10361\nDados da Associação de Patinagem de Lisboa. Site n
+ ão oficial.
+URL:https://hoquei.pages.dev/jogo/10361
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10364@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T013000Z
+SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos A vs AD Oeiras
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+DESCRIPTION:CD Paço Arcos A vs AD Oeiras\nCAMP. REG. SUB-19 - 2ª FASE · 
+ Série E · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/103
+ 64\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10364
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10365@hoquei.pages.dev
+DTSTAMP:20270207T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T013000Z
+SUMMARY:🏑 Sub-19 🏑 Sporting CP vs CD Paço Arcos A
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP vs CD Paço Arcos A\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série E · SUB-19\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/
+ 10365\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10365
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10369@hoquei.pages.dev
+DTSTAMP:20270214T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T013000Z
+SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos A vs HC Turquel
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+DESCRIPTION:CD Paço Arcos A vs HC Turquel\nCAMP. REG. SUB-19 - 2ª FASE ·
+  Série E · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/10
+ 369\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10369
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10373@hoquei.pages.dev
+DTSTAMP:20270221T000000Z
+DTSTART:20270221T163000Z
+DTEND:20270221T180000Z
+SUMMARY:🏑 Sub-19 🏑 SL Benfica vs CD Paço Arcos A
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica vs CD Paço Arcos A\nCAMP. REG. SUB-19 - 2ª FASE ·
+  Série E · SUB-19\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10373\nDa
+ dos da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10373
+END:VEVENT
 END:VCALENDAR

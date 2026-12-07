@@ -8,4 +8,125 @@ X-WR-CALDESC:Jogos de Sporting CP (Sub-19)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10344@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T013000Z
+SUMMARY:🏑 Sub-19 🏑 HC Turquel vs Sporting CP
+LOCATION:Hockey club Turquel
+DESCRIPTION:HC Turquel vs Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE · Sér
+ ie E · SUB-19\nPAV. HC TURQUEL\nhttps://hoquei.pages.dev/jogo/10344\nDado
+ s da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10344
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10347@hoquei.pages.dev
+DTSTAMP:20261220T000000Z
+DTSTART:20261220T000000Z
+DTEND:20261220T013000Z
+SUMMARY:🏑 Sub-19 🏑 Sporting CP vs SL Benfica
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP vs SL Benfica\nCAMP. REG. SUB-19 - 2ª FASE · Sér
+ ie E · SUB-19\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/10347\n
+ Dados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10347
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10350@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T013000Z
+SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos A vs Sporting CP
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+DESCRIPTION:CD Paço Arcos A vs Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série E · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/
+ 10350\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10350
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10353@hoquei.pages.dev
+DTSTAMP:20270117T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T013000Z
+SUMMARY:🏑 Sub-19 🏑 Sporting CP vs AD Oeiras
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP vs AD Oeiras\nCAMP. REG. SUB-19 - 2ª FASE · Séri
+ e E · SUB-19\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/10353\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10353
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10356@hoquei.pages.dev
+DTSTAMP:20270124T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T013000Z
+SUMMARY:🏑 Sub-19 🏑 UF Entroncamento vs Sporting CP
+LOCATION:Pavilhão Albano Mateus
+DESCRIPTION:UF Entroncamento vs Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série E · SUB-19\nPAV. A. MATEUS- ENTRONCAMENTO\nhttps://hoquei.pages
+ .dev/jogo/10356\nDados da Associação de Patinagem de Lisboa. Site não o
+ ficial.
+URL:https://hoquei.pages.dev/jogo/10356
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10359@hoquei.pages.dev
+DTSTAMP:20270130T000000Z
+DTSTART:20270130T000000Z
+DTEND:20270130T013000Z
+SUMMARY:🏑 Sub-19 🏑 Sporting CP vs HC Turquel
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP vs HC Turquel\nCAMP. REG. SUB-19 - 2ª FASE · Sér
+ ie E · SUB-19\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/10359\n
+ Dados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10359
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10362@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T013000Z
+SUMMARY:🏑 Sub-19 🏑 SL Benfica vs Sporting CP
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica vs Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE · Sér
+ ie E · SUB-19\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10362\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10362
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10365@hoquei.pages.dev
+DTSTAMP:20270207T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T013000Z
+SUMMARY:🏑 Sub-19 🏑 Sporting CP vs CD Paço Arcos A
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP vs CD Paço Arcos A\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série E · SUB-19\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/
+ 10365\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10365
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10368@hoquei.pages.dev
+DTSTAMP:20270214T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T013000Z
+SUMMARY:🏑 Sub-19 🏑 AD Oeiras vs Sporting CP
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras vs Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE · Séri
+ e E · SUB-19\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10368\nDados
+  da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10368
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10371@hoquei.pages.dev
+DTSTAMP:20270221T000000Z
+DTSTART:20270221T163000Z
+DTEND:20270221T180000Z
+SUMMARY:🏑 Sub-19 🏑 Sporting CP vs UF Entroncamento
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP vs UF Entroncamento\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série E · SUB-19\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/
+ 10371\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10371
+END:VEVENT
 END:VCALENDAR

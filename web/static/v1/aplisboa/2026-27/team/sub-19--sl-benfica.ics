@@ -8,4 +8,125 @@ X-WR-CALDESC:Jogos de SL Benfica (Sub-19)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10345@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T013000Z
+SUMMARY:🏑 Sub-19 🏑 SL Benfica vs AD Oeiras
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica vs AD Oeiras\nCAMP. REG. SUB-19 - 2ª FASE · Série
+  E · SUB-19\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10345\nDados da 
+ Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10345
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10347@hoquei.pages.dev
+DTSTAMP:20261220T000000Z
+DTSTART:20261220T000000Z
+DTEND:20261220T013000Z
+SUMMARY:🏑 Sub-19 🏑 Sporting CP vs SL Benfica
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP vs SL Benfica\nCAMP. REG. SUB-19 - 2ª FASE · Sér
+ ie E · SUB-19\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/10347\n
+ Dados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10347
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10351@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T013000Z
+SUMMARY:🏑 Sub-19 🏑 SL Benfica vs HC Turquel
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica vs HC Turquel\nCAMP. REG. SUB-19 - 2ª FASE · Séri
+ e E · SUB-19\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10351\nDados da
+  Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10351
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10355@hoquei.pages.dev
+DTSTAMP:20270117T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T013000Z
+SUMMARY:🏑 Sub-19 🏑 SL Benfica vs UF Entroncamento
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica vs UF Entroncamento\nCAMP. REG. SUB-19 - 2ª FASE ·
+  Série E · SUB-19\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10355\nDa
+ dos da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10355
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10358@hoquei.pages.dev
+DTSTAMP:20270124T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T013000Z
+SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos A vs SL Benfica
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+DESCRIPTION:CD Paço Arcos A vs SL Benfica\nCAMP. REG. SUB-19 - 2ª FASE ·
+  Série E · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/10
+ 358\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10358
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10360@hoquei.pages.dev
+DTSTAMP:20270130T000000Z
+DTSTART:20270130T000000Z
+DTEND:20270130T013000Z
+SUMMARY:🏑 Sub-19 🏑 AD Oeiras vs SL Benfica
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras vs SL Benfica\nCAMP. REG. SUB-19 - 2ª FASE · Série
+  E · SUB-19\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10360\nDados 
+ da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10360
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10362@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T013000Z
+SUMMARY:🏑 Sub-19 🏑 SL Benfica vs Sporting CP
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica vs Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE · Sér
+ ie E · SUB-19\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10362\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10362
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10366@hoquei.pages.dev
+DTSTAMP:20270207T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T013000Z
+SUMMARY:🏑 Sub-19 🏑 HC Turquel vs SL Benfica
+LOCATION:Hockey club Turquel
+DESCRIPTION:HC Turquel vs SL Benfica\nCAMP. REG. SUB-19 - 2ª FASE · Séri
+ e E · SUB-19\nPAV. HC TURQUEL\nhttps://hoquei.pages.dev/jogo/10366\nDados
+  da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10366
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10370@hoquei.pages.dev
+DTSTAMP:20270214T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T013000Z
+SUMMARY:🏑 Sub-19 🏑 UF Entroncamento vs SL Benfica
+LOCATION:Pavilhão Albano Mateus
+DESCRIPTION:UF Entroncamento vs SL Benfica\nCAMP. REG. SUB-19 - 2ª FASE ·
+  Série E · SUB-19\nPAV. A. MATEUS- ENTRONCAMENTO\nhttps://hoquei.pages.d
+ ev/jogo/10370\nDados da Associação de Patinagem de Lisboa. Site não ofi
+ cial.
+URL:https://hoquei.pages.dev/jogo/10370
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10373@hoquei.pages.dev
+DTSTAMP:20270221T000000Z
+DTSTART:20270221T163000Z
+DTEND:20270221T180000Z
+SUMMARY:🏑 Sub-19 🏑 SL Benfica vs CD Paço Arcos A
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica vs CD Paço Arcos A\nCAMP. REG. SUB-19 - 2ª FASE ·
+  Série E · SUB-19\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10373\nDa
+ dos da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10373
+END:VEVENT
 END:VCALENDAR
