@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { defesasPorEquipa, guardaRedes, guardaRedesDoEvento } from './guardaRedes';
+import { defesaNaCronologia, defesasPorEquipa, guardaRedes, guardaRedesDoEvento } from './guardaRedes';
 import type { FichaJogo, Quadro } from './tipos';
 
 describe('quem defendeu, lido do texto do evento', () => {
@@ -16,6 +16,27 @@ describe('quem defendeu, lido do texto do evento', () => {
 		expect(guardaRedesDoEvento({ tipo: 'penalti_falhado', texto: 'Penálti para X | Falhado por A' })).toBe(null);
 		expect(guardaRedesDoEvento({ tipo: 'penalti_falhado', texto: 'Penálti para X' })).toBe(null);
 		expect(guardaRedesDoEvento({ tipo: 'golo', texto: 'Golo para X | Defendido por A' })).toBe(null);
+	});
+});
+
+describe('o penálti defendido na cronologia', () => {
+	const lance = { tipo: 'penalti_falhado' as const, equipa: 'S ALENQUER BENFICA', jogador: 'DINIS GOMES',
+		texto: 'Penálti para S ALENQUER BENFICA | Falhado por DINIS GOMES | Defendido por TOMÁS LOPES' };
+
+	it('fica do lado do guarda-redes, com ele em destaque e quem bateu por baixo', () => {
+		expect(defesaNaCronologia(lance, 'CRIAR-T GD', 'S ALENQUER BENFICA')).toEqual({
+			lado: 'casa', que: 'Penálti defendido', guardaRedes: 'TOMÁS LOPES', batedor: 'DINIS GOMES' });
+		expect(defesaNaCronologia({ ...lance, tipo: 'livre_direto_falhado', equipa: 'CRIAR-T GD' },
+			'CRIAR-T GD', 'S ALENQUER BENFICA')?.lado).toBe('fora');
+	});
+
+	it('ao centro, quando a equipa do lance não é nenhuma das duas', () => {
+		expect(defesaNaCronologia({ ...lance, equipa: null }, 'A', 'B')?.lado).toBe(null);
+	});
+
+	it('nada quando ninguém defendeu: fica como estava, do lado de quem bateu', () => {
+		expect(defesaNaCronologia({ ...lance, texto: 'Penálti para S ALENQUER BENFICA | Falhado por DINIS GOMES' },
+			'CRIAR-T GD', 'S ALENQUER BENFICA')).toBe(null);
 	});
 });
 

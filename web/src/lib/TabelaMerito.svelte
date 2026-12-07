@@ -8,7 +8,11 @@
 	 * Escolares no mesmo ecrã, tê-los aqui dentro dava o mesmo parágrafo três vezes
 	 * empilhado, que é precisamente o que já tinha corrido mal com o aviso da classificação
 	 * calculada.
+	 *
+	 * **A excepção é a nota das equipas com jogos a menos**, que é desta série e só desta: diz
+	 * nomes que estão nesta tabela, e por isso vive por baixo dela — ver `semBoletim.ts`.
 	 */
+	import { notaSemBoletim } from '$lib/semBoletim';
 	import Emblema from '$lib/Emblema.svelte';
 	import { caminhoEquipa } from '$lib/slug';
 	import type { LinhaMerito } from '$lib/tipos';
@@ -17,13 +21,18 @@
 		linhas,
 		emblemas,
 		categoria,
-		destaque = () => false
+		destaque = () => false,
+		emFalta = new Map()
 	}: {
 		linhas: LinhaMerito[];
 		emblemas: Record<string, string>;
 		categoria: string;
 		destaque?: (equipa: string) => boolean;
+		/** as equipas com jogos sem boletim, e quantos — ver `equipasSemBoletim` */
+		emFalta?: Map<string, number>;
 	} = $props();
+
+	const nota = $derived(notaSemBoletim(emFalta));
 </script>
 
 <div class="rolo" use:rolarSoSePreciso>
@@ -47,7 +56,7 @@
 							<Emblema equipa={l.equipa} src={emblemas[l.equipa]} tamanho={18} />{l.equipa}
 						</a>
 					</th>
-					<td>{l.jogos}</td>
+					<td>{l.jogos}{#if emFalta.has(l.equipa)}<span class="asterisco" aria-label="jogos sem boletim">*</span>{/if}</td>
 					<td>{l.bonificacao}</td>
 					<!-- um zero é melhor do que um "0" cinzento perdido: aqui zero é bom -->
 					<td class:neg={l.penalizacao < 0}>{l.penalizacao === 0 ? '–' : l.penalizacao}</td>
@@ -58,6 +67,7 @@
 		</tbody>
 	</table>
 </div>
+{#if nota}<p class="falta"><span aria-hidden="true">*&nbsp;</span>{nota}</p>{/if}
 
 <style>
 	.rolo { --lugar: 2rem; overflow-x: auto; scrollbar-width: thin; }
@@ -84,5 +94,8 @@
 	tbody tr.minha > * { background: var(--acento-fraco); }
 	tbody tr.minha .eq { font-weight: 600; }
 	.neg { color: var(--suave); }
+	.asterisco { color: var(--aviso); font-weight: 700; margin-left: 0.05rem; }
+	.falta { margin: 0.35rem 0 0; font-size: 0.7rem; line-height: 1.45; color: var(--suave); }
+	.falta span { color: var(--aviso); font-weight: 700; }
 
 </style>
