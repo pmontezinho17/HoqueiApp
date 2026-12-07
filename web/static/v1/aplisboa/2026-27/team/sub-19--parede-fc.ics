@@ -25,11 +25,11 @@ UID:jogo-10378@hoquei.pages.dev
 DTSTAMP:20261220T000000Z
 DTSTART:20261220T000000Z
 DTEND:20261220T013000Z
-SUMMARY:🏑 Sub-19 🏑 Parede FC vs HC Lourinhã
+SUMMARY:🏑 Sub-19 🏑 Parede FC vs S Alenquer Benfica
 LOCATION:Pavilhão Parede F.C.
-DESCRIPTION:Parede FC vs HC Lourinhã\nCAMP. REG. SUB-19 - 2ª FASE · Sér
- ie F · SUB-19\nPAV. PAREDE\nhttps://hoquei.pages.dev/jogo/10378\nDados da
-  Associação de Patinagem de Lisboa. Site não oficial.
+DESCRIPTION:Parede FC vs S Alenquer Benfica\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série F · SUB-19\nPAV. PAREDE\nhttps://hoquei.pages.dev/jogo/10378\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10378
 END:VEVENT
 BEGIN:VEVENT
@@ -49,12 +49,11 @@ UID:jogo-10385@hoquei.pages.dev
 DTSTAMP:20270117T000000Z
 DTSTART:20270117T000000Z
 DTEND:20270117T013000Z
-SUMMARY:🏑 Sub-19 🏑 S Alenquer Benfica vs Parede FC
-LOCATION:Sport Alenquer e Benfica
-DESCRIPTION:S Alenquer Benfica vs Parede FC\nCAMP. REG. SUB-19 - 2ª FASE 
- · Série F · SUB-19\nPAV.S.ALENQUER E BENFICA\nhttps://hoquei.pages.dev/
- jogo/10385\nDados da Associação de Patinagem de Lisboa. Site não oficia
- l.
+SUMMARY:🏑 Sub-19 🏑 HC Lourinhã vs Parede FC
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Lourinhã vs Parede FC\nCAMP. REG. SUB-19 - 2ª FASE · Sér
+ ie F · SUB-19\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jogo/10
+ 385\nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10385
 END:VEVENT
 BEGIN:VEVENT
@@ -86,11 +85,12 @@ UID:jogo-10393@hoquei.pages.dev
 DTSTAMP:20270131T000000Z
 DTSTART:20270131T000000Z
 DTEND:20270131T013000Z
-SUMMARY:🏑 Sub-19 🏑 HC Lourinhã vs Parede FC
-LOCATION:Hoquei Clube da Lourinhã
-DESCRIPTION:HC Lourinhã vs Parede FC\nCAMP. REG. SUB-19 - 2ª FASE · Sér
- ie F · SUB-19\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jogo/10
- 393\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+SUMMARY:🏑 Sub-19 🏑 S Alenquer Benfica vs Parede FC
+LOCATION:Sport Alenquer e Benfica
+DESCRIPTION:S Alenquer Benfica vs Parede FC\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série F · SUB-19\nPAV.S.ALENQUER E BENFICA\nhttps://hoquei.pages.dev/
+ jogo/10393\nDados da Associação de Patinagem de Lisboa. Site não oficia
+ l.
 URL:https://hoquei.pages.dev/jogo/10393
 END:VEVENT
 BEGIN:VEVENT
@@ -110,11 +110,11 @@ UID:jogo-10400@hoquei.pages.dev
 DTSTAMP:20270214T000000Z
 DTSTART:20270214T000000Z
 DTEND:20270214T013000Z
-SUMMARY:🏑 Sub-19 🏑 Parede FC vs S Alenquer Benfica
+SUMMARY:🏑 Sub-19 🏑 Parede FC vs HC Lourinhã
 LOCATION:Pavilhão Parede F.C.
-DESCRIPTION:Parede FC vs S Alenquer Benfica\nCAMP. REG. SUB-19 - 2ª FASE 
- · Série F · SUB-19\nPAV. PAREDE\nhttps://hoquei.pages.dev/jogo/10400\nD
- ados da Associação de Patinagem de Lisboa. Site não oficial.
+DESCRIPTION:Parede FC vs HC Lourinhã\nCAMP. REG. SUB-19 - 2ª FASE · Sér
+ ie F · SUB-19\nPAV. PAREDE\nhttps://hoquei.pages.dev/jogo/10400\nDados da
+  Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10400
 END:VEVENT
 BEGIN:VEVENT
