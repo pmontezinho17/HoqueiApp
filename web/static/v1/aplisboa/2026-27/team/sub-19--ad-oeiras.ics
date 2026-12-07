@@ -8,4 +8,125 @@ X-WR-CALDESC:Jogos de AD Oeiras (Sub-19)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10345@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T013000Z
+SUMMARY:🏑 Sub-19 🏑 SL Benfica vs AD Oeiras
+LOCATION:Pavilhão Desportivo de Murches
+DESCRIPTION:SL Benfica vs AD Oeiras\nCAMP. REG. SUB-19 - 2ª FASE · Série
+  E · SUB-19\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10345\nDados da 
+ Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10345
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10349@hoquei.pages.dev
+DTSTAMP:20261220T000000Z
+DTSTART:20261220T000000Z
+DTEND:20261220T013000Z
+SUMMARY:🏑 Sub-19 🏑 AD Oeiras vs CD Paço Arcos A
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras vs CD Paço Arcos A\nCAMP. REG. SUB-19 - 2ª FASE · 
+ Série E · SUB-19\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10349\n
+ Dados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10349
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10352@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T013000Z
+SUMMARY:🏑 Sub-19 🏑 UF Entroncamento vs AD Oeiras
+LOCATION:Pavilhão Albano Mateus
+DESCRIPTION:UF Entroncamento vs AD Oeiras\nCAMP. REG. SUB-19 - 2ª FASE · 
+ Série E · SUB-19\nPAV. A. MATEUS- ENTRONCAMENTO\nhttps://hoquei.pages.de
+ v/jogo/10352\nDados da Associação de Patinagem de Lisboa. Site não ofic
+ ial.
+URL:https://hoquei.pages.dev/jogo/10352
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10353@hoquei.pages.dev
+DTSTAMP:20270117T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T013000Z
+SUMMARY:🏑 Sub-19 🏑 Sporting CP vs AD Oeiras
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP vs AD Oeiras\nCAMP. REG. SUB-19 - 2ª FASE · Séri
+ e E · SUB-19\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/10353\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10353
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10357@hoquei.pages.dev
+DTSTAMP:20270124T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T013000Z
+SUMMARY:🏑 Sub-19 🏑 AD Oeiras vs HC Turquel
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras vs HC Turquel\nCAMP. REG. SUB-19 - 2ª FASE · Série
+  E · SUB-19\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10357\nDados 
+ da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10357
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10360@hoquei.pages.dev
+DTSTAMP:20270130T000000Z
+DTSTART:20270130T000000Z
+DTEND:20270130T013000Z
+SUMMARY:🏑 Sub-19 🏑 AD Oeiras vs SL Benfica
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras vs SL Benfica\nCAMP. REG. SUB-19 - 2ª FASE · Série
+  E · SUB-19\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10360\nDados 
+ da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10360
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10364@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T013000Z
+SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos A vs AD Oeiras
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+DESCRIPTION:CD Paço Arcos A vs AD Oeiras\nCAMP. REG. SUB-19 - 2ª FASE · 
+ Série E · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/103
+ 64\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10364
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10367@hoquei.pages.dev
+DTSTAMP:20270207T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T013000Z
+SUMMARY:🏑 Sub-19 🏑 AD Oeiras vs UF Entroncamento
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras vs UF Entroncamento\nCAMP. REG. SUB-19 - 2ª FASE · 
+ Série E · SUB-19\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10367\n
+ Dados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10367
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10368@hoquei.pages.dev
+DTSTAMP:20270214T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T013000Z
+SUMMARY:🏑 Sub-19 🏑 AD Oeiras vs Sporting CP
+LOCATION:Sports Association of Oeiras
+DESCRIPTION:AD Oeiras vs Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE · Séri
+ e E · SUB-19\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10368\nDados
+  da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10368
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10372@hoquei.pages.dev
+DTSTAMP:20270221T000000Z
+DTSTART:20270221T163000Z
+DTEND:20270221T180000Z
+SUMMARY:🏑 Sub-19 🏑 HC Turquel vs AD Oeiras
+LOCATION:Hockey club Turquel
+DESCRIPTION:HC Turquel vs AD Oeiras\nCAMP. REG. SUB-19 - 2ª FASE · Série
+  E · SUB-19\nPAV. HC TURQUEL\nhttps://hoquei.pages.dev/jogo/10372\nDados 
+ da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10372
+END:VEVENT
 END:VCALENDAR

@@ -8,4 +8,134 @@ X-WR-CALDESC:Jogos de UD Vilafranquense B (Escolares)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10526@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T013000Z
+SUMMARY:🏑 Escolares 🏑 Sporting CP B vs UD Vilafranquense B
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP B vs UD Vilafranquense B\nENCONTROS DISTRITAIS ESCO
+ LARES - 2ª FASE NIVEL II B- SERIE I · ESCOLARES\nPAV.G.S.SACAVENENSE\nht
+ tps://hoquei.pages.dev/jogo/10526\nDados da Associação de Patinagem de L
+ isboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10526
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10528@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T013000Z
+SUMMARY:🏑 Escolares 🏑 UD Vilafranquense B vs Parede FC B
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense B vs Parede FC B\nENCONTROS DISTRITAIS ESCOLA
+ RES - 2ª FASE NIVEL II B- SERIE I · ESCOLARES\nPAV. VILAFRANQUENSE\nhttp
+ s://hoquei.pages.dev/jogo/10528\nDados da Associação de Patinagem de Lis
+ boa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10528
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10532@hoquei.pages.dev
+DTSTAMP:20270117T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T013000Z
+SUMMARY:🏑 Escolares 🏑 UD Vilafranquense B vs Caco B
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense B vs Caco B\nENCONTROS DISTRITAIS ESCOLARES -
+  2ª FASE NIVEL II B- SERIE I · ESCOLARES\nPAV. VILAFRANQUENSE\nhttps://h
+ oquei.pages.dev/jogo/10532\nDados da Associação de Patinagem de Lisboa. 
+ Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10532
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10535@hoquei.pages.dev
+DTSTAMP:20270124T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T013000Z
+SUMMARY:🏑 Escolares 🏑 A Stuart HCM B vs UD Vilafranquense B
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM B vs UD Vilafranquense B\nENCONTROS DISTRITAIS ESC
+ OLARES - 2ª FASE NIVEL II B- SERIE I · ESCOLARES\nPAV.PROF.JOÃO CAMPELO
+ \nhttps://hoquei.pages.dev/jogo/10535\nDados da Associação de Patinagem 
+ de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10535
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10536@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T013000Z
+SUMMARY:🏑 Escolares 🏑 UD Vilafranquense B vs CD Paço Arcos B
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense B vs CD Paço Arcos B\nENCONTROS DISTRITAIS E
+ SCOLARES - 2ª FASE NIVEL II B- SERIE I · ESCOLARES\nPAV. VILAFRANQUENSE\
+ nhttps://hoquei.pages.dev/jogo/10536\nDados da Associação de Patinagem d
+ e Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10536
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10541@hoquei.pages.dev
+DTSTAMP:20270207T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T013000Z
+SUMMARY:🏑 Escolares 🏑 UD Vilafranquense B vs Sporting CP B
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense B vs Sporting CP B\nENCONTROS DISTRITAIS ESCO
+ LARES - 2ª FASE NIVEL II B- SERIE I · ESCOLARES\nPAV. VILAFRANQUENSE\nht
+ tps://hoquei.pages.dev/jogo/10541\nDados da Associação de Patinagem de L
+ isboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10541
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10543@hoquei.pages.dev
+DTSTAMP:20270214T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T013000Z
+SUMMARY:🏑 Escolares 🏑 Parede FC B vs UD Vilafranquense B
+LOCATION:Pavilhão Parede F.C.
+DESCRIPTION:Parede FC B vs UD Vilafranquense B\nENCONTROS DISTRITAIS ESCOLA
+ RES - 2ª FASE NIVEL II B- SERIE I · ESCOLARES\nPAV. PAREDE\nhttps://hoqu
+ ei.pages.dev/jogo/10543\nDados da Associação de Patinagem de Lisboa. Sit
+ e não oficial.
+URL:https://hoquei.pages.dev/jogo/10543
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10547@hoquei.pages.dev
+DTSTAMP:20270221T000000Z
+DTSTART:20270221T000000Z
+DTEND:20270221T013000Z
+SUMMARY:🏑 Escolares 🏑 Caco B vs UD Vilafranquense B
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco B vs UD Vilafranquense B\nENCONTROS DISTRITAIS ESCOLARES -
+  2ª FASE NIVEL II B- SERIE I · ESCOLARES\nPAV.C.A.C.OURIQUE\nhttps://hoq
+ uei.pages.dev/jogo/10547\nDados da Associação de Patinagem de Lisboa. Si
+ te não oficial.
+URL:https://hoquei.pages.dev/jogo/10547
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10550@hoquei.pages.dev
+DTSTAMP:20270228T000000Z
+DTSTART:20270228T000000Z
+DTEND:20270228T013000Z
+SUMMARY:🏑 Escolares 🏑 UD Vilafranquense B vs A Stuart HCM B
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense B vs A Stuart HCM B\nENCONTROS DISTRITAIS ESC
+ OLARES - 2ª FASE NIVEL II B- SERIE I · ESCOLARES\nPAV. VILAFRANQUENSE\nh
+ ttps://hoquei.pages.dev/jogo/10550\nDados da Associação de Patinagem de 
+ Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10550
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10551@hoquei.pages.dev
+DTSTAMP:20270307T000000Z
+DTSTART:20270307T163000Z
+DTEND:20270307T180000Z
+SUMMARY:🏑 Escolares 🏑 CD Paço Arcos B vs UD Vilafranquense B
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+DESCRIPTION:CD Paço Arcos B vs UD Vilafranquense B\nENCONTROS DISTRITAIS E
+ SCOLARES - 2ª FASE NIVEL II B- SERIE I · ESCOLARES\nPAV. PAÇO DE ARCOS\
+ nhttps://hoquei.pages.dev/jogo/10551\nDados da Associação de Patinagem d
+ e Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10551
+END:VEVENT
 END:VCALENDAR

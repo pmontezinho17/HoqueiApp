@@ -58,6 +58,30 @@
    "serie": "C"
   },
   {
+   "id": 488,
+   "nome": "CAMP. REG. SUB-19 - 2ª FASE - SERIE E",
+   "categoria": "SUB-19",
+   "grupo_id": "sub-19--camp-reg-sub-19-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-19 - 2ª FASE",
+   "serie": "E"
+  },
+  {
+   "id": 489,
+   "nome": "CAMP. REG. SUB-19 - 2ª FASE - SERIE F",
+   "categoria": "SUB-19",
+   "grupo_id": "sub-19--camp-reg-sub-19-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-19 - 2ª FASE",
+   "serie": "F"
+  },
+  {
+   "id": 490,
+   "nome": "CAMP. REG. SUB-19 - 2ª FASE - SERIE G",
+   "categoria": "SUB-19",
+   "grupo_id": "sub-19--camp-reg-sub-19-2-fase",
+   "grupo_nome": "CAMP. REG. SUB-19 - 2ª FASE",
+   "serie": "G"
+  },
+  {
    "id": 436,
    "nome": "SUPERTAÇA APL SUB-17",
    "categoria": "SUB-17",
@@ -416,6 +440,38 @@
    "grupo_id": "escolares--encontros-distritais-escolares-1-fase-nivel-ii",
    "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 1ª FASE NIVEL II",
    "serie": "E"
+  },
+  {
+   "id": 491,
+   "nome": "ENCONTROS DISTRITAIS ESCOLARES - 2ª FASE NIVEL I - SERIE F",
+   "categoria": "ESCOLARES",
+   "grupo_id": "escolares--encontros-distritais-escolares-2-fase-nivel-i",
+   "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 2ª FASE NIVEL I",
+   "serie": "F"
+  },
+  {
+   "id": 492,
+   "nome": "ENCONTROS DISTRITAIS ESCOLARES - 2ª FASE NIVEL I B - SERIE G",
+   "categoria": "ESCOLARES",
+   "grupo_id": "escolares--encontros-distritais-escolares-2-fase-nivel-i-b",
+   "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 2ª FASE NIVEL I B",
+   "serie": "G"
+  },
+  {
+   "id": 493,
+   "nome": "ENCONTROS DISTRITAIS ESCOLARES - 2ª FASE NIVEL II - SERIE H",
+   "categoria": "ESCOLARES",
+   "grupo_id": "escolares--encontros-distritais-escolares-2-fase-nivel-ii",
+   "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 2ª FASE NIVEL II",
+   "serie": "H"
+  },
+  {
+   "id": 494,
+   "nome": "ENCONTROS DISTRITAIS ESCOLARES - 2ª FASE NIVEL II B- SERIE I",
+   "categoria": "ESCOLARES",
+   "grupo_id": "escolares--encontros-distritais-escolares-2-fase-nivel-ii-b-serie-i",
+   "grupo_nome": "ENCONTROS DISTRITAIS ESCOLARES - 2ª FASE NIVEL II B- SERIE I",
+   "serie": null
   },
   {
    "id": 465,

@@ -8,4 +8,125 @@ X-WR-CALDESC:Jogos de FSE/AJ Salesiana (Sub-19)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10406@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T013000Z
+SUMMARY:🏑 Sub-19 🏑 A Stuart HCM vs FSE/AJ Salesiana
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+DESCRIPTION:A Stuart HCM vs FSE/AJ Salesiana\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série G · SUB-19\nPAV.PROF.JOÃO CAMPELO\nhttps://hoquei.pages.dev/jo
+ go/10406\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10406
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10408@hoquei.pages.dev
+DTSTAMP:20261220T000000Z
+DTSTART:20261220T000000Z
+DTEND:20261220T013000Z
+SUMMARY:🏑 Sub-19 🏑 FSE/AJ Salesiana vs UD Vilafranquense
+LOCATION:Salesianos do Estoril
+DESCRIPTION:FSE/AJ Salesiana vs UD Vilafranquense\nCAMP. REG. SUB-19 - 2ª 
+ FASE · Série G · SUB-19\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/
+ 10408\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10408
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10412@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T013000Z
+SUMMARY:🏑 Sub-19 🏑 FSE/AJ Salesiana vs APAC Tojal
+LOCATION:Salesianos do Estoril
+DESCRIPTION:FSE/AJ Salesiana vs APAC Tojal\nCAMP. REG. SUB-19 - 2ª FASE ·
+  Série G · SUB-19\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/10412\n
+ Dados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10412
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10415@hoquei.pages.dev
+DTSTAMP:20270117T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T013000Z
+SUMMARY:🏑 Sub-19 🏑 Biblioteca IR vs FSE/AJ Salesiana
+LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
+DESCRIPTION:Biblioteca IR vs FSE/AJ Salesiana\nCAMP. REG. SUB-19 - 2ª FASE
+  · Série G · SUB-19\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.dev/jo
+ go/10415\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10415
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10416@hoquei.pages.dev
+DTSTAMP:20270124T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T013000Z
+SUMMARY:🏑 Sub-19 🏑 FSE/AJ Salesiana vs GD Sesimbra
+LOCATION:Salesianos do Estoril
+DESCRIPTION:FSE/AJ Salesiana vs GD Sesimbra\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série G · SUB-19\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/10416
+ \nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10416
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10421@hoquei.pages.dev
+DTSTAMP:20270130T000000Z
+DTSTART:20270130T000000Z
+DTEND:20270130T013000Z
+SUMMARY:🏑 Sub-19 🏑 FSE/AJ Salesiana vs A Stuart HCM
+LOCATION:Salesianos do Estoril
+DESCRIPTION:FSE/AJ Salesiana vs A Stuart HCM\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série G · SUB-19\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/10421
+ \nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10421
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10423@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T013000Z
+SUMMARY:🏑 Sub-19 🏑 UD Vilafranquense vs FSE/AJ Salesiana
+LOCATION:Pavilhão José Mário Cerejo
+DESCRIPTION:UD Vilafranquense vs FSE/AJ Salesiana\nCAMP. REG. SUB-19 - 2ª 
+ FASE · Série G · SUB-19\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/
+ jogo/10423\nDados da Associação de Patinagem de Lisboa. Site não oficia
+ l.
+URL:https://hoquei.pages.dev/jogo/10423
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10427@hoquei.pages.dev
+DTSTAMP:20270207T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T013000Z
+SUMMARY:🏑 Sub-19 🏑 APAC Tojal vs FSE/AJ Salesiana
+LOCATION:APAC Tojal - Associação de Patinagem Atlético Clube do Tojal
+DESCRIPTION:APAC Tojal vs FSE/AJ Salesiana\nCAMP. REG. SUB-19 - 2ª FASE ·
+  Série G · SUB-19\nPAV. A.P.A.C.TOJAL\nhttps://hoquei.pages.dev/jogo/104
+ 27\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10427
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10430@hoquei.pages.dev
+DTSTAMP:20270214T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T013000Z
+SUMMARY:🏑 Sub-19 🏑 FSE/AJ Salesiana vs Biblioteca IR
+LOCATION:Salesianos do Estoril
+DESCRIPTION:FSE/AJ Salesiana vs Biblioteca IR\nCAMP. REG. SUB-19 - 2ª FASE
+  · Série G · SUB-19\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/1043
+ 0\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10430
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10431@hoquei.pages.dev
+DTSTAMP:20270221T000000Z
+DTSTART:20270221T163000Z
+DTEND:20270221T180000Z
+SUMMARY:🏑 Sub-19 🏑 GD Sesimbra vs FSE/AJ Salesiana
+LOCATION:Pavilhão Desportivo De Sesimbra
+DESCRIPTION:GD Sesimbra vs FSE/AJ Salesiana\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série G · SUB-19\nPAV. SESIMBRA\nhttps://hoquei.pages.dev/jogo/10431\
+ nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10431
+END:VEVENT
 END:VCALENDAR

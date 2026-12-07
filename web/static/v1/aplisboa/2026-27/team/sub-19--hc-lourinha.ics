@@ -8,4 +8,127 @@ X-WR-CALDESC:Jogos de HC Lourinhã (Sub-19)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:jogo-10374@hoquei.pages.dev
+DTSTAMP:20261213T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T013000Z
+SUMMARY:🏑 Sub-19 🏑 HC Lourinhã vs AE Fisica D
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Lourinhã vs AE Fisica D\nCAMP. REG. SUB-19 - 2ª FASE · S
+ érie F · SUB-19\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jogo
+ /10374\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10374
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10378@hoquei.pages.dev
+DTSTAMP:20261220T000000Z
+DTSTART:20261220T000000Z
+DTEND:20261220T013000Z
+SUMMARY:🏑 Sub-19 🏑 Parede FC vs HC Lourinhã
+LOCATION:Pavilhão Parede F.C.
+DESCRIPTION:Parede FC vs HC Lourinhã\nCAMP. REG. SUB-19 - 2ª FASE · Sér
+ ie F · SUB-19\nPAV. PAREDE\nhttps://hoquei.pages.dev/jogo/10378\nDados da
+  Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10378
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10381@hoquei.pages.dev
+DTSTAMP:20270110T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T013000Z
+SUMMARY:🏑 Sub-19 🏑 S Alenquer Benfica vs HC Lourinhã
+LOCATION:Sport Alenquer e Benfica
+DESCRIPTION:S Alenquer Benfica vs HC Lourinhã\nCAMP. REG. SUB-19 - 2ª FAS
+ E · Série F · SUB-19\nPAV.S.ALENQUER E BENFICA\nhttps://hoquei.pages.de
+ v/jogo/10381\nDados da Associação de Patinagem de Lisboa. Site não ofic
+ ial.
+URL:https://hoquei.pages.dev/jogo/10381
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10384@hoquei.pages.dev
+DTSTAMP:20270117T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T013000Z
+SUMMARY:🏑 Sub-19 🏑 HC Lourinhã vs Caco
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Lourinhã vs Caco\nCAMP. REG. SUB-19 - 2ª FASE · Série F 
+ · SUB-19\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jogo/10384\n
+ Dados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10384
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10387@hoquei.pages.dev
+DTSTAMP:20270124T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T013000Z
+SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos B vs HC Lourinhã
+LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
+DESCRIPTION:CD Paço Arcos B vs HC Lourinhã\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série F · SUB-19\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.dev/jogo/
+ 10387\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10387
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10389@hoquei.pages.dev
+DTSTAMP:20270130T000000Z
+DTSTART:20270130T000000Z
+DTEND:20270130T013000Z
+SUMMARY:🏑 Sub-19 🏑 AE Fisica D vs HC Lourinhã
+LOCATION:Fisica Torres Vedras
+DESCRIPTION:AE Fisica D vs HC Lourinhã\nCAMP. REG. SUB-19 - 2ª FASE · S
+ érie F · SUB-19\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.dev/jo
+ go/10389\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10389
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10393@hoquei.pages.dev
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T013000Z
+SUMMARY:🏑 Sub-19 🏑 HC Lourinhã vs Parede FC
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Lourinhã vs Parede FC\nCAMP. REG. SUB-19 - 2ª FASE · Sér
+ ie F · SUB-19\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jogo/10
+ 393\nDados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10393
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10396@hoquei.pages.dev
+DTSTAMP:20270207T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T013000Z
+SUMMARY:🏑 Sub-19 🏑 HC Lourinhã vs S Alenquer Benfica
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Lourinhã vs S Alenquer Benfica\nCAMP. REG. SUB-19 - 2ª FAS
+ E · Série F · SUB-19\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.de
+ v/jogo/10396\nDados da Associação de Patinagem de Lisboa. Site não ofic
+ ial.
+URL:https://hoquei.pages.dev/jogo/10396
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10399@hoquei.pages.dev
+DTSTAMP:20270214T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T013000Z
+SUMMARY:🏑 Sub-19 🏑 Caco vs HC Lourinhã
+LOCATION:Clube Atlético de Campo de Ourique (CACO)
+DESCRIPTION:Caco vs HC Lourinhã\nCAMP. REG. SUB-19 - 2ª FASE · Série F 
+ · SUB-19\nPAV.C.A.C.OURIQUE\nhttps://hoquei.pages.dev/jogo/10399\nDados d
+ a Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10399
+END:VEVENT
+BEGIN:VEVENT
+UID:jogo-10402@hoquei.pages.dev
+DTSTAMP:20270221T000000Z
+DTSTART:20270221T163000Z
+DTEND:20270221T180000Z
+SUMMARY:🏑 Sub-19 🏑 HC Lourinhã vs CD Paço Arcos B
+LOCATION:Hoquei Clube da Lourinhã
+DESCRIPTION:HC Lourinhã vs CD Paço Arcos B\nCAMP. REG. SUB-19 - 2ª FASE 
+ · Série F · SUB-19\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/
+ jogo/10402\nDados da Associação de Patinagem de Lisboa. Site não oficia
+ l.
+URL:https://hoquei.pages.dev/jogo/10402
+END:VEVENT
 END:VCALENDAR
