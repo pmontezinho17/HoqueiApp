@@ -18,7 +18,7 @@ from .fonte import UA, Fonte
 from .merito import escalonar, merito_do_jogo, vale_merito
 from .em_pista import em_pista, resumo_ao_vivo
 from . import prejogo
-from .modelos import em_curso, para_dicionario
+from .modelos import em_curso, para_dicionario, por_comecar
 from .parsers.calendario import calendario
 from .parsers.participacao import marcas_da_grelha, nao_atletas, participacao
 from .parsers.classificacao import classificacao
@@ -747,9 +747,21 @@ def comando_aovivo(args) -> int:
                 por_fechar += 1
             if fx.golos_casa is None:
                 continue
+            # **Os zeros de uma ficha por começar não são resultado.** O cabeçalho de um jogo
+            # por disputar diz "0 - 0", e esta ronda vai buscá-lo 25 minutos antes do apito.
+            # Até 07/12/2026 iam para a agenda: a lista mostrava "0 0" num jogo por começar, e
+            # o relógio (`precisamDeCobertura` e `emFalta`), que procura quem não tem `gc`,
+            # deixava de o ver. A ficha publica-se na mesma, porque é pela convocatória que se
+            # vem cá.
+            #
+            # O `gc` que a agenda já tenha **fica**: vem da página de calendário, e um jogo cuja
+            # mesa nunca abriu a ficha pode ter lá o resultado que a ficha não tem.
+            comecou = not por_comecar(fx.situacao or fx.estado)
             alvo = destino / "match" / f"{j['id']}.json"
             antigo = json.loads(alvo.read_text()) if alvo.exists() else {}
             dados = para_dicionario(fx)
+            if not comecou:
+                dados["golos_casa"] = dados["golos_fora"] = None
             dados.update(_contexto_da_ficha(j, antigo, destino))
             _nomes_do_calendario(dados, j.get("casa"), j.get("fora"))
             # O Mérito da Formação não se calcula aqui, e isso é deliberado. O boletim só
@@ -781,14 +793,16 @@ def comando_aovivo(args) -> int:
             # meio, a marca expira sozinha em vez de ficar acesa para sempre.
             vivo = fx.estado != "Jogo Terminado"
             entrada = por_id[j["id"]]
-            entrada.update(gc=fx.golos_casa, gf=fx.golos_fora)
+            if comecou:
+                entrada.update(gc=fx.golos_casa, gf=fx.golos_fora)
             # Uma só definição de "a decorrer" no scraper, partilhada com a ronda completa:
             # a marca, o período e o relógio saem todos da `situacao` que a ficha trouxe
             # neste mesmo pedido, e por isso custam zero pedidos. O minuto na **lista** é o
             # que diz se o jogo vai no início ou no fim, que é o que decide se se entra.
             _marcar_em_curso(entrada, dados)
-            _actualizar_calendario(destino, j, fx.golos_casa, fx.golos_fora,
-                                   fx.estado != "Jogo Terminado")
+            if comecou:
+                _actualizar_calendario(destino, j, fx.golos_casa, fx.golos_fora,
+                                       fx.estado != "Jogo Terminado")
             # A classificação da fonte só muda quando o jogo fecha, não a cada golo. Pedi-la
             # em cada ronda eram dois terços dos nossos pedidos a não trazer nada de novo,
             # contra o servidor de uma federação.

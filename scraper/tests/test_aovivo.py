@@ -802,3 +802,75 @@ def test_um_adiado_nao_volta_pela_recolha_dos_atrasados(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "Fonte", _FonteFalsa)
     monkeypatch.setattr(cli, "ficha", lambda _h, _i: pytest.fail("não devia ter sido pedido"))
     assert cli.comando_aovivo(_args(tmp_path, ronda=1)) == 0
+
+
+# ─── um jogo por começar não tem resultado, mesmo que a ficha diga "0 - 0" ────────────────
+#
+# A ficha de um jogo por disputar traz "0 - 0" no cabeçalho, e o parser lê-o como golos. A
+# ronda ao vivo vai buscá-la 25 minutos antes do apito para apanhar a convocatória, e até
+# 07/12/2026 escrevia esses zeros na agenda como resultado. Medido nos registos do ciclo ao vivo
+# de sábado, 05/12/2026: nove jogos do Mérito estiveram entre 22 e 36 minutos em "Jogo sem
+# começar" a ser seguidos, e a primeira ronda de cada um contou novidades e publicou — a lista
+# mostrou "0 0" em jogos que ainda não tinham começado, e o relógio deixou de os ver como "sem
+# resultado".
+
+def _jogo_daqui_a(minutos: float, **extra) -> dict:
+    """Um jogo que ainda não começou, dentro dos 25 minutos em que a ronda já o segue."""
+    quando = AGORA + timedelta(minutes=minutos)
+    return {
+        "id": ID, "data": quando.date().isoformat(), "hora": quando.strftime("%H:%M"),
+        "casa": "A", "fora": "B", "gc": None, "gf": None,
+        "recinto": None, "comp": COMP, "prova": "P", "cat": "SUB-13", **extra,
+    }
+
+
+def _competicao_com(tmp_path: pathlib.Path, jogo: dict) -> pathlib.Path:
+    (tmp_path / "comp").mkdir(exist_ok=True)
+    alvo = tmp_path / "comp" / f"{COMP}.json"
+    alvo.write_text(json.dumps({"competicao": {"nome": "P"}, "jogos": [
+        {"id": jogo["id"], "golos_casa": None, "golos_fora": None}]}))
+    return alvo
+
+
+@pytest.mark.parametrize("situacao", ["Jogo sem começar", "Jogo não iniciado"])
+def test_os_zeros_de_um_jogo_por_comecar_nao_sao_resultado(tmp_path, monkeypatch, situacao):
+    jogo = _jogo_daqui_a(20)
+    _agenda_com(tmp_path, jogo)
+    comp = _competicao_com(tmp_path, jogo)
+    j = _correr(tmp_path, _ficha(situacao, None, None, situacao, 0, 0), monkeypatch)
+
+    assert (j["gc"], j["gf"]) == (None, None), "a agenda mostrou 0–0 antes do apito"
+    assert "ao_vivo" not in j
+    # a ficha publica-se na mesma: é para apanhar a convocatória que a ronda lá vai antes
+    ficha = json.loads((tmp_path / "match" / f"{ID}.json").read_text())
+    assert (ficha["golos_casa"], ficha["golos_fora"]) == (None, None)
+    jogo_na_comp = json.loads(comp.read_text())["jogos"][0]
+    assert (jogo_na_comp["golos_casa"], jogo_na_comp["golos_fora"]) == (None, None)
+    assert "ao_vivo" not in jogo_na_comp
+
+
+def test_com_a_ficha_verdadeira_de_um_jogo_por_disputar(tmp_path, monkeypatch, ficha_por_disputar):
+    """O mesmo, com o HTML real da fonte e o parser a sério em vez do duplo."""
+    class FonteComFicha(_FonteFalsa):
+        def jogo(self, id_jogo):
+            self.pedidos += 1
+            return types.SimpleNamespace(html=ficha_por_disputar)
+
+    _agenda_com(tmp_path, _jogo_daqui_a(20))
+    monkeypatch.setattr(cli, "Fonte", FonteComFicha)
+    assert cli.comando_aovivo(_args(tmp_path)) == 0
+    j = json.loads((tmp_path / "agenda.json").read_text())["jogos"][0]
+    assert (j["gc"], j["gf"]) == (None, None)
+    assert (tmp_path / "match" / f"{ID}.json").exists()
+
+
+def test_quando_o_apito_chega_o_zero_a_zero_ja_conta(tmp_path, monkeypatch):
+    """Ao minuto 1 o "0 - 0" é o resultado corrente, e tem de aparecer a decorrer."""
+    _agenda_com(tmp_path, _jogo_daqui_a(20))
+    _correr(tmp_path, _ficha("Jogo sem começar", None, None, "Jogo sem começar", 0, 0),
+            monkeypatch)
+    j = _correr(tmp_path, _ficha(None, "1ª Parte", "24:10", "1ª Parte (24:10)", 0, 0),
+                monkeypatch)
+    assert (j["gc"], j["gf"]) == (0, 0)
+    assert j["ao_vivo"] is True
+
