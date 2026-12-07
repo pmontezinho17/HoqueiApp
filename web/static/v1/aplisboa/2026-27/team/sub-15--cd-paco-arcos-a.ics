@@ -9,19 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10271@hoquei.pages.dev
-DTSTAMP:20261206T000000Z
-DTSTART:20261206T120000Z
-DTEND:20261206T133000Z
-SUMMARY:🏑 Sub-15 🏑 AE Fisica D A vs CD Paço Arcos A
-LOCATION:Fisica Torres Vedras
-DESCRIPTION:AE Fisica D A 3–0 CD Paço Arcos A\nCAMP. REG. SUB-15 - 2ª F
- ASE · Série E · SUB-15\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.page
- s.dev/jogo/10271\nDados da Associação de Patinagem de Lisboa. Site não 
- oficial.
-URL:https://hoquei.pages.dev/jogo/10271
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10273@hoquei.pages.dev
 DTSTAMP:20261210T000000Z
 DTSTART:20261210T213000Z

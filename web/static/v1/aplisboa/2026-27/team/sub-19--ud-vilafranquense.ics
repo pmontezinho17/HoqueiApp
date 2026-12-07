@@ -8,17 +8,4 @@ X-WR-CALDESC:Jogos de UD Vilafranquense (Sub-19)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:jogo-9831@hoquei.pages.dev
-DTSTAMP:20261206T000000Z
-DTSTART:20261206T163000Z
-DTEND:20261206T180000Z
-SUMMARY:🏑 Sub-19 🏑 Biblioteca IR vs UD Vilafranquense
-LOCATION:Pavilhão Gimnodesportivo de Valado dos Frades
-DESCRIPTION:Biblioteca IR 7–1 UD Vilafranquense\nCAMP. REG. SUB-19 - 1ª 
- FASE · Série A · SUB-19\nPAV. VALADO DE FRADES\nhttps://hoquei.pages.de
- v/jogo/9831\nDados da Associação de Patinagem de Lisboa. Site não ofici
- al.
-URL:https://hoquei.pages.dev/jogo/9831
-END:VEVENT
 END:VCALENDAR

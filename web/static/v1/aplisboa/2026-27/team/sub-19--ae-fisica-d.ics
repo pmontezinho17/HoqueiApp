@@ -8,16 +8,4 @@ X-WR-CALDESC:Jogos de AE Fisica D (Sub-19)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:jogo-9860@hoquei.pages.dev
-DTSTAMP:20261206T000000Z
-DTSTART:20261206T163000Z
-DTEND:20261206T180000Z
-SUMMARY:🏑 Sub-19 🏑 AD Oeiras vs AE Fisica D
-LOCATION:Sports Association of Oeiras
-DESCRIPTION:AD Oeiras 7–7 AE Fisica D\nCAMP. REG. SUB-19 - 1ª FASE · S
- érie B · SUB-19\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/9860\nDa
- dos da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9860
-END:VEVENT
 END:VCALENDAR
