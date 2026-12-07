@@ -8,16 +8,4 @@ X-WR-CALDESC:Jogos de HC Turquel (Sub-19)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:jogo-9830@hoquei.pages.dev
-DTSTAMP:20261206T000000Z
-DTSTART:20261206T163000Z
-DTEND:20261206T180000Z
-SUMMARY:🏑 Sub-19 🏑 HC Lourinhã vs HC Turquel
-LOCATION:Hoquei Clube da Lourinhã
-DESCRIPTION:HC Lourinhã 4–3 HC Turquel\nCAMP. REG. SUB-19 - 1ª FASE · 
- Série A · SUB-19\nPAV. GIMNO. DA LOURINHÃ\nhttps://hoquei.pages.dev/jog
- o/9830\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/9830
-END:VEVENT
 END:VCALENDAR

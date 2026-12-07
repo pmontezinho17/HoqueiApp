@@ -8,17 +8,4 @@ X-WR-CALDESC:Jogos de Caco (Sub-19)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:jogo-9891@hoquei.pages.dev
-DTSTAMP:20261206T000000Z
-DTSTART:20261206T163000Z
-DTEND:20261206T180000Z
-SUMMARY:🏑 Sub-19 🏑 UF Entroncamento vs Caco
-LOCATION:Pavilhão Albano Mateus
-DESCRIPTION:UF Entroncamento 7–0 Caco\nCAMP. REG. SUB-19 - 1ª FASE · S
- érie C · SUB-19\nPAV. A. MATEUS- ENTRONCAMENTO\nhttps://hoquei.pages.dev
- /jogo/9891\nDados da Associação de Patinagem de Lisboa. Site não oficia
- l.
-URL:https://hoquei.pages.dev/jogo/9891
-END:VEVENT
 END:VCALENDAR
