@@ -1,17 +1,17 @@
 {
  "competicao_id": 465,
  "nome": "ENCONTROS DISTRITAIS BENJAMINS - 1ª FASE NIVEL I - SERIE A",
- "jogos_lidos": 48,
+ "jogos_lidos": 49,
  "jogos_sem_boletim": 0,
  "linhas": [
   {
    "posicao": 1,
    "equipa": "AD OEIRAS A",
-   "jogos": 12,
-   "participantes": 120,
-   "bonificacao": 168,
+   "jogos": 13,
+   "participantes": 130,
+   "bonificacao": 182,
    "penalizacao": 0,
-   "pontos": 168,
+   "pontos": 182,
    "media": 14.0,
    "por_confirmar": 0
   },
@@ -28,6 +28,17 @@
   },
   {
    "posicao": 3,
+   "equipa": "AE FISICA D A",
+   "jogos": 13,
+   "participantes": 121,
+   "bonificacao": 138,
+   "penalizacao": -4,
+   "pontos": 134,
+   "media": 10.31,
+   "por_confirmar": 0
+  },
+  {
+   "posicao": 4,
    "equipa": "HC SINTRA",
    "jogos": 12,
    "participantes": 115,
@@ -35,17 +46,6 @@
    "penalizacao": -2,
    "pontos": 129,
    "media": 10.75,
-   "por_confirmar": 0
-  },
-  {
-   "posicao": 4,
-   "equipa": "AE FISICA D A",
-   "jogos": 12,
-   "participantes": 111,
-   "bonificacao": 127,
-   "penalizacao": -4,
-   "pontos": 123,
-   "media": 10.25,
    "por_confirmar": 0
   },
   {
