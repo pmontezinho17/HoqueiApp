@@ -22,8 +22,20 @@ const ficheiros = existsSync(PASTA)
 	: [];
 
 describe('ficheiros de mérito publicados', () => {
-	it.skipIf(ficheiros.length === 0)('há oito, um por Encontro Distrital', () => {
-		expect(ficheiros.length).toBe(8);
+	// Era "há oito" até 08/12/2026, e partiu-se no dia em que a APL publicou a 2.ª fase dos
+	// Escolares: quatro séries novas, quatro ficheiros novos, e a app estava certa. O que importa
+	// não é o número, é que cada Encontro Distrital publicado tenha o seu Mérito, e só esses.
+	it.skipIf(ficheiros.length === 0)('um por Encontro Distrital, e nenhum a mais', () => {
+		const COMP = 'static/v1/aplisboa/2026-27/comp';
+		const encontros = readdirSync(COMP)
+			.filter((f) => f.endsWith('.json'))
+			.filter((f) => {
+				const c = JSON.parse(readFileSync(`${COMP}/${f}`, 'utf-8')) as { competicao?: { nome?: string } };
+				return /^ENCONTROS DISTRITAIS/.test(c.competicao?.nome ?? '');
+			})
+			.sort();
+		expect(encontros.length).toBeGreaterThan(0);
+		expect(ficheiros.map(([f]) => f).sort()).toEqual(encontros);
 	});
 
 	it.skipIf(ficheiros.length === 0)('só os Encontros Distritais têm mérito', () => {
