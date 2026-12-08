@@ -5,7 +5,7 @@
  "fora": "S ALENQUER BENFICA",
  "golos_casa": 3,
  "golos_fora": 3,
- "estado": null,
+ "estado": "Jogo Terminado",
  "data": "2026-12-07",
  "hora": "22:15:00",
  "recinto": "PAV.C.A.C.OURIQUE",
@@ -13,12 +13,12 @@
   "BRUNO ESTEVES"
  ],
  "faltas": [
-  6,
+  8,
   4
  ],
- "situacao": "2ª Parte (5:23)",
- "periodo": "2ª Parte",
- "relogio": "5:23",
+ "situacao": "Jogo Terminado",
+ "periodo": null,
+ "relogio": null,
  "equipas": [
   {
    "nome": "CACO A",
@@ -103,8 +103,8 @@
      "penalidades": "0/0",
      "livres_diretos": "0/0",
      "cartoes_amarelos": 0,
-     "cartoes_azuis": 1,
-     "cartoes_vermelhos": 0,
+     "cartoes_azuis": 2,
+     "cartoes_vermelhos": 1,
      "papel": null
     },
     {
@@ -117,7 +117,7 @@
      "penalidades": "0/0",
      "livres_diretos": "0/0",
      "cartoes_amarelos": 1,
-     "cartoes_azuis": 0,
+     "cartoes_azuis": 1,
      "cartoes_vermelhos": 0,
      "papel": null
     },
@@ -304,7 +304,7 @@
      "penalidades": "0/0",
      "livres_diretos": "0/0",
      "cartoes_amarelos": 0,
-     "cartoes_azuis": 0,
+     "cartoes_azuis": 1,
      "cartoes_vermelhos": 0,
      "papel": null
     },
@@ -787,9 +787,157 @@
    "golos_casa": null,
    "golos_fora": null,
    "texto": "DESCONTO DE TEMPO | S ALENQUER BENFICA"
+  },
+  {
+   "ordem": 28,
+   "tipo": "falta_equipa",
+   "relogio": "4:29",
+   "parte": 2,
+   "minuto": 35,
+   "equipa": "CACO A",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 7,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 7 para CACO A"
+  },
+  {
+   "ordem": 29,
+   "tipo": "cartao",
+   "relogio": "2:09",
+   "parte": 2,
+   "minuto": 37,
+   "equipa": "S ALENQUER BENFICA",
+   "jogador": "TOMÁS LEITÃO",
+   "assistencia": null,
+   "variante": "azul",
+   "numero": 1,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "1º Cartão Azul - S ALENQUER BENFICA | TOMÁS LEITÃO"
+  },
+  {
+   "ordem": 30,
+   "tipo": "cartao",
+   "relogio": "2:09",
+   "parte": 2,
+   "minuto": 37,
+   "equipa": "CACO A",
+   "jogador": "DAVID BANDEIRA",
+   "assistencia": null,
+   "variante": "azul",
+   "numero": 2,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "2º Cartão Azul - CACO A | DAVID BANDEIRA"
+  },
+  {
+   "ordem": 31,
+   "tipo": "cartao",
+   "relogio": "2:09",
+   "parte": 2,
+   "minuto": 37,
+   "equipa": "CACO A",
+   "jogador": "PAULO FERNANDES",
+   "assistencia": null,
+   "variante": "azul",
+   "numero": 1,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "1º Cartão Azul - CACO A | PAULO FERNANDES"
+  },
+  {
+   "ordem": 32,
+   "tipo": "falta_equipa",
+   "relogio": "1:46",
+   "parte": 2,
+   "minuto": 38,
+   "equipa": "CACO A",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 8,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 8 para CACO A"
+  },
+  {
+   "ordem": 33,
+   "tipo": "cartao",
+   "relogio": "0:09",
+   "parte": 2,
+   "minuto": 39,
+   "equipa": "CACO A",
+   "jogador": "DAVID BANDEIRA",
+   "assistencia": null,
+   "variante": "vermelho",
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Cartão Vermelho - CACO A | DAVID BANDEIRA"
+  },
+  {
+   "ordem": 34,
+   "tipo": "fim_jogo",
+   "relogio": "FIN",
+   "parte": 2,
+   "minuto": null,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "BRUNO ESTEVES",
+   "Árbitro Auxiliar": "CLAUDIA LUCIO",
+   "Cronometrista": "JOAO CARDAO",
+   "Diretor de campo": "FILIPE HENRIQUES",
+   "Gestor de segurança": "MARCO POVOA"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 1,
+    "fora": 2
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 2,
+    "fora": 1
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 3,
+    "fora": 3
+   }
+  ],
+  "faltas_casa": [
+   3,
+   5
+  ],
+  "faltas_fora": [
+   4,
+   0
+  ],
+  "inicio": [
+   "22:30",
+   "23:08"
+  ],
+  "termo": [
+   "22:58",
+   "23:40"
+  ],
+  "capitao_casa": "DAVID BANDEIRA",
+  "capitao_fora": "DUARTE ALVES"
+ },
  "competicao_id": 474,
  "categoria": "SUB-17",
  "jornada": "3ª JORNADA",
