@@ -952,5 +952,37 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "AD OEIRAS A",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "AE FISICA D B",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "CD PAÇO ARCOS A",
+   "contra": 2,
+   "defendidos": 1
+  },
+  {
+   "equipa": "CRIAR-T GD",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "HC SINTRA",
+   "contra": 2,
+   "defendidos": 0
+  },
+  {
+   "equipa": "UD VILAFRANQUENSE B",
+   "contra": 2,
+   "defendidos": 1
+  }
+ ]
 }

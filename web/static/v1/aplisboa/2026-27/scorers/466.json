@@ -601,5 +601,27 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "AD OEIRAS B",
+   "contra": 3,
+   "defendidos": 1
+  },
+  {
+   "equipa": "AE FISICA D B",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "CD PAÇO ARCOS B",
+   "contra": 2,
+   "defendidos": 0
+  },
+  {
+   "equipa": "CRIAR-T GD",
+   "contra": 2,
+   "defendidos": 2
+  }
+ ]
 }

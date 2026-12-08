@@ -2447,5 +2447,57 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "AA COIMBRA",
+   "contra": 3,
+   "defendidos": 0
+  },
+  {
+   "equipa": "APAC TOJAL",
+   "contra": 3,
+   "defendidos": 2
+  },
+  {
+   "equipa": "CANDELARIA SC",
+   "contra": 1,
+   "defendidos": 1
+  },
+  {
+   "equipa": "FSE/AJ SALESIANA",
+   "contra": 2,
+   "defendidos": 0
+  },
+  {
+   "equipa": "GDS CASCAIS",
+   "contra": 2,
+   "defendidos": 1
+  },
+  {
+   "equipa": "HC GRANDOLA",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "HC TURQUEL",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "PAREDE FC (SF)",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "SPORTING CP",
+   "contra": 1,
+   "defendidos": 1
+  },
+  {
+   "equipa": "UD VILAFRANQUENSE",
+   "contra": 3,
+   "defendidos": 2
+  }
+ ]
 }

@@ -601,5 +601,17 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": false
+ "tem_defesas": false,
+ "defesas_por_equipa": [
+  {
+   "equipa": "SL BENFICA",
+   "contra": 2,
+   "defendidos": 0
+  },
+  {
+   "equipa": "SPORTING CP",
+   "contra": 1,
+   "defendidos": 0
+  }
+ ]
 }

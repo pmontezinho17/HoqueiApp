@@ -510,5 +510,12 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "CD PAÇO ARCOS A",
+   "contra": 1,
+   "defendidos": 1
+  }
+ ]
 }
