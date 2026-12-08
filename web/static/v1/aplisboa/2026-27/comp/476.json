@@ -94,8 +94,8 @@
    "hora": "18:00:00",
    "casa": "SPORTING CP A",
    "fora": "HC LOURINHÃ",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 0,
+   "golos_fora": 0,
    "recinto": "PAV.G.S.SACAVENENSE",
    "ao_vivo": false
   },
@@ -108,8 +108,8 @@
    "hora": "15:00:00",
    "casa": "HC VASCO GAMA",
    "fora": "CD PAÇO ARCOS A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 2,
+   "golos_fora": 2,
    "recinto": "PAV. SINES",
    "ao_vivo": false
   },
@@ -206,57 +206,57 @@
      "posicao": 1,
      "equipa": "SPORTING CP A",
      "logo": "/intranet/logos/2.png",
-     "jogos": 2,
+     "jogos": 3,
      "vitorias": 2,
-     "empates": 0,
+     "empates": 1,
      "derrotas": 0,
      "golos_marcados": 20,
      "golos_sofridos": 4,
      "diferenca": 16,
      "racio": 5.0,
-     "pontos": 6
+     "pontos": 7
     },
     {
      "posicao": 2,
      "equipa": "HC VASCO GAMA",
      "logo": "/intranet/logos/18.png",
-     "jogos": 3,
+     "jogos": 4,
      "vitorias": 2,
-     "empates": 0,
+     "empates": 1,
      "derrotas": 1,
-     "golos_marcados": 21,
-     "golos_sofridos": 15,
+     "golos_marcados": 23,
+     "golos_sofridos": 17,
      "diferenca": 6,
-     "racio": 1.4,
-     "pontos": 6
+     "racio": 1.35,
+     "pontos": 7
     },
     {
      "posicao": 3,
      "equipa": "CD PAÇO ARCOS A",
      "logo": "/intranet/logos/7.png",
-     "jogos": 2,
+     "jogos": 3,
      "vitorias": 1,
-     "empates": 0,
+     "empates": 1,
      "derrotas": 1,
-     "golos_marcados": 7,
-     "golos_sofridos": 10,
+     "golos_marcados": 9,
+     "golos_sofridos": 12,
      "diferenca": -3,
-     "racio": 0.7,
-     "pontos": 3
+     "racio": 0.75,
+     "pontos": 4
     },
     {
      "posicao": 4,
      "equipa": "HC LOURINHÃ",
      "logo": "/intranet/logos/21.png",
-     "jogos": 3,
+     "jogos": 4,
      "vitorias": 0,
-     "empates": 0,
+     "empates": 1,
      "derrotas": 3,
      "golos_marcados": 5,
      "golos_sofridos": 24,
      "diferenca": -19,
      "racio": 0.21,
-     "pontos": 0
+     "pontos": 1
     }
    ]
   }

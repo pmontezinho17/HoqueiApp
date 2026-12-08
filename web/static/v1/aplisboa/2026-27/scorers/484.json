@@ -1,6 +1,6 @@
 {
  "competicao_id": 484,
- "jogos_considerados": 6,
+ "jogos_considerados": 8,
  "jogadores": [
   {
    "nome": "JOÃO NEGRÃO",
@@ -18,20 +18,72 @@
   {
    "nome": "HENRIQUE DIAS",
    "equipa": "SPORTING CP B",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "6",
-   "golos": 3,
+   "golos": 4,
    "assistencias": 2,
    "defesas": 0,
-   "pontos": 5,
+   "pontos": 6,
    "amarelos": 0,
    "azuis": 1,
    "vermelhos": 0
   },
   {
+   "nome": "FREDERICO LISBOA",
+   "equipa": "PAREDE FC",
+   "jogos": 3,
+   "numero": "8",
+   "golos": 3,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARTIM SOUSA",
+   "equipa": "SPORTING CP B",
+   "jogos": 4,
+   "numero": "3",
+   "golos": 3,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "GUILHERME ALHO",
+   "equipa": "SPORTING CP B",
+   "jogos": 4,
+   "numero": "5",
+   "golos": 2,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "LOURENÇO LOPES",
+   "equipa": "SPORTING CP B",
+   "jogos": 4,
+   "numero": "7",
+   "golos": 2,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "RODRIGO MORAIS",
    "equipa": "AD OEIRAS B",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "9",
    "golos": 2,
    "assistencias": 1,
@@ -55,51 +107,12 @@
    "vermelhos": 0
   },
   {
-   "nome": "GUILHERME ALHO",
-   "equipa": "SPORTING CP B",
-   "jogos": 3,
-   "numero": "5",
-   "golos": 2,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MARTIM SOUSA",
-   "equipa": "SPORTING CP B",
-   "jogos": 3,
-   "numero": "3",
-   "golos": 2,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "TOMÁS RIBEIRO",
    "equipa": "AD OEIRAS B",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "4",
    "golos": 2,
    "assistencias": 0,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "FREDERICO LISBOA",
-   "equipa": "PAREDE FC",
-   "jogos": 2,
-   "numero": "8",
-   "golos": 1,
-   "assistencias": 1,
    "defesas": 0,
    "pontos": 2,
    "amarelos": 0,
@@ -120,23 +133,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "LOURENÇO LOPES",
-   "equipa": "SPORTING CP B",
-   "jogos": 3,
-   "numero": "7",
-   "golos": 1,
-   "assistencias": 1,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "ISABELA PILÃO",
-   "equipa": "PAREDE FC",
+   "nome": "MIGUEL GODINHO",
+   "equipa": "AE FISICA D B",
    "jogos": 2,
-   "numero": "9",
+   "numero": "4",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -146,10 +146,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "MIGUEL GODINHO",
-   "equipa": "AE FISICA D B",
-   "jogos": 2,
-   "numero": "4",
+   "nome": "ISABELA PILÃO",
+   "equipa": "PAREDE FC",
+   "jogos": 3,
+   "numero": "9",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -174,7 +174,7 @@
   {
    "nome": "LEONOR INÁCIO",
    "equipa": "SPORTING CP B",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "2",
    "golos": 1,
    "assistencias": 0,
@@ -187,7 +187,7 @@
   {
    "nome": "VICENTE SILVA",
    "equipa": "AD OEIRAS B",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "8",
    "golos": 1,
    "assistencias": 0,
@@ -200,7 +200,7 @@
   {
    "nome": "SIMÃO HENRIQUES",
    "equipa": "SPORTING CP B",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "4",
    "golos": 0,
    "assistencias": 4,
@@ -250,10 +250,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "DAVID LOURENÇO",
-   "equipa": "AE FISICA D B",
+   "nome": "DAVID MONTEIRO",
+   "equipa": "SPORTING CP B",
    "jogos": 1,
-   "numero": "6",
+   "numero": "8",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -276,23 +276,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "FRANCISCO PITA",
-   "equipa": "PAREDE FC",
+   "nome": "EDUARDO SILVA",
+   "equipa": "AE FISICA D B",
    "jogos": 1,
-   "numero": "8",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "GONÇALO SOVERAL",
-   "equipa": "PAREDE FC",
-   "jogos": 1,
-   "numero": "99",
+   "numero": "10",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -304,6 +291,19 @@
   {
    "nome": "JAIME FONSECA",
    "equipa": "AE FISICA D B",
+   "jogos": 1,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "JOANA ALMEIDA",
+   "equipa": "AD OEIRAS B",
    "jogos": 1,
    "numero": "10",
    "golos": 0,
@@ -328,19 +328,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "PEDRO BRIGANTIN",
-   "equipa": "SPORTING CP B",
-   "jogos": 1,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "PEDRO LUZ",
    "equipa": "SPORTING CP B",
    "jogos": 1,
@@ -354,10 +341,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "ANA SEGADÃES",
-   "equipa": "PAREDE FC",
-   "jogos": 2,
-   "numero": "6",
+   "nome": "VICENTE CARVALHO",
+   "equipa": "SPORTING CP B",
+   "jogos": 1,
+   "numero": "9",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -367,8 +354,8 @@
    "vermelhos": 0
   },
   {
-   "nome": "DINIS TEIXEIRA",
-   "equipa": "PAREDE FC",
+   "nome": "DAVID LOURENÇO",
+   "equipa": "AE FISICA D B",
    "jogos": 2,
    "numero": "4",
    "golos": 0,
@@ -393,6 +380,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "FRANCISCO PITA",
+   "equipa": "PAREDE FC",
+   "jogos": 2,
+   "numero": "5",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "FRANCISCO SIMÕES",
    "equipa": "SPORTING CP B",
    "jogos": 2,
@@ -406,10 +406,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "GUSTAVO BOTELHO",
-   "equipa": "AE FISICA D B",
+   "nome": "GONÇALO SOVERAL",
+   "equipa": "PAREDE FC",
    "jogos": 2,
-   "numero": "8",
+   "numero": "7",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -432,45 +432,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "MANUEL GOMES",
-   "equipa": "SPORTING CP B",
-   "jogos": 2,
-   "numero": "10",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MIGUEL RODRIGUES",
-   "equipa": "AE FISICA D B",
-   "jogos": 2,
-   "numero": "3",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "NANCY SOUSA",
-   "equipa": "AE FISICA D B",
-   "jogos": 2,
-   "numero": "6",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "PEDRO BOTAS",
    "equipa": "SPORTING CP B",
    "jogos": 2,
@@ -484,23 +445,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "RODRIGO AGULHAS",
-   "equipa": "PAREDE FC",
+   "nome": "PEDRO BRIGANTIN",
+   "equipa": "SPORTING CP B",
    "jogos": 2,
-   "numero": "4",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "SEBASTIÃO PAIVA",
-   "equipa": "AE FISICA D B",
-   "jogos": 2,
-   "numero": "8",
+   "numero": "1",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -523,23 +471,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "VASCO LOPES",
+   "nome": "ANA SEGADÃES",
    "equipa": "PAREDE FC",
-   "jogos": 2,
-   "numero": "3",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "DANIELA RAMOS",
-   "equipa": "AE FISICA D B",
    "jogos": 3,
-   "numero": "1",
+   "numero": "6",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -562,9 +497,126 @@
    "vermelhos": 0
   },
   {
+   "nome": "DINIS TEIXEIRA",
+   "equipa": "PAREDE FC",
+   "jogos": 3,
+   "numero": "4",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "GUSTAVO BOTELHO",
+   "equipa": "AE FISICA D B",
+   "jogos": 3,
+   "numero": "9",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MANUEL GOMES",
+   "equipa": "SPORTING CP B",
+   "jogos": 3,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 1,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MIGUEL RODRIGUES",
+   "equipa": "AE FISICA D B",
+   "jogos": 3,
+   "numero": "3",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "NANCY SOUSA",
+   "equipa": "AE FISICA D B",
+   "jogos": 3,
+   "numero": "6",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "RODRIGO AGULHAS",
+   "equipa": "PAREDE FC",
+   "jogos": 3,
+   "numero": "2",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "SEBASTIÃO PAIVA",
+   "equipa": "AE FISICA D B",
+   "jogos": 3,
+   "numero": "8",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "VASCO LOPES",
+   "equipa": "PAREDE FC",
+   "jogos": 3,
+   "numero": "3",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DANIELA RAMOS",
+   "equipa": "AE FISICA D B",
+   "jogos": 4,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "FILIPE PASSARINHO",
    "equipa": "AD OEIRAS B",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "5",
    "golos": 0,
    "assistencias": 0,
@@ -577,7 +629,7 @@
   {
    "nome": "GONÇALO SERRAS",
    "equipa": "PAREDE FC",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "27",
    "golos": 0,
    "assistencias": 0,
@@ -590,7 +642,7 @@
   {
    "nome": "GUILHERME NETO",
    "equipa": "AD OEIRAS B",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "1",
    "golos": 0,
    "assistencias": 0,
@@ -603,7 +655,7 @@
   {
    "nome": "JOÃO CASTRO",
    "equipa": "AE FISICA D B",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "5",
    "golos": 0,
    "assistencias": 0,
@@ -616,7 +668,7 @@
   {
    "nome": "MANEL LOURO",
    "equipa": "PAREDE FC",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "47",
    "golos": 0,
    "assistencias": 0,
@@ -629,7 +681,7 @@
   {
    "nome": "MARTIM REIMÃO",
    "equipa": "AE FISICA D B",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "2",
    "golos": 0,
    "assistencias": 0,
@@ -642,7 +694,7 @@
   {
    "nome": "MIGUEL REIMÃO",
    "equipa": "AE FISICA D B",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "7",
    "golos": 0,
    "assistencias": 0,
@@ -655,7 +707,7 @@
   {
    "nome": "SANTIAGO SILVA",
    "equipa": "AD OEIRAS B",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "7",
    "golos": 0,
    "assistencias": 0,
@@ -672,6 +724,11 @@
    "equipa": "AD OEIRAS B",
    "contra": 2,
    "defendidos": 2
+  },
+  {
+   "equipa": "SPORTING CP B",
+   "contra": 1,
+   "defendidos": 1
   }
  ]
 }

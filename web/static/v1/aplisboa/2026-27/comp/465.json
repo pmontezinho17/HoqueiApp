@@ -730,8 +730,8 @@
    "hora": "14:30:00",
    "casa": "CACO A",
    "fora": "FSE/AJ SALESIANA",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 3,
+   "golos_fora": 5,
    "recinto": "PAV.C.A.C.OURIQUE",
    "ao_vivo": false
   },
@@ -758,8 +758,8 @@
    "hora": "14:30:00",
    "casa": "CD PAÇO ARCOS A",
    "fora": "SC TORRES",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 3,
+   "golos_fora": 2,
    "recinto": "PAV. PAÇO DE ARCOS",
    "ao_vivo": false
   },
@@ -772,8 +772,8 @@
    "hora": "14:45:00",
    "casa": "A STUART HCM",
    "fora": "HC SINTRA",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 6,
+   "golos_fora": 4,
    "recinto": "PAV.PROF.JOÃO CAMPELO",
    "ao_vivo": false
   },
