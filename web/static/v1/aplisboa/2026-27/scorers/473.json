@@ -250,5 +250,6 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": false
+ "tem_defesas": false,
+ "defesas_por_equipa": []
 }

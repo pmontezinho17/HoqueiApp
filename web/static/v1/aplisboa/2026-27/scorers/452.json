@@ -887,5 +887,37 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "CACO A",
+   "contra": 6,
+   "defendidos": 1
+  },
+  {
+   "equipa": "CD PAÇO ARCOS A",
+   "contra": 4,
+   "defendidos": 0
+  },
+  {
+   "equipa": "CRIAR-T GD",
+   "contra": 4,
+   "defendidos": 1
+  },
+  {
+   "equipa": "FSE/AJ SALESIANA B",
+   "contra": 5,
+   "defendidos": 4
+  },
+  {
+   "equipa": "S ALENQUER BENFICA",
+   "contra": 9,
+   "defendidos": 5
+  },
+  {
+   "equipa": "SL BENFICA B",
+   "contra": 6,
+   "defendidos": 1
+  }
+ ]
 }

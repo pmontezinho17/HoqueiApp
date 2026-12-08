@@ -991,5 +991,32 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "AE FISICA D B",
+   "contra": 4,
+   "defendidos": 3
+  },
+  {
+   "equipa": "CACO B",
+   "contra": 3,
+   "defendidos": 2
+  },
+  {
+   "equipa": "CD PAÇO ARCOS B",
+   "contra": 2,
+   "defendidos": 1
+  },
+  {
+   "equipa": "PAREDE FC B",
+   "contra": 3,
+   "defendidos": 1
+  },
+  {
+   "equipa": "SPORTING CP B",
+   "contra": 2,
+   "defendidos": 0
+  }
+ ]
 }

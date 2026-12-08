@@ -1121,5 +1121,37 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "AD OEIRAS",
+   "contra": 16,
+   "defendidos": 8
+  },
+  {
+   "equipa": "AE FISICA D",
+   "contra": 9,
+   "defendidos": 4
+  },
+  {
+   "equipa": "APAC TOJAL",
+   "contra": 10,
+   "defendidos": 3
+  },
+  {
+   "equipa": "CD PAÇO ARCOS B",
+   "contra": 7,
+   "defendidos": 1
+  },
+  {
+   "equipa": "GD SESIMBRA",
+   "contra": 17,
+   "defendidos": 9
+  },
+  {
+   "equipa": "SPORTING CP",
+   "contra": 5,
+   "defendidos": 2
+  }
+ ]
 }

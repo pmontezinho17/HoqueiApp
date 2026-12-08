@@ -2,5 +2,6 @@
  "competicao_id": 494,
  "jogos_considerados": 0,
  "jogadores": [],
- "tem_defesas": false
+ "tem_defesas": false,
+ "defesas_por_equipa": []
 }

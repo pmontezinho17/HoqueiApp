@@ -1095,5 +1095,37 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "A STUART HCM",
+   "contra": 4,
+   "defendidos": 2
+  },
+  {
+   "equipa": "CACO",
+   "contra": 6,
+   "defendidos": 2
+  },
+  {
+   "equipa": "CD PAÇO ARCOS A",
+   "contra": 4,
+   "defendidos": 3
+  },
+  {
+   "equipa": "FSE/AJ SALESIANA",
+   "contra": 15,
+   "defendidos": 9
+  },
+  {
+   "equipa": "PAREDE FC",
+   "contra": 13,
+   "defendidos": 9
+  },
+  {
+   "equipa": "UF ENTRONCAMENTO",
+   "contra": 6,
+   "defendidos": 4
+  }
+ ]
 }

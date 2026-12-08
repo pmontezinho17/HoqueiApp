@@ -562,5 +562,27 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "AD OEIRAS A",
+   "contra": 1,
+   "defendidos": 1
+  },
+  {
+   "equipa": "FSE/AJ SALESIANA A",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "S ALENQUER BENFICA",
+   "contra": 2,
+   "defendidos": 1
+  },
+  {
+   "equipa": "SPORTING CP A",
+   "contra": 4,
+   "defendidos": 0
+  }
+ ]
 }

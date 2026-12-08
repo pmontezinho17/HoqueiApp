@@ -978,5 +978,37 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "AD OEIRAS B",
+   "contra": 2,
+   "defendidos": 0
+  },
+  {
+   "equipa": "AE FISICA D A",
+   "contra": 5,
+   "defendidos": 4
+  },
+  {
+   "equipa": "CACO B",
+   "contra": 6,
+   "defendidos": 1
+  },
+  {
+   "equipa": "FSE/AJ SALESIANA A",
+   "contra": 6,
+   "defendidos": 3
+  },
+  {
+   "equipa": "HC SINTRA",
+   "contra": 7,
+   "defendidos": 3
+  },
+  {
+   "equipa": "SPORTING CP A",
+   "contra": 4,
+   "defendidos": 2
+  }
+ ]
 }

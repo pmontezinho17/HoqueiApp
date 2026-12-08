@@ -523,5 +523,22 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "APAC TOJAL",
+   "contra": 1,
+   "defendidos": 1
+  },
+  {
+   "equipa": "CACO A",
+   "contra": 2,
+   "defendidos": 0
+  },
+  {
+   "equipa": "S ALENQUER BENFICA",
+   "contra": 1,
+   "defendidos": 1
+  }
+ ]
 }

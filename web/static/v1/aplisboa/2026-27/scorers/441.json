@@ -2668,5 +2668,47 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "A STUART HCM A",
+   "contra": 3,
+   "defendidos": 3
+  },
+  {
+   "equipa": "A STUART HCM B",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "AD OEIRAS A",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "AD OEIRAS B",
+   "contra": 2,
+   "defendidos": 0
+  },
+  {
+   "equipa": "AE FISICA A",
+   "contra": 3,
+   "defendidos": 2
+  },
+  {
+   "equipa": "APAC TOJAL",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "CD PAÇO ARCOS B",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "SL BENFICA B",
+   "contra": 2,
+   "defendidos": 0
+  }
+ ]
 }

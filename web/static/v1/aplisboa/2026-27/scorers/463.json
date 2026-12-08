@@ -744,5 +744,27 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "A STUART HCM B",
+   "contra": 3,
+   "defendidos": 1
+  },
+  {
+   "equipa": "CD PAÇO ARCOS B",
+   "contra": 1,
+   "defendidos": 1
+  },
+  {
+   "equipa": "SC TORRES",
+   "contra": 2,
+   "defendidos": 1
+  },
+  {
+   "equipa": "SPORTING CP B",
+   "contra": 1,
+   "defendidos": 1
+  }
+ ]
 }
