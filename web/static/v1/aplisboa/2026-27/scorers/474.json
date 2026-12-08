@@ -25,7 +25,7 @@
    "defesas": 0,
    "pontos": 5,
    "amarelos": 2,
-   "azuis": 0,
+   "azuis": 1,
    "vermelhos": 0
   },
   {
@@ -64,7 +64,7 @@
    "defesas": 0,
    "pontos": 2,
    "amarelos": 0,
-   "azuis": 1,
+   "azuis": 2,
    "vermelhos": 0
   },
   {
@@ -103,8 +103,8 @@
    "defesas": 0,
    "pontos": 2,
    "amarelos": 1,
-   "azuis": 1,
-   "vermelhos": 0
+   "azuis": 2,
+   "vermelhos": 1
   },
   {
    "nome": "RODRIGO SANTOS",

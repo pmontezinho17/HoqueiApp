@@ -9,19 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10178@hoquei.pages.dev
-DTSTAMP:20261207T000000Z
-DTSTART:20261207T220000Z
-DTEND:20261207T233000Z
-SUMMARY:🏑 Sub-17 🏑 SL Benfica A vs AE Fisica D A
-LOCATION:Fisica Torres Vedras
-DESCRIPTION:SL Benfica A 4–2 AE Fisica D A\nCAMP. REG. SUB-17 - 2ª FASE 
- · Série H · SUB-17\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.de
- v/jogo/10178\nDados da Associação de Patinagem de Lisboa. Site não ofic
- ial.
-URL:https://hoquei.pages.dev/jogo/10178
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10181@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
 DTSTART:20261212T143000Z
