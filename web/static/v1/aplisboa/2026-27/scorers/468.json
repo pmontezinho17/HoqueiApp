@@ -1,6 +1,6 @@
 {
  "competicao_id": 468,
- "jogos_considerados": 5,
+ "jogos_considerados": 6,
  "jogadores": [
   {
    "nome": "FRANCISCO FATELA",
@@ -18,12 +18,12 @@
   {
    "nome": "FRANCISCO SIMÕES",
    "equipa": "SPORTING CP A",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "2",
-   "golos": 4,
-   "assistencias": 5,
+   "golos": 5,
+   "assistencias": 6,
    "defesas": 0,
-   "pontos": 9,
+   "pontos": 11,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -55,6 +55,45 @@
    "vermelhos": 0
   },
   {
+   "nome": "ALEXANDRE ABRANTES",
+   "equipa": "SPORTING CP A",
+   "jogos": 4,
+   "numero": "4",
+   "golos": 3,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MANUEL ANDRADE",
+   "equipa": "SPORTING CP A",
+   "jogos": 4,
+   "numero": "8",
+   "golos": 3,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DUARTE FRANCO",
+   "equipa": "UD VILAFRANQUENSE",
+   "jogos": 3,
+   "numero": "50",
+   "golos": 3,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "CARLOS ROCHA",
    "equipa": "CD PAÇO ARCOS A",
    "jogos": 3,
@@ -81,10 +120,23 @@
    "vermelhos": 0
   },
   {
-   "nome": "MANUEL ANDRADE",
-   "equipa": "SPORTING CP A",
+   "nome": "LOURENÇO MACHADO",
+   "equipa": "UD VILAFRANQUENSE",
    "jogos": 3,
-   "numero": "7",
+   "numero": "14",
+   "golos": 2,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "RICARDO HENRIQUES",
+   "equipa": "UD VILAFRANQUENSE",
+   "jogos": 3,
+   "numero": "23",
    "golos": 2,
    "assistencias": 0,
    "defesas": 0,
@@ -120,49 +172,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "DUARTE FRANCO",
-   "equipa": "UD VILAFRANQUENSE",
-   "jogos": 2,
-   "numero": "50",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "LOURENÇO MACHADO",
-   "equipa": "UD VILAFRANQUENSE",
-   "jogos": 2,
-   "numero": "14",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "RICARDO HENRIQUES",
-   "equipa": "UD VILAFRANQUENSE",
-   "jogos": 2,
-   "numero": "23",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "ALEXANDRE ABRANTES",
+   "nome": "GUILHERME PORFIRIO",
    "equipa": "SPORTING CP A",
-   "jogos": 3,
-   "numero": "4",
+   "jogos": 2,
+   "numero": "5",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -187,7 +200,7 @@
   {
    "nome": "FRANCISCO SOUSA",
    "equipa": "UD VILAFRANQUENSE",
-   "jogos": 2,
+   "jogos": 3,
    "numero": "9",
    "golos": 0,
    "assistencias": 2,
@@ -195,6 +208,19 @@
    "pontos": 2,
    "amarelos": 0,
    "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARTIM CORREIA",
+   "equipa": "UD VILAFRANQUENSE",
+   "jogos": 3,
+   "numero": "3",
+   "golos": 0,
+   "assistencias": 2,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 0,
+   "azuis": 1,
    "vermelhos": 0
   },
   {
@@ -211,22 +237,9 @@
    "vermelhos": 0
   },
   {
-   "nome": "MARTIM CORREIA",
-   "equipa": "UD VILAFRANQUENSE",
-   "jogos": 2,
-   "numero": "3",
-   "golos": 0,
-   "assistencias": 1,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
    "nome": "SANTIAGO BANDEIRAS",
    "equipa": "SPORTING CP A",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "6",
    "golos": 0,
    "assistencias": 1,
@@ -237,21 +250,8 @@
    "vermelhos": 0
   },
   {
-   "nome": "DAVID RAMOS",
+   "nome": "ENZO XAVIER",
    "equipa": "UD VILAFRANQUENSE",
-   "jogos": 1,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "GUILHERME PORFIRIO",
-   "equipa": "SPORTING CP A",
    "jogos": 1,
    "numero": "5",
    "golos": 0,
@@ -263,10 +263,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "RAFAEL MARTINS",
-   "equipa": "UD VILAFRANQUENSE",
+   "nome": "TOMÁS MARTINS",
+   "equipa": "SPORTING CP A",
    "jogos": 1,
-   "numero": "99",
+   "numero": "7",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -291,6 +291,19 @@
   {
    "nome": "BERNARDO OLIVAL",
    "equipa": "CACO A",
+   "jogos": 2,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DAVID RAMOS",
+   "equipa": "UD VILAFRANQUENSE",
    "jogos": 2,
    "numero": "1",
    "golos": 0,
@@ -328,32 +341,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "GUILHERME ANTUNES",
-   "equipa": "SPORTING CP A",
-   "jogos": 2,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "JOSÉ SILVA",
-   "equipa": "SPORTING CP A",
-   "jogos": 2,
-   "numero": "5",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "JOÃO SILVESTRE",
    "equipa": "CACO A",
    "jogos": 2,
@@ -380,10 +367,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "PEDRO LUZ",
-   "equipa": "SPORTING CP A",
+   "nome": "RAFAEL MARTINS",
+   "equipa": "UD VILAFRANQUENSE",
    "jogos": 2,
-   "numero": "1",
+   "numero": "99",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -458,13 +445,39 @@
    "vermelhos": 0
   },
   {
-   "nome": "JOÃO REIS",
+   "nome": "GUILHERME ANTUNES",
    "equipa": "SPORTING CP A",
    "jogos": 3,
-   "numero": "9",
+   "numero": "1",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "JOSÉ SILVA",
+   "equipa": "SPORTING CP A",
+   "jogos": 3,
+   "numero": "3",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "PEDRO LUZ",
+   "equipa": "SPORTING CP A",
+   "jogos": 3,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 1,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -508,6 +521,19 @@
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
+  },
+  {
+   "nome": "JOÃO REIS",
+   "equipa": "SPORTING CP A",
+   "jogos": 4,
+   "numero": "9",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
   }
  ],
  "tem_defesas": true,
@@ -516,6 +542,16 @@
    "equipa": "CD PAÇO ARCOS A",
    "contra": 1,
    "defendidos": 1
+  },
+  {
+   "equipa": "SPORTING CP A",
+   "contra": 2,
+   "defendidos": 1
+  },
+  {
+   "equipa": "UD VILAFRANQUENSE",
+   "contra": 2,
+   "defendidos": 0
   }
  ]
 }

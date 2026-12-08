@@ -3,9 +3,9 @@
  "competicao": "CAMP. REG. SUB-13 - 2ª FASE - SERIE G",
  "casa": "CRIAR-T GD",
  "fora": "A STUART HCM",
- "golos_casa": 0,
+ "golos_casa": 1,
  "golos_fora": 1,
- "estado": null,
+ "estado": "Jogo Terminado",
  "data": "2026-12-08",
  "hora": "17:30:00",
  "recinto": "PAV.MUNI.LEONEL FERNANDES-G.D.CRIAR-T",
@@ -13,11 +13,11 @@
   "MARTIM GONÇALVES"
  ],
  "faltas": [
-  6,
-  1
+  9,
+  3
  ],
- "situacao": "Intervalo",
- "periodo": "Intervalo",
+ "situacao": "Jogo Terminado",
+ "periodo": null,
  "relogio": null,
  "equipas": [
   {
@@ -55,7 +55,7 @@
      "numero": "3",
      "nome": "ANTONIO PEREIRA",
      "titular": true,
-     "golos": 0,
+     "golos": 1,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -94,7 +94,7 @@
      "papel": null
     },
     {
-     "numero": "07",
+     "numero": "7",
      "nome": "ANDRE FARIA",
      "titular": true,
      "golos": 0,
@@ -547,9 +547,186 @@
    "golos_casa": null,
    "golos_fora": null,
    "texto": "Final da 1ª parte"
+  },
+  {
+   "ordem": 12,
+   "tipo": "inicio_parte",
+   "relogio": "18:00",
+   "parte": 2,
+   "minuto": 18,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 2ª parte"
+  },
+  {
+   "ordem": 13,
+   "tipo": "golo",
+   "relogio": "11:56",
+   "parte": 2,
+   "minuto": 24,
+   "equipa": "CRIAR-T GD",
+   "jogador": "ANTONIO PEREIRA",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 1,
+   "golos_fora": 1,
+   "texto": "Golo para CRIAR-T GD | ANTONIO PEREIRA"
+  },
+  {
+   "ordem": 14,
+   "tipo": "falta_equipa",
+   "relogio": "11:21",
+   "parte": 2,
+   "minuto": 24,
+   "equipa": "CRIAR-T GD",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 7,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 7 para CRIAR-T GD"
+  },
+  {
+   "ordem": 15,
+   "tipo": "falta_equipa",
+   "relogio": "9:55",
+   "parte": 2,
+   "minuto": 26,
+   "equipa": "CRIAR-T GD",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 8,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 8 para CRIAR-T GD"
+  },
+  {
+   "ordem": 16,
+   "tipo": "desconto_tempo",
+   "relogio": "6:26",
+   "parte": 2,
+   "minuto": 29,
+   "equipa": "CRIAR-T GD",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "DESCONTO DE TEMPO | CRIAR-T GD"
+  },
+  {
+   "ordem": 17,
+   "tipo": "falta_equipa",
+   "relogio": "4:32",
+   "parte": 2,
+   "minuto": 31,
+   "equipa": "CRIAR-T GD",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 9,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 9 para CRIAR-T GD"
+  },
+  {
+   "ordem": 18,
+   "tipo": "falta_equipa",
+   "relogio": "3:12",
+   "parte": 2,
+   "minuto": 32,
+   "equipa": "A STUART HCM",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 2,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 2 para A STUART HCM"
+  },
+  {
+   "ordem": 19,
+   "tipo": "falta_equipa",
+   "relogio": "2:52",
+   "parte": 2,
+   "minuto": 33,
+   "equipa": "A STUART HCM",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 3,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 3 para A STUART HCM"
+  },
+  {
+   "ordem": 20,
+   "tipo": "fim_jogo",
+   "relogio": "FIN",
+   "parte": 2,
+   "minuto": null,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "MARTIM GONÇALVES",
+   "Árbitro Auxiliar": "JOAO POTRA",
+   "Cronometrista": "ISABEL GOMES",
+   "Gestor de segurança": "BRUNO PEREIRA"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 0,
+    "fora": 1
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 1,
+    "fora": 0
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 1,
+    "fora": 1
+   }
+  ],
+  "faltas_casa": [
+   6,
+   3
+  ],
+  "faltas_fora": [
+   1,
+   2
+  ],
+  "inicio": [
+   "17:30",
+   "18:06"
+  ],
+  "termo": [
+   "17:56",
+   "18:29"
+  ],
+  "capitao_casa": "ANDRE FARIA",
+  "capitao_fora": "ANA RODRIGUES"
+ },
  "competicao_id": 470,
  "categoria": "SUB-13",
  "jornada": "4ª JORNADA",

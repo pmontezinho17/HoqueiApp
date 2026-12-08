@@ -21,6 +21,19 @@ DESCRIPTION:AD Oeiras B 13–0 SC Torres\nCAMP. REG. SUB-13 - 2ª FASE · S
 URL:https://hoquei.pages.dev/jogo/10126
 END:VEVENT
 BEGIN:VEVENT
+UID:jogo-10121@hoquei.pages.dev
+DTSTAMP:20261210T000000Z
+DTSTART:20261210T210000Z
+DTEND:20261210T223000Z
+SUMMARY:🏑 Sub-13 🏑 Criar-T GD vs SC Torres
+LOCATION:Pavilhão de Hóquei do CRIAR-T
+DESCRIPTION:Criar-T GD 0–0 SC Torres\nCAMP. REG. SUB-13 - 2ª FASE · Sé
+ rie G · SUB-13\nPAV.MUNI.LEONEL FERNANDES-G.D.CRIAR-T\nhttps://hoquei.pag
+ es.dev/jogo/10121\nDados da Associação de Patinagem de Lisboa. Site não
+  oficial.
+URL:https://hoquei.pages.dev/jogo/10121
+END:VEVENT
+BEGIN:VEVENT
 UID:jogo-10127@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
 DTSTART:20261212T180000Z

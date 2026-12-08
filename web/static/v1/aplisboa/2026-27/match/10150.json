@@ -594,7 +594,50 @@
    "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "RODRIGO RILHAS",
+   "Árbitro Auxiliar": "RUBEN DORDIO",
+   "Cronometrista": "SARA CRUZ",
+   "Diretor de campo": "GRACIANA SALES",
+   "Gestor de segurança": "MARCO PÓVOA"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 1,
+    "fora": 2
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 3,
+    "fora": 0
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 4,
+    "fora": 2
+   }
+  ],
+  "faltas_casa": [
+   1,
+   1
+  ],
+  "faltas_fora": [
+   0,
+   0
+  ],
+  "inicio": [
+   "17:15",
+   "17:50"
+  ],
+  "termo": [
+   "17:40",
+   "18:17"
+  ],
+  "capitao_casa": "MATILDE SOARES",
+  "capitao_fora": "MARIA DORDIO"
+ },
  "competicao_id": 472,
  "categoria": "SUB-13",
  "jornada": "4ª JORNADA",

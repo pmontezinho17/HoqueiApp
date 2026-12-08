@@ -136,8 +136,8 @@
    "hora": "18:00:00",
    "casa": "AD OEIRAS B",
    "fora": "AE FISICA D B",
-   "golos_casa": 0,
-   "golos_fora": 0,
+   "golos_casa": 13,
+   "golos_fora": 2,
    "recinto": "PAV. A.D.OEIRAS",
    "ao_vivo": false
   },
@@ -204,6 +204,20 @@
    "linhas": [
     {
      "posicao": 1,
+     "equipa": "AD OEIRAS B",
+     "logo": "/intranet/logos/6.png",
+     "jogos": 4,
+     "vitorias": 3,
+     "empates": 0,
+     "derrotas": 1,
+     "golos_marcados": 19,
+     "golos_sofridos": 4,
+     "diferenca": 15,
+     "racio": 4.75,
+     "pontos": 9
+    },
+    {
+     "posicao": 2,
      "equipa": "SPORTING CP B",
      "logo": "/intranet/logos/2.png",
      "jogos": 4,
@@ -215,20 +229,6 @@
      "diferenca": 14,
      "racio": 3.33,
      "pontos": 9
-    },
-    {
-     "posicao": 2,
-     "equipa": "AD OEIRAS B",
-     "logo": "/intranet/logos/6.png",
-     "jogos": 4,
-     "vitorias": 2,
-     "empates": 1,
-     "derrotas": 1,
-     "golos_marcados": 6,
-     "golos_sofridos": 2,
-     "diferenca": 4,
-     "racio": 3.0,
-     "pontos": 7
     },
     {
      "posicao": 3,
@@ -250,13 +250,13 @@
      "logo": "/intranet/logos/11.png",
      "jogos": 4,
      "vitorias": 0,
-     "empates": 1,
-     "derrotas": 3,
-     "golos_marcados": 1,
-     "golos_sofridos": 17,
-     "diferenca": -16,
-     "racio": 0.06,
-     "pontos": 1
+     "empates": 0,
+     "derrotas": 4,
+     "golos_marcados": 3,
+     "golos_sofridos": 30,
+     "diferenca": -27,
+     "racio": 0.1,
+     "pontos": 0
     }
    ]
   }

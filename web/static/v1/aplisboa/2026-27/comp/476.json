@@ -94,8 +94,8 @@
    "hora": "18:00:00",
    "casa": "SPORTING CP A",
    "fora": "HC LOURINHÃ",
-   "golos_casa": 0,
-   "golos_fora": 0,
+   "golos_casa": 14,
+   "golos_fora": 1,
    "recinto": "PAV.G.S.SACAVENENSE",
    "ao_vivo": false
   },
@@ -207,14 +207,14 @@
      "equipa": "SPORTING CP A",
      "logo": "/intranet/logos/2.png",
      "jogos": 3,
-     "vitorias": 2,
-     "empates": 1,
+     "vitorias": 3,
+     "empates": 0,
      "derrotas": 0,
-     "golos_marcados": 20,
-     "golos_sofridos": 4,
-     "diferenca": 16,
-     "racio": 5.0,
-     "pontos": 7
+     "golos_marcados": 34,
+     "golos_sofridos": 5,
+     "diferenca": 29,
+     "racio": 6.8,
+     "pontos": 9
     },
     {
      "posicao": 2,
@@ -250,13 +250,13 @@
      "logo": "/intranet/logos/21.png",
      "jogos": 4,
      "vitorias": 0,
-     "empates": 1,
-     "derrotas": 3,
-     "golos_marcados": 5,
-     "golos_sofridos": 24,
-     "diferenca": -19,
-     "racio": 0.21,
-     "pontos": 1
+     "empates": 0,
+     "derrotas": 4,
+     "golos_marcados": 6,
+     "golos_sofridos": 38,
+     "diferenca": -32,
+     "racio": 0.16,
+     "pontos": 0
     }
    ]
   }
