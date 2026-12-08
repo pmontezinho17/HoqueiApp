@@ -1,0 +1,89 @@
+name: DEV · Ronda no contentor
+
+# **Etapa 2c de "GitHub só código"** (docs/02, Decisão 8), 04/12/2026: a ronda normal do site de
+# testes corre no contentor da Cloudflare, e não numa máquina da GitHub. O contentor lê o arquivo
+# do estado do balde de testes, faz a ronda, guarda o arquivo e envia os ficheiros que mudaram — e
+# o site de testes serve-os do balde logo a seguir, **sem publicar nada no Pages**. Ver o
+# `scraper/src/hoquei/contentor.py`.
+#
+# **Custo à APL: o de uma ronda normal, ~40 pedidos** fora de jornada (medido a 30/10/2026), a um
+# por segundo, contados na consola como os do botão do site de testes. **Só no botão**, como o
+# "DEV · Site de testes": zero pedidos quando ninguém está a testar.
+#
+# Aqui a GitHub só manda e espera: verifica que ninguém mais está a pedir à APL, lança, e lê o
+# resultado. É isso que a fase 4 tira à GitHub, e o relógio passa a mandar.
+
+on:
+  workflow_dispatch:
+
+# **O mesmo grupo do "DEV · Site de testes"**: os dois escrevem o arquivo do estado, e assim um
+# espera pelo outro em vez de um pôr por cima o que o outro acabou de escrever.
+concurrency:
+  group: ramo-dev
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  ronda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ENDERECO: https://ok4sticks-raspador-dev.torneiopa.workers.dev
+    steps:
+      - name: Só a partir do dev
+        if: github.ref_name != 'dev'
+        run: |
+          echo "::error::No Run workflow, escolhe o ramo dev — o contentor corre o raspador do dev."
+          exit 1
+
+      # A mesma guarda do "DEV · Site de testes": dois raspadores ao mesmo tempo eram dois pedidos
+      # por segundo à APL.
+      - name: Ninguém mais a pedir à APL
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          a_correr() { gh run list --repo "$GITHUB_REPOSITORY" --workflow "$1" --status in_progress --json databaseId --jq length; }
+          for _ in $(seq 1 20); do
+            if [ "$(a_correr aovivo.yml)" != 0 ]; then
+              echo "::error::O ciclo ao vivo está a correr: há jogos a decorrer e ele já está a pedir à APL. Tenta quando acabarem."
+              exit 1
+            fi
+            [ "$(a_correr dados.yml)" = 0 ] && exit 0
+            echo "uma ronda de produção está a correr; espero 30 s"
+            sleep 30
+          done
+          echo "::error::A ronda de produção não acabou em 10 minutos."
+          exit 1
+
+      - name: A ronda corre no contentor
+        env:
+          CHAVE: ${{ secrets.CHAVE_CONTENTOR }}
+        run: |
+          set -euo pipefail
+          auth="Authorization: Bearer $CHAVE"
+          r=$(curl -sS --max-time 30 -X POST -H "$auth" "$ENDERECO/ronda" || true)
+          echo "lançado: $r"
+          case "$r" in *'"começou"'*) ;; *) echo "::error::o contentor não começou a ronda (ocupado, ou sem resposta)"; exit 1 ;; esac
+          e=''
+          # uma ronda normal são ~40 pedidos a um por segundo; 15 min é o tecto de uma ronda de jornada
+          for i in $(seq 1 90); do
+            sleep 10
+            e=$(curl -sS --max-time 30 -H "$auth" "$ENDERECO/estado" || true)
+            case "$e" in *'"a correr"'*) continue ;; *'"estado"'*) break ;; esac
+          done
+          echo "fim: $e"
+          echo "ronda no contentor: \`$e\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "$e" | grep -q '"estado":"acabou"' || { echo "::error::a ronda não acabou bem — ver acima"; exit 1; }
+          echo "$e" | grep -q '"ronda"' || { echo "::error::a ronda acabou sem a linha de medida"; exit 1; }
+
+      - name: Onde ficou
+        run: |
+          {
+            echo "### O site de testes está em"
+            echo ""
+            echo "https://testes.hoquei.pages.dev — os dados novos são servidos do balde, sem publicar o site."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -39,6 +39,7 @@ describe('a classificação de cada prova, na ficha de jogo', () => {
 		competicao?: { nome?: string; categoria?: string };
 		classificacao?: GrupoClassificacao[];
 		classificacao_calculada?: GrupoClassificacao[];
+		jogos?: { golos_casa?: number | null }[];
 	};
 
 	const provas = (() => {
@@ -79,7 +80,14 @@ describe('a classificação de cada prova, na ficha de jogo', () => {
 		// se um dia não houver nenhuma, isto falha e manda confirmar os dados em vez de passar
 		// em silêncio sobre um conjunto vazio
 		expect(desses.length).toBeGreaterThan(0);
-		expect(desses.filter((p) => classificacaoDoJogo(p.comp, p.merito) !== 'merito').map((p) => p.nome))
+		// **Uma fase que ainda não começou não tem classificação em lado nenhum**, e a ficha diz
+		// isso mesmo. A 07/12/2026 a APL publicou a 2.ª fase dos Escolares — séries F a I, 30
+		// jogos cada, o primeiro a 13/12 — e este teste partiu-se com a app certa. Só se exige o
+		// Mérito a quem já jogou; quem não jogou nada fica de fora, e só esse.
+		const jogou = (p: (typeof desses)[number]) =>
+			(p.comp?.jogos ?? []).some((j) => j.golos_casa != null);
+		expect(desses.filter(jogou).length).toBeGreaterThan(0);
+		expect(desses.filter(jogou).filter((p) => classificacaoDoJogo(p.comp, p.merito) !== 'merito').map((p) => p.nome))
 			.toEqual([]);
 	});
 

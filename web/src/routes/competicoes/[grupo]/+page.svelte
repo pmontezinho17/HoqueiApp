@@ -8,6 +8,7 @@
 	import LinhaJogo from '$lib/LinhaJogo.svelte';
 	import TabelaClassificacao from '$lib/TabelaClassificacao.svelte';
 	import TabelaMerito from '$lib/TabelaMerito.svelte';
+	import { equipasSemBoletim } from '$lib/semBoletim';
 	import ChapeuMerito from '$lib/ChapeuMerito.svelte';
 	import LegendaMerito from '$lib/LegendaMerito.svelte';
 	import RegrasMerito from '$lib/RegrasMerito.svelte';
@@ -16,6 +17,9 @@
 	import { caminhoEquipa } from '$lib/slug';
 	import type { Jogo, JogoAgenda, TotaisJogador } from '$lib/tipos';
 	import { meritoPorJogo } from '$lib/meritoDoJogo';
+	import { defesasPorEquipa, guardaRedes } from '$lib/guardaRedes';
+	import { golosPorEquipa, marcadores as listaMarcadores } from '$lib/marcadores';
+	import Interruptor from '$lib/Interruptor.svelte';
 	import { opcoesDeSerie, seriesVisiveis } from '$lib/series';
 	import Separadores from '$lib/Separadores.svelte';
 	import Escolha from '$lib/Escolha.svelte';
@@ -27,7 +31,7 @@
 
 	let { data } = $props();
 
-	type Aba = 'classificacao' | 'calendario' | 'marcadores';
+	type Aba = 'classificacao' | 'calendario' | 'marcadores' | 'guarda-redes';
 	let aba = $state<Aba>('classificacao');
 
 	/**
@@ -48,10 +52,36 @@
 	// no Mérito não há colunas a escolher: a tabela é a do regulamento
 	const colunasEm = (a: string) => a === 'classificacao' && !temMerito;
 
+	/**
+	 * **Os guarda-redes têm um separador só deles**, ao lado dos Marcadores. Pedido por email a
+	 * 01/12/2026, e antes disso por um pai de um guarda-redes a 09/11 (arquivo privado, #46).
+	 * A primeira versão pô-los dentro dos Marcadores, numa lista à escolha; o dono recusou-a no
+	 * mesmo dia — *"eles não são marcadores"* — e quis uma área dedicada, para eles se sentirem
+	 * valorizados. Só as defesas de penálti e de livre direto, que são as que a mesa regista
+	 * (`lib/guardaRedes.ts`). O separador só existe se alguém, nalguma série, defendeu: um
+	 * separador que abre vazio é pior do que não o ter.
+	 */
+	const temGuardaRedes = $derived(guardaRedes(data.provas).length > 0);
+
 	// cada grupo é de um só escalão (medido a 02/11/2026, nas 9 categorias publicadas)
 	const minhasEquipas = $derived(seguidasNoEscalao(favoritos.lista, data.escalao));
 	const opcoes = $derived(opcoesDeSerie(data.provas, minhasEquipas));
 	const visiveis = $derived(seriesVisiveis(data.provas, serie));
+	const listaGuardaRedes = $derived(guardaRedes(visiveis).slice(0, 40));
+	const porEquipa = $derived(defesasPorEquipa(visiveis));
+
+	/**
+	 * **Jogador ou equipa**, nos Marcadores e nos Guarda-redes. Pedido do dono a 02/12/2026, com
+	 * o interruptor dos enfeites de Natal no lugar onde estava a série, e a série à direita. Um só
+	 * valor para os dois separadores: quem escolheu ver equipas e arrasta para o lado continua a
+	 * ver equipas. A primeira versão tinha as equipas dos guarda-redes empilhadas por baixo dos
+	 * jogadores, numa secção "Por equipa" que obrigava a rolar a lista inteira para lá chegar.
+	 */
+	let porEquipaVer = $state(false);
+	const temVista = (a: string) => a === 'marcadores' || a === 'guarda-redes';
+	// um quadro de antes de 02/12/2026 não sabe os sofridos: ver `defesasPorEquipa`
+	const semSofridos = $derived(porEquipa.some((e) => e.contra === null));
+	const golosEquipa = $derived(golosPorEquipa(visiveis));
 
 	/**
 	 * A série e a aba vivem no endereço, como na página da equipa: abrir um jogo do calendário
@@ -59,7 +89,9 @@
 	 * abre-o — ver `lib/endereco.ts`. Espera pelo router: antes dele parte a página inteira, já
 	 * aconteceu na lista de jogos. A Classificação é a aba por omissão e não se escreve.
 	 */
-	const ABAS: Aba[] = ['classificacao', 'calendario', 'marcadores'];
+	const ABAS = $derived<Aba[]>(temGuardaRedes
+		? ['classificacao', 'calendario', 'marcadores', 'guarda-redes']
+		: ['classificacao', 'calendario', 'marcadores']);
 	// só o endereço manda aqui: com o `serie` lido também, um toque em "B" voltava a "Todas"
 	// antes de a navegação chegar ao endereço
 	$effect(() => {
@@ -103,8 +135,6 @@
 		return m;
 	};
 
-	// marcadores: somados entre séries, com a série ao lado de cada jogador, porque
-	// as séries não se enfrentam e um ranking sem isso seria enganador
 	/**
 	 * Quantos jogos é que estes totais contam.
 	 *
@@ -121,13 +151,7 @@
 		visiveis.reduce((n, p) => n + (p.quadro?.jogos_considerados ?? 0), 0)
 	);
 
-	const marcadores = $derived.by(() => {
-		const linhas: (TotaisJogador & { serie: string | null })[] = [];
-		for (const p of visiveis)
-			for (const j of p.quadro?.jogadores ?? [])
-				linhas.push({ ...j, serie: p.competicao.serie ?? null });
-		return linhas.sort((a, b) => b.golos - a.golos || b.assistencias - a.assistencias).slice(0, 40);
-	});
+	const marcadores = $derived(listaMarcadores(visiveis).slice(0, 40));
 
 	const jogosDaProva = (jogos: Jogo[]) => ({ atual: jornadaAtual(jogos), jornadas: porJornada(jogos) });
 
@@ -155,7 +179,8 @@
 		<Separadores activo={aba} escolher={(v) => (aba = v)} separadores={[
 			{ valor: 'classificacao', rotulo: 'Classificação', icone: 'tabela' },
 			{ valor: 'calendario', rotulo: 'Calendário', icone: 'data' },
-			{ valor: 'marcadores', rotulo: 'Marcadores', icone: 'marcadores' }
+			{ valor: 'marcadores', rotulo: 'Marcadores', icone: 'marcadores' },
+			...(temGuardaRedes ? [{ valor: 'guarda-redes' as const, rotulo: 'Guarda-redes', icone: 'guarda-redes' }] : [])
 		]} />
 	</div>
 </TopoFixo>
@@ -167,9 +192,14 @@
 <Faixa itens={ABAS} bind:escolhido={aba}>
 	{#snippet pagina(a)}
 		<!-- A série e as colunas lado a lado, como o escalão e o agrupar na lista de jogos: a fila
-		     de letras e a dos dois modos eram duas linhas inteiras de botões por cima das tabelas. -->
-		{#if opcoes.length || colunasEm(a)}
+		     de letras e a dos dois modos eram duas linhas inteiras de botões por cima das tabelas.
+		     Nos Marcadores e nos Guarda-redes o interruptor fica à esquerda e a série à direita. -->
+		{#if opcoes.length || colunasEm(a) || temVista(a)}
 			<div class="controlos">
+				{#if temVista(a)}
+					<Interruptor ligado={porEquipaVer} mudar={(v) => (porEquipaVer = v)}
+						rotulo="Ver por equipa" antes="Jogador" depois="Equipa" />
+				{/if}
 				{#if opcoes.length}
 					<Escolha rotulo="Série" bind:valor={serie} {opcoes} />
 				{/if}
@@ -187,7 +217,8 @@
 						{#if p.competicao.serie}<h2>Série {p.competicao.serie}</h2>{/if}
 						<TabelaMerito
 							linhas={p.merito.linhas} emblemas={data.emblemas}
-							categoria={p.competicao.categoria} {destaque} />
+							categoria={p.competicao.categoria} {destaque}
+							emFalta={equipasSemBoletim(p.dados.jogos, p.merito)} />
 					</section>
 				{/if}
 			{/each}
@@ -228,6 +259,101 @@
 					{/each}
 				</section>
 			{/each}
+		{:else if a === 'guarda-redes' && porEquipaVer}
+			<p class="chave">
+				{#if semSofridos}
+					As defesas de <b>penálti e de livre direto</b> dos guarda-redes de cada equipa, em
+					<b>{jogosContados}</b> {jogosContados === 1 ? 'jogo' : 'jogos'} com ficha publicada.
+				{:else}
+					Os penáltis e livres diretos que cada equipa sofreu, e quantos defendeu (<b>de</b>), em
+					<b>{jogosContados}</b> {jogosContados === 1 ? 'jogo' : 'jogos'} com ficha publicada. Por
+					equipa e não por guarda-redes, porque a ficha não diz quem estava na baliza nos que deram golo.
+				{/if}
+			</p>
+			{#if porEquipa.length === 0}
+				<p class="nota">Nesta série ainda nenhum guarda-redes defendeu um penálti ou um livre direto.</p>
+			{:else}
+				<ol class="marcadores">
+					{#each porEquipa as e, i (e.equipa + (e.serie ?? ''))}
+						<li class:minha={destaque(e.equipa)}>
+							<span class="lugar">{i + 1}</span>
+							<Emblema equipa={e.equipa} src={data.emblemas[e.equipa]} tamanho={22} />
+							<span class="quem">
+								<span class="nome">{e.equipa}</span>
+								{#if e.serie}<span class="clube">série {e.serie}</span>{/if}
+							</span>
+							<span class="numeros"><b>{e.defendidos}</b>{#if e.contra !== null}<span>de {e.contra}</span>{/if}</span>
+						</li>
+					{/each}
+				</ol>
+			{/if}
+			{#if temSeries && !serie}
+				<p class="nota">
+					Somado entre séries. Como as séries não se enfrentam, os totais não são
+					directamente comparáveis — a série de cada equipa está indicada.
+				</p>
+			{/if}
+		{:else if a === 'guarda-redes'}
+			<p class="chave">
+				Defesas de <b>penálti e de livre direto</b> — as únicas que a mesa regista — em
+				<b>{jogosContados}</b> {jogosContados === 1 ? 'jogo' : 'jogos'} com ficha publicada,
+				e os jogos de cada guarda-redes (<b>j</b>).
+			</p>
+			{#if listaGuardaRedes.length === 0}
+				<p class="nota">Nesta série ainda nenhum guarda-redes defendeu um penálti ou um livre direto.</p>
+			{:else}
+				<ol class="marcadores">
+					{#each listaGuardaRedes as m, i (m.equipa + m.nome)}
+						<li class:minha={destaque(m.equipa)}>
+							<span class="lugar">{i + 1}</span>
+							<Emblema equipa={m.equipa} src={data.emblemas[m.equipa]} tamanho={22} />
+							<span class="quem">
+								<span class="nome">{nomeProprio(m.nome)}</span>
+								<span class="clube">
+									{m.equipa}{#if m.serie}<span class="ser">série {m.serie}</span>{/if}
+								</span>
+							</span>
+							<span class="numeros"><b>{m.defesas}</b><span>{m.jogos}j</span></span>
+						</li>
+					{/each}
+				</ol>
+			{/if}
+			{#if temSeries && !serie}
+				<p class="nota">
+					Somado entre séries. Como as séries não se enfrentam, os totais não são
+					directamente comparáveis — a série de cada um está indicada.
+				</p>
+			{/if}
+		{:else if porEquipaVer}
+			{#if golosEquipa.length === 0}
+				<p class="nota">Ainda não há fichas de jogo publicadas nesta competição.</p>
+			{:else}
+				<p class="chave">
+					Golos marcados em campo em <b>{jogosContados}</b>
+					{jogosContados === 1 ? 'jogo' : 'jogos'} com ficha publicada: golos a <b>negrito</b>,
+					assistências (<b>A</b>) e quantos jogadores marcaram (<b>m</b>). Sem as faltas de
+					comparência, que dão golos a uma equipa sem ninguém os ter marcado.
+				</p>
+				<ol class="marcadores">
+					{#each golosEquipa as e, i (e.equipa + (e.serie ?? ''))}
+						<li class:minha={destaque(e.equipa)}>
+							<span class="lugar">{i + 1}</span>
+							<Emblema equipa={e.equipa} src={data.emblemas[e.equipa]} tamanho={22} />
+							<span class="quem">
+								<span class="nome">{e.equipa}</span>
+								{#if e.serie}<span class="clube">série {e.serie}</span>{/if}
+							</span>
+							<span class="numeros"><b>{e.golos}</b><span>{e.assistencias}A · {e.marcadores}m</span></span>
+						</li>
+					{/each}
+				</ol>
+				{#if temSeries && !serie}
+					<p class="nota">
+						Somado entre séries. Como as séries não se enfrentam, os totais não são
+						directamente comparáveis — a série de cada equipa está indicada.
+					</p>
+				{/if}
+			{/if}
 		{:else}
 			{#if marcadores.length === 0}
 				<p class="nota">Ainda não há fichas de jogo publicadas nesta competição.</p>
@@ -243,6 +369,7 @@
 					{#each marcadores as m, i (m.equipa + m.nome)}
 						<li class:minha={destaque(m.equipa)}>
 							<span class="lugar">{i + 1}</span>
+							<Emblema equipa={m.equipa} src={data.emblemas[m.equipa]} tamanho={22} />
 							<span class="quem">
 								<span class="nome">{nomeProprio(m.nome)}</span>
 								<span class="clube">
@@ -278,6 +405,8 @@
 	   encolher. O desenho de cada lista vive no `lib/Escolha.svelte`. */
 	.controlos { display: flex; gap: var(--e-2); margin-bottom: 0.8rem; }
 	.controlos > :global(label) { max-width: calc(50% - var(--e-2) / 2); }
+	/* com o interruptor à esquerda, a série encosta à direita (pedido de 02/12/2026) */
+	.controlos > :global(.interruptor + label) { margin-left: auto; }
 
 	section { margin-bottom: 1.2rem; }
 	h2 { font-size: 0.7rem; color: var(--suave); margin: 0 0 0.3rem; font-weight: 600; }
@@ -294,7 +423,9 @@
 	.chave b { color: var(--texto-2); font-weight: 600; }
 
 	.marcadores { list-style: none; margin: 0; padding: 0; }
-	.marcadores li { display: grid; grid-template-columns: 1.6rem 1fr auto;
+	/* o emblema antes do nome, pedido do dono a 02/12/2026: reconhece-se o clube antes de se
+	   ler o nome, como na classificação */
+	.marcadores li { display: grid; grid-template-columns: 1.6rem 22px 1fr auto;
 		align-items: center; gap: 0.5rem; padding: 0.45rem 0.2rem;
 		border-bottom: 1px solid var(--borda); }
 	.marcadores li.minha { background: var(--acento-fraco); }
