@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10215@hoquei.pages.dev
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T144500Z
-DTEND:20261208T161500Z
-SUMMARY:🏑 Sub-17 🏑 Parede FC vs AE Fisica D B
-LOCATION:Pavilhão Parede F.C.
-DESCRIPTION:Parede FC vs AE Fisica D B\nCAMP. REG. SUB-17 - 2ª FASE · Sé
- rie K · SUB-17\nPAV. PAREDE\nhttps://hoquei.pages.dev/jogo/10215\nDados d
- a Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10215
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10217@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
 DTSTART:20261212T130000Z

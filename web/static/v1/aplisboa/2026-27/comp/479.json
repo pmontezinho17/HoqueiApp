@@ -18,6 +18,11 @@
    "logo": "/emblemas/26.webp"
   },
   {
+   "id": 2001,
+   "nome": "CD BOLIQUEIME",
+   "logo": "/emblemas/69.webp"
+  },
+  {
    "id": 1987,
    "nome": "UD VILAFRANQUENSE",
    "logo": "/emblemas/15.webp"
@@ -103,8 +108,8 @@
    "hora": "16:00:00",
    "casa": "CD BOLIQUEIME",
    "fora": "UD VILAFRANQUENSE",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 8,
+   "golos_fora": 4,
    "recinto": "PAV. BOLIQUEIME",
    "ao_vivo": false
   },
@@ -199,6 +204,20 @@
    "linhas": [
     {
      "posicao": 1,
+     "equipa": "CD BOLIQUEIME",
+     "logo": "/intranet/logos/69.png",
+     "jogos": 3,
+     "vitorias": 2,
+     "empates": 1,
+     "derrotas": 0,
+     "golos_marcados": 10,
+     "golos_sofridos": 4,
+     "diferenca": 6,
+     "racio": 2.5,
+     "pontos": 7
+    },
+    {
+     "posicao": 2,
      "equipa": "AD OEIRAS B",
      "logo": "/intranet/logos/6.png",
      "jogos": 3,
@@ -212,7 +231,7 @@
      "pontos": 6
     },
     {
-     "posicao": 2,
+     "posicao": 3,
      "equipa": "CACO B",
      "logo": "/intranet/logos/26.png",
      "jogos": 3,
@@ -226,17 +245,17 @@
      "pontos": 2
     },
     {
-     "posicao": 3,
+     "posicao": 4,
      "equipa": "UD VILAFRANQUENSE",
      "logo": "/intranet/logos/15.png",
-     "jogos": 2,
+     "jogos": 3,
      "vitorias": 0,
      "empates": 1,
-     "derrotas": 1,
-     "golos_marcados": 2,
-     "golos_sofridos": 8,
-     "diferenca": -6,
-     "racio": 0.25,
+     "derrotas": 2,
+     "golos_marcados": 6,
+     "golos_sofridos": 16,
+     "diferenca": -10,
+     "racio": 0.38,
      "pontos": 1
     }
    ]

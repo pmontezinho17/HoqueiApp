@@ -94,8 +94,8 @@
    "hora": "16:15:00",
    "casa": "SPORTING CP B",
    "fora": "FSE/AJ SALESIANA A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 5,
+   "golos_fora": 1,
    "recinto": "PAV.G.S.SACAVENENSE",
    "ao_vivo": false
   },
@@ -161,7 +161,7 @@
    "grupo": null,
    "jornada": "5ª JORNADA",
    "data": "2026-12-19",
-   "hora": "16:30:00",
+   "hora": "15:30:00",
    "casa": "UF ENTRONCAMENTO",
    "fora": "FSE/AJ SALESIANA A",
    "golos_casa": null,
@@ -204,6 +204,20 @@
    "linhas": [
     {
      "posicao": 1,
+     "equipa": "SPORTING CP B",
+     "logo": "/intranet/logos/2.png",
+     "jogos": 3,
+     "vitorias": 2,
+     "empates": 0,
+     "derrotas": 1,
+     "golos_marcados": 11,
+     "golos_sofridos": 6,
+     "diferenca": 5,
+     "racio": 1.83,
+     "pontos": 6
+    },
+    {
+     "posicao": 2,
      "equipa": "SL BENFICA B",
      "logo": "/intranet/logos/1.png",
      "jogos": 2,
@@ -215,20 +229,6 @@
      "diferenca": 4,
      "racio": 2.33,
      "pontos": 6
-    },
-    {
-     "posicao": 2,
-     "equipa": "SPORTING CP B",
-     "logo": "/intranet/logos/2.png",
-     "jogos": 2,
-     "vitorias": 1,
-     "empates": 0,
-     "derrotas": 1,
-     "golos_marcados": 6,
-     "golos_sofridos": 5,
-     "diferenca": 1,
-     "racio": 1.2,
-     "pontos": 3
     },
     {
      "posicao": 3,
@@ -248,14 +248,14 @@
      "posicao": 4,
      "equipa": "FSE/AJ SALESIANA A",
      "logo": "/intranet/logos/9.png",
-     "jogos": 2,
+     "jogos": 3,
      "vitorias": 0,
      "empates": 0,
-     "derrotas": 2,
-     "golos_marcados": 3,
-     "golos_sofridos": 7,
-     "diferenca": -4,
-     "racio": 0.43,
+     "derrotas": 3,
+     "golos_marcados": 4,
+     "golos_sofridos": 12,
+     "diferenca": -8,
+     "racio": 0.33,
      "pontos": 0
     }
    ]

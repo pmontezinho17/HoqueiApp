@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10317@hoquei.pages.dev
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T150000Z
-DTEND:20261208T163000Z
-SUMMARY:🏑 Sub-15 🏑 APAC Tojal vs HC Sintra
-LOCATION:APAC Tojal - Associação de Patinagem Atlético Clube do Tojal
-DESCRIPTION:APAC Tojal vs HC Sintra\nCAMP. REG. SUB-15 - 2ª FASE · Série
-  I · SUB-15\nPAV. A.P.A.C.TOJAL\nhttps://hoquei.pages.dev/jogo/10317\nDad
- os da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10317
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10321@hoquei.pages.dev
 DTSTAMP:20261213T000000Z
 DTSTART:20261213T144500Z

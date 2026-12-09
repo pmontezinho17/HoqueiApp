@@ -9,19 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10138@hoquei.pages.dev
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T123000Z
-DTEND:20261208T140000Z
-SUMMARY:🏑 Sub-13 🏑 AE Fisica D A vs FSE/AJ Salesiana
-LOCATION:Fisica Torres Vedras
-DESCRIPTION:AE Fisica D A vs FSE/AJ Salesiana\nCAMP. REG. SUB-13 - 2ª FASE
-  · Série H · SUB-13\nPAV. FÍSICA TORRES VEDRAS\nhttps://hoquei.pages.d
- ev/jogo/10138\nDados da Associação de Patinagem de Lisboa. Site não ofi
- cial.
-URL:https://hoquei.pages.dev/jogo/10138
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10139@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
 DTSTART:20261212T160000Z

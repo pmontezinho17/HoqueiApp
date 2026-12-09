@@ -18,6 +18,11 @@
    "logo": "/emblemas/11.webp"
   },
   {
+   "id": 1972,
+   "nome": "SC TOMAR",
+   "logo": "/emblemas/20.webp"
+  },
+  {
    "id": 1983,
    "nome": "SL BENFICA A",
    "logo": "/emblemas/1.webp"
@@ -103,8 +108,8 @@
    "hora": "16:00:00",
    "casa": "AD OEIRAS A",
    "fora": "SC TOMAR",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 5,
+   "golos_fora": 2,
    "recinto": "PAV. A.D.OEIRAS",
    "ao_vivo": false
   },
@@ -215,18 +220,32 @@
      "posicao": 2,
      "equipa": "AD OEIRAS A",
      "logo": "/intranet/logos/6.png",
-     "jogos": 2,
-     "vitorias": 1,
+     "jogos": 3,
+     "vitorias": 2,
      "empates": 0,
      "derrotas": 1,
-     "golos_marcados": 6,
-     "golos_sofridos": 5,
-     "diferenca": 1,
-     "racio": 1.2,
-     "pontos": 3
+     "golos_marcados": 11,
+     "golos_sofridos": 7,
+     "diferenca": 4,
+     "racio": 1.57,
+     "pontos": 6
     },
     {
      "posicao": 3,
+     "equipa": "SC TOMAR",
+     "logo": "/intranet/logos/20.png",
+     "jogos": 3,
+     "vitorias": 1,
+     "empates": 0,
+     "derrotas": 2,
+     "golos_marcados": 5,
+     "golos_sofridos": 9,
+     "diferenca": -4,
+     "racio": 0.56,
+     "pontos": 3
+    },
+    {
+     "posicao": 4,
      "equipa": "AE FISICA D A",
      "logo": "/intranet/logos/11.png",
      "jogos": 3,
