@@ -301,3 +301,28 @@ describe('os pedidos ao hp.fpp.pt', () => {
 		expect(pagina({ ...comHp, vista: 'utilizadores' })).not.toContain('id="servidor"');
 	});
 });
+
+describe('as tabelas da APL sem equipas que já jogaram', () => {
+	const caso = [{ id: 475, nome: 'CAMP. REG. SUB-17 - 2ª FASE - SERIE H', faltam: ['SC TOMAR'] }];
+
+	it('o caso do SC TOMAR de 01/12 a 08/12/2026 aparece na consola', () => {
+		const html = pagina({ ...minimo, estado: { saude: { estado: 'verde', jogos_hoje: 2, a_decorrer: 0 }, tabelas_incompletas: caso } });
+		expect(html).toContain('Uma tabela da fonte');
+		expect(html).toContain('SERIE H: falta SC TOMAR');
+	});
+
+	it('não muda o farol: a cadeia está bem, a fonte é que não', () => {
+		// uma leitura de há dois minutos, senão o farol diz "calado" e não se mede nada
+		const actualizado = new Date(Date.now() - 2 * 60000).toLocaleString('sv-SE', { timeZone: 'Europe/Lisbon' });
+		const html = pagina({ ...minimo, actualizado, estado: { saude: { estado: 'verde', jogos_hoje: 2, a_decorrer: 0 }, tabelas_incompletas: caso } });
+		expect(html).toContain('sem equipas que já jogaram');
+		expect(html).toContain('tudo em ordem');
+	});
+
+	it('sem falta, e com um observador de antes deste campo, não diz nada', () => {
+		for (const tabelas_incompletas of [[], null, undefined]) {
+			const html = pagina({ ...minimo, estado: { saude: { estado: 'verde', jogos_hoje: 2, a_decorrer: 0 }, tabelas_incompletas } });
+			expect(html).not.toContain('sem equipas que já jogaram');
+		}
+	});
+});

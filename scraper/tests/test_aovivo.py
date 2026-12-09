@@ -911,3 +911,19 @@ def test_quando_o_apito_chega_o_zero_a_zero_ja_conta(tmp_path, monkeypatch):
     assert (j["gc"], j["gf"]) == (0, 0)
     assert j["ao_vivo"] is True
 
+
+
+def test_o_ciclo_ao_vivo_tambem_escreve_as_tabelas_incompletas(tmp_path, monkeypatch):
+    """É o ciclo que volta a pedir a tabela quando um jogo fecha — foi ele que pôs o SC TOMAR
+    de volta a 08/12/2026 às 17:51. Se só a ronda completa escrevesse o campo, o aviso
+    ficava até duas horas a dizer uma coisa que já não era verdade."""
+    _agenda(tmp_path)
+    (tmp_path / "comp").mkdir()
+    (tmp_path / "comp" / f"{COMP}.json").write_text(json.dumps({
+        "competicao_id": COMP, "competicao": {"id": COMP, "nome": "P"},
+        "classificacao": [{"nome": None, "linhas": [{"posicao": 1, "equipa": "A"}]}],
+        "jogos": [{"casa": "A", "fora": "B", "golos_casa": 2, "golos_fora": 1, "grupo": None}],
+    }))
+    _correr(tmp_path, _ficha(None, "2ª Parte", "7:42", "2ª Parte (7:42)", 2, 1), monkeypatch)
+    meta = json.loads((tmp_path / "meta.json").read_text())
+    assert meta["tabelas_incompletas"] == [{"id": COMP, "nome": "P", "faltam": ["B"]}]
