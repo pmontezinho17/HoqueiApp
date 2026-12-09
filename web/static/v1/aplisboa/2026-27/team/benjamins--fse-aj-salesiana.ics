@@ -9,19 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10033@hoquei.pages.dev
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T143000Z
-DTEND:20261208T160000Z
-SUMMARY:🏑 Benjamins 🏑 Caco A vs FSE/AJ Salesiana
-LOCATION:Clube Atlético de Campo de Ourique (CACO)
-DESCRIPTION:Caco A 3–5 FSE/AJ Salesiana\nENCONTROS DISTRITAIS BENJAMINS -
-  1ª FASE NIVEL I · Série A · BENJAMINS\nPAV.C.A.C.OURIQUE\nhttps://hoq
- uei.pages.dev/jogo/10033\nDados da Associação de Patinagem de Lisboa. Si
- te não oficial.
-URL:https://hoquei.pages.dev/jogo/10033
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10037@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
 DTSTART:20261212T144500Z

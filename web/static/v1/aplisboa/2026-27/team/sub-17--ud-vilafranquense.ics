@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10227@hoquei.pages.dev
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T160000Z
-DTEND:20261208T173000Z
-SUMMARY:🏑 Sub-17 🏑 CD Boliqueime vs UD Vilafranquense
-LOCATION:Pavilhao Desportivo Boliqueime
-DESCRIPTION:CD Boliqueime 8–4 UD Vilafranquense\nCAMP. REG. SUB-17 - 2ª 
- FASE · Série L · SUB-17\nPAV. BOLIQUEIME\nhttps://hoquei.pages.dev/jogo
- /10227\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10227
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10229@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
 DTSTART:20261212T163000Z

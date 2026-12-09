@@ -9,19 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10101@hoquei.pages.dev
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T183000Z
-DTEND:20261208T200000Z
-SUMMARY:🏑 Sub-13 🏑 UD Vilafranquense vs Sporting CP A
-LOCATION:Pavilhão José Mário Cerejo
-DESCRIPTION:UD Vilafranquense 4–5 Sporting CP A\nCAMP. REG. SUB-13 - 2ª 
- FASE · Série E · SUB-13\nPAV. VILAFRANQUENSE\nhttps://hoquei.pages.dev/
- jogo/10101\nDados da Associação de Patinagem de Lisboa. Site não oficia
- l.
-URL:https://hoquei.pages.dev/jogo/10101
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10104@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
 DTSTART:20261212T193000Z

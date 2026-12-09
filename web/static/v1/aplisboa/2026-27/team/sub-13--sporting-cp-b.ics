@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10137@hoquei.pages.dev
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T110000Z
-DTEND:20261208T123000Z
-SUMMARY:🏑 Sub-13 🏑 Sporting CP B vs Parede FC B
-LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
-DESCRIPTION:Sporting CP B 6–2 Parede FC B\nCAMP. REG. SUB-13 - 2ª FASE 
- · Série H · SUB-13\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/
- 10137\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10137
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10139@hoquei.pages.dev
 DTSTAMP:20261212T000000Z
 DTSTART:20261212T160000Z
