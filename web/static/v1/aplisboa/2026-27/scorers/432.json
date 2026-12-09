@@ -2629,5 +2629,87 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "A STUART HCM",
+   "contra": 3,
+   "defendidos": 1
+  },
+  {
+   "equipa": "AD OEIRAS",
+   "contra": 5,
+   "defendidos": 2
+  },
+  {
+   "equipa": "AE FISICA D",
+   "contra": 2,
+   "defendidos": 1
+  },
+  {
+   "equipa": "APAC TOJAL",
+   "contra": 5,
+   "defendidos": 5
+  },
+  {
+   "equipa": "CD PAÇO ARCOS",
+   "contra": 4,
+   "defendidos": 2
+  },
+  {
+   "equipa": "FSE/AJ SALESIANA",
+   "contra": 5,
+   "defendidos": 2
+  },
+  {
+   "equipa": "GDS CASCAIS",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "GRF MURCHES",
+   "contra": 5,
+   "defendidos": 2
+  },
+  {
+   "equipa": "HC LOURINHA",
+   "contra": 4,
+   "defendidos": 0
+  },
+  {
+   "equipa": "HC SINTRA",
+   "contra": 5,
+   "defendidos": 1
+  },
+  {
+   "equipa": "PAREDE FC",
+   "contra": 6,
+   "defendidos": 2
+  },
+  {
+   "equipa": "S ALENQUER B",
+   "contra": 6,
+   "defendidos": 5
+  },
+  {
+   "equipa": "SC TORRES",
+   "contra": 4,
+   "defendidos": 3
+  },
+  {
+   "equipa": "SL BENFICA",
+   "contra": 2,
+   "defendidos": 0
+  },
+  {
+   "equipa": "SPORTING CP",
+   "contra": 2,
+   "defendidos": 1
+  },
+  {
+   "equipa": "UD VILAFRANQUENSE",
+   "contra": 4,
+   "defendidos": 1
+  }
+ ]
 }

@@ -523,5 +523,17 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "CACO",
+   "contra": 8,
+   "defendidos": 3
+  },
+  {
+   "equipa": "SPORTING CP",
+   "contra": 6,
+   "defendidos": 1
+  }
+ ]
 }

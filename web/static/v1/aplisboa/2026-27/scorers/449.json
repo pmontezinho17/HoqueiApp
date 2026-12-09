@@ -809,5 +809,32 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "A STUART HCM B",
+   "contra": 2,
+   "defendidos": 1
+  },
+  {
+   "equipa": "AE FISICA D A",
+   "contra": 1,
+   "defendidos": 1
+  },
+  {
+   "equipa": "CACO",
+   "contra": 2,
+   "defendidos": 0
+  },
+  {
+   "equipa": "HC LOURINHÃ",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "SPORTING CP B",
+   "contra": 6,
+   "defendidos": 2
+  }
+ ]
 }

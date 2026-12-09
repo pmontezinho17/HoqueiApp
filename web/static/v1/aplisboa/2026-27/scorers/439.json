@@ -1485,5 +1485,52 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "A STUART HCM",
+   "contra": 1,
+   "defendidos": 1
+  },
+  {
+   "equipa": "AD OEIRAS",
+   "contra": 2,
+   "defendidos": 2
+  },
+  {
+   "equipa": "AE FISICA",
+   "contra": 4,
+   "defendidos": 4
+  },
+  {
+   "equipa": "APAC TOJAL",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "CD PAÇO ARCOS",
+   "contra": 3,
+   "defendidos": 2
+  },
+  {
+   "equipa": "HC LOURINHA",
+   "contra": 1,
+   "defendidos": 1
+  },
+  {
+   "equipa": "PAREDE FC",
+   "contra": 2,
+   "defendidos": 1
+  },
+  {
+   "equipa": "S ALENQUER BENFICA",
+   "contra": 3,
+   "defendidos": 1
+  },
+  {
+   "equipa": "UD VILAFRANQUENSE",
+   "contra": 2,
+   "defendidos": 0
+  }
+ ]
 }

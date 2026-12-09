@@ -2616,5 +2616,42 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "A STUART HCM",
+   "contra": 1,
+   "defendidos": 1
+  },
+  {
+   "equipa": "AE FISICA B",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "CD MAFRA",
+   "contra": 1,
+   "defendidos": 0
+  },
+  {
+   "equipa": "CD PAÇO ARCOS A",
+   "contra": 1,
+   "defendidos": 1
+  },
+  {
+   "equipa": "HC LOURINHA",
+   "contra": 1,
+   "defendidos": 1
+  },
+  {
+   "equipa": "PAREDE FC A",
+   "contra": 3,
+   "defendidos": 2
+  },
+  {
+   "equipa": "SPORTING CP B",
+   "contra": 1,
+   "defendidos": 0
+  }
+ ]
 }

@@ -562,5 +562,12 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": false
+ "tem_defesas": false,
+ "defesas_por_equipa": [
+  {
+   "equipa": "SPORTING CP B",
+   "contra": 1,
+   "defendidos": 0
+  }
+ ]
 }

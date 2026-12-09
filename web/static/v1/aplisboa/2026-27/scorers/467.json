@@ -900,5 +900,32 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "APAC TOJAL",
+   "contra": 1,
+   "defendidos": 1
+  },
+  {
+   "equipa": "CACO B",
+   "contra": 4,
+   "defendidos": 0
+  },
+  {
+   "equipa": "PAREDE FC",
+   "contra": 1,
+   "defendidos": 1
+  },
+  {
+   "equipa": "SPORTING CP",
+   "contra": 2,
+   "defendidos": 2
+  },
+  {
+   "equipa": "UD VILAFRANQUENSE",
+   "contra": 1,
+   "defendidos": 0
+  }
+ ]
 }

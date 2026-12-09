@@ -783,5 +783,27 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": true
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "AD OEIRAS A",
+   "contra": 4,
+   "defendidos": 1
+  },
+  {
+   "equipa": "HC LOURINHÃ",
+   "contra": 10,
+   "defendidos": 3
+  },
+  {
+   "equipa": "SPORTING CP B",
+   "contra": 3,
+   "defendidos": 2
+  },
+  {
+   "equipa": "UD VILAFRANQUENSE",
+   "contra": 3,
+   "defendidos": 1
+  }
+ ]
 }
