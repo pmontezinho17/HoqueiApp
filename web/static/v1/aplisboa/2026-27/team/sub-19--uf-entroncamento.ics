@@ -11,8 +11,8 @@ X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:jogo-10346@hoquei.pages.dev
 DTSTAMP:20261213T000000Z
-DTSTART:20261213T000000Z
-DTEND:20261213T013000Z
+DTSTART:20261213T180000Z
+DTEND:20261213T193000Z
 SUMMARY:🏑 Sub-19 🏑 CD Paço Arcos A vs UF Entroncamento
 LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
 DESCRIPTION:CD Paço Arcos A vs UF Entroncamento\nCAMP. REG. SUB-19 - 2ª F
@@ -50,13 +50,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10355@hoquei.pages.dev
 DTSTAMP:20270117T000000Z
-DTSTART:20270117T000000Z
-DTEND:20270117T013000Z
+DTSTART:20270117T110000Z
+DTEND:20270117T123000Z
 SUMMARY:🏑 Sub-19 🏑 SL Benfica vs UF Entroncamento
-LOCATION:Pavilhão Desportivo de Murches
+LOCATION:PAV. FIDELIDADE
 DESCRIPTION:SL Benfica vs UF Entroncamento\nCAMP. REG. SUB-19 - 2ª FASE ·
-  Série E · SUB-19\nPAV. MURCHES\nhttps://hoquei.pages.dev/jogo/10355\nDa
- dos da Associação de Patinagem de Lisboa. Site não oficial.
+  Série E · SUB-19\nPAV. FIDELIDADE\nhttps://hoquei.pages.dev/jogo/10355\
+ nDados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10355
 END:VEVENT
 BEGIN:VEVENT

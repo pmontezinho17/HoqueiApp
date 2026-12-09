@@ -122,8 +122,8 @@
    "hora": "21:15:00",
    "casa": "A STUART HCM A",
    "fora": "AD OEIRAS A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 2,
+   "golos_fora": 7,
    "recinto": "PAV.PROF.JOÃO CAMPELO",
    "ao_vivo": false
   },
@@ -204,6 +204,20 @@
    "linhas": [
     {
      "posicao": 1,
+     "equipa": "AD OEIRAS A",
+     "logo": "/intranet/logos/6.png",
+     "jogos": 4,
+     "vitorias": 4,
+     "empates": 0,
+     "derrotas": 0,
+     "golos_marcados": 30,
+     "golos_sofridos": 6,
+     "diferenca": 24,
+     "racio": 5.0,
+     "pontos": 12
+    },
+    {
+     "posicao": 2,
      "equipa": "SPORTING CP A",
      "logo": "/intranet/logos/2.png",
      "jogos": 4,
@@ -214,20 +228,6 @@
      "golos_sofridos": 5,
      "diferenca": 30,
      "racio": 7.0,
-     "pontos": 9
-    },
-    {
-     "posicao": 2,
-     "equipa": "AD OEIRAS A",
-     "logo": "/intranet/logos/6.png",
-     "jogos": 3,
-     "vitorias": 3,
-     "empates": 0,
-     "derrotas": 0,
-     "golos_marcados": 23,
-     "golos_sofridos": 4,
-     "diferenca": 19,
-     "racio": 5.75,
      "pontos": 9
     },
     {
@@ -248,14 +248,14 @@
      "posicao": 4,
      "equipa": "A STUART HCM A",
      "logo": "/intranet/logos/10.png",
-     "jogos": 3,
+     "jogos": 4,
      "vitorias": 0,
      "empates": 0,
-     "derrotas": 3,
-     "golos_marcados": 3,
-     "golos_sofridos": 30,
-     "diferenca": -27,
-     "racio": 0.1,
+     "derrotas": 4,
+     "golos_marcados": 5,
+     "golos_sofridos": 37,
+     "diferenca": -32,
+     "racio": 0.14,
      "pontos": 0
     }
    ]

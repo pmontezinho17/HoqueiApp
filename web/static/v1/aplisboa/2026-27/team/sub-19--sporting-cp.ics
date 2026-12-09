@@ -23,8 +23,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10347@hoquei.pages.dev
 DTSTAMP:20261220T000000Z
-DTSTART:20261220T000000Z
-DTEND:20261220T013000Z
+DTSTART:20261220T180000Z
+DTEND:20261220T193000Z
 SUMMARY:🏑 Sub-19 🏑 Sporting CP vs SL Benfica
 LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
 DESCRIPTION:Sporting CP vs SL Benfica\nCAMP. REG. SUB-19 - 2ª FASE · Sér
@@ -45,10 +45,22 @@ DESCRIPTION:CD Paço Arcos A vs Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE
 URL:https://hoquei.pages.dev/jogo/10350
 END:VEVENT
 BEGIN:VEVENT
+UID:jogo-10359@hoquei.pages.dev
+DTSTAMP:20270115T000000Z
+DTSTART:20270115T213000Z
+DTEND:20270115T230000Z
+SUMMARY:🏑 Sub-19 🏑 Sporting CP vs HC Turquel
+LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
+DESCRIPTION:Sporting CP vs HC Turquel\nCAMP. REG. SUB-19 - 2ª FASE · Sér
+ ie E · SUB-19\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/10359\n
+ Dados da Associação de Patinagem de Lisboa. Site não oficial.
+URL:https://hoquei.pages.dev/jogo/10359
+END:VEVENT
+BEGIN:VEVENT
 UID:jogo-10353@hoquei.pages.dev
 DTSTAMP:20270117T000000Z
-DTSTART:20270117T000000Z
-DTEND:20270117T013000Z
+DTSTART:20270117T180000Z
+DTEND:20270117T193000Z
 SUMMARY:🏑 Sub-19 🏑 Sporting CP vs AD Oeiras
 LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
 DESCRIPTION:Sporting CP vs AD Oeiras\nCAMP. REG. SUB-19 - 2ª FASE · Séri
@@ -70,22 +82,10 @@ DESCRIPTION:UF Entroncamento vs Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE
 URL:https://hoquei.pages.dev/jogo/10356
 END:VEVENT
 BEGIN:VEVENT
-UID:jogo-10359@hoquei.pages.dev
-DTSTAMP:20270130T000000Z
-DTSTART:20270130T000000Z
-DTEND:20270130T013000Z
-SUMMARY:🏑 Sub-19 🏑 Sporting CP vs HC Turquel
-LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
-DESCRIPTION:Sporting CP vs HC Turquel\nCAMP. REG. SUB-19 - 2ª FASE · Sér
- ie E · SUB-19\nPAV.G.S.SACAVENENSE\nhttps://hoquei.pages.dev/jogo/10359\n
- Dados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10359
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10362@hoquei.pages.dev
 DTSTAMP:20270131T000000Z
-DTSTART:20270131T000000Z
-DTEND:20270131T013000Z
+DTSTART:20270131T163000Z
+DTEND:20270131T180000Z
 SUMMARY:🏑 Sub-19 🏑 SL Benfica vs Sporting CP
 LOCATION:Pavilhão Desportivo de Murches
 DESCRIPTION:SL Benfica vs Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE · Sér
@@ -96,8 +96,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10365@hoquei.pages.dev
 DTSTAMP:20270207T000000Z
-DTSTART:20270207T000000Z
-DTEND:20270207T013000Z
+DTSTART:20270207T180000Z
+DTEND:20270207T193000Z
 SUMMARY:🏑 Sub-19 🏑 Sporting CP vs CD Paço Arcos A
 LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
 DESCRIPTION:Sporting CP vs CD Paço Arcos A\nCAMP. REG. SUB-19 - 2ª FASE 
