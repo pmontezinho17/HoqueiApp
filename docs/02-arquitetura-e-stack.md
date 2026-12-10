@@ -422,6 +422,14 @@ As outras duas eram seguir todos (~5 000 pedidos a mais no sábado) ou esperar p
   despertador sabe que a corrida acabou, mesmo que o objecto tenha sido despejado a meio.
 - **Não se funde nada no `scraper/` nem no `worker/raspador/` durante o piloto**: o "DEV · Publicar
   o contentor" publica a cada merge, e publicar com o contentor a correr interrompe-o.
+- **Medido a 08/12/2026**, já com o pré-jogo de 5 em 5 min (B9.34): três jogos das 14:30 às
+  16:12, 219 voltas, **303 pedidos** (300 fichas e 3 tabelas), ~100 por jogo e não os ~150 da
+  estimativa; 68,7 MiB de memória no pico; o contentor parou sozinho quando os três terminaram.
+- **O plano entrega-se no botão "DEV · Seguir jogos no contentor"** (`contentor-seguir.yml`),
+  desde 09/12/2026: os números dos jogos, e a hora sai da agenda do site de testes
+  (`scripts/plano_do_contentor.py`), sem pedidos à APL. O mesmo botão vê o estado, cancela o
+  plano e liga ou desliga o modo automático. Nasceu de o dono estar fora do Mac a 08/12 e o plano
+  só se poder entregar com um `curl` e a chave à mão.
 
 ### Fase 2 — o modo automático: rondas marcadas pelos jogos (06/12/2026)
 
