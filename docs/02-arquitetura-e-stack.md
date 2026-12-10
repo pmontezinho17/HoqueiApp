@@ -257,8 +257,11 @@ Cada passo é reversível, e nenhum mexe em produção até ao 6.
    escrevem no R2 — e o site continua a ler o estático, porque ainda não há ligação.
 4. **O site de testes:** ligação `DADOS_V1` → `ok4sticks-dados-testes` no ambiente **Preview** do
    Pages; o botão "DEV · Site de testes" envia os dados e publica. Valida o dono.
-5. **Produção, a semente:** o balde de produção enche-se com o que está no ar (`enviar --tudo`), num
-   dia sem jogos.
+5. **Produção, a semente:** o dono cria o balde `ok4sticks-dados` e uma chave só para ele, guardada
+   na GitHub como `R2_CHAVE_ID` e `R2_CHAVE_SEGREDO`. Depois, num dia sem jogos, o "Dados" com
+   **Só publicar** e **Encher o balde do R2** ligados envia-lhe os dados commitados (`enviar
+   --tudo`), que são os que estão no ar — 0 pedidos à fonte. A opção existe desde 10/12/2026: o
+   passo estava escrito, mas não havia sítio com a chave de produção onde o correr.
 6. **Produção:** ligação `DADOS_V1` → `ok4sticks-dados` no ambiente **Production**, e uma publicação.
    O `verificar_producao.py` confirma; o `X-Dados: r2` no `meta.json` é o sinal.
 

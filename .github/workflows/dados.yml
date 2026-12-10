@@ -58,6 +58,10 @@ on:
         description: Só publicar o que está commitado — não pede nada à fonte
         type: boolean
         default: false
+      semear_o_balde:
+        description: Encher o balde do R2 com os dados commitados — uma vez, antes de ligar o site ao R2; não pede nada à fonte
+        type: boolean
+        default: false
       agendamento:
         description: Só para o relógio — o agendamento que esta ronda cumpre. À mão, deixar vazio
         type: string
@@ -241,6 +245,23 @@ jobs:
 
       # ─── Os dados no R2 (fase 1 de "GitHub só código", decisão do dono a 30/11/2026) ──────
       #
+      # **A semente do balde de produção** (fase 1, passo 5 do `docs/02`). Corre-se **uma vez**,
+      # com "Só publicar" ligado, num dia sem jogos e **antes** de ligar o site ao R2: o balde
+      # enche-se com os dados commitados, que são os que estão no ar. Compara com o balde
+      # (`--tudo`) e não apaga nada. Nasceu a 10/12/2026: o passo estava escrito, mas não havia
+      # sítio com a chave de produção onde o correr — e a chave não sai da GitHub.
+      - name: Semear o balde do R2 com os dados commitados — 0 pedidos à fonte
+        if: inputs.semear_o_balde && env.TEM_R2 == 'true'
+        working-directory: scraper
+        env:
+          R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_CHAVE_ID: ${{ secrets.R2_CHAVE_ID }}
+          R2_CHAVE_SEGREDO: ${{ secrets.R2_CHAVE_SEGREDO }}
+          R2_BALDE: ok4sticks-dados
+        run: >-
+          uv run python -m hoquei.r2 enviar --raiz ../web/static
+          --prefixo v1/aplisboa/2026-27 --tudo
+
       # O retrato tira-se **antes** de pedir, e o envio leva só o que esta ronda mudou: comparar
       # com o R2 diria "diferente" também quando o R2 tem a versão mais nova do ciclo ao vivo, e
       # a ronda punha a dela por cima — o defeito de 29/11 noutra forma. Ver `hoquei/r2.py`.
