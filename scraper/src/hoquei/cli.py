@@ -36,6 +36,7 @@ from .quadros import agregar
 from .rondas import (TOLERANCIA, acumular_pedidos, contar, diario_de, quedas,
                      registar, ultima)
 from .provas_a_pedir import pedir_tabela, resumir
+from . import tabelas_incompletas
 
 
 def _temporada_corrente(fonte: Fonte) -> int:
@@ -918,6 +919,9 @@ def comando_aovivo(args) -> int:
         meta["pedidos_falhados"] = fonte.falhados
         meta["pedidos_por_tipo"] = dict(sorted(fonte.por_tipo.items()))
         meta["pedidos_dia"] = acumular_pedidos(meta, fonte, hoje)
+        # o ciclo volta a pedir a tabela quando um jogo fecha, e é aí que uma equipa em falta
+        # aparece ou desaparece — ver `tabelas_incompletas.py`
+        meta["tabelas_incompletas"] = tabelas_incompletas.no_disco(destino)
         meta_f.write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     # `a_decorrer` conta os que a fonte ainda **não** fechou. O ciclo em CI pára por este
     # número e não por "quantos mudaram": entre dois golos pode não mudar nada durante
@@ -1403,6 +1407,9 @@ def comando_publicar(args) -> int:
         # pedidos se distinguir de uma avaria.
         "tabelas_saltadas": len(tabelas_saltadas),
         "tabelas_saltadas_porque": resumir(list(tabelas_saltadas.values())),
+        # as tabelas da fonte a que falta uma equipa que já jogou, para a consola o dizer no
+        # próprio dia — ver `tabelas_incompletas.py` e o caso do SC TOMAR de 01/12 a 08/12/2026
+        "tabelas_incompletas": tabelas_incompletas.no_disco(destino),
         "pedidos_fonte": fonte.pedidos,
         "pedidos_falhados": fonte.falhados,
         "pedidos_por_tipo": dict(sorted(fonte.por_tipo.items())),

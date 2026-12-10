@@ -349,6 +349,11 @@ async function observar(env) {
 			saude: agoraSaude,
 			pedidos_fonte: meta.pedidos_fonte ?? null,
 			pedidos_falhados: meta.pedidos_falhados ?? null,
+			// as tabelas da APL a que falta uma equipa que já jogou — o caso do SC TOMAR, de 01/12 a
+			// 08/12/2026, que só se soube por um email. **Não mexe na cor da saúde**: é a fonte que
+			// está mal e não a nossa cadeia, e um aviso por email de cada vez que a APL se engana
+			// numa inscrição era um aviso que se aprendia a ignorar. Ver `tabelas_incompletas.py`.
+			tabelas_incompletas: meta.tabelas_incompletas ?? null,
 			pedidos_dia: meta.pedidos_dia ?? null
 		};
 	} catch (e) {
