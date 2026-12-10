@@ -10,9 +10,10 @@ from dataclasses import dataclass
 
 import httpx
 
-# Contacto por URL e não por email: o repo é público e um email no código é
-# spam garantido. A federação continua a ter por onde chegar a nós.
-UA = "hoqueiAPP/0.1 (+https://github.com/pmontezinho17/HoqueiApp)"
+from . import agente
+
+# O contacto é o site e não o repositório, desde 10/12/2026: ver `agente.py` para o porquê.
+UA = agente.ua("hoqueiAPP/0.1")
 BASE = "https://{tenant}.assyssoftware.es/intranet/web/"
 
 # id_modal=1 é hóquei em patins. Outros valores são artística, velocidade, etc.
