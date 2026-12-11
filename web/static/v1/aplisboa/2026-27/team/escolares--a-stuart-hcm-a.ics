@@ -63,8 +63,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10506@hoquei.pages.dev
 DTSTAMP:20270131T000000Z
-DTSTART:20270131T000000Z
-DTEND:20270131T013000Z
+DTSTART:20270131T111500Z
+DTEND:20270131T124500Z
 SUMMARY:🏑 Escolares 🏑 CD Paço Arcos A vs A Stuart HCM A
 LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
 DESCRIPTION:CD Paço Arcos A vs A Stuart HCM A\nENCONTROS DISTRITAIS ESCOLA
@@ -79,18 +79,18 @@ DTSTAMP:20270207T000000Z
 DTSTART:20270207T000000Z
 DTEND:20270207T013000Z
 SUMMARY:🏑 Escolares 🏑 A Stuart HCM A vs AE Fisica D B
-LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
+LOCATION:Fisica Torres Vedras
 DESCRIPTION:A Stuart HCM A vs AE Fisica D B\nENCONTROS DISTRITAIS ESCOLARES
-  - 2ª FASE NIVEL II · Série H · ESCOLARES\nPAV.PROF.JOÃO CAMPELO\nhtt
- ps://hoquei.pages.dev/jogo/10509\nDados da Associação de Patinagem de Li
- sboa. Site não oficial.
+  - 2ª FASE NIVEL II · Série H · ESCOLARES\nPAV. FÍSICA TORRES VEDRAS\
+ nhttps://hoquei.pages.dev/jogo/10509\nDados da Associação de Patinagem d
+ e Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10509
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10512@hoquei.pages.dev
 DTSTAMP:20270214T000000Z
-DTSTART:20270214T000000Z
-DTEND:20270214T013000Z
+DTSTART:20270214T140000Z
+DTEND:20270214T153000Z
 SUMMARY:🏑 Escolares 🏑 AD Oeiras B vs A Stuart HCM A
 LOCATION:Sports Association of Oeiras
 DESCRIPTION:AD Oeiras B vs A Stuart HCM A\nENCONTROS DISTRITAIS ESCOLARES -

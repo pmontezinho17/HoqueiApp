@@ -50,8 +50,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10533@hoquei.pages.dev
 DTSTAMP:20270124T000000Z
-DTSTART:20270124T000000Z
-DTEND:20270124T013000Z
+DTSTART:20270124T111500Z
+DTEND:20270124T124500Z
 SUMMARY:🏑 Escolares 🏑 CD Paço Arcos B vs Caco B
 LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
 DESCRIPTION:CD Paço Arcos B vs Caco B\nENCONTROS DISTRITAIS ESCOLARES - 2
@@ -79,11 +79,11 @@ DTSTAMP:20270207T000000Z
 DTSTART:20270207T000000Z
 DTEND:20270207T013000Z
 SUMMARY:🏑 Escolares 🏑 Caco B vs A Stuart HCM B
-LOCATION:Clube Atlético de Campo de Ourique (CACO)
+LOCATION:Pavilhão João Campelo - A. Stuart Hóquei Clube de Massamá
 DESCRIPTION:Caco B vs A Stuart HCM B\nENCONTROS DISTRITAIS ESCOLARES - 2ª 
- FASE NIVEL II B- SERIE I · ESCOLARES\nPAV.C.A.C.OURIQUE\nhttps://hoquei.p
- ages.dev/jogo/10540\nDados da Associação de Patinagem de Lisboa. Site n
- ão oficial.
+ FASE NIVEL II B- SERIE I · ESCOLARES\nPAV.PROF.JOÃO CAMPELO\nhttps://hoq
+ uei.pages.dev/jogo/10540\nDados da Associação de Patinagem de Lisboa. Si
+ te não oficial.
 URL:https://hoquei.pages.dev/jogo/10540
 END:VEVENT
 BEGIN:VEVENT
