@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T00:02:35+00:00",
+ "generated_at": "2026-12-11T12:02:31+00:00",
  "tenant": "aplisboa",
  "temporada_id": 5,
  "competicoes": 64,
@@ -21,11 +21,11 @@
  "pedidos_dia": {
   "dia": "2026-12-11",
   "por_tipo": {
-   "competiciones": 2,
-   "calendario": 64,
-   "clasificacion": 3
+   "competiciones": 4,
+   "calendario": 128,
+   "clasificacion": 6
   },
-  "total": 69
+  "total": 138
  },
  "merito_relido": 0,
  "merito_mudou": 0,
