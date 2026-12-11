@@ -267,10 +267,14 @@ Actions a publicar o site.
    no `dev` que publique — uma ligação nova só vale a partir da publicação seguinte. Valida o dono.
 5. **Produção, quando o DEV estiver validado:** o balde `ok4sticks-dados` e uma chave só para ele,
    guardada como `R2_CHAVE_ID` e `R2_CHAVE_SEGREDO` — os nomes que a ronda e o ciclo ao vivo de
-   produção já lêem. Depois a semente: o balde de produção enche-se com o que está no ar (`enviar --tudo`), num
-   dia sem jogos.
+   produção já lêem. Depois a semente, num dia sem jogos: o "Dados" com **Só publicar** e **Encher
+   o balde do R2** ligados envia-lhe os dados commitados (`enviar --tudo`), 0 pedidos à fonte.
+   **Feito a 11/12/2026:** 2453 ficheiros em 162 s, 0 falhas.
 6. **Produção:** ligação `DADOS_V1` → `ok4sticks-dados` no ambiente **Production**, e uma publicação.
-   O `verificar_producao.py` confirma; o `X-Dados: r2` no `meta.json` é o sinal.
+   O `verificar_producao.py` confirma; o `X-Dados: r2` no `meta.json` é o sinal. **Feito a
+   11/12/2026, às 18:25:** `X-Dados: r2`, a agenda e as tabelas iguais byte a byte às commitadas, as
+   8 verificações a passar. O código foi ao `main` fora da entrega de segunda, no #319, por decisão
+   do dono a 10/12: *"por mim avançava já hoje com tudo"*.
 
 ### Fase 2 — o que se mediu antes de escolher o contentor (etapa 2a, 03/12/2026)
 
