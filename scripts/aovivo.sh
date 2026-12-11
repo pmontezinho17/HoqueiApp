@@ -55,13 +55,29 @@ ronda=0
 # publicado entretanto — aconteceu duas vezes a 04/10, a segunda logo depois de eu ter
 # escrito o aviso a dizer para ter cuidado. Um aviso não é uma defesa.
 #
-CODIGO=(web/src web/static/_headers web/vite.config.ts web/package.json scraper/src scripts)
+CODIGO=(web/src web/static/_headers web/static/_routes.json web/functions web/vite.config.ts
+        web/package.json web/package-lock.json scraper/src scripts)
+
+# **Compara com o último código trazido, e não com o `HEAD`** (T5 da auditoria de 29/11/2026): o
+# `git checkout origin/main -- …` traz os ficheiros mas não mexe no `HEAD`, e por isso, depois do
+# primeiro código novo, a comparação com o `HEAD` dava "diferente" para sempre e cada volta de 30 s
+# voltava a correr o `npm run build`.
+SHA_CODIGO=$(git rev-parse HEAD 2>/dev/null || true)
 
 reconstruir_se_houver_codigo_novo() {
-  git diff --quiet HEAD origin/main -- "${CODIGO[@]}" && return 0
-  echo "    código novo em origin/main — a actualizar e reconstruir"
+  local novo
+  novo=$(git rev-parse origin/main 2>/dev/null) || return 0
+  [ "$novo" = "$SHA_CODIGO" ] && return 0
+  if git diff --quiet "$SHA_CODIGO" "$novo" -- "${CODIGO[@]}" 2>/dev/null; then
+    SHA_CODIGO=$novo; return 0
+  fi
+  echo "    código novo em origin/main — a actualizar"
   git checkout -q origin/main -- "${CODIGO[@]}" || return 0
-  (cd web && npm run build >/dev/null 2>&1)
+  SHA_CODIGO=$novo
+  # Com os dados no R2 este ciclo já não publica a app, e não há nada para construir agora — mas
+  # fica marcado: se o site deixar de ler do R2 a meio da janela, a primeira publicação no Pages
+  # tem de levar o código novo, e não o build do arranque (o defeito de 04/10).
+  if $NO_R2; then BUILD_POR_FAZER=1; else (cd web && npm run build >/dev/null 2>&1); fi
 }
 
 # **E os dados também.** Isto estava de fora de propósito — "os dados ao vivo desta ronda
@@ -106,7 +122,84 @@ actualizar_dados_commitados() {
 VERIFICAR_CADA=10
 publicacoes=0
 
+# ─── Os dados no R2 (fase 1 de "GitHub só código", 30/11/2026) ─────────────────────────────
+#
+# **Produção já serve o `/v1` do R2?** Pergunta-se ao próprio site, e não a uma variável: a
+# Function do `/v1` responde com `X-Dados: r2` quando tem a ligação ao balde. Enquanto não
+# responder, este ciclo publica no Pages como sempre — publicar só no R2 antes de o site o ler
+# seria deixar os telemóveis sem os golos. Pergunta-se no arranque e de 20 em 20 voltas (~10 min),
+# um pedido ao nosso próprio CDN de cada vez.
+NO_R2=false
+BUILD_POR_FAZER=0
+SITE=${SITE:-https://hoquei.pages.dev}
+ver_se_producao_le_o_r2() {
+  if curl -fsSI -m 10 "$SITE/$DESTINO_URL/meta.json" 2>/dev/null | grep -qi '^x-dados: *r2'; then
+    # **Sem a chave, com o site a ler do R2, este ciclo não consegue publicar em lado nenhum**: o
+    # Pages fica escondido atrás do balde. Sai vermelho em vez de correr cinco horas em silêncio.
+    if [ -z "${R2_CHAVE_ID:-}" ]; then
+      echo "o site lê o /v1 do R2 e este ciclo não tem a chave (R2_CHAVE_ID) — não há onde publicar" >&2
+      exit 1
+    fi
+    $NO_R2 || echo "    produção serve o /v1 do R2 — este ciclo passa a enviar só os ficheiros que mudam"
+    NO_R2=true
+  else
+    $NO_R2 && echo "    AVISO: produção deixou de servir o /v1 do R2 — volta a publicar no Pages"
+    NO_R2=false
+  fi
+}
+DESTINO_URL=${DESTINO#web/static/}
+RETRATO=$(mktemp)
+falhas_r2=0
+# **Um envio que falhou fica pendente, e repete-se.** O retrato só se volta a tirar depois de um
+# envio bom: tirá-lo a cada volta fazia o ficheiro por enviar parecer igual ao retrato, e ele
+# ficava velho no R2 até mudar outra vez (revisão de 30/11/2026).
+PENDENTE=0
+# **Comparar com o balde, uma vez**, quando chegam os dados da ronda: ela enviou os ficheiros que
+# mudou, escritos minutos antes, e alguns por cima de versões deste ciclo mais novas. Depois de esta
+# volta voltar a ler os jogos sem resultado, o que este ciclo tem é o mais novo, e envia-se o que
+# for diferente do balde. Também se usa se o retrato falhar.
+REPARAR=0
+
+# **Só o que esta volta mudou.** O retrato tira-se depois de trazer os dados commitados e antes
+# do `hoquei.cli aovivo`, por isso o que se envia é exactamente o que esta volta escreveu — e nunca
+# uma cópia mais velha por cima do que a ronda acabou de pôr no R2. Ver `scraper/src/hoquei/r2.py`.
+tirar_retrato() {
+  [ "$PENDENTE" = 1 ] && return 0
+  if ! (cd scraper && uv run python -m hoquei.r2 retrato --raiz ../web/static \
+      --prefixo "$DESTINO_URL" --saida "$RETRATO" 2>/dev/null); then
+    echo "AVISO: o retrato falhou — o próximo envio compara com o balde" >&2
+    REPARAR=1
+  fi
+}
+
+enviar_ao_r2() {
+  [ -n "${R2_CHAVE_ID:-}" ] || return 0
+  local modo=(--desde "$RETRATO")
+  [ "$REPARAR" = 1 ] && modo=(--tudo)
+  if (cd scraper && uv run python -m hoquei.r2 enviar --raiz ../web/static \
+        --prefixo "$DESTINO_URL" "${modo[@]}"); then
+    falhas_r2=0; PENDENTE=0; REPARAR=0
+  else
+    PENDENTE=1
+    falhas_r2=$((falhas_r2 + 1))
+    echo "AVISO: o envio ao R2 falhou ($falhas_r2 seguidas)" >&2
+    # **Uma falha que se repete tem de ficar vermelha** (T4 da auditoria de 29/11/2026): com o
+    # site a ler do R2, três voltas sem enviar são 90 s de golos que não chegam a ninguém, e uma
+    # corrida verde no fim escondia-o. O relógio lança a corrida seguinte.
+    if $NO_R2 && [ "$falhas_r2" -ge 3 ]; then
+      echo "três envios ao R2 seguidos falharam — a sair com erro" >&2
+      exit 1
+    fi
+  fi
+}
+
 publicar() {
+  enviar_ao_r2
+  # com produção a ler do R2, o envio é a publicação: nada de reenviar o site
+  if $NO_R2; then return 0; fi
+  if [ "$BUILD_POR_FAZER" = 1 ]; then
+    (cd web && npm run build >/dev/null 2>&1) && BUILD_POR_FAZER=0
+  fi
   # `/.` copia o conteúdo: sem isso o `cp -R` aninha e cria build/v1/v1
   cp -R web/static/v1/. web/build/v1/ || return 1
   # **Versão fixada**, como nos outros publicadores. Sem ela, o `npx` ia buscar a mais recente:
@@ -132,16 +225,19 @@ publicar() {
 }
 
 echo "ciclo ao vivo: até $MINUTOS min, de $INTERVALO em $INTERVALO s"
+ver_se_producao_le_o_r2
 while [ "$(date +%s)" -lt "$fim" ]; do
   ronda=$((ronda + 1))
   t0=$(date +%s)
+  [ $((ronda % 20)) -eq 0 ] && ver_se_producao_le_o_r2
   git fetch -q origin main 2>/dev/null
   reconstruir_se_houver_codigo_novo
   actualizar_dados_commitados
+  tirar_retrato
   # A ronda que vem logo depois de chegarem dados novos conta como a primeira: é nas rondas
   # `1 mod 10` que o comando vai buscar os jogos de hoje que ficaram sem resultado, e é
   # precisamente depois de trocar a base que isso faz falta.
-  if [ "$DADOS_NOVOS" = "1" ]; then ronda=1; DADOS_NOVOS=0; fi
+  if [ "$DADOS_NOVOS" = "1" ]; then ronda=1; DADOS_NOVOS=0; REPARAR=1; fi
   saida=$(cd scraper && uv run python -m hoquei.cli aovivo \
             --tenant aplisboa --destino "../$DESTINO" --ronda "$ronda" 2>&1)
   vivos=$(echo "$saida" | grep -oE '^a_decorrer=[0-9]+' | cut -d= -f2)
@@ -149,7 +245,7 @@ while [ "$(date +%s)" -lt "$fim" ]; do
   proximo=$(echo "$saida" | grep -oE '^proximo=[0-9:]*' | cut -d= -f2)
   novos=$(echo "$saida" | grep -oE '[0-9]+ com novidade' | grep -oE '^[0-9]+')
 
-  if [ "${novos:-0}" -gt 0 ]; then
+  if [ "${novos:-0}" -gt 0 ] || { $NO_R2 && { [ "$PENDENTE" = 1 ] || [ "$REPARAR" = 1 ]; }; }; then
     publicar && echo "[$(date -u +%H:%M:%S)] ronda $ronda · ${novos} novidades · ${vivos:-0} a decorrer · $(( $(date +%s) - t0 ))s"
     echo "$saida" | grep -E 'a decorrer$' | sed 's/^/    /'
   else

@@ -49,8 +49,12 @@ describe('o que o contador do servidor conta', () => {
 	 * duas vezes nesse dia. Um contador de aberturas que derruba o site é um mau negócio.
 	 *
 	 * O sinal volta pelo lado do cliente, que já é quem decide quando avisa o `/contar`.
+	 *
+	 * **Desde 30/11/2026 o `/v1/*` volta a passar pelo middleware**, a caminho da Function que o lê
+	 * do R2 (`functions/v1/`), e com o plano pago dos Workers. Por isso o `null` daqui deixou de ser
+	 * redundante: é ele que impede cada sondagem de dados de escrever na D1.
 	 */
-	it('um pedido de dados não conta — nem chega a passar pelo middleware', () => {
+	it('um pedido de dados não conta, mesmo passando pelo middleware', () => {
 		const p = pedido('/v1/aplisboa/2026-27/meta.json');
 		expect(oQueContar(p, () => 0)).toBe(null);
 		expect(oQueContar(p, () => 0.99)).toBe(null);

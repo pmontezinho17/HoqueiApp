@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 /**
@@ -57,16 +57,26 @@ describe('as Pages Functions e o service worker', () => {
  * Functions custou o contador de "aberturas" e devolveu a resiliência: os dados passam a ser
  * servidos pelos ficheiros estáticos, que a documentação diz serem gratuitos e ilimitados.
  *
- * Este teste existe porque voltar a pôr o `/v1/*` nas Functions é uma linha, e o sintoma
- * demora horas a aparecer.
+ * **A 30/11/2026 o `/v1/*` voltou às Functions, e de propósito** (fase 1 de "GitHub só código",
+ * Decisão 8 em `docs/02-arquitetura-e-stack.md`): os dados passam a viver no R2, e uma Function
+ * serve-os no mesmo endereço para os builds antigos. As duas condições que tornam isso seguro, e
+ * que a queda de 13/10 não tinha, são o que estes testes guardam:
+ *
+ * - **o plano pago dos Workers**, em que passar dos pedidos incluídos é uma conta e não as
+ *   Functions a desligarem-se — isso não se testa daqui, e por isso está escrito no `AGENTS.md`;
+ * - **a Function do `/v1` cai no estático** sem a ligação ao R2 e quando o R2 não tem o ficheiro
+ *   (`v1.test.ts`): se as Functions falharem, o que fica é o comportamento de antes.
+ *
+ * O resto do site estático continua fora das Functions, e é isso que o segundo teste guarda.
  */
 describe('o encaminhamento das Functions', () => {
 	const rotas = JSON.parse(
 		readFileSync(new URL('../../static/_routes.json', import.meta.url), 'utf-8')
 	) as { version: number; include: string[]; exclude: string[] };
 
-	it('o contrato de dados não invoca Functions', () => {
-		expect(rotas.exclude).toContain('/v1/*');
+	it('o contrato de dados passa pela Function do /v1, que lê o R2', () => {
+		expect(rotas.exclude).not.toContain('/v1/*');
+		expect(existsSync(new URL('../../functions/v1/[[caminho]].js', import.meta.url))).toBe(true);
 	});
 
 	it('os caminhos mais pedidos a seguir também não', () => {

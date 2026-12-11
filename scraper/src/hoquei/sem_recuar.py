@@ -94,6 +94,23 @@ def _ler(url: str) -> dict | None:
         return None
 
 
+def le_do_r2(url_meta: str) -> bool:
+    """O site no ar serve o `/v1` do R2? A Function do `/v1` di-lo com `X-Dados: r2`.
+
+    **Com os dados no R2 esta verificação deixa de ter razão de ser** (fase 1 de "GitHub só
+    código", 30/11/2026): publicar o código já não leva dados nenhuns para o ar, e travar uma
+    entrega num dia de jogos seria só atrasá-la. Na dúvida — o site não responde —, `False`, e a
+    verificação corre como antes.
+    """
+    try:
+        pedido = urllib.request.Request(url_meta, method="HEAD",
+                                        headers={"User-Agent": "hoqueiAPP-ci"})
+        with urllib.request.urlopen(pedido, timeout=20) as r:
+            return (r.headers.get("X-Dados") or "").strip().lower() == "r2"
+    except Exception:
+        return False
+
+
 def _jogos(d: dict | list | None) -> list[dict] | None:
     if d is None:
         return None
@@ -109,6 +126,10 @@ def main(argv=None) -> int:
     destino = Path(a.destino)
     commitado = _jogos(json.loads((destino / "agenda.json").read_text(encoding="utf-8")))
     meta_c = json.loads((destino / "meta.json").read_text(encoding="utf-8"))
+    if a.no_ar.startswith("http") and le_do_r2(f"{a.no_ar}/meta.json"):
+        print("recua=false")
+        print("porque=o site lê os dados do R2: publicar o código não mexe neles")
+        return 0
     if a.no_ar.startswith("http"):
         no_ar, meta_a = _jogos(_ler(f"{a.no_ar}/agenda.json")), _ler(f"{a.no_ar}/meta.json")
     else:

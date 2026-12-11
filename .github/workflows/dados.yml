@@ -58,6 +58,10 @@ on:
         description: Só publicar o que está commitado — não pede nada à fonte
         type: boolean
         default: false
+      semear_o_balde:
+        description: Encher o balde do R2 com os dados commitados — uma vez, antes de ligar o site ao R2; não pede nada à fonte
+        type: boolean
+        default: false
       agendamento:
         description: Só para o relógio — o agendamento que esta ronda cumpre. À mão, deixar vazio
         type: string
@@ -86,6 +90,9 @@ jobs:
       # O agendamento que esta corrida cumpre, venha de onde vier. Era `github.event.schedule`
       # em quatro sítios; desde 24/11/2026 quem agenda é o relógio, pela entrada `agendamento`.
       AGENDAMENTO: ${{ github.event.schedule || inputs.agendamento }}
+      # **Os dados também vão para o R2** (fase 1 de "GitHub só código", 30/11/2026): só se a
+      # chave existir, e o segredo só entra nos passos que o usam — não no `npm ci`.
+      TEM_R2: ${{ secrets.R2_CHAVE_ID != '' }}
     steps:
       # `fetch-depth: 0`, e isto é o que faz a nova tentativa de `push` funcionar (P11.12).
       #
@@ -236,6 +243,36 @@ jobs:
             echo "intervalo=1" >> "$GITHUB_OUTPUT"
           fi
 
+      # ─── Os dados no R2 (fase 1 de "GitHub só código", decisão do dono a 30/11/2026) ──────
+      #
+      # **A semente do balde de produção** (fase 1, passo 5 do `docs/02`). Corre-se **uma vez**,
+      # com "Só publicar" ligado, num dia sem jogos e **antes** de ligar o site ao R2: o balde
+      # enche-se com os dados commitados, que são os que estão no ar. Compara com o balde
+      # (`--tudo`) e não apaga nada. Nasceu a 10/12/2026: o passo estava escrito, mas não havia
+      # sítio com a chave de produção onde o correr — e a chave não sai da GitHub.
+      - name: Semear o balde do R2 com os dados commitados — 0 pedidos à fonte
+        if: inputs.semear_o_balde && env.TEM_R2 == 'true'
+        working-directory: scraper
+        env:
+          R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_CHAVE_ID: ${{ secrets.R2_CHAVE_ID }}
+          R2_CHAVE_SEGREDO: ${{ secrets.R2_CHAVE_SEGREDO }}
+          R2_BALDE: ok4sticks-dados
+        run: >-
+          uv run python -m hoquei.r2 enviar --raiz ../web/static
+          --prefixo v1/aplisboa/2026-27 --tudo
+
+      # O retrato tira-se **antes** de pedir, e o envio leva só o que esta ronda mudou: comparar
+      # com o R2 diria "diferente" também quando o R2 tem a versão mais nova do ciclo ao vivo, e
+      # a ronda punha a dela por cima — o defeito de 29/11 noutra forma. Ver `hoquei/r2.py`.
+      - name: O retrato dos dados, antes de os mexer
+        if: env.TEM_R2 == 'true' && steps.vale.outputs.correr == 'true'
+        working-directory: scraper
+        run: >-
+          uv run python -m hoquei.r2 retrato --raiz ../web/static
+          --prefixo v1/aplisboa/2026-27
+          --saida "$RUNNER_TEMP/retrato.json"
+
       - name: Regenerar /v1
         if: steps.vale.outputs.correr == 'true'
         working-directory: scraper
@@ -255,6 +292,27 @@ jobs:
           --intervalo ${{ steps.ritmo.outputs.intervalo || '1' }}
           --destino ../web/static/v1/aplisboa/2026-27
           ${{ env.AGENDAMENTO == '30 23 * * *' && '--rever-boletins --rever-merito' || '' }}
+
+      # **Só publicar não envia nada ao R2**, nem o `prejogo/` que refaz das fichas commitadas: com o
+      # site a ler do R2, o balde tem o que o ciclo ao vivo escreveu depois do último commit, e um
+      # pré-jogo refeito do commit punha-se por cima dele (revisão de 30/11/2026). A ronda seguinte
+      # refá-lo com o código novo.
+      #
+      # **Uma falha aqui pára a ronda, e é de propósito.** Com o site a ler o `/v1` do R2, dados
+      # comitados que não chegaram ao R2 são dados que ninguém vê; parar aqui deixa o commit por
+      # fazer, e a ronda seguinte volta a ter estes ficheiros como mudados e envia-os.
+      - name: Enviar ao R2 o que esta ronda mudou
+        if: env.TEM_R2 == 'true' && steps.vale.outputs.correr == 'true'
+        working-directory: scraper
+        env:
+          R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_CHAVE_ID: ${{ secrets.R2_CHAVE_ID }}
+          R2_CHAVE_SEGREDO: ${{ secrets.R2_CHAVE_SEGREDO }}
+          R2_BALDE: ok4sticks-dados
+        run: >-
+          uv run python -m hoquei.r2 enviar --raiz ../web/static
+          --prefixo v1/aplisboa/2026-27
+          --desde "$RUNNER_TEMP/retrato.json"
 
       - name: Comitar se houver novidade
         id: commit
