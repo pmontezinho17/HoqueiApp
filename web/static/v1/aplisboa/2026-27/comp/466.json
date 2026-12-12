@@ -295,8 +295,8 @@
    "hora": "16:30:00",
    "casa": "CD PAÇO ARCOS B",
    "fora": "CRIAR-T GD",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 0,
+   "golos_fora": 13,
    "recinto": "PAV. PAÇO DE ARCOS",
    "ao_vivo": false
   },
