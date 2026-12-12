@@ -150,8 +150,8 @@
    "hora": "18:00:00",
    "casa": "SC TORRES",
    "fora": "CRIAR-T GD",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 0,
+   "golos_fora": 1,
    "recinto": "PAV. SC TORRES",
    "ao_vivo": false
   },
@@ -218,6 +218,20 @@
     },
     {
      "posicao": 2,
+     "equipa": "CRIAR-T GD",
+     "logo": "/intranet/logos/17.png",
+     "jogos": 5,
+     "vitorias": 2,
+     "empates": 1,
+     "derrotas": 2,
+     "golos_marcados": 5,
+     "golos_sofridos": 9,
+     "diferenca": -4,
+     "racio": 0.56,
+     "pontos": 7
+    },
+    {
+     "posicao": 3,
      "equipa": "A STUART HCM",
      "logo": "/intranet/logos/10.png",
      "jogos": 5,
@@ -231,31 +245,17 @@
      "pontos": 5
     },
     {
-     "posicao": 3,
-     "equipa": "CRIAR-T GD",
-     "logo": "/intranet/logos/17.png",
-     "jogos": 4,
-     "vitorias": 1,
-     "empates": 1,
-     "derrotas": 2,
-     "golos_marcados": 4,
-     "golos_sofridos": 9,
-     "diferenca": -5,
-     "racio": 0.44,
-     "pontos": 4
-    },
-    {
      "posicao": 4,
      "equipa": "SC TORRES",
      "logo": "/intranet/logos/25.png",
-     "jogos": 4,
+     "jogos": 5,
      "vitorias": 1,
      "empates": 0,
-     "derrotas": 3,
+     "derrotas": 4,
      "golos_marcados": 8,
-     "golos_sofridos": 26,
-     "diferenca": -18,
-     "racio": 0.31,
+     "golos_sofridos": 27,
+     "diferenca": -19,
+     "racio": 0.3,
      "pontos": 3
     }
    ]
