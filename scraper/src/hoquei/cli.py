@@ -18,7 +18,7 @@ from .fonte import UA, Fonte
 from .merito import escalonar, merito_do_jogo, vale_merito
 from .em_pista import em_pista, resumo_ao_vivo
 from . import prejogo
-from .modelos import em_curso, para_dicionario
+from .modelos import em_curso, para_dicionario, por_comecar
 from .parsers.calendario import calendario
 from .parsers.participacao import marcas_da_grelha, nao_atletas, participacao
 from .parsers.classificacao import classificacao
@@ -34,6 +34,7 @@ from .quadros import agregar
 from .rondas import (TOLERANCIA, acumular_pedidos, contar, diario_de, quedas,
                      registar, ultima)
 from .provas_a_pedir import pedir_tabela, resumir
+from . import tabelas_incompletas
 
 
 def _temporada_corrente(fonte: Fonte) -> int:
@@ -517,6 +518,81 @@ def _agora() -> datetime:
     return datetime.now(LISBOA)
 
 
+#: De quantas em quantas voltas se pede a ficha de um jogo que ainda não começou: dez voltas de
+#: 30 s, cinco minutos.
+PREJOGO_CADA = 10
+#: Até quanto tempo depois da hora marcada um jogo que não começou se continua a pedir em todas
+#: as voltas, para o apito inicial aparecer logo.
+TOLERANCIA_DO_APITO = timedelta(minutes=15)
+#: O que se escreve na ficha de um jogo enquanto a mesa não dá o apito inicial.
+SEM_COMECAR = "Jogo sem começar"
+#: Estados em que a fonte diz que o jogo parou sem acabar. Nenhuma ficha real com eles em
+#: `data-samples/` a 06/12/2026, por isso não se sabe se voltam a mudar no mesmo dia: pedem-se
+#: de 5 em 5 min, como um jogo atrasado, em vez de em todas as voltas.
+PARADOS = ("Jogo Adiado", "Jogo Suspendido")
+
+
+def _convocatoria_completa(guardada: dict) -> bool:
+    """As duas equipas já têm jogadores na ficha — cinco em pista, no mínimo.
+
+    A fonte preenche a convocatória de uma vez, quando a mesa a lança (medido a 04/10/2026: três
+    horas antes a ficha está vazia, e 25 minutos antes já tem as duas listas).
+
+    A equipa técnica vem na mesma lista, com `papel` (D, T, T2, MAS), e não conta: três
+    jogadores com o delegado e o treinador não são uma convocatória.
+    """
+    equipas = guardada.get("equipas") or []
+    return len(equipas) == 2 and all(
+        sum(1 for p in e.get("jogadores") or [] if not p.get("papel")) >= 5 for e in equipas)
+
+
+def _vale_a_ficha(guardada: dict | None, inicio: datetime, agora: datetime, ronda: int) -> bool:
+    """**Se esta volta pede a ficha de um jogo que está dentro da janela ao vivo.**
+
+    Até 06/12/2026 pedia-se a ficha de 30 em 30 s desde 25 min antes da hora marcada, e o dono
+    perguntou porquê: *"não me faz sentido estar a pedir de 30 em 30 segundos a ficha de jogo
+    quando o mesmo ainda não começou"*. Não fazia. Eram ~47 fichas por jogo antes do apito
+    (25 min a uma volta de ~32 s, medida no piloto de 05 e 06/12), perto de um terço do que um
+    jogo custava à APL, para apanhar uma convocatória que chega de uma vez só.
+
+    A regra, decidida com ele nesse dia:
+
+    * **antes da hora marcada**, de 5 em 5 min, e só até a convocatória estar completa — depois
+      disso não há nada a ganhar até ao apito. **1 a 5 fichas por jogo, em vez de ~47**;
+    * **da hora marcada até 15 min depois**, em todas as voltas, para o início aparecer logo
+      mesmo num jogo que comece atrasado;
+    * **depois disso, ainda sem começar**, de 5 em 5 min até a janela ao vivo fechar (3 h). Um
+      jogo adiado custava 3 h de voltas, ~360 fichas; agora custa ~65. Medido de 01/10 a
+      06/12/2026: 6 jogos em 692 estavam na agenda da manhã e não se jogaram nesse dia.
+
+    Não há corte "adiado às duas horas", e houve. A ficha guardada pode ser velha — o ciclo caiu
+    a 05/10 com a ficha de antes do apito em disco —, e um corte assim deixava de pedir, ao
+    regressar, um jogo que já ia na segunda parte. A revisão de 06/12/2026 apanhou-o.
+
+    **Um jogo que esta volta salta continua aberto**: quem chama conta-o como a decorrer (ver
+    `comando_aovivo`), senão o ciclo desliga às 19:20 com um jogo das 19:00 por começar.
+
+    Um jogo a decorrer pede-se em todas as voltas, como sempre: é aí que estão os golos.
+    `ronda % PREJOGO_CADA == 1` dá a primeira volta de cada corrida, e por isso um jogo é visto
+    logo que uma corrida arranca.
+    """
+    if guardada is None:
+        return True                                  # nunca a vimos: é a primeira
+    estado = guardada.get("estado")
+    if estado == "Jogo Terminado":
+        return False
+    de_vez = PREJOGO_CADA <= 1 or ronda % PREJOGO_CADA == 1
+    if estado in PARADOS:
+        return de_vez
+    if estado != SEM_COMECAR:
+        return True                                  # a decorrer, ou ao intervalo
+    if agora < inicio:
+        return de_vez and not _convocatoria_completa(guardada)
+    if agora - inicio <= TOLERANCIA_DO_APITO:
+        return True
+    return de_vez
+
+
 def comando_aovivo(args) -> int:
     """Actualiza só os jogos que estão a decorrer (B9.17).
 
@@ -534,8 +610,17 @@ def comando_aovivo(args) -> int:
 
     agora = _agora()
     hoje = agora.date().isoformat()
-    def a_decorrer(j: dict) -> bool:
-        """Começou, ainda não acabou.
+    def guardada(id_jogo: int) -> dict | None:
+        """A ficha que publicámos deste jogo, ou `None` se ainda não há, ou não se lê."""
+        try:
+            return json.loads((destino / "match" / f"{id_jogo}.json").read_text())
+        except (OSError, json.JSONDecodeError):
+            return None
+
+    def na_janela(j: dict) -> datetime | None:
+        """A hora marcada, se o jogo está na janela ao vivo; `None` se não está.
+
+        Começou, ou está para começar, e ainda não acabou.
 
         O critério **não** pode ser "ainda não tem resultado": um jogo a decorrer tem
         resultado, e a primeira versão deste filtro deixava de seguir cada jogo exactamente
@@ -543,7 +628,7 @@ def comando_aovivo(args) -> int:
         fonte põe na ficha.
         """
         if j["data"] != hoje or not j.get("id") or not j.get("hora"):
-            return False
+            return None
         # `--antes` minutos antes da hora marcada: é quando a mesa lança a convocatória,
         # e é a única janela em que ela existe na fonte. Medido a 04/10: três horas antes,
         # a ficha está vazia.
@@ -555,20 +640,12 @@ def comando_aovivo(args) -> int:
         try:
             hora = datetime.strptime(j["hora"][:5], "%H:%M").time()
         except ValueError:
-            return False
+            return None
         inicio_jogo = datetime.combine(agora.date(), hora, tzinfo=agora.tzinfo)
         if not (agora - timedelta(hours=args.janela) <= inicio_jogo
                 <= agora + timedelta(minutes=args.antes)):
-            return False
-        if args.todos:
-            return True
-        guardada = destino / "match" / f"{j['id']}.json"
-        if not guardada.exists():
-            return True
-        try:
-            return json.loads(guardada.read_text()).get("estado") != "Jogo Terminado"
-        except (OSError, json.JSONDecodeError):
-            return True
+            return None
+        return inicio_jogo
 
     def em_atraso(j: dict) -> bool:
         """Hoje, a hora já passou há muito, e continuamos sem o resultado final.
@@ -602,10 +679,30 @@ def comando_aovivo(args) -> int:
             return False
         if agora - inicio_jogo > timedelta(hours=args.atraso_max):
             return False
+        # Um jogo que a ficha ainda dá por começar, três horas depois da hora marcada, é um jogo
+        # adiado: o ciclo deixou de o pedir quando a janela fechou, e a recolha não o retoma.
+        # O resultado, se o houver, vem do calendário na ronda completa, não desta ficha.
+        g = guardada(j["id"])
+        if g is not None and g.get("estado") == SEM_COMECAR:
+            return False
         # sem resultado, ou ainda com a marca de "a decorrer" acesa muito depois do fim
         return j.get("gc") is None or bool(j.get("ao_vivo"))
 
-    acorda = [j for j in agenda if a_decorrer(j)]
+    # Os jogos da janela que esta volta **não** pede — antes do apito com a convocatória já
+    # lida, ou atrasados fora da volta de 5 em 5 min — continuam abertos, e contam como a
+    # decorrer nas linhas que o ciclo lê. Sem isto, o jogo das 19:00 ainda por começar às
+    # 19:20 não estava nem a decorrer nem por vir, e o ciclo desligava (revisão de 06/12/2026).
+    acorda: list[dict] = []
+    em_espera = 0
+    for j in agenda:
+        inicio_jogo = na_janela(j)
+        if inicio_jogo is None:
+            continue
+        g = guardada(j["id"])
+        if args.todos or _vale_a_ficha(g, inicio_jogo, agora, args.ronda):
+            acorda.append(j)
+        elif g is None or g.get("estado") != "Jogo Terminado":
+            em_espera += 1
     atrasados: list[dict] = []
     # `<= 1` para `--cada-atraso 1` querer dizer "em todas as rondas" e não "nunca"
     if args.cada_atraso <= 1 or args.ronda % args.cada_atraso == 1:
@@ -623,15 +720,16 @@ def comando_aovivo(args) -> int:
 
     if not acorda:
         # linhas lidas pelo ciclo que corre isto em CI: é por elas que sabe quando parar
-        print("a_decorrer=0")
+        print(f"a_decorrer={em_espera}")
         print(f"por_vir={por_vir}")
         print(f"proximo={_proxima_hora(agenda, hoje, agora) or ''}")
-        print(f"nenhum jogo a decorrer, {por_vir} ainda por começar hoje", file=sys.stderr)
+        print(f"nenhum jogo pedido, {em_espera} em espera, {por_vir} ainda por começar hoje",
+              file=sys.stderr)
         return 0
 
     por_id = {j["id"]: j for j in agenda}
     mudou = 0
-    por_fechar = 0
+    por_fechar = em_espera
     provas_tocadas: set[int] = set()
     with Fonte(args.tenant) as fonte:
         for j in acorda:
@@ -650,9 +748,21 @@ def comando_aovivo(args) -> int:
                 por_fechar += 1
             if fx.golos_casa is None:
                 continue
+            # **Os zeros de uma ficha por começar não são resultado.** O cabeçalho de um jogo
+            # por disputar diz "0 - 0", e esta ronda vai buscá-lo 25 minutos antes do apito.
+            # Até 07/12/2026 iam para a agenda: a lista mostrava "0 0" num jogo por começar, e
+            # o relógio (`precisamDeCobertura` e `emFalta`), que procura quem não tem `gc`,
+            # deixava de o ver. A ficha publica-se na mesma, porque é pela convocatória que se
+            # vem cá.
+            #
+            # O `gc` que a agenda já tenha **fica**: vem da página de calendário, e um jogo cuja
+            # mesa nunca abriu a ficha pode ter lá o resultado que a ficha não tem.
+            comecou = not por_comecar(fx.situacao or fx.estado)
             alvo = destino / "match" / f"{j['id']}.json"
             antigo = json.loads(alvo.read_text()) if alvo.exists() else {}
             dados = para_dicionario(fx)
+            if not comecou:
+                dados["golos_casa"] = dados["golos_fora"] = None
             dados.update(_contexto_da_ficha(j, antigo, destino))
             _nomes_do_calendario(dados, j.get("casa"), j.get("fora"))
             # O Mérito da Formação não se calcula aqui, e isso é deliberado. O boletim só
@@ -684,14 +794,16 @@ def comando_aovivo(args) -> int:
             # meio, a marca expira sozinha em vez de ficar acesa para sempre.
             vivo = fx.estado != "Jogo Terminado"
             entrada = por_id[j["id"]]
-            entrada.update(gc=fx.golos_casa, gf=fx.golos_fora)
+            if comecou:
+                entrada.update(gc=fx.golos_casa, gf=fx.golos_fora)
             # Uma só definição de "a decorrer" no scraper, partilhada com a ronda completa:
             # a marca, o período e o relógio saem todos da `situacao` que a ficha trouxe
             # neste mesmo pedido, e por isso custam zero pedidos. O minuto na **lista** é o
             # que diz se o jogo vai no início ou no fim, que é o que decide se se entra.
             _marcar_em_curso(entrada, dados)
-            _actualizar_calendario(destino, j, fx.golos_casa, fx.golos_fora,
-                                   fx.estado != "Jogo Terminado")
+            if comecou:
+                _actualizar_calendario(destino, j, fx.golos_casa, fx.golos_fora,
+                                       fx.estado != "Jogo Terminado")
             # A classificação da fonte só muda quando o jogo fecha, não a cada golo. Pedi-la
             # em cada ronda eram dois terços dos nossos pedidos a não trazer nada de novo,
             # contra o servidor de uma federação.
@@ -771,6 +883,9 @@ def comando_aovivo(args) -> int:
         meta["pedidos_falhados"] = fonte.falhados
         meta["pedidos_por_tipo"] = dict(sorted(fonte.por_tipo.items()))
         meta["pedidos_dia"] = acumular_pedidos(meta, fonte, hoje)
+        # o ciclo volta a pedir a tabela quando um jogo fecha, e é aí que uma equipa em falta
+        # aparece ou desaparece — ver `tabelas_incompletas.py`
+        meta["tabelas_incompletas"] = tabelas_incompletas.no_disco(destino)
         meta_f.write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     # `a_decorrer` conta os que a fonte ainda **não** fechou. O ciclo em CI pára por este
     # número e não por "quantos mudaram": entre dois golos pode não mudar nada durante
@@ -1230,6 +1345,9 @@ def comando_publicar(args) -> int:
         # pedidos se distinguir de uma avaria.
         "tabelas_saltadas": len(tabelas_saltadas),
         "tabelas_saltadas_porque": resumir(list(tabelas_saltadas.values())),
+        # as tabelas da fonte a que falta uma equipa que já jogou, para a consola o dizer no
+        # próprio dia — ver `tabelas_incompletas.py` e o caso do SC TOMAR de 01/12 a 08/12/2026
+        "tabelas_incompletas": tabelas_incompletas.no_disco(destino),
         "pedidos_fonte": fonte.pedidos,
         "pedidos_falhados": fonte.falhados,
         "pedidos_por_tipo": dict(sorted(fonte.por_tipo.items())),

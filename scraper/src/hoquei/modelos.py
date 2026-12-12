@@ -226,6 +226,23 @@ FECHADO = frozenset({"Jogo Terminado", "Jogo Suspendido", "Jogo Adiado",
                      "Jogo sem começar", "Jogo não iniciado"})
 
 
+#: O que a fonte escreve numa ficha de um jogo que **ainda não começou**. O cabeçalho dessa
+#: ficha traz "0 - 0", e esses zeros não são resultado nenhum — ver `por_comecar`.
+POR_COMECAR = ("Jogo sem começar", "Jogo não iniciado")
+
+
+def por_comecar(situacao: str | None) -> bool:
+    """A ficha diz que o jogo ainda não começou, e os golos dela não contam.
+
+    A ronda ao vivo vai buscar cada ficha 25 minutos antes do apito, para apanhar a
+    convocatória, e o cabeçalho de um jogo por disputar diz "0 - 0". Até 07/12/2026 esses
+    zeros iam para a agenda como resultado: no sábado de 05/12 foram nove jogos, cada um entre
+    22 e 36 minutos a mostrar "0 0" na lista antes de começar. Pelo começo do texto, como o
+    `em_curso`, pela mesma razão: a fonte já acrescentou coisas a um estado fechado.
+    """
+    return bool(situacao) and situacao.strip().startswith(POR_COMECAR)
+
+
 def em_curso(situacao: str | None) -> bool:
     """O jogo está a decorrer, segundo o campo que a fonte publica na ficha.
 
