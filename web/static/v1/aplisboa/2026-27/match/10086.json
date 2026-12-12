@@ -94,10 +94,10 @@
      "papel": null
     },
     {
-     "numero": "10",
-     "nome": "FRANCISCO MIRANDA",
-     "titular": true,
-     "golos": 0,
+     "numero": "11",
+     "nome": "BENJAMIN LOPES",
+     "titular": false,
+     "golos": 1,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -110,7 +110,7 @@
     {
      "numero": "27",
      "nome": "LEONOR FERNANDES",
-     "titular": false,
+     "titular": true,
      "golos": 3,
      "assistencias": 0,
      "defesas": 0,
@@ -150,10 +150,10 @@
      "papel": null
     },
     {
-     "numero": "11",
-     "nome": "BENJAMIN LOPES",
+     "numero": "10",
+     "nome": "FRANCISCO MIRANDA",
      "titular": true,
-     "golos": 1,
+     "golos": 0,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -225,13 +225,13 @@
    "nome": "UD VILAFRANQUENSE",
    "jogadores": [
     {
-     "numero": "24",
-     "nome": "MARGARIDA MONTEIRO",
+     "numero": "27",
+     "nome": "TIAGO JESUS",
      "titular": true,
-     "golos": 3,
+     "golos": 0,
      "assistencias": 0,
      "defesas": 0,
-     "penalidades": "0/1",
+     "penalidades": "0/0",
      "livres_diretos": "0/0",
      "cartoes_amarelos": 0,
      "cartoes_azuis": 0,
@@ -269,7 +269,7 @@
     {
      "numero": "17",
      "nome": "JOANA ANDRADE",
-     "titular": false,
+     "titular": true,
      "golos": 5,
      "assistencias": 0,
      "defesas": 0,
@@ -295,13 +295,13 @@
      "papel": null
     },
     {
-     "numero": "27",
-     "nome": "TIAGO JESUS",
-     "titular": true,
-     "golos": 0,
+     "numero": "24",
+     "nome": "MARGARIDA MONTEIRO",
+     "titular": false,
+     "golos": 3,
      "assistencias": 0,
      "defesas": 0,
-     "penalidades": "0/0",
+     "penalidades": "0/1",
      "livres_diretos": "0/0",
      "cartoes_amarelos": 0,
      "cartoes_azuis": 0,
@@ -899,11 +899,11 @@
    0
   ],
   "inicio": [
-   "15:45",
+   "14:30",
    "15:03"
   ],
   "termo": [
-   "15:51",
+   "14:58",
    "15:29"
   ],
   "capitao_casa": null,
@@ -967,6 +967,7 @@
    "avisos": []
   }
  ],
+ "merito_revisto": "2026-12-12",
  "em_pista": [
   {
    "equipa": "APAC TOJAL",
@@ -1057,18 +1058,18 @@
      ]
     },
     {
-     "numero": "10",
-     "nome": "FRANCISCO MIRANDA",
+     "numero": "11",
+     "nome": "BENJAMIN LOPES",
      "gr": false,
      "marcas": [
+      "",
       "X",
-      "",
-      "",
-      "X"
+      "X",
+      ""
      ],
      "golos": [
       0,
-      0,
+      1,
       0,
       0
      ]
@@ -1078,10 +1079,10 @@
      "nome": "LEONOR FERNANDES",
      "gr": false,
      "marcas": [
+      "X",
       "",
-      "X",
-      "X",
-      ""
+      "",
+      "X"
      ],
      "golos": [
       1,
@@ -1125,8 +1126,8 @@
      ]
     },
     {
-     "numero": "11",
-     "nome": "BENJAMIN LOPES",
+     "numero": "10",
+     "nome": "FRANCISCO MIRANDA",
      "gr": true,
      "marcas": [
       "X",
@@ -1136,7 +1137,7 @@
      ],
      "golos": [
       0,
-      1,
+      0,
       0,
       0
      ]
@@ -1147,8 +1148,8 @@
    "equipa": "UD VILAFRANQUENSE",
    "atletas": [
     {
-     "numero": "24",
-     "nome": "MARGARIDA MONTEIRO",
+     "numero": "27",
+     "nome": "TIAGO JESUS",
      "gr": true,
      "marcas": [
       "X",
@@ -1158,8 +1159,8 @@
      ],
      "golos": [
       0,
-      2,
-      1,
+      0,
+      0,
       0
      ]
     },
@@ -1186,8 +1187,8 @@
      "gr": false,
      "marcas": [
       "X",
-      "X",
       "",
+      "X",
       "X"
      ],
      "golos": [
@@ -1202,10 +1203,10 @@
      "nome": "JOANA ANDRADE",
      "gr": false,
      "marcas": [
+      "X",
+      "X",
       "",
-      "X",
-      "X",
-      ""
+      "X"
      ],
      "golos": [
       2,
@@ -1232,19 +1233,19 @@
      ]
     },
     {
-     "numero": "27",
-     "nome": "TIAGO JESUS",
+     "numero": "24",
+     "nome": "MARGARIDA MONTEIRO",
      "gr": false,
      "marcas": [
-      "X",
       "",
       "X",
-      "X"
+      "X",
+      ""
      ],
      "golos": [
       0,
-      0,
-      0,
+      2,
+      1,
       0
      ]
     },
