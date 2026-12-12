@@ -1,4 +1,4 @@
-import { ANTES_MS, PULSO_MS, TAREFAS, autorizado, decidir, fimDaCorrida, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaRonda, planoValido, resumoDaCorrida } from './src/regras.js';
+import { AMBIENTES, ANTES_MS, PULSO_MS, TAREFAS, ambiente, autorizado, decidir, fimDaCorrida, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaRonda, planoValido, resumoDaCorrida } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -52,10 +52,10 @@ await t('o fim de um exec: a medida sempre, e o que disse só quando falha', () 
   assert.equal(mal.saida, 'Traceback');
 });
 
-await t('só a ronda abre a internet, e escreve no balde de testes e em mais nenhum', () => {
+await t('só a ronda abre a internet, e o DEV escreve no balde de testes e em mais nenhum', () => {
   assert.equal(TAREFAS.ensaio.internet, false);
   assert.equal(TAREFAS.ronda.internet, true);
-  const env = { R2_CONTA: 'c', R2_CHAVE_ID: 'i', R2_CHAVE_SEGREDO: 's', CHAVE_RONDAS: 'k' };
+  const env = { OBJECTO: 'dev', R2_CONTA: 'c', R2_CHAVE_ID: 'i', R2_CHAVE_SEGREDO: 's', CHAVE_RONDAS: 'k' };
   const a = TAREFAS.ronda.ambiente(env);
   assert.equal(a.R2_BALDE, 'ok4sticks-dados-testes');
   assert.equal(a.ORIGEM_RONDA, 'testes');
@@ -64,11 +64,15 @@ await t('só a ronda abre a internet, e escreve no balde de testes e em mais nen
   assert.equal(Object.keys(TAREFAS.ensaio.ambiente(env)).some((k) => /CHAVE|R2_/.test(k)), false);
 });
 
-await t('o ao vivo segue só os jogos escolhidos, e leva a chave para avisar o Worker', () => {
-  assert.deepEqual(TAREFAS.aovivo.comando({ jogos: [7, 8] }).slice(-2), ['--jogos', '7,8']);
-  const a = TAREFAS.aovivo.ambiente({ CHAVE: 'k' });
+const DEV = { OBJECTO: 'dev' };
+const PRODUCAO = { OBJECTO: 'producao' };
+
+await t('no DEV o ao vivo segue só os jogos escolhidos, a meio ritmo, e leva a chave para avisar o Worker', () => {
+  assert.deepEqual(TAREFAS.aovivo.comando({ jogos: [7, 8] }, DEV).slice(-4), ['--jogos', '7,8', '--intervalo', '2']);
+  const a = TAREFAS.aovivo.ambiente({ ...DEV, CHAVE: 'k' });
   assert.equal(a.CHAVE, 'k');
   assert.equal(a.R2_BALDE, 'ok4sticks-dados-testes');
+  assert.equal(a.WORKER, 'https://ok4sticks-raspador-dev.torneiopa.workers.dev');
   // horas de vida, e não os 30 min do ensaio
   assert.ok(TAREFAS.aovivo.tecto >= 5 * 3600 && TAREFAS.ensaio.tecto <= 1800);
 });
@@ -101,8 +105,8 @@ await t('o despertador: acorda 30 min antes, lança na janela, e acaba quando tu
 await t('modo automático: a ronda da noite pede o --noite, e o ao vivo o --rondas', () => {
   assert.deepEqual(TAREFAS.ronda.comando().slice(-1), ['ronda']);
   assert.deepEqual(TAREFAS.ronda.comando({ noite: true }).slice(-2), ['ronda', '--noite']);
-  assert.equal(TAREFAS.aovivo.comando({ jogos: [1, 2] }).includes('--rondas'), false);
-  assert.deepEqual(TAREFAS.aovivo.comando({ jogos: [1, 2], rondas: true }).slice(-3), ['--jogos', '1,2', '--rondas']);
+  assert.equal(TAREFAS.aovivo.comando({ jogos: [1, 2] }, DEV).includes('--rondas'), false);
+  assert.deepEqual(TAREFAS.aovivo.comando({ jogos: [1, 2], rondas: true }, DEV).slice(-3), ['--intervalo', '2', '--rondas']);
 });
 
 await t('o plano da ronda: lista vazia vale, sem plano fica o que havia', () => {
@@ -128,6 +132,40 @@ await t('o histórico guarda pedidos e memória de cada corrida', () => {
     pedidos: 175, por_tipo: { ficha: 174 }, memoria_pico_mib: 182.1, voltas: 184, rondas_depois_dos_jogos: 1 });
   assert.equal(resumoDaCorrida('ronda', { estado: 'falhou', medida: null }).pedidos, null);
   assert.equal(resumoDaCorrida('ronda', { medida: { ronda: { plano: [{}, {}] } } }).jogos_no_plano, 2);
+});
+
+
+await t('em produção: o balde de produção, a origem producao, todos os jogos a um pedido por segundo', () => {
+  const a = TAREFAS.aovivo.ambiente({ ...PRODUCAO, CHAVE: 'k' });
+  assert.equal(a.R2_BALDE, 'ok4sticks-dados');
+  assert.equal(a.ORIGEM_RONDA, 'producao');
+  assert.equal(a.WORKER, 'https://ok4sticks-raspador.torneiopa.workers.dev');
+  const c = TAREFAS.aovivo.comando({ jogos: [7], rondas: true }, PRODUCAO);
+  assert.deepEqual(c.slice(-5), ['7', '--intervalo', '1', '--todos', '--rondas']);
+  assert.equal(TAREFAS.ronda.ambiente(PRODUCAO).R2_BALDE, 'ok4sticks-dados');
+});
+
+await t('um Worker sem OBJECTO, ou com um desconhecido, não lança nada nem escolhe balde', () => {
+  assert.throws(() => ambiente({}), /OBJECTO desconhecido/);
+  assert.throws(() => ambiente({ OBJECTO: 'producção' }), /OBJECTO desconhecido/);
+  assert.throws(() => TAREFAS.ronda.ambiente({ R2_CHAVE_ID: 'i' }), /OBJECTO desconhecido/);
+});
+
+await t('os dois ambientes nunca partilham balde, origem nem endereço', () => {
+  const [d, p] = [AMBIENTES.dev, AMBIENTES.producao];
+  for (const k of ['R2_BALDE', 'ORIGEM_RONDA', 'ENDERECO']) assert.notEqual(d[k], p[k]);
+});
+
+await t('os dois ficheiros do wrangler dizem cada um o seu OBJECTO, e o de produção não reusa o contentor do DEV', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const dev = await readFile(new URL('./wrangler.toml', import.meta.url), 'utf8');
+  const prod = await readFile(new URL('./wrangler.producao.toml', import.meta.url), 'utf8');
+  assert.match(dev, /^OBJECTO = "dev"$/m);
+  assert.match(prod, /^OBJECTO = "producao"$/m);
+  assert.match(dev, /^name = "ok4sticks-raspador-dev"$/m);
+  assert.match(prod, /^name = "ok4sticks-raspador"$/m);
+  assert.match(prod, /^container = "raspador-producao"$/m);
+  assert.doesNotMatch(prod, /^name = "raspador"$/m);
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }

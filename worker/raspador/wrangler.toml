@@ -12,6 +12,11 @@ compatibility_date = "2026-10-04"
 [triggers]
 crons = ["30 23 * * *"]
 
+# Qual dos dois ambientes este Worker é (12/12/2026). O balde, a origem na consola e o ritmo do ao
+# vivo saem daqui, no `AMBIENTES` do `src/regras.js`; o de produção está no `wrangler.producao.toml`.
+[vars]
+OBJECTO = "dev"
+
 [observability]
 enabled = true
 head_sampling_rate = 1

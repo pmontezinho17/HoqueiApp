@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import {
-  HISTORICO_MAX, PULSO_MS, TAREFAS, autorizado, decidir, fimDoExec, juntarTerminados, planoDaRonda,
+  HISTORICO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, decidir, fimDoExec, juntarTerminados, planoDaRonda,
   planoValido, resumoDaCorrida,
 } from './regras.js';
 
@@ -42,7 +42,7 @@ export class Raspador extends DurableObject {
       // o `exec` recusa um contentor que ainda não arrancou, e o arranque não tem promessa a que
       // se espere; tenta-se de segundo a segundo, até 2 min. Uma recusa do `exec` quer dizer que o
       // processo não começou, e por isso repetir não corre a tarefa duas vezes.
-      const p = await tentar(() => c.exec(tarefa.comando(opcoes),
+      const p = await tentar(() => c.exec(tarefa.comando(opcoes, this.env),
         { cwd: '/app/scraper', stdout: 'pipe', stderr: 'pipe', env: tarefa.ambiente(this.env) }));
       const o = await p.output();
       const texto = (b) => new TextDecoder().decode(b);
@@ -223,7 +223,10 @@ export default {
   },
 };
 
-/** o único objecto, na UE: um contentor de cada vez contra a fonte */
+/**
+ * o único objecto de cada ambiente, na UE: um contentor de cada vez contra a fonte. O de DEV
+ * chama-se `dev` desde 03/12/2026, e o nome não muda — mudá-lo era um objecto novo, sem o estado.
+ */
 function oRaspador(env) {
-  return env.RASPADOR.get(env.RASPADOR.jurisdiction('eu').idFromName('dev'));
+  return env.RASPADOR.get(env.RASPADOR.jurisdiction('eu').idFromName(ambiente(env).nome));
 }

@@ -51,17 +51,44 @@ export function medidaDoEnsaio(saida) {
 // O `exec` pode não herdar o ambiente da imagem, e a documentação não o diz: vai o mínimo, escrito.
 const BASE = { PATH: '/usr/local/bin:/usr/bin:/bin', LANG: 'C.UTF-8', HOME: '/tmp' };
 
-const ENDERECO = 'https://ok4sticks-raspador-dev.torneiopa.workers.dev';
+/**
+ * **Os dois ambientes, e o que cada um pode tocar** (12/12/2026, "A fase 2 em produção" no
+ * `docs/02`). O mesmo código corre no Worker de DEV e no de produção, e a configuração só diz qual
+ * é (`OBJECTO`, nas `vars` do `wrangler.toml` e do `wrangler.producao.toml`). **O resto está aqui,
+ * junto, e não espalhado pelos dois ficheiros:** um balde de produção com a origem `testes`, ou
+ * ao contrário, punha os pedidos de um ambiente na conta do outro, ou os dados de testes no site
+ * de toda a gente. E a chave do R2 que cada Worker recebe só chega ao balde dele, por isso um
+ * `OBJECTO` trocado falha a escrever, em vez de escrever no sítio errado.
+ */
+export const AMBIENTES = {
+  dev: {
+    R2_BALDE: 'ok4sticks-dados-testes', ORIGEM_RONDA: 'testes', intervalo: 2, todos: false,
+    ENDERECO: 'https://ok4sticks-raspador-dev.torneiopa.workers.dev',
+  },
+  producao: {
+    R2_BALDE: 'ok4sticks-dados', ORIGEM_RONDA: 'producao', intervalo: 1, todos: true,
+    ENDERECO: 'https://ok4sticks-raspador.torneiopa.workers.dev',
+  },
+};
 
-/** O que a ronda e o ao vivo levam: a chave do balde de testes e a da consola. */
-const DA_FONTE = (env) => ({
-  ...BASE,
-  R2_CONTA: env.R2_CONTA, R2_CHAVE_ID: env.R2_CHAVE_ID, R2_CHAVE_SEGREDO: env.R2_CHAVE_SEGREDO,
-  // o balde de testes, escrito aqui e não num segredo: este Worker nunca escreve noutro
-  R2_BALDE: 'ok4sticks-dados-testes',
-  OBSERVADOR: 'https://hoquei-observador.torneiopa.workers.dev',
-  CHAVE_RONDAS: env.CHAVE_RONDAS, ORIGEM_RONDA: 'testes',
-});
+/** O ambiente deste Worker; sem um `OBJECTO` conhecido, nada arranca. */
+export function ambiente(env) {
+  const a = AMBIENTES[env?.OBJECTO];
+  if (!a) throw new Error(`OBJECTO desconhecido: ${env?.OBJECTO}`);
+  return { ...a, nome: env.OBJECTO };
+}
+
+/** O que a ronda e o ao vivo levam: a chave do balde deste ambiente e a da consola. */
+const DA_FONTE = (env) => {
+  const a = ambiente(env);
+  return {
+    ...BASE,
+    R2_CONTA: env.R2_CONTA, R2_CHAVE_ID: env.R2_CHAVE_ID, R2_CHAVE_SEGREDO: env.R2_CHAVE_SEGREDO,
+    R2_BALDE: a.R2_BALDE,
+    OBSERVADOR: 'https://hoquei-observador.torneiopa.workers.dev',
+    CHAVE_RONDAS: env.CHAVE_RONDAS, ORIGEM_RONDA: a.ORIGEM_RONDA,
+  };
+};
 
 /**
  * O que o contentor sabe fazer, e o que cada coisa custa à APL.
@@ -70,8 +97,9 @@ const DA_FONTE = (env) => ({
  * * `ronda` — a ronda normal do site de testes (etapa 2c, 04/12/2026), escrita no balde de testes.
  *   **~40 pedidos** fora de jornada (medido a 30/10/2026), a um por segundo, contados na consola
  *   como os do botão do site de testes. A internet abre, porque a fonte e o R2 estão lá fora.
- * * `aovivo` — o piloto ao vivo do site de testes (05/12/2026): só os jogos escolhidos pelo dono,
- *   a um pedido de 2 em 2 s, ao lado do ciclo de produção. **~150 pedidos por jogo** (estimativa).
+ * * `aovivo` — no DEV, o piloto (05/12/2026): só os jogos escolhidos pelo dono, a um pedido de 2
+ *   em 2 s. Em produção, todos os jogos do dia a um por segundo, como o `aovivo.sh`. **~95 a 135
+ *   pedidos por jogo** (medido a 08/12/2026).
  *
  * `tecto` é o `sleep` em que o contentor arranca, e `inactividade` o que se dá ao
  * `setInactivityTimeout`: os dois só servem se tudo o resto falhar, e o ao vivo dura horas.
@@ -91,10 +119,14 @@ export const TAREFAS = {
   aovivo: {
     internet: true, tecto: 6 * 3600, inactividade: 6 * 3600 * 1000,
     // `rondas`: no modo automático, a ronda 40 min depois dos jogos, para o boletim
-    comando: ({ jogos, rondas }) => ['.venv/bin/python', '-m', 'hoquei.contentor', 'aovivo', '--jogos', jogos.join(','),
-      ...(rondas ? ['--rondas'] : [])],
+    // no DEV, só os escolhidos a meio ritmo; em produção, todos os do dia a um pedido por segundo
+    comando: ({ jogos, rondas }, env) => {
+      const a = ambiente(env);
+      return ['.venv/bin/python', '-m', 'hoquei.contentor', 'aovivo', '--jogos', jogos.join(','),
+        '--intervalo', String(a.intervalo), ...(a.todos ? ['--todos'] : []), ...(rondas ? ['--rondas'] : [])];
+    },
     // o contentor avisa o Worker do progresso de cada volta, com a mesma chave que o lança
-    ambiente: (env) => ({ ...DA_FONTE(env), WORKER: ENDERECO, CHAVE: env.CHAVE }),
+    ambiente: (env) => ({ ...DA_FONTE(env), WORKER: ambiente(env).ENDERECO, CHAVE: env.CHAVE }),
   },
 };
 
