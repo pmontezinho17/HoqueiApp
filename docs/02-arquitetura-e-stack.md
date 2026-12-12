@@ -195,10 +195,10 @@ app quando o código muda. As rondas de dados e os ciclos ao vivo saem todos —
 pode acontecer"*. O desenho dos leitores do ao vivo nacional (observações, fusão, escalonador) é a
 Decisão 7, da sessão dos seniores; esta é a infraestrutura por baixo dela.
 
-| fase | o quê | estado (revisto a 10/12/2026) |
+| fase | o quê | estado (revisto a 12/12/2026) |
 |---|---|---|
-| 1 | **Os dados no R2**: cada escritor envia só os ficheiros que mudou, e o `/v1` é servido do R2 por uma Function no mesmo endereço | **feita em DEV**: o site de testes lê do balde `ok4sticks-dados-testes` (`X-Dados: r2`, confirmado a 10/12). **Em produção, nada** — o código nem está no `main`, porque a 1.13 e a 1.14 saíram do `main` com escolhas a dedo |
-| 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions | **feita em DEV**: a ronda do site de testes corre no contentor (2c, 04/12), o piloto ao vivo correu duas vezes sem erros (10 jogos a 05–06/12; 3 jogos e 303 pedidos a 08/12), e o modo automático está feito e desligado (#304). **Em produção, nada** — o ao vivo de produção continua nas Actions, que é o que a GitHub desligou a 28/11 |
+| 1 | **Os dados no R2**: cada escritor envia só os ficheiros que mudou, e o `/v1` é servido do R2 por uma Function no mesmo endereço | **feita**: o site de testes lê do balde dele desde 04/12, e **produção desde 11/12/2026 às 18:25** (#319) |
+| 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions | **feita em DEV**: a ronda do site de testes corre no contentor (04/12), o piloto ao vivo correu sem erros (05–06/12 e 08/12), o modo automático planeou da agenda (10/12). **Em produção, por construir** — ver "A fase 2 em produção" |
 | 3 | **Os dados saem do git**: acabam os commits "Dados:"; o R2 é a fonte, a fotografia diária o histórico, e os testes lêem uma fotografia datada (T9 da auditoria de 29/11) | por fazer |
 | 4 | **A GitHub só com o CI e a app**: os segredos de produção num ambiente `producao` preso ao `main` (T2) | por fazer |
 
@@ -207,30 +207,77 @@ Function, e a regra do `AGENTS.md` foi reescrita no mesmo commit; os dados saem 
 fim-de-semana de 5–6/12, com o contentor por fazer, o ao vivo continua nas Actions, mais leve —
 com a fase 1 feita, cada volta envia meia dúzia de ficheiros em vez de reenviar o site.
 
-### A migração de produção — o calendário (proposto a 10/12/2026)
+### A migração de produção — o calendário (revisto a 12/12/2026)
 
 **Porque existe.** A 10/12/2026 o dono disse que sentia que andávamos em círculos, e tinha razão:
 de 04/12 a 10/12 todos os PRs foram para o DEV ou à volta dele, e nenhum aproximou produção
-das fases 1 e 2. O critério de 03/12 — *"só vai a produção depois de vários testes positivos"* —
-nunca foi escrito, e por isso nunca se cumpria. Fica aqui, com datas.
+das fases 1 e 2. No mesmo dia: *"por mim avançava já hoje com tudo"*. A 11/12 a fase 1 foi a
+produção, uma semana antes do que este calendário dizia.
 
-**O que os jogos deixam fazer.** Medido na agenda de produção a 10/12: há jogos todos os dias
-úteis até 22/12 (1 a 4), 62 a 12–13/12 e 21 a 19–20/12, e **de 23/12 a 08/01 não há jogo nenhum**
-— dezassete dias. É a janela da fase 2: mudar o ao vivo sem jogos a decorrer, e ter dias para
-desfazer se alguma coisa correr mal.
+**A 11/12 o dono perguntou se íamos fazer mais testes à mesma coisa, e a resposta foi não.** O
+que o DEV podia provar já provou: a ronda, o ao vivo até ao apito final e o plano tirado da agenda.
+O que falta — muitos jogos ao mesmo tempo, um dia inteiro sem ninguém, o contentor a morrer a meio
+— só se prova a correr, e prova-se em produção **com as Actions de rede**, e não com um segundo
+leitor da APL no DEV a duplicar os pedidos.
 
 | quando | o quê | quem |
 |---|---|---|
-| 14/12 (seg) | **A entrega 1.15 leva o código da fase 1 ao `main`.** Não muda nada sozinho: sem a ligação ao balde, a Function serve o estático, e o ciclo ao vivo só passa a enviar ao R2 quando o site responder `X-Dados: r2` | dono funde |
-| 18/12 (sex, 0 jogos) | **A fase 1 em produção:** o balde `ok4sticks-dados`, uma chave só para ele (`R2_CHAVE_ID`, `R2_CHAVE_SEGREDO`), a semente (`enviar --tudo`), a ligação `DADOS_V1` no ambiente Production e uma publicação. O `verificar_producao.py` confirma | dono cria o balde, a chave e a ligação; eu o resto |
-| 19–20/12 (21 jogos) | **Primeiro fim-de-semana de produção a ler do R2**, com o ao vivo ainda nas Actions mas sem reenviar o site a cada volta. Volta atrás: tirar a ligação e publicar | — |
-| 23/12 a 08/01 (0 jogos) | **A fase 2 em produção:** o Worker do contentor de produção, com o balde de produção; o relógio passa a lançar a ronda no contentor; o ao vivo passa ao modo automático; o `aovivo.yml` e o `dados.yml` ficam só como saída de emergência, sem relógio a chamá-los. **Também a fase 3** (os dados fora do git) e **a 4** (o ambiente `producao`) | eu, com o dono a validar no fim |
-| 09–10/01 (59 jogos) | **Primeiro fim-de-semana inteiro na arquitectura nova.** As Actions ficam como saída de emergência um fim-de-semana; se não forem precisas, saem | — |
+| 11/12 (sex) | **A fase 1 em produção** (#319): o balde, a semente (2453 ficheiros), a ligação `DADOS_V1`. **Feito** | dono e eu |
+| 12–13/12 (62 jogos) | O primeiro fim-de-semana de produção a ler do R2. Sábado às 18:00: 35 jogos, 1720 pedidos à APL, 0 falhados, o ao vivo a chegar ao balde num segundo | — |
+| 14–17/12 (1 a 4 jogos/dia) | **O código da fase 2 de produção**, PR a PR, para o `dev` e depois para o `main`; o contentor de produção publicado e a correr o ensaio, sem pedidos e sem escrever no balde | eu; o dono funde e cria dois segredos |
+| 18/12 (sex, 0 jogos) | **A troca:** o arquivo do estado semeado a partir do `main`, o modo automático ligado no contentor de produção, o relógio deixa de lançar as rondas e o ao vivo nas Actions, e os commits "Dados:" acabam | dono dá a ordem; eu o resto |
+| 19–20/12 (21 jogos) | **Primeiro fim-de-semana com o ao vivo fora das Actions**, com a ronda de emergência nas Actions pronta a correr do mesmo arquivo | — |
+| 23/12 a 08/01 (0 jogos) | **A fase 3 por inteiro** (os testes lêem uma fotografia datada, o `/v1` sai do build do site) **e a 4** (o ambiente `producao`, o repositório fechado, #316) | eu, com o dono a validar no fim |
+| 09–10/01 (59 jogos) | Primeiro fim-de-semana inteiro na arquitectura nova | — |
 
-**O critério de "testes positivos" para a fase 2**, escrito agora: o modo automático ligado no DEV
-durante um dia de jogos inteiro, com todos os jogos seguidos a terminar com o resultado certo,
-zero corridas falhadas, e os pedidos à APL medidos. Só falta isto: a ronda, o piloto ao vivo e o
-despertador já passaram.
+### A fase 2 em produção — o desenho (12/12/2026)
+
+**A fase 2 e o princípio da fase 3 vão juntas, e não há maneira de as separar.** Hoje o estado de
+produção vive no git: o ciclo ao vivo e as rondas partem da árvore commitada e commitam o que
+mudou. O contentor não tem disco que fique; parte de um arquivo no balde e volta a guardá-lo, como
+no site de testes. No dia em que o contentor passar a escrever, a árvore do git deixa de ser a
+mais nova — e qualquer coisa que parta dela, uma ronda nas Actions ou uma publicação que envie o
+pré-jogo ao R2, **põe dados velhos por cima dos novos**. Foi o defeito de 29/11, e o de 05/12 no
+site de testes. Por isso, na troca, quem parte do git deixa de escrever no balde, e os commits
+"Dados:" acabam.
+
+**As peças, uma por PR:**
+
+1. **Um Worker por ambiente, com o mesmo código.** O `worker/raspador` ganha um ambiente
+   `producao` no `wrangler.toml`: o Worker `ok4sticks-raspador`, o objecto `producao` na UE, o
+   balde `ok4sticks-dados`, a origem `producao` na consola, e o ao vivo a um pedido por segundo e
+   com todos os jogos do plano. O de DEV fica como está: balde de testes, meio pedido por segundo,
+   e só os jogos escolhidos. O que muda entre os dois vem do ambiente, e não de constantes no
+   código.
+2. **"PRODUÇÃO · Publicar o contentor"**, a partir do `main`, como o relógio desde 16/10. **Recusa
+   publicar com o contentor a correr**, porque publicar interrompe-o: no DEV isso era uma regra
+   escrita; em produção é o jogo de alguém.
+3. **A semente do arquivo:** uma opção do "Dados" que faz o `estado/v1.tar.gz` do balde de
+   produção a partir da árvore commitada — 0 pedidos à APL. Corre-se uma vez, na troca, depois da
+   última ronda das Actions. Fica fora do `v1/`, e por isso a Function nunca o serve.
+4. **A ronda de emergência nas Actions, do mesmo arquivo.** O mesmo `hoquei.contentor`, a correr
+   num runner da GitHub em vez de na Cloudflare: lê o arquivo do balde, faz a ronda ou o ao vivo, e
+   guarda-o. **Antes de começar, desliga o modo automático e cancela o plano do contentor**, para
+   nunca haver dois escritores. É a rede do primeiro fim-de-semana, e lança-se à mão ou pelo
+   relógio quando o contentor não der sinal.
+5. **A troca no relógio:** uma variável diz-lhe se as rondas e o ao vivo são das Actions ou do
+   contentor. Com o contentor, o relógio deixa de lançar o `dados.yml` e o `aovivo.yml`, e passa a
+   vigiar: se um jogo estiver sem resultado ou o contentor sem dar sinal, avisa e lança a ronda de
+   emergência. **Voltar atrás é mudar a variável** — com um passo antes: o arquivo do balde volta
+   ao git num commit, para as Actions partirem do estado mais novo.
+6. **O "Dados" depois da troca** fica com o que não depende dos dados: publicar o site quando o
+   código muda, sem enviar nada ao R2. A fotografia diária passa para a ronda da noite do
+   contentor, que tem o arquivo.
+
+**O que a troca muda na APL.** As rondas da grelha (de 2 em 2 h ao fim-de-semana, de 6 em 6 h à
+semana) dão lugar ao desenho que o dono pediu a 06/12: uma ronda às 23:30, o ao vivo de cada jogo
+e uma ronda 40 min depois de cada bloco. Num dia com um jogo às 14:00 a grelha pedia ~700; o
+contentor pede ~210 a 250 (estimado a 06/12). O ao vivo é o mesmo: um pedido por segundo, uma
+ficha por jogo a decorrer de 30 em 30 s.
+
+**Os dois segredos novos, do dono:** a `CHAVE_CONTENTOR_PRODUCAO`, que lança o Worker de produção
+e não é a do DEV; e nada mais — a chave do balde de produção já existe (`R2_CHAVE_ID`,
+`R2_CHAVE_SEGREDO`), e a da Cloudflare para os Workers também (`CLOUDFLARE_TOKEN_CONTENTOR`).
 
 ### Fase 1 — como funciona
 
