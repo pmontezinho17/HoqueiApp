@@ -136,8 +136,8 @@
    "hora": "13:00:00",
    "casa": "HC PORTIMÃO",
    "fora": "AE FISICA D B",
-   "golos_casa": 1,
-   "golos_fora": 2,
+   "golos_casa": 2,
+   "golos_fora": 3,
    "recinto": "PAV. FÍSICA TORRES VEDRAS",
    "ao_vivo": false
   },
@@ -224,10 +224,10 @@
      "vitorias": 2,
      "empates": 1,
      "derrotas": 1,
-     "golos_marcados": 11,
-     "golos_sofridos": 10,
+     "golos_marcados": 12,
+     "golos_sofridos": 11,
      "diferenca": 1,
-     "racio": 1.1,
+     "racio": 1.09,
      "pontos": 7
     },
     {
@@ -252,10 +252,10 @@
      "vitorias": 0,
      "empates": 0,
      "derrotas": 4,
-     "golos_marcados": 5,
-     "golos_sofridos": 11,
+     "golos_marcados": 6,
+     "golos_sofridos": 12,
      "diferenca": -6,
-     "racio": 0.45,
+     "racio": 0.5,
      "pontos": 0
     }
    ]

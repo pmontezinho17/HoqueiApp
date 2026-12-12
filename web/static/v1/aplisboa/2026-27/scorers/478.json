@@ -68,6 +68,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "RODRIGO GODINHO",
+   "equipa": "AE FISICA D B",
+   "jogos": 4,
+   "numero": "6",
+   "golos": 3,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "LEONARDO ABRANTES",
    "equipa": "CD PAÇO ARCOS B",
    "jogos": 3,
@@ -98,19 +111,6 @@
    "equipa": "HC PORTIMÃO",
    "jogos": 4,
    "numero": "2",
-   "golos": 2,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
-   "nome": "RODRIGO GODINHO",
-   "equipa": "AE FISICA D B",
-   "jogos": 4,
-   "numero": "6",
    "golos": 2,
    "assistencias": 0,
    "defesas": 0,
@@ -170,6 +170,19 @@
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 1
+  },
+  {
+   "nome": "MARTIM RIJO",
+   "equipa": "HC PORTIMÃO",
+   "jogos": 3,
+   "numero": "4",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 1,
+   "azuis": 2,
+   "vermelhos": 0
   },
   {
    "nome": "MATEUS LEHNERT",
@@ -497,19 +510,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "MARTIM RIJO",
-   "equipa": "HC PORTIMÃO",
-   "jogos": 3,
-   "numero": "4",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 1,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
    "nome": "RICARDO SILVA",
    "equipa": "AE FISICA D B",
    "jogos": 3,
@@ -594,7 +594,7 @@
    "numero": "10",
    "golos": 0,
    "assistencias": 0,
-   "defesas": 1,
+   "defesas": 2,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -631,8 +631,8 @@
  "defesas_por_equipa": [
   {
    "equipa": "AE FISICA D B",
-   "contra": 2,
-   "defendidos": 1
+   "contra": 3,
+   "defendidos": 2
   },
   {
    "equipa": "CD PAÇO ARCOS B",

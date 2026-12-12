@@ -1,0 +1,1183 @@
+{
+ "id": 10088,
+ "competicao": "ENCONTROS DISTRITAIS BENJAMINS - 1ª FASE NIVEL II - SERIE C",
+ "casa": "SPORTING CP",
+ "fora": "HC LOURINHÃ",
+ "golos_casa": 11,
+ "golos_fora": 2,
+ "estado": "Jogo Terminado",
+ "data": "2026-12-12",
+ "hora": "14:45:00",
+ "recinto": "PAV.G.S.SACAVENENSE",
+ "arbitros": [
+  "JOAQUIM SEQUEIRA"
+ ],
+ "faltas": [
+  4,
+  3
+ ],
+ "situacao": "Jogo Terminado",
+ "periodo": null,
+ "relogio": null,
+ "equipas": [
+  {
+   "nome": "SPORTING CP",
+   "jogadores": [
+    {
+     "numero": "1",
+     "nome": "DUARTE DAVID",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 1,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "3",
+     "nome": "TOMÁS BRIGANTIN",
+     "titular": true,
+     "golos": 4,
+     "assistencias": 3,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "4",
+     "nome": "SEBASTIAO CUSTÓDIO",
+     "titular": true,
+     "golos": 1,
+     "assistencias": 1,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "5",
+     "nome": "JOÃO MONTEIRO",
+     "titular": true,
+     "golos": 4,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "6",
+     "nome": "SALVADOR FRAZÃO",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "7",
+     "nome": "PEDRO MATOS",
+     "titular": false,
+     "golos": 1,
+     "assistencias": 1,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "8",
+     "nome": "VASCO FIGUEIREDO",
+     "titular": true,
+     "golos": 1,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "10",
+     "nome": "GONÇALO DIAS",
+     "titular": true,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": null,
+     "nome": "ANA VICENTE",
+     "titular": false,
+     "golos": null,
+     "assistencias": null,
+     "defesas": null,
+     "penalidades": null,
+     "livres_diretos": null,
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": "D"
+    },
+    {
+     "numero": null,
+     "nome": "FILIPE FERNANDES",
+     "titular": false,
+     "golos": null,
+     "assistencias": null,
+     "defesas": null,
+     "penalidades": null,
+     "livres_diretos": null,
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": "T"
+    },
+    {
+     "numero": null,
+     "nome": "DIANA BONDARCIUC",
+     "titular": false,
+     "golos": null,
+     "assistencias": null,
+     "defesas": null,
+     "penalidades": null,
+     "livres_diretos": null,
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": "MAS"
+    }
+   ]
+  },
+  {
+   "nome": "HC LOURINHÃ",
+   "jogadores": [
+    {
+     "numero": "1",
+     "nome": "JOÃO RIBEIRO",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "2",
+     "nome": "GONÇALO RAMOS",
+     "titular": true,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "3",
+     "nome": "SALVADOR SILVA",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "4",
+     "nome": "BENJAMIN MIGUEL",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "5",
+     "nome": "MARTINA BARBOSA",
+     "titular": true,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "7",
+     "nome": "JAIME CARVALHO",
+     "titular": true,
+     "golos": 2,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/1",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "8",
+     "nome": "VICENTE DINIS",
+     "titular": true,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "9",
+     "nome": "SALVADOR IBRAHIM",
+     "titular": false,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": "10",
+     "nome": "AFONSO AUGUSTO",
+     "titular": true,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
+     "numero": null,
+     "nome": "SARA ROLIM",
+     "titular": false,
+     "golos": null,
+     "assistencias": null,
+     "defesas": null,
+     "penalidades": null,
+     "livres_diretos": null,
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": "D"
+    },
+    {
+     "numero": null,
+     "nome": "MARTIM HENRIQUES",
+     "titular": false,
+     "golos": null,
+     "assistencias": null,
+     "defesas": null,
+     "penalidades": null,
+     "livres_diretos": null,
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": "T"
+    }
+   ]
+  }
+ ],
+ "cronologia": [
+  {
+   "ordem": 0,
+   "tipo": "inicio_parte",
+   "relogio": "8:00",
+   "parte": 1,
+   "minuto": 0,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 1ª Parte"
+  },
+  {
+   "ordem": 1,
+   "tipo": "golo",
+   "relogio": "3:25",
+   "parte": 1,
+   "minuto": 4,
+   "equipa": "SPORTING CP",
+   "jogador": "SEBASTIAO CUSTÓDIO",
+   "assistencia": "TOMÁS BRIGANTIN",
+   "variante": null,
+   "numero": null,
+   "golos_casa": 1,
+   "golos_fora": 0,
+   "texto": "Golo para SPORTING CP | SEBASTIAO CUSTÓDIO | Assistência por TOMÁS BRIGANTIN"
+  },
+  {
+   "ordem": 2,
+   "tipo": "falta_equipa",
+   "relogio": "2:34",
+   "parte": 1,
+   "minuto": 5,
+   "equipa": "HC LOURINHÃ",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 1,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 1 para HC LOURINHÃ"
+  },
+  {
+   "ordem": 3,
+   "tipo": "falta_equipa",
+   "relogio": "2:33",
+   "parte": 1,
+   "minuto": 5,
+   "equipa": "HC LOURINHÃ",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 2,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 2 para HC LOURINHÃ"
+  },
+  {
+   "ordem": 4,
+   "tipo": "golo",
+   "relogio": "1:02",
+   "parte": 1,
+   "minuto": 6,
+   "equipa": "SPORTING CP",
+   "jogador": "TOMÁS BRIGANTIN",
+   "assistencia": "SEBASTIAO CUSTÓDIO",
+   "variante": null,
+   "numero": null,
+   "golos_casa": 2,
+   "golos_fora": 0,
+   "texto": "Golo para SPORTING CP | TOMÁS BRIGANTIN | Assistência por SEBASTIAO CUSTÓDIO"
+  },
+  {
+   "ordem": 5,
+   "tipo": "fim_parte",
+   "relogio": "0:00",
+   "parte": 1,
+   "minuto": 8,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Final da 1ª parte"
+  },
+  {
+   "ordem": 6,
+   "tipo": "inicio_parte",
+   "relogio": "8:00",
+   "parte": 2,
+   "minuto": 8,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 2ª parte"
+  },
+  {
+   "ordem": 7,
+   "tipo": "golo",
+   "relogio": "7:16",
+   "parte": 2,
+   "minuto": 8,
+   "equipa": "HC LOURINHÃ",
+   "jogador": "JAIME CARVALHO",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 2,
+   "golos_fora": 1,
+   "texto": "Golo para HC LOURINHÃ | JAIME CARVALHO"
+  },
+  {
+   "ordem": 8,
+   "tipo": "penalti_falhado",
+   "relogio": "5:31",
+   "parte": 2,
+   "minuto": 10,
+   "equipa": "HC LOURINHÃ",
+   "jogador": "JAIME CARVALHO",
+   "assistencia": null,
+   "variante": "penalti",
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Penálti para HC LOURINHÃ | Falhado por JAIME CARVALHO | Defendido por DUARTE DAVID"
+  },
+  {
+   "ordem": 9,
+   "tipo": "golo",
+   "relogio": "5:16",
+   "parte": 2,
+   "minuto": 10,
+   "equipa": "SPORTING CP",
+   "jogador": "VASCO FIGUEIREDO",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 3,
+   "golos_fora": 1,
+   "texto": "Golo para SPORTING CP | VASCO FIGUEIREDO"
+  },
+  {
+   "ordem": 10,
+   "tipo": "golo",
+   "relogio": "1:55",
+   "parte": 2,
+   "minuto": 14,
+   "equipa": "HC LOURINHÃ",
+   "jogador": "JAIME CARVALHO",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 3,
+   "golos_fora": 2,
+   "texto": "Golo para HC LOURINHÃ | JAIME CARVALHO"
+  },
+  {
+   "ordem": 11,
+   "tipo": "golo",
+   "relogio": "0:30",
+   "parte": 2,
+   "minuto": 15,
+   "equipa": "SPORTING CP",
+   "jogador": "JOÃO MONTEIRO",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 4,
+   "golos_fora": 2,
+   "texto": "Golo para SPORTING CP | JOÃO MONTEIRO"
+  },
+  {
+   "ordem": 12,
+   "tipo": "fim_parte",
+   "relogio": "0:00",
+   "parte": 2,
+   "minuto": 16,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Final da 2ª parte"
+  },
+  {
+   "ordem": 13,
+   "tipo": "inicio_parte",
+   "relogio": "8:00",
+   "parte": 3,
+   "minuto": 16,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 3ª parte"
+  },
+  {
+   "ordem": 14,
+   "tipo": "falta_equipa",
+   "relogio": "2:32",
+   "parte": 3,
+   "minuto": 21,
+   "equipa": "SPORTING CP",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 1,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 1 para SPORTING CP"
+  },
+  {
+   "ordem": 15,
+   "tipo": "falta_equipa",
+   "relogio": "2:32",
+   "parte": 3,
+   "minuto": 21,
+   "equipa": "HC LOURINHÃ",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 3,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 3 para HC LOURINHÃ"
+  },
+  {
+   "ordem": 16,
+   "tipo": "golo",
+   "relogio": "2:19",
+   "parte": 3,
+   "minuto": 21,
+   "equipa": "SPORTING CP",
+   "jogador": "TOMÁS BRIGANTIN",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 5,
+   "golos_fora": 2,
+   "texto": "Golo para SPORTING CP | TOMÁS BRIGANTIN"
+  },
+  {
+   "ordem": 17,
+   "tipo": "falta_equipa",
+   "relogio": "1:19",
+   "parte": 3,
+   "minuto": 22,
+   "equipa": "SPORTING CP",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 2,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 2 para SPORTING CP"
+  },
+  {
+   "ordem": 18,
+   "tipo": "fim_parte",
+   "relogio": "0:00",
+   "parte": 3,
+   "minuto": 24,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Final da 3ª parte"
+  },
+  {
+   "ordem": 19,
+   "tipo": "inicio_parte",
+   "relogio": "8:00",
+   "parte": 4,
+   "minuto": 24,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 4ª parte"
+  },
+  {
+   "ordem": 20,
+   "tipo": "golo",
+   "relogio": "7:29",
+   "parte": 4,
+   "minuto": 24,
+   "equipa": "SPORTING CP",
+   "jogador": "TOMÁS BRIGANTIN",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 6,
+   "golos_fora": 2,
+   "texto": "Golo para SPORTING CP | TOMÁS BRIGANTIN"
+  },
+  {
+   "ordem": 21,
+   "tipo": "golo",
+   "relogio": "7:01",
+   "parte": 4,
+   "minuto": 24,
+   "equipa": "SPORTING CP",
+   "jogador": "TOMÁS BRIGANTIN",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 7,
+   "golos_fora": 2,
+   "texto": "Golo para SPORTING CP | TOMÁS BRIGANTIN"
+  },
+  {
+   "ordem": 22,
+   "tipo": "falta_equipa",
+   "relogio": "6:01",
+   "parte": 4,
+   "minuto": 25,
+   "equipa": "SPORTING CP",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 3,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 3 para SPORTING CP"
+  },
+  {
+   "ordem": 23,
+   "tipo": "golo",
+   "relogio": "5:15",
+   "parte": 4,
+   "minuto": 26,
+   "equipa": "SPORTING CP",
+   "jogador": "JOÃO MONTEIRO",
+   "assistencia": "PEDRO MATOS",
+   "variante": null,
+   "numero": null,
+   "golos_casa": 8,
+   "golos_fora": 2,
+   "texto": "Golo para SPORTING CP | JOÃO MONTEIRO | Assistência por PEDRO MATOS"
+  },
+  {
+   "ordem": 24,
+   "tipo": "golo",
+   "relogio": "4:33",
+   "parte": 4,
+   "minuto": 27,
+   "equipa": "SPORTING CP",
+   "jogador": "PEDRO MATOS",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 9,
+   "golos_fora": 2,
+   "texto": "Golo para SPORTING CP | PEDRO MATOS"
+  },
+  {
+   "ordem": 25,
+   "tipo": "golo",
+   "relogio": "3:20",
+   "parte": 4,
+   "minuto": 28,
+   "equipa": "SPORTING CP",
+   "jogador": "JOÃO MONTEIRO",
+   "assistencia": "TOMÁS BRIGANTIN",
+   "variante": null,
+   "numero": null,
+   "golos_casa": 10,
+   "golos_fora": 2,
+   "texto": "Golo para SPORTING CP | JOÃO MONTEIRO | Assistência por TOMÁS BRIGANTIN"
+  },
+  {
+   "ordem": 26,
+   "tipo": "golo",
+   "relogio": "2:49",
+   "parte": 4,
+   "minuto": 29,
+   "equipa": "SPORTING CP",
+   "jogador": "JOÃO MONTEIRO",
+   "assistencia": "TOMÁS BRIGANTIN",
+   "variante": null,
+   "numero": null,
+   "golos_casa": 11,
+   "golos_fora": 2,
+   "texto": "Golo para SPORTING CP | JOÃO MONTEIRO | Assistência por TOMÁS BRIGANTIN"
+  },
+  {
+   "ordem": 27,
+   "tipo": "falta_equipa",
+   "relogio": "1:03",
+   "parte": 4,
+   "minuto": 30,
+   "equipa": "SPORTING CP",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 4,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 4 para SPORTING CP"
+  },
+  {
+   "ordem": 28,
+   "tipo": "fim_jogo",
+   "relogio": "FIN",
+   "parte": 4,
+   "minuto": null,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Jogo Terminado"
+  }
+ ],
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "JOAQUIM SEQUEIRA",
+   "Árbitro Auxiliar": "ALVARO MATOS",
+   "Cronometrista": "BRUNO SILVA",
+   "Diretor de campo": "GILBERTO SILVA",
+   "Gestor de segurança": "DANIEL SANTIAGO"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 4,
+    "fora": 2
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 7,
+    "fora": 0
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 11,
+    "fora": 2
+   }
+  ],
+  "faltas_casa": [
+   0,
+   4
+  ],
+  "faltas_fora": [
+   2,
+   1
+  ],
+  "inicio": [
+   "14:45",
+   "15:12"
+  ],
+  "termo": [
+   "15:07",
+   "15:40"
+  ],
+  "capitao_casa": null,
+  "capitao_fora": null
+ },
+ "merito": [
+  {
+   "equipa": "SPORTING CP",
+   "atletas": 8,
+   "guardas_redes": 2,
+   "participantes": 8,
+   "completa": false,
+   "bonificacao": 11,
+   "penalizacao": -1,
+   "total": 10,
+   "parcelas": [
+    {
+     "regra": "3.1",
+     "texto": "8 atletas participantes",
+     "pontos": 8
+    },
+    {
+     "regra": "3.2",
+     "texto": "marcou mais golos",
+     "pontos": 3
+    },
+    {
+     "regra": "4.1.3",
+     "texto": "1 com 3 meias partes seguidas",
+     "pontos": -1
+    }
+   ],
+   "avisos": []
+  },
+  {
+   "equipa": "HC LOURINHÃ",
+   "atletas": 9,
+   "guardas_redes": 2,
+   "participantes": 9,
+   "completa": false,
+   "bonificacao": 9,
+   "penalizacao": -2,
+   "total": 7,
+   "parcelas": [
+    {
+     "regra": "3.1",
+     "texto": "9 atletas participantes",
+     "pontos": 9
+    },
+    {
+     "regra": "4.1.4",
+     "texto": "2 com 3 meias partes",
+     "pontos": -2
+    }
+   ],
+   "avisos": []
+  }
+ ],
+ "em_pista": [
+  {
+   "equipa": "SPORTING CP",
+   "atletas": [
+    {
+     "numero": "1",
+     "nome": "DUARTE DAVID",
+     "gr": true,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "3",
+     "nome": "TOMÁS BRIGANTIN",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      "X"
+     ],
+     "golos": [
+      1,
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "numero": "4",
+     "nome": "SEBASTIAO CUSTÓDIO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "5",
+     "nome": "JOÃO MONTEIRO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      1,
+      0,
+      3
+     ]
+    },
+    {
+     "numero": "6",
+     "nome": "SALVADOR FRAZÃO",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "7",
+     "nome": "PEDRO MATOS",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "numero": "8",
+     "nome": "VASCO FIGUEIREDO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "10",
+     "nome": "GONÇALO DIAS",
+     "gr": true,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "equipa": "HC LOURINHÃ",
+   "atletas": [
+    {
+     "numero": "1",
+     "nome": "JOÃO RIBEIRO",
+     "gr": true,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "2",
+     "nome": "GONÇALO RAMOS",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "3",
+     "nome": "SALVADOR SILVA",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "4",
+     "nome": "BENJAMIN MIGUEL",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "5",
+     "nome": "MARTINA BARBOSA",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "7",
+     "nome": "JAIME CARVALHO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "8",
+     "nome": "VICENTE DINIS",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "9",
+     "nome": "SALVADOR IBRAHIM",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "10",
+     "nome": "AFONSO AUGUSTO",
+     "gr": true,
+     "marcas": [
+      "X",
+      "",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "competicao_id": 467,
+ "categoria": "BENJAMINS",
+ "jornada": "10ª JORNADA",
+ "grupo_id": "benjamins--encontros-distritais-benjamins-1-fase-nivel-ii",
+ "grupo_nome": "ENCONTROS DISTRITAIS BENJAMINS - 1ª FASE NIVEL II",
+ "serie": "C"
+}

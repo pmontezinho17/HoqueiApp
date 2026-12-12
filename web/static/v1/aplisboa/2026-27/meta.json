@@ -1,33 +1,33 @@
 {
- "generated_at": "2026-12-12T14:04:04+00:00",
+ "generated_at": "2026-12-12T16:04:33+00:00",
  "tenant": "aplisboa",
  "temporada_id": 5,
  "competicoes": 64,
  "jogos": 1264,
- "fichas_publicadas": 921,
+ "fichas_publicadas": 933,
  "fonte": "https://aplisboa.assyssoftware.es/intranet/web/",
  "feeds_ics": 216,
  "tabelas_saltadas": 47,
  "tabelas_saltadas_porque": {
   "sem jogos no dia": 47
  },
- "pedidos_fonte": 86,
+ "pedidos_fonte": 96,
  "pedidos_falhados": 0,
  "pedidos_por_tipo": {
   "calendario": 64,
   "clasificacion": 17,
   "competiciones": 2,
-  "ficha": 3
+  "ficha": 13
  },
  "pedidos_dia": {
   "dia": "2026-12-12",
   "por_tipo": {
-   "competiciones": 6,
-   "calendario": 192,
-   "clasificacion": 51,
-   "ficha": 6
+   "competiciones": 8,
+   "calendario": 256,
+   "clasificacion": 68,
+   "ficha": 19
   },
-  "total": 255
+  "total": 351
  },
  "merito_relido": 0,
  "merito_mudou": 0,
