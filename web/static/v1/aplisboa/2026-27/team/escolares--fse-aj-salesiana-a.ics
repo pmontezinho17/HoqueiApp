@@ -37,8 +37,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10470@hoquei.pages.dev
 DTSTAMP:20270117T000000Z
-DTSTART:20270117T000000Z
-DTEND:20270117T013000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T163000Z
 SUMMARY:🏑 Escolares 🏑 FSE/AJ Salesiana A vs APAC Tojal
 LOCATION:Salesianos do Estoril
 DESCRIPTION:FSE/AJ Salesiana A vs APAC Tojal\nENCONTROS DISTRITAIS ESCOLARE
@@ -66,11 +66,11 @@ DTSTAMP:20270131T000000Z
 DTSTART:20270131T000000Z
 DTEND:20270131T013000Z
 SUMMARY:🏑 Escolares 🏑 FSE/AJ Salesiana A vs S Alenquer Benfica
-LOCATION:Salesianos do Estoril
+LOCATION:Sport Alenquer e Benfica
 DESCRIPTION:FSE/AJ Salesiana A vs S Alenquer Benfica\nENCONTROS DISTRITAIS 
- ESCOLARES - 2ª FASE NIVEL I B · Série G · ESCOLARES\nPAV. SALESIANA\nh
- ttps://hoquei.pages.dev/jogo/10478\nDados da Associação de Patinagem de 
- Lisboa. Site não oficial.
+ ESCOLARES - 2ª FASE NIVEL I B · Série G · ESCOLARES\nPAV.S.ALENQUER E 
+ BENFICA\nhttps://hoquei.pages.dev/jogo/10478\nDados da Associação de Pat
+ inagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10478
 END:VEVENT
 BEGIN:VEVENT
@@ -115,8 +115,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10489@hoquei.pages.dev
 DTSTAMP:20270228T000000Z
-DTSTART:20270228T000000Z
-DTEND:20270228T013000Z
+DTSTART:20270228T163000Z
+DTEND:20270228T180000Z
 SUMMARY:🏑 Escolares 🏑 FSE/AJ Salesiana A vs UD Vilafranquense A
 LOCATION:Salesianos do Estoril
 DESCRIPTION:FSE/AJ Salesiana A vs UD Vilafranquense A\nENCONTROS DISTRITAIS
@@ -131,11 +131,11 @@ DTSTAMP:20270307T000000Z
 DTSTART:20270307T163000Z
 DTEND:20270307T180000Z
 SUMMARY:🏑 Escolares 🏑 S Alenquer Benfica vs FSE/AJ Salesiana A
-LOCATION:Sport Alenquer e Benfica
+LOCATION:Salesianos do Estoril
 DESCRIPTION:S Alenquer Benfica vs FSE/AJ Salesiana A\nENCONTROS DISTRITAIS 
- ESCOLARES - 2ª FASE NIVEL I B · Série G · ESCOLARES\nPAV.S.ALENQUER E 
- BENFICA\nhttps://hoquei.pages.dev/jogo/10493\nDados da Associação de Pat
- inagem de Lisboa. Site não oficial.
+ ESCOLARES - 2ª FASE NIVEL I B · Série G · ESCOLARES\nPAV. SALESIANA\nh
+ ttps://hoquei.pages.dev/jogo/10493\nDados da Associação de Patinagem de 
+ Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10493
 END:VEVENT
 END:VCALENDAR

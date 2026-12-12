@@ -1,6 +1,6 @@
 {
  "competicao_id": 475,
- "jogos_considerados": 6,
+ "jogos_considerados": 7,
  "jogadores": [
   {
    "nome": "DINIS FONSECA",
@@ -42,6 +42,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "MIGUEL OLIVEIRA",
+   "equipa": "SC TOMAR",
+   "jogos": 4,
+   "numero": "73",
+   "golos": 3,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "AFONSO DUARTE",
    "equipa": "AD OEIRAS A",
    "jogos": 3,
@@ -51,6 +64,19 @@
    "defesas": 0,
    "pontos": 4,
    "amarelos": 1,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "GUSTAVO SERRALHA",
+   "equipa": "SC TOMAR",
+   "jogos": 4,
+   "numero": "2",
+   "golos": 2,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
   },
@@ -94,19 +120,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "MIGUEL OLIVEIRA",
-   "equipa": "SC TOMAR",
-   "jogos": 3,
-   "numero": "73",
-   "golos": 2,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
    "nome": "TIAGO FERREIRA",
    "equipa": "SL BENFICA A",
    "jogos": 3,
@@ -120,6 +133,45 @@
    "vermelhos": 0
   },
   {
+   "nome": "BERNARDO DIAS",
+   "equipa": "AE FISICA D A",
+   "jogos": 4,
+   "numero": "3",
+   "golos": 2,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 1,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DINIS NASCIMENTO",
+   "equipa": "AE FISICA D A",
+   "jogos": 4,
+   "numero": "4",
+   "golos": 2,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 1,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "FRANCISCO NUNES",
+   "equipa": "SC TOMAR",
+   "jogos": 3,
+   "numero": "78",
+   "golos": 1,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "RAFAEL SANTOS",
    "equipa": "SL BENFICA A",
    "jogos": 3,
@@ -128,19 +180,6 @@
    "assistencias": 1,
    "defesas": 0,
    "pontos": 2,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "JOÃO MONTEIRO",
-   "equipa": "AE FISICA D A",
-   "jogos": 1,
-   "numero": "2",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -159,67 +198,28 @@
    "vermelhos": 0
   },
   {
-   "nome": "FRANCISCO NUNES",
-   "equipa": "SC TOMAR",
+   "nome": "JOÃO MONTEIRO",
+   "equipa": "AE FISICA D A",
    "jogos": 2,
-   "numero": "78",
+   "numero": "2",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
    "pontos": 1,
    "amarelos": 0,
-   "azuis": 1,
+   "azuis": 0,
    "vermelhos": 0
   },
   {
    "nome": "JOAO FERNANDES",
    "equipa": "SC TOMAR",
-   "jogos": 2,
+   "jogos": 3,
    "numero": "13",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
    "pontos": 1,
    "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "ANTÓNIO GONÇALVES",
-   "equipa": "AE FISICA D A",
-   "jogos": 3,
-   "numero": "9",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "BERNARDO DIAS",
-   "equipa": "AE FISICA D A",
-   "jogos": 3,
-   "numero": "5",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 1,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "DINIS NASCIMENTO",
-   "equipa": "AE FISICA D A",
-   "jogos": 3,
-   "numero": "4",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 1,
    "azuis": 0,
    "vermelhos": 0
   },
@@ -237,9 +237,22 @@
    "vermelhos": 0
   },
   {
+   "nome": "ANTÓNIO GONÇALVES",
+   "equipa": "AE FISICA D A",
+   "jogos": 4,
+   "numero": "9",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "MANUEL SANTOS",
    "equipa": "SC TOMAR",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "5",
    "golos": 1,
    "assistencias": 0,
@@ -252,7 +265,7 @@
   {
    "nome": "SANTIAGO OLIVEIRA",
    "equipa": "SC TOMAR",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "97",
    "golos": 0,
    "assistencias": 3,
@@ -265,13 +278,13 @@
   {
    "nome": "SANTIAGO CANDIDO",
    "equipa": "AE FISICA D A",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "6",
    "golos": 0,
    "assistencias": 2,
    "defesas": 0,
    "pontos": 2,
-   "amarelos": 0,
+   "amarelos": 1,
    "azuis": 3,
    "vermelhos": 0
   },
@@ -315,32 +328,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "GUILHERME JESUINO",
-   "equipa": "SC TOMAR",
-   "jogos": 1,
-   "numero": "27",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MARIA MARQUES",
-   "equipa": "SC TOMAR",
-   "jogos": 1,
-   "numero": "18",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "RODRIGO LOUREIRO",
    "equipa": "AE FISICA D A",
    "jogos": 1,
@@ -367,10 +354,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "HENRIQUE CAIXEIRO",
+   "nome": "GUILHERME JESUINO",
    "equipa": "SC TOMAR",
    "jogos": 2,
-   "numero": "30",
+   "numero": "27",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -380,10 +367,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "MANUEL PAÇO",
-   "equipa": "AE FISICA D A",
+   "nome": "MARIA MARQUES",
+   "equipa": "SC TOMAR",
    "jogos": 2,
-   "numero": "5",
+   "numero": "18",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -432,19 +419,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "SANTIAGO SANTOS",
-   "equipa": "AE FISICA D A",
-   "jogos": 2,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "AFONSO ANDRÉ",
    "equipa": "SL BENFICA A",
    "jogos": 3,
@@ -452,19 +426,6 @@
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "AFONSO MATOS",
-   "equipa": "AE FISICA D A",
-   "jogos": 3,
-   "numero": "10",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 7,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -510,10 +471,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "GUSTAVO SERRALHA",
+   "nome": "HENRIQUE CAIXEIRO",
    "equipa": "SC TOMAR",
    "jogos": 3,
-   "numero": "2",
+   "numero": "30",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -536,15 +497,15 @@
    "vermelhos": 0
   },
   {
-   "nome": "MARTIM HORTA",
+   "nome": "MANUEL PAÇO",
    "equipa": "AE FISICA D A",
    "jogos": 3,
-   "numero": "7",
+   "numero": "5",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
    "pontos": 0,
-   "amarelos": 1,
+   "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
   },
@@ -575,6 +536,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "SANTIAGO SANTOS",
+   "equipa": "AE FISICA D A",
+   "jogos": 3,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "SANTIAGO VALENTE",
    "equipa": "SL BENFICA A",
    "jogos": 3,
@@ -585,19 +559,6 @@
    "pontos": 0,
    "amarelos": 0,
    "azuis": 2,
-   "vermelhos": 0
-  },
-  {
-   "nome": "TIAGO VIEIRA",
-   "equipa": "AE FISICA D A",
-   "jogos": 3,
-   "numero": "8",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
    "vermelhos": 0
   },
   {
@@ -614,9 +575,48 @@
    "vermelhos": 0
   },
   {
+   "nome": "AFONSO MATOS",
+   "equipa": "AE FISICA D A",
+   "jogos": 4,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 7,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARTIM HORTA",
+   "equipa": "AE FISICA D A",
+   "jogos": 4,
+   "numero": "7",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 1,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "TIAGO VIEIRA",
+   "equipa": "AE FISICA D A",
+   "jogos": 4,
+   "numero": "8",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "TOMÁS MARQUES",
    "equipa": "SC TOMAR",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "1",
    "golos": 0,
    "assistencias": 0,
@@ -636,7 +636,7 @@
   },
   {
    "equipa": "AE FISICA D A",
-   "contra": 8,
+   "contra": 9,
    "defendidos": 7
   },
   {
