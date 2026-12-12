@@ -264,6 +264,59 @@ Cada passo é reversível, e nenhum mexe em produção até ao 6.
    passo estava escrito, mas não havia sítio com a chave de produção onde o correr.
 6. **Produção:** ligação `DADOS_V1` → `ok4sticks-dados` no ambiente **Production**, e uma publicação.
    O `verificar_producao.py` confirma; o `X-Dados: r2` no `meta.json` é o sinal.
+   **Feito a 11/12/2026, às 18:25** (#319), uma semana antes do previsto.
+
+### Fase 2 em produção — a troca (domingo, 13/12/2026, depois dos jogos)
+
+**A data é do dono, a 12/12/2026:** *"no decorrer da próxima semana temos 1 jogo em cada dia (à
+exceção de sexta), e se fizermos o deploy no domingo após os jogos, temos a segunda-feira para
+testar a nova solução, e corrigi-la durante a semana com poucos jogos"*. O desenho e as razões
+estão na secção "A fase 2 em produção" do `docs/02` do `dev`; aqui fica o que está no `main` e a
+ordem da troca.
+
+**A fase 2 e o princípio da fase 3 vão juntas.** No dia em que o contentor escreve, a árvore do git
+deixa de ser a mais nova, e quem partir dela põe dados velhos por cima dos novos. Por isso, na
+troca, as rondas e o ao vivo das Actions calam-se, e os commits "Dados:" acabam.
+
+| peça | onde |
+|---|---|
+| O Worker `ok4sticks-raspador`, com o balde de produção, a origem `producao` e o ao vivo de todos os jogos a um pedido por segundo | `worker/raspador/wrangler.producao.toml`, `AMBIENTES` em `src/regras.js` |
+| Quem o publica, a partir do `main`, e recusa com o contentor a trabalhar | "PRODUÇÃO · Publicar o contentor" (`contentor-producao.yml`) |
+| A semente do arquivo, a emergência nas Actions e o caminho de volta | "PRODUÇÃO · Contentor — troca e emergência" (`contentor-troca.yml`), e `semear`/`trazer` no `hoquei.contentor` |
+| O interruptor | a variável do repositório `DADOS_NO_CONTENTOR`: a `sim`, o `dados.yml` não pede, não comita e não escreve no balde, e o `aovivo.yml` não corre |
+
+**A troca, por esta ordem**, depois da ronda das 22:00 e antes das 23:30:
+
+1. **O dono** cria o segredo `CHAVE_CONTENTOR_PRODUCAO`, e funde a 1.15 e este PR. O push publica o
+   site ("Só publicar", 0 pedidos), o observador e o contentor de produção, que corre o ensaio
+   (0 pedidos, não escreve no balde). As três corridas têm de ficar verdes.
+2. **O dono** põe a variável `DADOS_NO_CONTENTOR` a `sim` (Settings → Secrets and variables →
+   Actions → Variables). A partir daqui as Actions não escrevem.
+3. "Troca e emergência" → **semear o arquivo a partir do git**. Recusa com uma ronda das Actions a
+   correr ou em fila. 0 pedidos.
+4. "Troca e emergência" → **ligar o contentor**. Recusa sem a variável a `sim`.
+5. **A prova**, às 23:30: o `/estado` do contentor com a ronda `codigo 0` no histórico e o plano com o
+   jogo de segunda; o `meta.json` do site com o `generated_at` dessa ronda; a consola a contar os
+   pedidos com a origem `producao`.
+
+**Voltar às Actions:** "troca e emergência" → **desligar o contentor**, depois **trazer o arquivo de
+volta ao git** (comita no `main` o estado mais novo), e a variável a `nao`. A ronda seguinte das
+Actions parte dele.
+
+**A rede do primeiro fim-de-semana:** a **ronda de emergência** e o **ao vivo de emergência**, nas
+Actions, a partir do mesmo arquivo. Desligam primeiro o contentor, para nunca haver dois escritores.
+O observador continua a vigiar a idade dos dados e os jogos sem resultado, como antes, e é ele que
+avisa.
+
+**O que fica para depois da troca:** o relógio continua a lançar o `dados.yml` e o `aovivo.yml`
+nas horas de sempre — saem sem pedir nada, e o `dados.yml` das 23:30 tira a fotografia do dia a
+partir do arquivo do balde. Ensiná-lo a vigiar o contentor e a lançar a emergência sozinho é a peça
+seguinte, com a semana de poucos jogos para a fazer.
+
+**E um limite conhecido: os emblemas novos.** Um clube que apareça pela primeira vez traz o
+emblema para o arquivo do balde, mas os emblemas são ficheiros do site, e o site só os leva quando
+o Pages é publicado a partir do git — que já não os tem. Até à fase 3 servir os emblemas do balde,
+um emblema novo fica pelo emblema por omissão. Acontece poucas vezes por época.
 
 ## Contrato de dados (v1)
 

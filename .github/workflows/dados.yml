@@ -93,6 +93,14 @@ jobs:
       # **Os dados também vão para o R2** (fase 1 de "GitHub só código", 30/11/2026): só se a
       # chave existir, e o segredo só entra nos passos que o usam — não no `npm ci`.
       TEM_R2: ${{ secrets.R2_CHAVE_ID != '' }}
+      # **Desde a troca de 13/12/2026 as rondas são do contentor** (docs/02, "A fase 2 em
+      # produção"). Com a variável do repositório `DADOS_NO_CONTENTOR` a `sim`, este workflow não
+      # pede nada à fonte, não comita dados e não escreve no balde: a árvore do git deixou de ser
+      # a mais nova, e quem partir dela põe dados velhos por cima dos novos. Fica com o que não
+      # depende dos dados — publicar o site quando o código muda — e com a fotografia do dia, tirada
+      # do arquivo do balde. Voltar às Actions é o "trazer o arquivo de volta ao git" e a variável a
+      # `nao`; ver o "PRODUÇÃO · Contentor — troca e emergência".
+      NO_CONTENTOR: ${{ vars.DADOS_NO_CONTENTOR == 'sim' }}
     steps:
       # `fetch-depth: 0`, e isto é o que faz a nova tentativa de `push` funcionar (P11.12).
       #
@@ -183,7 +191,7 @@ jobs:
           uv run python -m hoquei.vale_pedir \
             --cron "$AGENDAMENTO" \
             ${{ inputs.publicar_sempre && '--forcar' || '' }} \
-            ${{ (inputs.so_fotografia || env.SO_PUBLICAR == 'true') && '--nao-pedir' || '' }} >> "$GITHUB_OUTPUT"
+            ${{ (inputs.so_fotografia || env.SO_PUBLICAR == 'true' || env.NO_CONTENTOR == 'true') && '--nao-pedir' || '' }} >> "$GITHUB_OUTPUT"
 
       - name: Nada a pedir à fonte
         if: steps.vale.outputs.correr != 'true'
@@ -251,7 +259,7 @@ jobs:
       # (`--tudo`) e não apaga nada. Nasceu a 10/12/2026: o passo estava escrito, mas não havia
       # sítio com a chave de produção onde o correr — e a chave não sai da GitHub.
       - name: Semear o balde do R2 com os dados commitados — 0 pedidos à fonte
-        if: inputs.semear_o_balde && env.TEM_R2 == 'true'
+        if: inputs.semear_o_balde && env.TEM_R2 == 'true' && env.NO_CONTENTOR != 'true'
         working-directory: scraper
         env:
           R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -527,6 +535,20 @@ jobs:
       # viver noutro sítio.
       #
       # ~506 KB por dia dão ~185 MB ao ano, contra os 10 GB do plano gratuito do R2.
+      # Com o contentor, a árvore mais nova é o arquivo do balde, e não o git: abre-se por cima da
+      # do runner antes da fotografia, e não se comita. 0 pedidos à APL.
+      - name: No contentor, a fotografia tira-se do arquivo do balde
+        if: env.NO_CONTENTOR == 'true' && env.TEM_R2 == 'true' && (env.AGENDAMENTO == '30 23 * * *' || inputs.fotografia || inputs.so_fotografia)
+        working-directory: scraper
+        env:
+          R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_CHAVE_ID: ${{ secrets.R2_CHAVE_ID }}
+          R2_CHAVE_SEGREDO: ${{ secrets.R2_CHAVE_SEGREDO }}
+          R2_BALDE: ok4sticks-dados
+        run: |
+          set -euo pipefail
+          uv run python -m hoquei.contentor trazer --raiz ../web/static | tail -1 | grep '"codigo": 0'
+
       - name: Preparar a fotografia do dia
         id: foto
         if: env.AGENDAMENTO == '30 23 * * *' || inputs.fotografia || inputs.so_fotografia
