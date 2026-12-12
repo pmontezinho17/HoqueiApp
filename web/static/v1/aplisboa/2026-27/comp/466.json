@@ -309,8 +309,8 @@
    "hora": "14:45:00",
    "casa": "S ALENQUER BENFICA",
    "fora": "AD OEIRAS B",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 13,
+   "golos_fora": 3,
    "recinto": "PAV.S.ALENQUER E BENFICA",
    "ao_vivo": false
   }

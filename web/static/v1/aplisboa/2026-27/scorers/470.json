@@ -1,11 +1,11 @@
 {
  "competicao_id": 470,
- "jogos_considerados": 8,
+ "jogos_considerados": 9,
  "jogadores": [
   {
    "nome": "HENRIQUE RIBEIRO",
    "equipa": "AD OEIRAS B",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "8",
    "golos": 8,
    "assistencias": 4,
@@ -29,6 +29,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "MÁRIO SILVA",
+   "equipa": "AD OEIRAS B",
+   "jogos": 5,
+   "numero": "5",
+   "golos": 5,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 6,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "MIGUEL AZEVEDO",
    "equipa": "SC TORRES",
    "jogos": 4,
@@ -42,22 +55,9 @@
    "vermelhos": 0
   },
   {
-   "nome": "MÁRIO SILVA",
-   "equipa": "AD OEIRAS B",
-   "jogos": 4,
-   "numero": "5",
-   "golos": 4,
-   "assistencias": 1,
-   "defesas": 0,
-   "pontos": 5,
-   "amarelos": 0,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
    "nome": "SEBASTIÃO SILVA",
    "equipa": "AD OEIRAS B",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "4",
    "golos": 3,
    "assistencias": 2,
@@ -81,9 +81,22 @@
    "vermelhos": 0
   },
   {
+   "nome": "VALENTIM SANTOS",
+   "equipa": "SC TORRES",
+   "jogos": 4,
+   "numero": "5",
+   "golos": 3,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "DUARTE BARROS",
    "equipa": "A STUART HCM",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "8",
    "golos": 3,
    "assistencias": 0,
@@ -96,7 +109,7 @@
   {
    "nome": "SEBASTIAO GOMES",
    "equipa": "AD OEIRAS B",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "7",
    "golos": 3,
    "assistencias": 0,
@@ -104,19 +117,6 @@
    "pontos": 3,
    "amarelos": 0,
    "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "VALENTIM SANTOS",
-   "equipa": "SC TORRES",
-   "jogos": 4,
-   "numero": "5",
-   "golos": 3,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 3,
-   "amarelos": 0,
-   "azuis": 1,
    "vermelhos": 0
   },
   {
@@ -135,8 +135,8 @@
   {
    "nome": "RODRIGO PINTO",
    "equipa": "AD OEIRAS B",
-   "jogos": 3,
-   "numero": "1",
+   "jogos": 4,
+   "numero": "10",
    "golos": 1,
    "assistencias": 1,
    "defesas": 0,
@@ -146,10 +146,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "LOURENÇO SERRANO OLIVEIRA",
-   "equipa": "A STUART HCM",
+   "nome": "AFONSO EIRAS",
+   "equipa": "AD OEIRAS B",
    "jogos": 2,
-   "numero": "10",
+   "numero": "2",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -159,10 +159,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "DINIS STABILE",
+   "nome": "LOURENÇO SERRANO OLIVEIRA",
    "equipa": "A STUART HCM",
-   "jogos": 4,
-   "numero": "32",
+   "jogos": 2,
+   "numero": "10",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -185,10 +185,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "LOURENÇO OLIVEIRA",
-   "equipa": "A STUART HCM",
+   "nome": "LOURENÇO SILVA",
+   "equipa": "CRIAR-T GD",
    "jogos": 4,
-   "numero": "7",
+   "numero": "2",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -198,10 +198,23 @@
    "vermelhos": 0
   },
   {
-   "nome": "LOURENÇO SILVA",
-   "equipa": "CRIAR-T GD",
-   "jogos": 4,
-   "numero": "2",
+   "nome": "DINIS STABILE",
+   "equipa": "A STUART HCM",
+   "jogos": 5,
+   "numero": "32",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "LOURENÇO OLIVEIRA",
+   "equipa": "A STUART HCM",
+   "jogos": 5,
+   "numero": "7",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -224,49 +237,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "AFONSO EIRAS",
-   "equipa": "AD OEIRAS B",
-   "jogos": 1,
-   "numero": "2",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "DAVID GUIMARÃES",
    "equipa": "AD OEIRAS B",
    "jogos": 1,
    "numero": "9",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "DINIS GONÇALVES",
-   "equipa": "AD OEIRAS B",
-   "jogos": 1,
-   "numero": "6",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "EDUARDO SAMPAIO",
-   "equipa": "A STUART HCM",
-   "jogos": 1,
-   "numero": "40",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -315,19 +289,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "TIAGO LAMEGO",
-   "equipa": "A STUART HCM",
-   "jogos": 1,
-   "numero": "18",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "TOMÁS ESTEVES",
    "equipa": "SC TORRES",
    "jogos": 1,
@@ -354,10 +315,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "FRANCISCO MANTA",
-   "equipa": "A STUART HCM",
+   "nome": "DINIS GONÇALVES",
+   "equipa": "AD OEIRAS B",
    "jogos": 2,
-   "numero": "10",
+   "numero": "6",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -367,10 +328,23 @@
    "vermelhos": 0
   },
   {
-   "nome": "PEDRO BATISTA",
+   "nome": "EDUARDO SAMPAIO",
    "equipa": "A STUART HCM",
    "jogos": 2,
-   "numero": "13",
+   "numero": "40",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "FRANCISCO MANTA",
+   "equipa": "A STUART HCM",
+   "jogos": 2,
+   "numero": "10",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -393,10 +367,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "RICARDO FERNANDES",
-   "equipa": "AD OEIRAS B",
+   "nome": "TIAGO LAMEGO",
+   "equipa": "A STUART HCM",
    "jogos": 2,
-   "numero": "9",
+   "numero": "18",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -432,45 +406,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "DIOGO REIS",
-   "equipa": "A STUART HCM",
-   "jogos": 3,
-   "numero": "11",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "FRANCISCO MARQUES",
-   "equipa": "A STUART HCM",
-   "jogos": 3,
-   "numero": "15",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "JOANA ALMEIDA",
-   "equipa": "AD OEIRAS B",
-   "jogos": 3,
-   "numero": "1",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "JOAO MONTEIRO",
    "equipa": "AD OEIRAS B",
    "jogos": 3,
@@ -488,6 +423,32 @@
    "equipa": "CRIAR-T GD",
    "jogos": 3,
    "numero": "6",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "PEDRO BATISTA",
+   "equipa": "A STUART HCM",
+   "jogos": 3,
+   "numero": "13",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "RICARDO FERNANDES",
+   "equipa": "AD OEIRAS B",
+   "jogos": 3,
+   "numero": "9",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -549,6 +510,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "DIOGO REIS",
+   "equipa": "A STUART HCM",
+   "jogos": 4,
+   "numero": "11",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "DUARTE PAULO",
    "equipa": "SC TORRES",
    "jogos": 4,
@@ -566,6 +540,19 @@
    "equipa": "SC TORRES",
    "jogos": 4,
    "numero": "2",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "FRANCISCO MARQUES",
+   "equipa": "A STUART HCM",
+   "jogos": 4,
+   "numero": "15",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -601,13 +588,13 @@
    "vermelhos": 0
   },
   {
-   "nome": "GONÇALO POTRA",
-   "equipa": "A STUART HCM",
+   "nome": "JOANA ALMEIDA",
+   "equipa": "AD OEIRAS B",
    "jogos": 4,
-   "numero": "88",
+   "numero": "1",
    "golos": 0,
    "assistencias": 0,
-   "defesas": 1,
+   "defesas": 0,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -640,9 +627,22 @@
    "vermelhos": 0
   },
   {
+   "nome": "GONÇALO POTRA",
+   "equipa": "A STUART HCM",
+   "jogos": 5,
+   "numero": "88",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 2,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "NURIA TEIXEIRA",
    "equipa": "A STUART HCM",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "44",
    "golos": 0,
    "assistencias": 0,
@@ -657,8 +657,8 @@
  "defesas_por_equipa": [
   {
    "equipa": "A STUART HCM",
-   "contra": 1,
-   "defendidos": 1
+   "contra": 2,
+   "defendidos": 2
   },
   {
    "equipa": "AD OEIRAS B",
