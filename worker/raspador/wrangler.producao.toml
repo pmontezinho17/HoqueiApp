@@ -1,0 +1,43 @@
+# O raspador num contentor da Cloudflare, em PRODUÇÃO — fase 2 de "GitHub só código" (docs/02,
+# "A fase 2 em produção", 12/12/2026). O mesmo código do `wrangler.toml` de DEV; o que muda é o
+# `OBJECTO`, e com ele o balde (`ok4sticks-dados`), a origem na consola (`producao`) e o ao vivo
+# (todos os jogos do dia, a um pedido por segundo) — ver `AMBIENTES` em `src/regras.js`.
+#
+# Um ficheiro à parte, e não um `[env.producao]` no outro: os contentores, as ligações e as
+# `vars` não se herdam entre ambientes do wrangler (lido no esquema do wrangler 4.149, 12/12/2026),
+# e um ficheiro inteiro lê-se sem ter de adivinhar o que veio de cima.
+#
+# Publica-o o "PRODUÇÃO · Publicar o contentor", a partir do `main` — nunca à mão.
+name = "ok4sticks-raspador"
+main = "src/index.js"
+compatibility_date = "2026-10-04"
+
+# A ronda das 23:30, a mesma hora do fecho de produção. Só lança alguma coisa com o modo automático
+# ligado (`POST /automatico`) — e é ligá-lo que faz a troca, no dia em que o dono der a ordem.
+[triggers]
+crons = ["30 23 * * *"]
+
+[vars]
+OBJECTO = "producao"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+# O nome da aplicação de contentores é da conta, e por isso não pode ser o do DEV.
+[[containers]]
+name = "raspador-producao"
+scheduling_policy = "durable_object"
+
+[containers.images.base]
+dockerfile = "../../contentor/Dockerfile"
+build_context = "../.."
+
+[[durable_objects.bindings]]
+name = "RASPADOR"
+class_name = "Raspador"
+
+[exports.Raspador]
+type = "durable-object"
+storage = "sqlite"
+container = "raspador-producao"
