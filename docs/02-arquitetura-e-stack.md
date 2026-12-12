@@ -200,7 +200,7 @@ Decisão 7, da sessão dos seniores; esta é a infraestrutura por baixo dela.
 | 1 | **Os dados no R2**: cada escritor envia só os ficheiros que mudou, e o `/v1` é servido do R2 por uma Function no mesmo endereço | em curso (30/11) |
 | 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions. Piloto no site de testes; um VPS na UE é a saída se o contentor não aguentar | 2a e 2b feitas (04/12); 2c em curso |
 | 3 | **Os dados saem do git**: acabam os commits "Dados:"; o R2 é a fonte, a fotografia diária o histórico, e os testes lêem uma fotografia datada (T9 da auditoria de 29/11) | por fazer |
-| 4 | **A GitHub só com o CI e a app**: os segredos de produção num ambiente `producao` preso ao `main` (T2) | por fazer |
+| 4 | **A GitHub só com o CI e a app**: os segredos de produção num ambiente `producao` preso ao `main` (T2), e o **repositório fecha-se** (decisão do dono a 10/12/2026) | por fazer |
 
 **As decisões do dono a 30/11/2026:** subscreve o Workers Paid ($5/mês); o `/v1` passa por uma
 Function, e a regra do `AGENTS.md` foi reescrita no mesmo commit; os dados saem do git; e no
@@ -475,6 +475,53 @@ mexe no raspador de produção. Faz-se depois de a medição dizer que o desenho
 decidir: uma leitura da APL, e o que se reparte entre ambientes é a página lida e não o JSON, para
 cada um a interpretar com o seu código — senão o site de testes voltava a depender do raspador de
 produção, que é o que o dono recusou a 30/10/2026.
+
+### Fase 4 — o repositório fecha-se (decisão do dono a 10/12/2026)
+
+**A decisão.** O dono quer o repositório **privado**: *"foi-me indicado que é melhor ter o
+repositório privado"*. Não é um projecto ao lado desta decisão — é o fim dela. A fase 4 já dizia
+que a GitHub fica só com o CI e a app; um repositório privado é a consequência, e só se segura
+porque as fases 1 a 3 tiram de lá tudo o que não é código.
+
+**Porque é que o preço desaparece em vez de se pagar.** Medido a 10/12/2026 sobre os sete dias
+anteriores: **249 corridas, 5 793 minutos**, ou seja ~**24 800 min/mês**. Destes, **93,7% são o
+`PRODUÇÃO · Jogos ao vivo`** — 27 corridas e 5 430 minutos, que são os ciclos de 300 minutos.
+Tudo o resto junto, CI incluído, são **363 minutos em sete dias**, ~**1 554 min/mês**.
+
+| quando se fecha | minutos/mês | franquia privada | custo |
+|---|---|---|---|
+| hoje, com o ao vivo nas Actions | ~24 800 | 2 000 (Free) · 3 000 (Pro, ~$4/mês) | ~**183 $/mês** (excedente a $0,008/min) |
+| com a fase 2 em produção | ~1 554 | as mesmas | **0** |
+
+Num repositório público os minutos não se contam; é ao fechar que passam a contar. **Por isso a
+ordem não é negociável: fecha-se depois de a fase 2 chegar a produção**, e não antes. Fechar
+primeiro era pagar ~183 $/mês para nada — e não resolvia o que aconteceu a 28/11, porque os termos
+das Actions valem também nos planos pagos, como está escrito no princípio desta decisão.
+
+A folga, depois, é pequena: 1 554 de 2 000. O **GitHub Pro**, ~$4/mês, dá 3 000 e compra-a — mais
+barato do que qualquer minuto de excedente.
+
+**As quatro adaptações, e onde cada uma encaixa.** Medidas no `dev` a 10/12/2026:
+
+| | o quê | onde encaixa |
+|---|---|---|
+| 1 | O observador lê o diário de rondas em `raw.githubusercontent.com/<repo>/main/data-samples/rondas/aplisboa.jsonl` (`worker/observador/src/index.js:1037`), **sem autenticação**. Num repositório privado dá 404 e a consola perde o diário — e o próprio comentário no código diz *"lido do repositório público"* | **fase 3**, que já tira os dados do git: o diário vai para o R2 com o resto, e deixa de haver leitura pública para arranjar |
+| 2 | **Sete `User-Agent` em seis ficheiros** apontam para `github.com/pmontezinho17/HoqueiApp` (`scraper/src/hoquei/fonte.py`, `registo.py`, `scripts/observar.py`, `scripts/verificar_producao.py`, `worker/observador`, `worker/relogio` ×2). Em privado é um **link morto**, e a postura com a fonte exige um `User-Agent` identificável com contacto que funcione — o do `fonte.py` é o que a APL vê | independente das fases; faz-se a qualquer altura. Passam a apontar para o site |
+| 3 | O **token que os Workers usam** nos `dispatches` (`api.github.com/repos/<repo>/actions/workflows/…`) tem de ver um repositório privado. Um token de âmbito `public_repo` deixa de o ver, e o relógio e o observador ficam sem como lançar nada | verificação do dono no dia, antes de fechar. Não se lê um segredo para confirmar |
+| 4 | O `LICENSE` e o aviso do `README` foram escritos para quem chega a um repositório **público** — *"público para ser lido"* | texto, no mesmo dia em que se fecha |
+
+**O que se perde, e é a única perda real.** O **secret scanning** e a **protecção de push** estão
+ligados hoje (confirmado na API a 09/12/2026) e são gratuitos **só em repositórios públicos**; num
+privado exigem o GitHub Secret Protection, que é pago por programador. O **Dependabot mantém-se**.
+Isto importa porque há uma regra no `AGENTS.md` — *não guardar credenciais nem segredos no
+repositório* — e a protecção de push é o que a aplica sozinha; sem ela, a regra passa a depender de
+quem comita. A substituição barata é um verificador de segredos no CI, que corre no mesmo `ci.yml`
+que já bloqueia; decide-se no dia de fechar, não antes.
+
+**O que não muda, e é quase tudo.** As publicações do Pages e dos Workers usam tokens e continuam
+iguais; a chave de implantação `CHAVE_ESCRITA` também; o site, o contrato `/v1`, os feeds ICS e a
+consola não vêem a GitHub em lado nenhum. Quem lê o repositório hoje por curiosidade deixa de o
+ler — e é essa a intenção.
 
 ## Contrato de dados (v1)
 
