@@ -4,8 +4,8 @@
  "casa": "HC SINTRA",
  "fora": "AE FISICA D B",
  "golos_casa": 0,
- "golos_fora": 1,
- "estado": null,
+ "golos_fora": 3,
+ "estado": "Jogo Terminado",
  "data": "2026-12-12",
  "hora": "11:30:00",
  "recinto": "PAV. FÍSICA TORRES VEDRAS",
@@ -13,11 +13,11 @@
   "JOAO VENTURA"
  ],
  "faltas": [
-  3,
-  3
+  5,
+  5
  ],
- "situacao": "Intervalo",
- "periodo": "Intervalo",
+ "situacao": "Jogo Terminado",
+ "periodo": null,
  "relogio": null,
  "equipas": [
   {
@@ -229,7 +229,7 @@
      "nome": "MARIANA ARAUJO",
      "titular": true,
      "golos": 0,
-     "assistencias": 0,
+     "assistencias": 1,
      "defesas": 0,
      "penalidades": "0/0",
      "livres_diretos": "0/0",
@@ -256,7 +256,7 @@
      "numero": "4",
      "nome": "MIGUEL MARQUES",
      "titular": false,
-     "golos": 0,
+     "golos": 1,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -326,7 +326,7 @@
      "numero": "9",
      "nome": "GONÇALO FONSECA",
      "titular": true,
-     "golos": 1,
+     "golos": 2,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -590,9 +590,202 @@
    "golos_casa": null,
    "golos_fora": null,
    "texto": "Final da 1ª parte"
+  },
+  {
+   "ordem": 13,
+   "tipo": "inicio_parte",
+   "relogio": "18:00",
+   "parte": 2,
+   "minuto": 18,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 2ª parte"
+  },
+  {
+   "ordem": 14,
+   "tipo": "falta_equipa",
+   "relogio": "10:35",
+   "parte": 2,
+   "minuto": 25,
+   "equipa": "AE FISICA D B",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 4,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 4 para AE FISICA D B"
+  },
+  {
+   "ordem": 15,
+   "tipo": "falta_equipa",
+   "relogio": "8:07",
+   "parte": 2,
+   "minuto": 27,
+   "equipa": "AE FISICA D B",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 5,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 5 para AE FISICA D B"
+  },
+  {
+   "ordem": 16,
+   "tipo": "desconto_tempo",
+   "relogio": "5:53",
+   "parte": 2,
+   "minuto": 30,
+   "equipa": "AE FISICA D B",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "DESCONTO DE TEMPO | AE FISICA D B"
+  },
+  {
+   "ordem": 17,
+   "tipo": "golo",
+   "relogio": "4:39",
+   "parte": 2,
+   "minuto": 31,
+   "equipa": "AE FISICA D B",
+   "jogador": "GONÇALO FONSECA",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 0,
+   "golos_fora": 2,
+   "texto": "Golo para AE FISICA D B | GONÇALO FONSECA"
+  },
+  {
+   "ordem": 18,
+   "tipo": "falta_equipa",
+   "relogio": "3:51",
+   "parte": 2,
+   "minuto": 32,
+   "equipa": "HC SINTRA",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 4,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 4 para HC SINTRA"
+  },
+  {
+   "ordem": 19,
+   "tipo": "falta_equipa",
+   "relogio": "3:20",
+   "parte": 2,
+   "minuto": 32,
+   "equipa": "HC SINTRA",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 5,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 5 para HC SINTRA"
+  },
+  {
+   "ordem": 20,
+   "tipo": "desconto_tempo",
+   "relogio": "3:20",
+   "parte": 2,
+   "minuto": 32,
+   "equipa": "AE FISICA D B",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "DESCONTO DE TEMPO | AE FISICA D B"
+  },
+  {
+   "ordem": 21,
+   "tipo": "golo",
+   "relogio": "0:19",
+   "parte": 2,
+   "minuto": 35,
+   "equipa": "AE FISICA D B",
+   "jogador": "MIGUEL MARQUES",
+   "assistencia": "MARIANA ARAUJO",
+   "variante": null,
+   "numero": null,
+   "golos_casa": 0,
+   "golos_fora": 3,
+   "texto": "Golo para AE FISICA D B | MIGUEL MARQUES | Assistência por MARIANA ARAUJO"
+  },
+  {
+   "ordem": 22,
+   "tipo": "fim_jogo",
+   "relogio": "FIN",
+   "parte": 2,
+   "minuto": null,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "JOAO VENTURA",
+   "Árbitro Auxiliar": "AURORA FIGUEIREDO",
+   "Cronometrista": "SILVIA CARMO",
+   "Diretor de campo": "PAULO PEREIRA",
+   "Gestor de segurança": "ANTONIO ROCHA"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 0,
+    "fora": 1
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 0,
+    "fora": 2
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 0,
+    "fora": 3
+   }
+  ],
+  "faltas_casa": [
+   3,
+   2
+  ],
+  "faltas_fora": [
+   3,
+   2
+  ],
+  "inicio": [
+   "11:30",
+   "12:09"
+  ],
+  "termo": [
+   "11:59",
+   "12:35"
+  ],
+  "capitao_casa": "MARIA DORDIO",
+  "capitao_fora": "IARA SILVA"
+ },
  "competicao_id": 472,
  "categoria": "SUB-13",
  "jornada": "5ª JORNADA",

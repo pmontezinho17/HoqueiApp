@@ -151,7 +151,7 @@
    "casa": "HC SINTRA",
    "fora": "AE FISICA D B",
    "golos_casa": 0,
-   "golos_fora": 1,
+   "golos_fora": 3,
    "recinto": "PAV. FÍSICA TORRES VEDRAS",
    "ao_vivo": false
   },
@@ -224,10 +224,10 @@
      "vitorias": 1,
      "empates": 3,
      "derrotas": 1,
-     "golos_marcados": 10,
+     "golos_marcados": 12,
      "golos_sofridos": 12,
-     "diferenca": -2,
-     "racio": 0.83,
+     "diferenca": 0,
+     "racio": 1.0,
      "pontos": 6
     },
     {
@@ -253,9 +253,9 @@
      "empates": 2,
      "derrotas": 3,
      "golos_marcados": 5,
-     "golos_sofridos": 15,
-     "diferenca": -10,
-     "racio": 0.33,
+     "golos_sofridos": 17,
+     "diferenca": -12,
+     "racio": 0.29,
      "pontos": 2
     }
    ]
