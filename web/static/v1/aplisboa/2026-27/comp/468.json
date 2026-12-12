@@ -164,7 +164,7 @@
    "hora": "19:30:00",
    "casa": "SPORTING CP A",
    "fora": "CACO A",
-   "golos_casa": 1,
+   "golos_casa": 5,
    "golos_fora": 0,
    "recinto": "PAV.G.S.SACAVENENSE",
    "ao_vivo": false
@@ -204,6 +204,20 @@
    "linhas": [
     {
      "posicao": 1,
+     "equipa": "SPORTING CP A",
+     "logo": "/intranet/logos/2.png",
+     "jogos": 5,
+     "vitorias": 4,
+     "empates": 0,
+     "derrotas": 1,
+     "golos_marcados": 22,
+     "golos_sofridos": 8,
+     "diferenca": 14,
+     "racio": 2.75,
+     "pontos": 12
+    },
+    {
+     "posicao": 2,
      "equipa": "CD PAÇO ARCOS A",
      "logo": "/intranet/logos/7.png",
      "jogos": 4,
@@ -217,20 +231,6 @@
      "pontos": 12
     },
     {
-     "posicao": 2,
-     "equipa": "SPORTING CP A",
-     "logo": "/intranet/logos/2.png",
-     "jogos": 5,
-     "vitorias": 4,
-     "empates": 0,
-     "derrotas": 1,
-     "golos_marcados": 18,
-     "golos_sofridos": 8,
-     "diferenca": 10,
-     "racio": 2.25,
-     "pontos": 12
-    },
-    {
      "posicao": 3,
      "equipa": "CACO A",
      "logo": "/intranet/logos/26.png",
@@ -239,9 +239,9 @@
      "empates": 0,
      "derrotas": 3,
      "golos_marcados": 2,
-     "golos_sofridos": 7,
-     "diferenca": -5,
-     "racio": 0.29,
+     "golos_sofridos": 11,
+     "diferenca": -9,
+     "racio": 0.18,
      "pontos": 0
     },
     {

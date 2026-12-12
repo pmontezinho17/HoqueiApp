@@ -1,6 +1,6 @@
 {
  "competicao_id": 474,
- "jogos_considerados": 7,
+ "jogos_considerados": 8,
  "jogadores": [
   {
    "nome": "MARTIM REBELO",
@@ -29,6 +29,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "RODRIGO FARIA",
+   "equipa": "S ALENQUER BENFICA",
+   "jogos": 4,
+   "numero": "47",
+   "golos": 5,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 6,
+   "amarelos": 0,
+   "azuis": 3,
+   "vermelhos": 0
+  },
+  {
    "nome": "DANIEL ANTUNES",
    "equipa": "CACO A",
    "jogos": 4,
@@ -39,6 +52,32 @@
    "pontos": 5,
    "amarelos": 0,
    "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "GUILHERME MOURÃO",
+   "equipa": "APAC TOJAL",
+   "jogos": 4,
+   "numero": "7",
+   "golos": 4,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "TOMÁS LEITÃO",
+   "equipa": "S ALENQUER BENFICA",
+   "jogos": 4,
+   "numero": "77",
+   "golos": 4,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 0,
+   "azuis": 2,
    "vermelhos": 0
   },
   {
@@ -55,16 +94,16 @@
    "vermelhos": 0
   },
   {
-   "nome": "RODRIGO FARIA",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 3,
-   "numero": "47",
+   "nome": "ANTÓNIO PEREIRA",
+   "equipa": "APAC TOJAL",
+   "jogos": 4,
+   "numero": "5",
    "golos": 3,
-   "assistencias": 1,
+   "assistencias": 0,
    "defesas": 0,
-   "pontos": 4,
+   "pontos": 3,
    "amarelos": 0,
-   "azuis": 2,
+   "azuis": 0,
    "vermelhos": 0
   },
   {
@@ -81,45 +120,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "ANTÓNIO PEREIRA",
-   "equipa": "APAC TOJAL",
-   "jogos": 3,
-   "numero": "5",
-   "golos": 2,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "GUILHERME MOURÃO",
-   "equipa": "APAC TOJAL",
-   "jogos": 3,
-   "numero": "7",
-   "golos": 2,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "TOMÁS LEITÃO",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 3,
-   "numero": "77",
-   "golos": 2,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
-   "azuis": 2,
-   "vermelhos": 0
-  },
-  {
    "nome": "DAVID BANDEIRA",
    "equipa": "CACO A",
    "jogos": 3,
@@ -133,28 +133,28 @@
    "vermelhos": 1
   },
   {
+   "nome": "AFONSO ARCADINHO",
+   "equipa": "APAC TOJAL",
+   "jogos": 4,
+   "numero": "8",
+   "golos": 1,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
    "nome": "DUARTE SANCHES",
    "equipa": "S ALENQUER BENFICA",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "1",
    "golos": 1,
    "assistencias": 1,
    "defesas": 0,
    "pontos": 2,
    "amarelos": 1,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "SANTIAGO SANTOS",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 3,
-   "numero": "49",
-   "golos": 1,
-   "assistencias": 1,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
   },
@@ -172,14 +172,14 @@
    "vermelhos": 0
   },
   {
-   "nome": "AFONSO ARCADINHO",
-   "equipa": "APAC TOJAL",
-   "jogos": 3,
-   "numero": "8",
+   "nome": "SANTIAGO SANTOS",
+   "equipa": "S ALENQUER BENFICA",
+   "jogos": 4,
+   "numero": "49",
    "golos": 1,
-   "assistencias": 0,
+   "assistencias": 1,
    "defesas": 0,
-   "pontos": 1,
+   "pontos": 2,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -187,7 +187,7 @@
   {
    "nome": "DUARTE ALVES",
    "equipa": "S ALENQUER BENFICA",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "18",
    "golos": 1,
    "assistencias": 0,
@@ -289,23 +289,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "DINIS FERRO",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 2,
-   "numero": "99",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "JOÃO SEGADÃES",
+   "nome": "SOFIA VELOSO",
    "equipa": "APAC TOJAL",
-   "jogos": 2,
-   "numero": "2",
+   "jogos": 1,
+   "numero": "1",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -354,9 +341,35 @@
    "vermelhos": 0
   },
   {
+   "nome": "DINIS FERRO",
+   "equipa": "S ALENQUER BENFICA",
+   "jogos": 3,
+   "numero": "99",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "JOÃO SEGADÃES",
+   "equipa": "APAC TOJAL",
+   "jogos": 3,
+   "numero": "2",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "RAFAEL PEREIRA",
    "equipa": "S ALENQUER BENFICA",
-   "jogos": 2,
+   "jogos": 3,
    "numero": "44",
    "golos": 0,
    "assistencias": 0,
@@ -364,97 +377,6 @@
    "pontos": 0,
    "amarelos": 0,
    "azuis": 1,
-   "vermelhos": 0
-  },
-  {
-   "nome": "DAVID PINTO",
-   "equipa": "APAC TOJAL",
-   "jogos": 3,
-   "numero": "4",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "DIEGO MATOS",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 3,
-   "numero": "79",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "DIOGO PINTO",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 3,
-   "numero": "33",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 2,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MADHAV KANTILAL",
-   "equipa": "APAC TOJAL",
-   "jogos": 3,
-   "numero": "9",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MARTIM ANTUNES",
-   "equipa": "APAC TOJAL",
-   "jogos": 3,
-   "numero": "3",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 2,
-   "vermelhos": 0
-  },
-  {
-   "nome": "RAFAEL LEITÃO",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 3,
-   "numero": "56",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "SALVADOR CARDOSO",
-   "equipa": "APAC TOJAL",
-   "jogos": 3,
-   "numero": "10",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 1,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
    "vermelhos": 0
   },
   {
@@ -471,19 +393,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "TOMÁS SIMÃO",
-   "equipa": "APAC TOJAL",
-   "jogos": 3,
-   "numero": "6",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 1,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "AFONSO MARUJO",
    "equipa": "CACO A",
    "jogos": 4,
@@ -491,6 +400,45 @@
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DAVID PINTO",
+   "equipa": "APAC TOJAL",
+   "jogos": 4,
+   "numero": "4",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DIEGO MATOS",
+   "equipa": "S ALENQUER BENFICA",
+   "jogos": 4,
+   "numero": "79",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DIOGO PINTO",
+   "equipa": "S ALENQUER BENFICA",
+   "jogos": 4,
+   "numero": "33",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 2,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
@@ -523,10 +471,49 @@
    "vermelhos": 0
   },
   {
+   "nome": "MADHAV KANTILAL",
+   "equipa": "APAC TOJAL",
+   "jogos": 4,
+   "numero": "9",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARTIM ANTUNES",
+   "equipa": "APAC TOJAL",
+   "jogos": 4,
+   "numero": "3",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 2,
+   "vermelhos": 0
+  },
+  {
    "nome": "PEDRO CARDÃO",
    "equipa": "CACO A",
    "jogos": 4,
    "numero": "3",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "RAFAEL LEITÃO",
+   "equipa": "S ALENQUER BENFICA",
+   "jogos": 4,
+   "numero": "56",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -562,6 +549,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "SALVADOR CARDOSO",
+   "equipa": "APAC TOJAL",
+   "jogos": 4,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 1,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "TOMÁS COELHO",
    "equipa": "HC TURQUEL",
    "jogos": 4,
@@ -571,6 +571,19 @@
    "defesas": 0,
    "pontos": 0,
    "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "TOMÁS SIMÃO",
+   "equipa": "APAC TOJAL",
+   "jogos": 4,
+   "numero": "6",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 1,
    "azuis": 0,
    "vermelhos": 0
   }
