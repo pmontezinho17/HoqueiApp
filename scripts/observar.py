@@ -45,7 +45,10 @@ import httpx
 
 BASE = "https://hoquei.pages.dev/v1/aplisboa/2026-27"
 LISBOA = ZoneInfo("Europe/Lisbon")
-UA = "hoqueiAPP-observador/1.0 (+https://github.com/pmontezinho17/HoqueiApp)"
+# O contacto é o site e não o repositório, desde 10/12/2026 — ver `scraper/src/hoquei/agente.py`.
+# Escrito à mão e não importado: este script corre com o `python3` do sistema, a partir da raiz do
+# repositório, e não tem o pacote `hoquei` instalado.
+UA = "hoqueiAPP-observador/1.0 (+https://hoquei.pages.dev)"
 
 
 def _ler(caminho: str) -> dict:
