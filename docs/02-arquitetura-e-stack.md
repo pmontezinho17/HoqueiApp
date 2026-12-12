@@ -195,10 +195,10 @@ app quando o código muda. As rondas de dados e os ciclos ao vivo saem todos —
 pode acontecer"*. O desenho dos leitores do ao vivo nacional (observações, fusão, escalonador) é a
 Decisão 7, da sessão dos seniores; esta é a infraestrutura por baixo dela.
 
-| fase | o quê | estado |
+| fase | o quê | estado (revisto a 10/12/2026) |
 |---|---|---|
-| 1 | **Os dados no R2**: cada escritor envia só os ficheiros que mudou, e o `/v1` é servido do R2 por uma Function no mesmo endereço | em curso (30/11) |
-| 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions. Piloto no site de testes; um VPS na UE é a saída se o contentor não aguentar | 2a e 2b feitas (04/12); 2c em curso |
+| 1 | **Os dados no R2**: cada escritor envia só os ficheiros que mudou, e o `/v1` é servido do R2 por uma Function no mesmo endereço | **feita em DEV**: o site de testes lê do balde `ok4sticks-dados-testes` (`X-Dados: r2`, confirmado a 10/12). **Em produção, nada** — o código nem está no `main`, porque a 1.13 e a 1.14 saíram do `main` com escolhas a dedo |
+| 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions | **feita em DEV**: a ronda do site de testes corre no contentor (2c, 04/12), o piloto ao vivo correu duas vezes sem erros (10 jogos a 05–06/12; 3 jogos e 303 pedidos a 08/12), e o modo automático está feito e desligado (#304). **Em produção, nada** — o ao vivo de produção continua nas Actions, que é o que a GitHub desligou a 28/11 |
 | 3 | **Os dados saem do git**: acabam os commits "Dados:"; o R2 é a fonte, a fotografia diária o histórico, e os testes lêem uma fotografia datada (T9 da auditoria de 29/11) | por fazer |
 | 4 | **A GitHub só com o CI e a app**: os segredos de produção num ambiente `producao` preso ao `main` (T2) | por fazer |
 
@@ -206,6 +206,31 @@ Decisão 7, da sessão dos seniores; esta é a infraestrutura por baixo dela.
 Function, e a regra do `AGENTS.md` foi reescrita no mesmo commit; os dados saem do git; e no
 fim-de-semana de 5–6/12, com o contentor por fazer, o ao vivo continua nas Actions, mais leve —
 com a fase 1 feita, cada volta envia meia dúzia de ficheiros em vez de reenviar o site.
+
+### A migração de produção — o calendário (proposto a 10/12/2026)
+
+**Porque existe.** A 10/12/2026 o dono disse que sentia que andávamos em círculos, e tinha razão:
+de 04/12 a 10/12 todos os PRs foram para o DEV ou à volta dele, e nenhum aproximou produção
+das fases 1 e 2. O critério de 03/12 — *"só vai a produção depois de vários testes positivos"* —
+nunca foi escrito, e por isso nunca se cumpria. Fica aqui, com datas.
+
+**O que os jogos deixam fazer.** Medido na agenda de produção a 10/12: há jogos todos os dias
+úteis até 22/12 (1 a 4), 62 a 12–13/12 e 21 a 19–20/12, e **de 23/12 a 08/01 não há jogo nenhum**
+— dezassete dias. É a janela da fase 2: mudar o ao vivo sem jogos a decorrer, e ter dias para
+desfazer se alguma coisa correr mal.
+
+| quando | o quê | quem |
+|---|---|---|
+| 14/12 (seg) | **A entrega 1.15 leva o código da fase 1 ao `main`.** Não muda nada sozinho: sem a ligação ao balde, a Function serve o estático, e o ciclo ao vivo só passa a enviar ao R2 quando o site responder `X-Dados: r2` | dono funde |
+| 18/12 (sex, 0 jogos) | **A fase 1 em produção:** o balde `ok4sticks-dados`, uma chave só para ele (`R2_CHAVE_ID`, `R2_CHAVE_SEGREDO`), a semente (`enviar --tudo`), a ligação `DADOS_V1` no ambiente Production e uma publicação. O `verificar_producao.py` confirma | dono cria o balde, a chave e a ligação; eu o resto |
+| 19–20/12 (21 jogos) | **Primeiro fim-de-semana de produção a ler do R2**, com o ao vivo ainda nas Actions mas sem reenviar o site a cada volta. Volta atrás: tirar a ligação e publicar | — |
+| 23/12 a 08/01 (0 jogos) | **A fase 2 em produção:** o Worker do contentor de produção, com o balde de produção; o relógio passa a lançar a ronda no contentor; o ao vivo passa ao modo automático; o `aovivo.yml` e o `dados.yml` ficam só como saída de emergência, sem relógio a chamá-los. **Também a fase 3** (os dados fora do git) e **a 4** (o ambiente `producao`) | eu, com o dono a validar no fim |
+| 09–10/01 (59 jogos) | **Primeiro fim-de-semana inteiro na arquitectura nova.** As Actions ficam como saída de emergência um fim-de-semana; se não forem precisas, saem | — |
+
+**O critério de "testes positivos" para a fase 2**, escrito agora: o modo automático ligado no DEV
+durante um dia de jogos inteiro, com todos os jogos seguidos a terminar com o resultado certo,
+zero corridas falhadas, e os pedidos à APL medidos. Só falta isto: a ronda, o piloto ao vivo e o
+despertador já passaram.
 
 ### Fase 1 — como funciona
 
