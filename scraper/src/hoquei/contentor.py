@@ -158,7 +158,9 @@ def plano_da_agenda(destino: pathlib.Path, agora) -> list[dict]:
 
 #: o compasso do ciclo ao vivo de produção (`scripts/aovivo.sh`), para o site de testes ver o mesmo
 VOLTA_S = 30
-#: a espera entre pedidos no piloto: meio pedido por segundo, ao lado do de produção (05/12/2026)
+#: a espera entre pedidos no piloto: meio pedido por segundo, ao lado do de produção (05/12/2026).
+#: Em produção é 1, o compasso do `aovivo.sh`, e vem do Worker (`--intervalo`) — ver `docs/02`,
+#: "A fase 2 em produção".
 INTERVALO_PILOTO = 2.0
 #: um contentor não fica à espera de um jogo que só começa daqui a mais do que isto; sai, e o
 #: despertador do Worker volta a lançá-lo — esperar sem contentor não custa nada
@@ -205,7 +207,8 @@ def _terminados(destino: pathlib.Path, ids: list[int]) -> list[int]:
 
 def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=None,
            relogio=time.monotonic, dormir=time.sleep, agora_lisboa=None,
-           horas_max: float = HORAS_MAX, rondas: bool = False, fazer_ronda=None) -> dict:
+           horas_max: float = HORAS_MAX, rondas: bool = False, fazer_ronda=None,
+           intervalo: float = INTERVALO_PILOTO, todos: bool = False) -> dict:
     """**O ciclo ao vivo do site de testes, só dos jogos escolhidos** — o piloto de 05/12/2026.
 
     O mesmo que o `scripts/aovivo.sh` de produção faz, sem git nem publicação do Pages: de 30 em
@@ -213,6 +216,10 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
     o site de testes serve logo. **Custo à APL: ~95 a 135 pedidos por jogo seguido.** Medido no
     piloto de 05 e 06/12/2026: 138 a 175, dos quais ~47 antes do apito; com o pré-jogo de 5 em 5
     minutos (`cli._vale_a_ficha`, 06/12) esses passam a 1 a 5.
+
+    **Em produção (`todos`, `intervalo` 1)** segue todos os jogos do dia, como o `aovivo.sh`: um
+    jogo remarcado para hoje depois da ronda da noite não está no plano, e com `--so-jogos` ficava
+    por seguir. A lista `jogos` continua a dizer quando a corrida acaba.
 
     O arquivo guarda-se em cada volta que mudou alguma coisa e antes dos ficheiros, pela mesma
     razão da `ronda`: se o botão do site de testes correr a meio, parte do mais recente.
@@ -259,8 +266,8 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             codigo = correr(["aovivo", "--tenant", "aplisboa", "--destino", str(destino),
-                             "--ronda", str(volta), "--so-jogos", so,
-                             "--intervalo", str(INTERVALO_PILOTO)])
+                             "--ronda", str(volta), *([] if todos else ["--so-jogos", so]),
+                             "--intervalo", str(intervalo)])
         linhas = _linhas_do_aovivo(buf.getvalue())
         depois = r2.retrato(raiz, PREFIXO)
         mudaram = r2.a_enviar(depois, antes)
@@ -343,6 +350,10 @@ def main(argv=None) -> int:
                    help="na `ronda`: a da noite do modo automático, com os boletins e o Mérito a rever")
     p.add_argument("--rondas", action="store_true",
                    help="no `aovivo`: fazer a ronda depois dos jogos (modo automático)")
+    p.add_argument("--intervalo", type=float, default=INTERVALO_PILOTO,
+                   help="no `aovivo`: segundos entre pedidos à fonte (DEV 2, produção 1)")
+    p.add_argument("--todos", action="store_true",
+                   help="no `aovivo`: seguir todos os jogos do dia, e não só os da lista (produção)")
     a = p.parse_args(argv)
     raiz = pathlib.Path(a.raiz)
     raiz.mkdir(parents=True, exist_ok=True)
@@ -370,7 +381,7 @@ def main(argv=None) -> int:
         else:
             ids = [int(x) for x in a.jogos.split(",") if x.strip()]
             medida = (aovivo(r2._balde_do_ambiente(), raiz, ids, avisar=_avisar_o_worker,
-                              rondas=a.rondas) if ids
+                              rondas=a.rondas, intervalo=a.intervalo, todos=a.todos) if ids
                       else {"codigo": 2, "erro": "sem jogos escolhidos"})
     except Exception as e:                      # rede, credenciais, R2: a linha de medida diz o quê
         medida = {"codigo": 1, "erro": f"{type(e).__name__}: {e}"}

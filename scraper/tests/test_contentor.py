@@ -159,6 +159,30 @@ class TestOAoVivoNoContentor:
         # de 30 em 30 s, como o ciclo de produção
         assert rel.t == 60
 
+    def test_em_producao_segue_todos_os_jogos_do_dia_a_um_pedido_por_segundo(self, tmp_path):
+        """A fase 2 em produção (12/12/2026): sem `--so-jogos`, como o `aovivo.sh`, para um jogo
+        remarcado para hoje depois da ronda da noite não ficar por seguir."""
+        pedidos = []
+
+        def correr(argv):
+            pedidos.append(argv)
+            print("a_decorrer=0\npor_vir=0\nproximo=")
+            return 0
+        rel = Relogio()
+        contentor.aovivo(self._balde(), tmp_path, [7], relogio=rel, dormir=rel.dormir, correr=correr,
+                         intervalo=1.0, todos=True)
+        assert pedidos and all("--so-jogos" not in a for a in pedidos)
+        assert all(a[a.index("--intervalo") + 1] == "1.0" for a in pedidos)
+
+    def test_a_linha_de_comando_leva_o_intervalo_e_o_todos_ate_ao_ciclo(self, monkeypatch, tmp_path):
+        visto = {}
+        monkeypatch.setattr(contentor.r2, "_balde_do_ambiente", lambda: None)
+        monkeypatch.setattr(contentor, "aovivo", lambda *a, **k: visto.update(k) or {"codigo": 0})
+        assert contentor.main(["aovivo", "--jogos", "7", "--intervalo", "1", "--todos", "--raiz", str(tmp_path)]) == 0
+        assert visto["intervalo"] == 1.0 and visto["todos"] is True
+        contentor.main(["aovivo", "--jogos", "7", "--raiz", str(tmp_path)])
+        assert visto["intervalo"] == contentor.INTERVALO_PILOTO and visto["todos"] is False
+
     def test_um_jogo_que_so_comeca_daqui_a_uma_hora_nao_prende_o_contentor(self, tmp_path):
         rel = Relogio()
         m = contentor.aovivo(self._balde(), tmp_path, [7], relogio=rel, dormir=rel.dormir,
