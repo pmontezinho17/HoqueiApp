@@ -151,7 +151,7 @@
    "casa": "SC TORRES",
    "fora": "CRIAR-T GD",
    "golos_casa": 0,
-   "golos_fora": 1,
+   "golos_fora": 2,
    "recinto": "PAV. SC TORRES",
    "ao_vivo": false
   },
@@ -224,10 +224,10 @@
      "vitorias": 2,
      "empates": 1,
      "derrotas": 2,
-     "golos_marcados": 5,
+     "golos_marcados": 6,
      "golos_sofridos": 9,
-     "diferenca": -4,
-     "racio": 0.56,
+     "diferenca": -3,
+     "racio": 0.67,
      "pontos": 7
     },
     {
@@ -253,9 +253,9 @@
      "empates": 0,
      "derrotas": 4,
      "golos_marcados": 8,
-     "golos_sofridos": 27,
-     "diferenca": -19,
-     "racio": 0.3,
+     "golos_sofridos": 28,
+     "diferenca": -20,
+     "racio": 0.29,
      "pontos": 3
     }
    ]

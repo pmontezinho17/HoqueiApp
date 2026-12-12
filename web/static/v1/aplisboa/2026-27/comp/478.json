@@ -122,7 +122,7 @@
    "hora": "17:45:00",
    "casa": "CD PAÇO ARCOS B",
    "fora": "PAREDE FC",
-   "golos_casa": 3,
+   "golos_casa": 4,
    "golos_fora": 2,
    "recinto": "PAV. PAREDE",
    "ao_vivo": false
@@ -210,10 +210,10 @@
      "vitorias": 4,
      "empates": 0,
      "derrotas": 0,
-     "golos_marcados": 13,
+     "golos_marcados": 14,
      "golos_sofridos": 7,
-     "diferenca": 6,
-     "racio": 1.86,
+     "diferenca": 7,
+     "racio": 2.0,
      "pontos": 12
     },
     {
@@ -239,9 +239,9 @@
      "empates": 1,
      "derrotas": 2,
      "golos_marcados": 8,
-     "golos_sofridos": 9,
-     "diferenca": -1,
-     "racio": 0.89,
+     "golos_sofridos": 10,
+     "diferenca": -2,
+     "racio": 0.8,
      "pontos": 4
     },
     {
