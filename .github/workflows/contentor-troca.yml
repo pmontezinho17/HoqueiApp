@@ -1,0 +1,177 @@
+name: PRODUÇÃO · Contentor — troca e emergência
+
+# Os botões da troca de 13/12/2026 e da rede do primeiro fim-de-semana (docs/02, "A fase 2 em
+# produção"). Cada acção diz o que custa à APL.
+#
+# * **ver o estado** — o `/estado` do contentor de produção. 0 pedidos.
+# * **ligar o contentor** — o modo automático: a ronda das 23:30, o plano dos jogos e o ao vivo.
+#   É a troca. Só depois de a variável `DADOS_NO_CONTENTOR` estar a `sim` e de o arquivo semeado.
+# * **desligar o contentor** — o modo automático desligado e o plano cancelado. 0 pedidos.
+# * **semear o arquivo a partir do git** — o `estado/v1.tar.gz` do balde de produção, feito da
+#   árvore do `main`. 0 pedidos. Recusa com uma ronda das Actions a correr, e recusa pôr-se por cima
+#   de um arquivo que já exista, a menos que se peça.
+# * **ronda de emergência nas Actions** — a ronda do contentor, num runner da GitHub, a partir do
+#   mesmo arquivo. ~59 pedidos. Desliga primeiro o contentor, para nunca haver dois escritores.
+# * **ao vivo de emergência nas Actions** — o ao vivo de hoje, idem, até 5 h. ~100 por jogo.
+# * **trazer o arquivo de volta ao git** — o caminho de volta para as Actions: o arquivo do balde
+#   comitado no `main`. 0 pedidos. Depois disto, a variável volta a `nao`.
+#
+# As duas de emergência correm o ao vivo numa Action, que é o que a GitHub desligou a 28/11. São a
+# rede, e não o caminho: se forem precisas mais do que uma vez, o contentor tem um defeito a corrigir.
+
+on:
+  workflow_dispatch:
+    inputs:
+      accao:
+        description: O que fazer
+        type: choice
+        required: true
+        options:
+          - ver o estado
+          - ligar o contentor
+          - desligar o contentor
+          - semear o arquivo a partir do git
+          - ronda de emergência nas Actions
+          - ao vivo de emergência nas Actions
+          - trazer o arquivo de volta ao git
+      por_cima:
+        description: Ao semear, pôr o arquivo do git por cima do que o balde já tem (só para voltar a trocar)
+        type: boolean
+        default: false
+
+concurrency:
+  group: contentor-troca
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  troca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      ACCAO: ${{ inputs.accao }}
+      ENDERECO: https://ok4sticks-raspador.torneiopa.workers.dev
+      CHAVE: ${{ secrets.CHAVE_CONTENTOR_PRODUCAO }}
+      R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      R2_CHAVE_ID: ${{ secrets.R2_CHAVE_ID }}
+      R2_CHAVE_SEGREDO: ${{ secrets.R2_CHAVE_SEGREDO }}
+      R2_BALDE: ok4sticks-dados
+    steps:
+      - name: A chave do contentor existe
+        run: |
+          [ -n "$CHAVE" ] || { echo "::error::Falta o segredo CHAVE_CONTENTOR_PRODUCAO."; exit 1; }
+
+      - name: Ver o estado
+        if: env.ACCAO == 'ver o estado'
+        run: |
+          e=$(curl -sS --max-time 30 -H "Authorization: Bearer $CHAVE" "$ENDERECO/estado")
+          echo "$e"
+          echo "estado do contentor de produção: \`$e\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Ligar o contentor
+        if: env.ACCAO == 'ligar o contentor'
+        run: |
+          set -euo pipefail
+          # A troca só vale com as Actions caladas e o arquivo no balde; sem isso, recusa.
+          [ "${{ vars.DADOS_NO_CONTENTOR }}" = "sim" ] || { echo "::error::A variável DADOS_NO_CONTENTOR não está a sim — as Actions ainda escrevem. Nada feito."; exit 1; }
+          r=$(curl -sS --max-time 30 -X POST -H "Authorization: Bearer $CHAVE" -H 'Content-Type: application/json' \
+                -d '{"ligado": true}' "$ENDERECO/automatico")
+          echo "$r"; echo "$r" | grep -q '"automatico":true'
+          echo "contentor de produção ligado: \`$r\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Desligar o contentor
+        if: env.ACCAO == 'desligar o contentor' || env.ACCAO == 'ronda de emergência nas Actions' || env.ACCAO == 'ao vivo de emergência nas Actions'
+        run: |
+          set -uo pipefail
+          auth="Authorization: Bearer $CHAVE"
+          curl -sS --max-time 30 -X POST -H "$auth" -H 'Content-Type: application/json' -d '{"ligado": false}' "$ENDERECO/automatico"; echo
+          curl -sS --max-time 30 -X POST -H "$auth" "$ENDERECO/aovivo/cancelar"; echo
+          # o cancelar destrói o contentor; espera-se que o estado deixe de dizer "a correr"
+          for i in $(seq 1 30); do
+            e=$(curl -sS --max-time 30 -H "$auth" "$ENDERECO/estado" || true)
+            case "$e" in *'"a correr"'*) sleep 10 ;; *) break ;; esac
+          done
+          echo "$e"
+          case "$e" in *'"a correr"'*) echo "::error::o contentor continua a correr — nada mais feito"; exit 1 ;; esac
+          echo "contentor de produção desligado: \`$e\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Nenhuma ronda das Actions a correr
+        if: env.ACCAO == 'semear o arquivo a partir do git' || env.ACCAO == 'trazer o arquivo de volta ao git'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for w in dados.yml aovivo.yml; do
+            n=$(gh api "repos/${{ github.repository }}/actions/workflows/$w/runs?status=in_progress" --jq '.total_count')
+            q=$(gh api "repos/${{ github.repository }}/actions/workflows/$w/runs?status=queued" --jq '.total_count')
+            echo "$w: $n a correr, $q em fila"
+            [ "$n" = 0 ] && [ "$q" = 0 ] || { echo "::error::$w tem corridas a correr ou em fila — espera que acabem."; exit 1; }
+          done
+
+      - uses: actions/checkout@v4
+        if: env.ACCAO != 'ver o estado' && env.ACCAO != 'ligar o contentor' && env.ACCAO != 'desligar o contentor'
+        with:
+          # só o "trazer" escreve no `main`, e é pela chave de implantação, como o robô dos dados
+          ssh-key: ${{ env.ACCAO == 'trazer o arquivo de volta ao git' && secrets.CHAVE_ESCRITA || '' }}
+      - uses: astral-sh/setup-uv@v5
+        if: env.ACCAO != 'ver o estado' && env.ACCAO != 'ligar o contentor' && env.ACCAO != 'desligar o contentor'
+
+      - name: Semear o arquivo a partir do git — 0 pedidos à APL
+        if: env.ACCAO == 'semear o arquivo a partir do git'
+        working-directory: scraper
+        run: |
+          set -euo pipefail
+          uv run python -m hoquei.contentor semear --raiz ../web/static ${{ inputs.por_cima && '--por-cima' || '' }} | tee "$RUNNER_TEMP/saida"
+          tail -1 "$RUNNER_TEMP/saida" | grep -q '"codigo": 0'
+          echo "semente: \`$(tail -1 "$RUNNER_TEMP/saida")\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Ronda de emergência — ~59 pedidos à APL
+        if: env.ACCAO == 'ronda de emergência nas Actions'
+        working-directory: scraper
+        env:
+          OBSERVADOR: https://hoquei-observador.torneiopa.workers.dev
+          CHAVE_RONDAS: ${{ secrets.CHAVE_RONDAS }}
+          ORIGEM_RONDA: producao
+        run: |
+          set -euo pipefail
+          uv run python -m hoquei.contentor ronda --raiz "$RUNNER_TEMP/static" | tee "$RUNNER_TEMP/saida"
+          echo "ronda de emergência: \`$(tail -1 "$RUNNER_TEMP/saida")\`" >> "$GITHUB_STEP_SUMMARY"
+          tail -1 "$RUNNER_TEMP/saida" | grep -q '"codigo": 0'
+
+      - name: Ao vivo de emergência — ~100 pedidos à APL por jogo
+        if: env.ACCAO == 'ao vivo de emergência nas Actions'
+        working-directory: scraper
+        env:
+          OBSERVADOR: https://hoquei-observador.torneiopa.workers.dev
+          CHAVE_RONDAS: ${{ secrets.CHAVE_RONDAS }}
+          ORIGEM_RONDA: producao
+        run: |
+          set -euo pipefail
+          # os jogos de hoje, da agenda que está no ar — 0 pedidos à APL
+          ids=$(curl -sS --max-time 30 "https://hoquei.pages.dev/v1/aplisboa/2026-27/agenda.json" | python3 -c '
+          import json, sys, datetime, zoneinfo
+          hoje = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Lisbon")).date().isoformat()
+          print(",".join(str(j["id"]) for j in json.load(sys.stdin)["jogos"]
+                         if j.get("data") == hoje and j.get("hora") and j.get("id")))')
+          [ -n "$ids" ] || { echo "nenhum jogo hoje — nada a seguir"; exit 0; }
+          echo "jogos de hoje: $ids"
+          uv run python -m hoquei.contentor aovivo --raiz "$RUNNER_TEMP/static" --jogos "$ids" \
+            --intervalo 1 --todos --rondas | tee "$RUNNER_TEMP/saida"
+          echo "ao vivo de emergência: \`$(tail -1 "$RUNNER_TEMP/saida")\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Trazer o arquivo de volta ao git — 0 pedidos à APL
+        if: env.ACCAO == 'trazer o arquivo de volta ao git'
+        run: |
+          set -euo pipefail
+          (cd scraper && uv run python -m hoquei.contentor trazer --raiz ../web/static | tee "$RUNNER_TEMP/saida")
+          tail -1 "$RUNNER_TEMP/saida" | grep -q '"codigo": 0'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/static/v1 web/static/emblemas
+          if git diff --cached --quiet; then echo "o git já tinha o mesmo"; exit 0; fi
+          git commit -q -m "Dados: o arquivo do contentor volta ao git, $(date -u '+%Y-%m-%d %H:%M') UTC"
+          git push
+          echo "arquivo do contentor comitado no main" >> "$GITHUB_STEP_SUMMARY"

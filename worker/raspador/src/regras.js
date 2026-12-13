@@ -1,0 +1,239 @@
+// As decisões do Worker do contentor, sem nada da Cloudflare, para se testarem em Node.
+
+/**
+ * Só quem tem a chave lança o contentor. O Worker está num endereço público, e cada arranque
+ * custa tempo de instância; na 2c há-de custar pedidos à APL.
+ *
+ * Compara-se o resumo SHA-256 das duas, byte a byte e sempre até ao fim: uma comparação que
+ * pára no primeiro byte diferente diz, pelo tempo que demora, quantos bytes estavam certos.
+ */
+export async function autorizado(cabecalho, chave) {
+  if (!chave || typeof cabecalho !== 'string' || !cabecalho.startsWith('Bearer ')) return false;
+  const resumo = async (t) => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
+  const [a, b] = await Promise.all([resumo(cabecalho.slice(7)), resumo(chave)]);
+  let diferenca = 0;
+  for (let i = 0; i < a.length; i++) diferenca |= a[i] ^ b[i];
+  return diferenca === 0;
+}
+
+/**
+ * O que fica guardado no fim de uma corrida. O `monitor()` resolve quando o processo sai com 0 e
+ * rejeita com um erro que traz `exitCode` quando sai com outro (documentação dos Containers, lida
+ * a 03/12/2026).
+ */
+export function fimDaCorrida(inicio, fim, erro) {
+  const segundos = Math.round((Date.parse(fim) - Date.parse(inicio)) / 100) / 10;
+  if (erro === undefined) return { estado: 'acabou', codigo: 0, inicio, fim, segundos };
+  const codigo = typeof erro?.exitCode === 'number' ? erro.exitCode : null;
+  return { estado: 'falhou', codigo, inicio, fim, segundos, erro: String(erro?.message ?? erro) };
+}
+
+/**
+ * O que a tarefa mediu, lido da última linha que ela escreve — um objecto JSON.
+ *
+ * Lê-se aqui, e não no painel, porque o painel não o mostrou. Medido a 04/12/2026, na primeira
+ * corrida que acabou bem: os registos do contentor só tinham os eventos do Worker, e as métricas
+ * de uma instância que viveu 9 s marcavam 0,88 MiB de memória e 0 % de CPU — menos do que o
+ * Python precisa para arrancar. Sem esta linha, um código 0 não distingue a ronda inteira de um
+ * programa que saiu cedo.
+ */
+export function medidaDoEnsaio(saida) {
+  const linhas = String(saida ?? '').trim().split('\n').reverse();
+  for (const l of linhas) {
+    try {
+      const m = JSON.parse(l);
+      if (m && typeof m === 'object' && !Array.isArray(m)) return m;
+    } catch { /* uma linha que não é JSON: segue-se para a anterior */ }
+  }
+  return null;
+}
+
+// O `exec` pode não herdar o ambiente da imagem, e a documentação não o diz: vai o mínimo, escrito.
+const BASE = { PATH: '/usr/local/bin:/usr/bin:/bin', LANG: 'C.UTF-8', HOME: '/tmp' };
+
+/**
+ * **Os dois ambientes, e o que cada um pode tocar** (12/12/2026, "A fase 2 em produção" no
+ * `docs/02`). O mesmo código corre no Worker de DEV e no de produção, e a configuração só diz qual
+ * é (`OBJECTO`, nas `vars` do `wrangler.toml` e do `wrangler.producao.toml`). **O resto está aqui,
+ * junto, e não espalhado pelos dois ficheiros:** um balde de produção com a origem `testes`, ou
+ * ao contrário, punha os pedidos de um ambiente na conta do outro, ou os dados de testes no site
+ * de toda a gente. E a chave do R2 que cada Worker recebe só chega ao balde dele, por isso um
+ * `OBJECTO` trocado falha a escrever, em vez de escrever no sítio errado.
+ */
+export const AMBIENTES = {
+  dev: {
+    R2_BALDE: 'ok4sticks-dados-testes', ORIGEM_RONDA: 'testes', intervalo: 2, todos: false,
+    ENDERECO: 'https://ok4sticks-raspador-dev.torneiopa.workers.dev',
+  },
+  producao: {
+    R2_BALDE: 'ok4sticks-dados', ORIGEM_RONDA: 'producao', intervalo: 1, todos: true,
+    ENDERECO: 'https://ok4sticks-raspador.torneiopa.workers.dev',
+  },
+};
+
+/** O ambiente deste Worker; sem um `OBJECTO` conhecido, nada arranca. */
+export function ambiente(env) {
+  const a = AMBIENTES[env?.OBJECTO];
+  if (!a) throw new Error(`OBJECTO desconhecido: ${env?.OBJECTO}`);
+  return { ...a, nome: env.OBJECTO };
+}
+
+/** O que a ronda e o ao vivo levam: a chave do balde deste ambiente e a da consola. */
+const DA_FONTE = (env) => {
+  const a = ambiente(env);
+  return {
+    ...BASE,
+    R2_CONTA: env.R2_CONTA, R2_CHAVE_ID: env.R2_CHAVE_ID, R2_CHAVE_SEGREDO: env.R2_CHAVE_SEGREDO,
+    R2_BALDE: a.R2_BALDE,
+    OBSERVADOR: 'https://hoquei-observador.torneiopa.workers.dev',
+    CHAVE_RONDAS: env.CHAVE_RONDAS, ORIGEM_RONDA: a.ORIGEM_RONDA,
+  };
+};
+
+/**
+ * O que o contentor sabe fazer, e o que cada coisa custa à APL.
+ *
+ * * `ensaio` — uma ronda contra páginas gravadas, com a internet fechada. **0 pedidos.**
+ * * `ronda` — a ronda normal do site de testes (etapa 2c, 04/12/2026), escrita no balde de testes.
+ *   **~40 pedidos** fora de jornada (medido a 30/10/2026), a um por segundo, contados na consola
+ *   como os do botão do site de testes. A internet abre, porque a fonte e o R2 estão lá fora.
+ * * `aovivo` — no DEV, o piloto (05/12/2026): só os jogos escolhidos pelo dono, a um pedido de 2
+ *   em 2 s. Em produção, todos os jogos do dia a um por segundo, como o `aovivo.sh`. **~95 a 135
+ *   pedidos por jogo** (medido a 08/12/2026).
+ *
+ * `tecto` é o `sleep` em que o contentor arranca, e `inactividade` o que se dá ao
+ * `setInactivityTimeout`: os dois só servem se tudo o resto falhar, e o ao vivo dura horas.
+ */
+export const TAREFAS = {
+  ensaio: {
+    internet: false, tecto: 1800, inactividade: 20 * 60 * 1000,
+    comando: () => ['.venv/bin/python', '-m', 'hoquei.ensaio', '--destino', '/tmp/ensaio-v1'],
+    ambiente: () => ({ ...BASE }),
+  },
+  ronda: {
+    internet: true, tecto: 1800, inactividade: 20 * 60 * 1000,
+    // `noite`: a das 23:30 do modo automático, com os boletins e o Mérito a rever
+    comando: ({ noite } = {}) => ['.venv/bin/python', '-m', 'hoquei.contentor', 'ronda', ...(noite ? ['--noite'] : [])],
+    ambiente: DA_FONTE,
+  },
+  aovivo: {
+    internet: true, tecto: 6 * 3600, inactividade: 6 * 3600 * 1000,
+    // `rondas`: no modo automático, a ronda 40 min depois dos jogos, para o boletim
+    // no DEV, só os escolhidos a meio ritmo; em produção, todos os do dia a um pedido por segundo
+    comando: ({ jogos, rondas }, env) => {
+      const a = ambiente(env);
+      return ['.venv/bin/python', '-m', 'hoquei.contentor', 'aovivo', '--jogos', jogos.join(','),
+        '--intervalo', String(a.intervalo), ...(a.todos ? ['--todos'] : []), ...(rondas ? ['--rondas'] : [])];
+    },
+    // o contentor avisa o Worker do progresso de cada volta, com a mesma chave que o lança
+    ambiente: (env) => ({ ...DA_FONTE(env), WORKER: ambiente(env).ENDERECO, CHAVE: env.CHAVE }),
+  },
+};
+
+const MIN = 60 * 1000;
+/** a convocatória aparece ~25 min antes (medido a 04/10); o contentor arranca 5 min antes disso */
+export const ANTES_MS = 30 * MIN;
+/** a janela do `cli aovivo`: um jogo pode ter começado há 3 h e ainda contar */
+export const DEPOIS_MS = 3 * 60 * MIN;
+/** o pulso do despertador enquanto o contentor corre: vê se ele ainda está vivo */
+export const PULSO_MS = 10 * MIN;
+
+/**
+ * O plano do piloto ao vivo: os jogos escolhidos, cada um com a hora de início.
+ * Recusa-se o que não for isso, em vez de se adivinhar.
+ */
+export function planoValido(corpo) {
+  const jogos = corpo?.jogos;
+  if (!Array.isArray(jogos) || jogos.length === 0 || jogos.length > 20) {
+    throw new Error('jogos: uma lista de 1 a 20 jogos');
+  }
+  return jogos.map((j) => {
+    const id = Number(j?.id), inicio = Date.parse(j?.inicio);
+    if (!Number.isInteger(id) || id <= 0 || Number.isNaN(inicio)) {
+      throw new Error(`jogo inválido: ${JSON.stringify(j)}`);
+    }
+    return { id, inicio: new Date(inicio).toISOString() };
+  });
+}
+
+/**
+ * **O despertador: lançar o contentor agora, acordar mais tarde, ou dar o plano por acabado.**
+ *
+ * Um jogo está activo de 30 min antes do início a 3 h depois, enquanto não terminar. Se houver um
+ * activo, lança-se o contentor com todos os que ainda não terminaram — o `cli aovivo` só segue os
+ * de hoje, dentro da janela. Se não, acorda-se 30 min antes do próximo. Esperar sem contentor
+ * não custa um pedido nem um segundo de instância.
+ */
+export function decidir(jogos, terminados, agora) {
+  const fora = new Set(terminados ?? []);
+  const vivos = jogos.filter((j) => !fora.has(j.id));
+  const activo = vivos.some((j) => {
+    const t = Date.parse(j.inicio);
+    return t - ANTES_MS <= agora && agora <= t + DEPOIS_MS;
+  });
+  if (activo) return { lancar: vivos.map((j) => j.id), acordar: agora + PULSO_MS };
+  const depois = vivos.map((j) => Date.parse(j.inicio) - ANTES_MS).filter((t) => t > agora);
+  return depois.length ? { lancar: null, acordar: Math.min(...depois) } : { lancar: null, acordar: null };
+}
+
+/** O fim de uma corrida feita com `exec`, com a medida e, se falhou, o fim do que disse. */
+export function fimDoExec(inicio, fim, { exitCode, stdout, stderr }) {
+  const erro = exitCode === 0 ? undefined : Object.assign(new Error(`saiu com ${exitCode}`), { exitCode });
+  const r = { ...fimDaCorrida(inicio, fim, erro), medida: medidaDoEnsaio(stdout) };
+  if (erro) r.saida = String(stderr ?? '').slice(-800);
+  return r;
+}
+
+/** quantos jogos pode ter o plano que a ronda deixa: um sábado cheio tem ~40, e há folga */
+export const PLANO_MAX = 150;
+
+/**
+ * **O plano que a ronda deixou**, no modo automático (06/12/2026): os jogos das próximas 36 h,
+ * cada um com a hora de início, lidos da última linha da ronda. É o desenho do dono: uma ronda à
+ * noite identifica os jogos, e o despertador acorda 30 min antes de cada um.
+ *
+ * `null` quando a ronda não deixou plano nenhum (falhou, ou é uma versão antiga do contentor) —
+ * aí fica o que havia. Uma lista vazia quer dizer "amanhã não há jogos", e vale.
+ */
+export function planoDaRonda(medida) {
+  const plano = medida?.ronda?.plano;
+  if (!Array.isArray(plano)) return null;
+  const bons = [];
+  for (const j of plano.slice(0, PLANO_MAX)) {
+    const id = Number(j?.id), inicio = Date.parse(j?.inicio);
+    if (Number.isInteger(id) && id > 0 && !Number.isNaN(inicio)) bons.push({ id, inicio: new Date(inicio).toISOString() });
+  }
+  return bons;
+}
+
+/**
+ * Os terminados acumulam-se de corrida para corrida.
+ *
+ * Até 06/12/2026 cada aviso de progresso substituía a lista, e cada corrida só conhecia os jogos
+ * que lhe tinham dado. No piloto, a corrida das 15:00 de sábado deixou `[10100]`, e a das 20:00,
+ * lançada com os outros nove, deixou os da manhã e os da noite — sem o 10100. O despertador
+ * voltava a contar com jogos já acabados. Não custou pedidos, porque o `cli aovivo` não pede um
+ * jogo terminado; mas o `/estado` mentia.
+ */
+export function juntarTerminados(antes, agora) {
+  return [...new Set([...(antes ?? []), ...(agora ?? [])])].sort((a, b) => a - b);
+}
+
+/** quantas corridas o `/estado` lembra: um fim de semana inteiro cabe com folga */
+export const HISTORICO_MAX = 40;
+
+/**
+ * O resumo de uma corrida para o histórico do `/estado`. Até 06/12/2026 só ficava a última, e as
+ * corridas da tarde do piloto perderam-se debaixo das da noite: os pedidos e a memória delas não
+ * se mediram.
+ */
+export function resumoDaCorrida(nome, r) {
+  const m = r?.medida?.[nome] ?? {};
+  return {
+    tarefa: nome, inicio: r?.inicio, fim: r?.fim, estado: r?.estado, codigo: r?.codigo,
+    pedidos: m.pedidos ?? null, por_tipo: m.por_tipo ?? null, memoria_pico_mib: m.memoria_pico_mib ?? null,
+    ...(m.voltas !== undefined && { voltas: m.voltas }),
+    ...(m.rondas_depois_dos_jogos !== undefined && { rondas_depois_dos_jogos: m.rondas_depois_dos_jogos }),
+    ...(m.plano && { jogos_no_plano: m.plano.length }),
+  };
+}

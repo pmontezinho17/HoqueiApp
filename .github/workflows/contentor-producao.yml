@@ -1,0 +1,126 @@
+name: PRODUÇÃO · Publicar o contentor
+
+# O Worker `ok4sticks-raspador` e a imagem do raspador, publicados a partir do `main` — a fase 2
+# de "GitHub só código" (docs/02, "A fase 2 em produção", 12/12/2026). O mesmo código do DEV, com
+# o `wrangler.producao.toml`: o balde `ok4sticks-dados`, a origem `producao` na consola, e o ao vivo
+# de todos os jogos a um pedido por segundo.
+#
+# **Nunca à mão.** A 16/10/2026 um `wrangler deploy` local publicou um Worker cinco commits atrás.
+#
+# **Não publica com o contentor a trabalhar.** Publicar um Worker de contentores substitui a
+# instância, e a que corria morre: no DEV isso era uma regra escrita ("não se funde nada no
+# `scraper/` durante o piloto"); em produção é o jogo de alguém. Com o contentor ocupado a corrida
+# falha, à vista, e corre-se outra vez à mão quando ele acabar.
+#
+# Depois de publicar, corre o ensaio (uma ronda contra páginas gravadas, com a internet fechada):
+# **0 pedidos à APL**, e não escreve no balde.
+
+on:
+  push:
+    branches: [main]
+    paths: ['contentor/**', 'scraper/src/**', 'scraper/pyproject.toml', 'scraper/uv.lock',
+            'worker/raspador/**', '.github/workflows/contentor-producao.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: contentor-producao
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TEM_CHAVES: ${{ secrets.CLOUDFLARE_TOKEN_CONTENTOR != '' && secrets.CHAVE_CONTENTOR_PRODUCAO != '' && secrets.R2_CHAVE_ID != '' }}
+      ENDERECO: https://ok4sticks-raspador.torneiopa.workers.dev
+    steps:
+      - name: Os segredos existem
+        if: env.TEM_CHAVES != 'true'
+        run: |
+          echo "::error::Faltam segredos: CLOUDFLARE_TOKEN_CONTENTOR, CHAVE_CONTENTOR_PRODUCAO e/ou R2_CHAVE_ID — nada foi publicado."
+          exit 1
+
+      - name: O contentor não está a trabalhar
+        env:
+          CHAVE: ${{ secrets.CHAVE_CONTENTOR_PRODUCAO }}
+        run: |
+          set -uo pipefail
+          e=$(curl -sS --max-time 30 -H "Authorization: Bearer $CHAVE" "$ENDERECO/estado" || true)
+          echo "estado: $e"
+          # Sem Worker ainda (a primeira vez), ou sem o JSON dele, não há contentor a interromper.
+          case "$e" in
+            *'"estado":"a correr"'*)
+              echo "::error::O contentor de produção está a trabalhar (ver acima). Publicar agora interrompia-o. Corre isto outra vez quando ele acabar."
+              exit 1 ;;
+          esac
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Testes do Worker do contentor
+        working-directory: worker/raspador
+        run: node teste.mjs
+
+      # **O ficheiro de produção passa a ser o `wrangler.toml` desta corrida**, e não um `--config`:
+      # o `wrangler-action` envia os segredos com o `wrangler.toml` da pasta, sem o `--config` do
+      # comando (lido a 12/12/2026), e eles iam parar ao Worker de DEV. A cópia vive só no runner.
+      - name: Nesta corrida, o wrangler.toml é o de produção
+        working-directory: worker/raspador
+        run: |
+          cp wrangler.producao.toml wrangler.toml
+          grep -qx 'name = "ok4sticks-raspador"' wrangler.toml
+          grep -qx 'OBJECTO = "producao"' wrangler.toml
+
+      - name: Publicar o Worker e a imagem
+        uses: cloudflare/wrangler-action@v3
+        env:
+          CHAVE: ${{ secrets.CHAVE_CONTENTOR_PRODUCAO }}
+          R2_CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_CHAVE_ID: ${{ secrets.R2_CHAVE_ID }}
+          R2_CHAVE_SEGREDO: ${{ secrets.R2_CHAVE_SEGREDO }}
+          CHAVE_RONDAS: ${{ secrets.CHAVE_RONDAS }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_TOKEN_CONTENTOR }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker/raspador
+          wranglerVersion: '4.150.0'
+          command: deploy
+          secrets: |
+            CHAVE
+            R2_CONTA
+            R2_CHAVE_ID
+            R2_CHAVE_SEGREDO
+            CHAVE_RONDAS
+
+      - name: O ensaio corre no contentor — 0 pedidos à APL
+        env:
+          CHAVE: ${{ secrets.CHAVE_CONTENTOR_PRODUCAO }}
+        run: |
+          set -euo pipefail
+          auth="Authorization: Bearer $CHAVE"
+          # Um Worker acabado de publicar demora uns segundos a responder; nesse intervalo a
+          # Cloudflare responde ela própria (`error code: 1042`, medido no DEV a 04/12/2026). Só conta
+          # a resposta com o campo `estado`, que só o Worker escreve.
+          r=''
+          for i in $(seq 1 24); do
+            r=$(curl -sS --max-time 30 -X POST -H "$auth" "$ENDERECO/ensaio" || true)
+            case "$r" in *'"estado"'*) break ;; esac
+            echo "ainda não: $r"
+            sleep 5
+          done
+          echo "lançado: $r"
+          case "$r" in *'"estado"'*) ;; *) echo "::error::o Worker não respondeu ao fim de 2 min"; exit 1 ;; esac
+          for i in $(seq 1 60); do
+            sleep 10
+            e=$(curl -sS --max-time 30 -H "$auth" "$ENDERECO/estado" || true)
+            case "$e" in *'"a correr"'*) continue ;; *'"estado"'*) break ;; esac
+          done
+          echo "fim: $e"
+          echo "ensaio no contentor de produção: \`$e\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "$e" | grep -q '"estado":"acabou"' || { echo "::error::o ensaio não acabou bem — ver acima e os registos do contentor no painel"; exit 1; }
+          echo "$e" | grep -q '"pedidos_que_faria"' || { echo "::error::o ensaio acabou sem a linha de medida"; exit 1; }

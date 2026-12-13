@@ -153,3 +153,23 @@ class TestOsApagados:
         assert self._correr(tmp_path, monkeypatch, base, extra) == []
         assert self._correr(tmp_path, monkeypatch, base + ["--apagar"], extra) == [
             ("DELETE", "/b/v1/a/velho.json")]
+
+
+class TestLerUmObjecto:
+    """O contentor lê o estado do site de testes de um objecto só (etapa 2c, 04/12/2026)."""
+
+    def _balde(self, estado, corpo=b""):
+        def responder(p):
+            return httpx.Response(estado, content=corpo)
+        return r2.Balde("c", "i", "s", "b", cliente=httpx.Client(transport=httpx.MockTransport(responder)))
+
+    def test_devolve_o_conteudo(self):
+        assert self._balde(200, b"tar").obter("estado/v1.tar.gz") == b"tar"
+
+    def test_um_objecto_que_nao_existe_e_none_e_nao_um_erro(self):
+        assert self._balde(404).obter("estado/v1.tar.gz") is None
+
+    def test_outro_erro_rebenta(self):
+        import pytest
+        with pytest.raises(RuntimeError):
+            self._balde(403, b"AccessDenied").obter("estado/v1.tar.gz")
