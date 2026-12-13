@@ -3,9 +3,9 @@
  "competicao": "ENCONTROS DISTRITAIS ESCOLARES - 2ª FASE NIVEL I - SERIE F",
  "casa": "CACO A",
  "fora": "HC LOURINHÃ",
- "golos_casa": 0,
+ "golos_casa": 2,
  "golos_fora": 0,
- "estado": null,
+ "estado": "Jogo Terminado",
  "data": "2026-12-13",
  "hora": "15:45:00",
  "recinto": "PAV.C.A.C.OURIQUE",
@@ -13,12 +13,12 @@
   "MARCO LOPES"
  ],
  "faltas": [
-  0,
-  1
+  6,
+  3
  ],
- "situacao": "2ª Parte (7:57)",
- "periodo": "2ª Parte",
- "relogio": "7:57",
+ "situacao": "Jogo Terminado",
+ "periodo": null,
+ "relogio": null,
  "equipas": [
   {
    "nome": "CACO A",
@@ -111,7 +111,7 @@
      "numero": "49",
      "nome": "DANIEL SIMÕES",
      "titular": true,
-     "golos": 0,
+     "golos": 1,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -139,7 +139,7 @@
      "numero": "79",
      "nome": "VASCO MALHEIRO",
      "titular": true,
-     "golos": 0,
+     "golos": 1,
      "assistencias": 0,
      "defesas": 0,
      "penalidades": "0/0",
@@ -353,7 +353,7 @@
     {
      "numero": "97",
      "nome": "TIAGO RIBEIRO",
-     "titular": false,
+     "titular": true,
      "golos": 0,
      "assistencias": 0,
      "defesas": 0,
@@ -469,11 +469,682 @@
    "golos_casa": null,
    "golos_fora": null,
    "texto": "Falta 1 para HC LOURINHÃ"
+  },
+  {
+   "ordem": 4,
+   "tipo": "falta_equipa",
+   "relogio": "2:42",
+   "parte": 2,
+   "minuto": 13,
+   "equipa": "CACO A",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 1,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 1 para CACO A"
+  },
+  {
+   "ordem": 5,
+   "tipo": "falta_equipa",
+   "relogio": "0:59",
+   "parte": 2,
+   "minuto": 15,
+   "equipa": "HC LOURINHÃ",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 2,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 2 para HC LOURINHÃ"
+  },
+  {
+   "ordem": 6,
+   "tipo": "fim_parte",
+   "relogio": "0:00",
+   "parte": 2,
+   "minuto": 16,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Final da 2ª parte"
+  },
+  {
+   "ordem": 7,
+   "tipo": "inicio_parte",
+   "relogio": "8:00",
+   "parte": 3,
+   "minuto": 16,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 3ª parte"
+  },
+  {
+   "ordem": 8,
+   "tipo": "falta_equipa",
+   "relogio": "6:47",
+   "parte": 3,
+   "minuto": 17,
+   "equipa": "HC LOURINHÃ",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 3,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 3 para HC LOURINHÃ"
+  },
+  {
+   "ordem": 9,
+   "tipo": "golo",
+   "relogio": "3:08",
+   "parte": 3,
+   "minuto": 20,
+   "equipa": "CACO A",
+   "jogador": "VASCO MALHEIRO",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 1,
+   "golos_fora": 0,
+   "texto": "Golo para CACO A | VASCO MALHEIRO"
+  },
+  {
+   "ordem": 10,
+   "tipo": "falta_equipa",
+   "relogio": "1:51",
+   "parte": 3,
+   "minuto": 22,
+   "equipa": "CACO A",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 2,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 2 para CACO A"
+  },
+  {
+   "ordem": 11,
+   "tipo": "falta_equipa",
+   "relogio": "0:39",
+   "parte": 3,
+   "minuto": 23,
+   "equipa": "CACO A",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 3,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 3 para CACO A"
+  },
+  {
+   "ordem": 12,
+   "tipo": "golo",
+   "relogio": "0:23",
+   "parte": 3,
+   "minuto": 23,
+   "equipa": "CACO A",
+   "jogador": "DANIEL SIMÕES",
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": 2,
+   "golos_fora": 0,
+   "texto": "Golo para CACO A | DANIEL SIMÕES"
+  },
+  {
+   "ordem": 13,
+   "tipo": "fim_parte",
+   "relogio": "0:00",
+   "parte": 3,
+   "minuto": 24,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Final da 3ª parte"
+  },
+  {
+   "ordem": 14,
+   "tipo": "inicio_parte",
+   "relogio": "8:00",
+   "parte": 4,
+   "minuto": 24,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Início da 4ª parte"
+  },
+  {
+   "ordem": 15,
+   "tipo": "falta_equipa",
+   "relogio": "2:47",
+   "parte": 4,
+   "minuto": 29,
+   "equipa": "CACO A",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 4,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 4 para CACO A"
+  },
+  {
+   "ordem": 16,
+   "tipo": "falta_equipa",
+   "relogio": "2:27",
+   "parte": 4,
+   "minuto": 29,
+   "equipa": "CACO A",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 5,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 5 para CACO A"
+  },
+  {
+   "ordem": 17,
+   "tipo": "falta_equipa",
+   "relogio": "1:00",
+   "parte": 4,
+   "minuto": 31,
+   "equipa": "CACO A",
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": 6,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Falta 6 para CACO A"
+  },
+  {
+   "ordem": 18,
+   "tipo": "fim_jogo",
+   "relogio": "FIN",
+   "parte": 4,
+   "minuto": null,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Jogo Terminado"
   }
  ],
- "boletim": null,
- "merito": null,
- "em_pista": null,
+ "boletim": {
+  "oficiais": {
+   "Árbitro 1 (ch. dupla)": "MARCO LOPES",
+   "Árbitro Auxiliar": "ANA TORRÃO",
+   "Cronometrista": "ANDRE CABRAL",
+   "Diretor de campo": "SERGIO DOMINGOS",
+   "Gestor de segurança": "MARCO POVOA"
+  },
+  "parciais": [
+   {
+    "nome": "1ª parte",
+    "casa": 0,
+    "fora": 0
+   },
+   {
+    "nome": "2ª parte",
+    "casa": 2,
+    "fora": 0
+   },
+   {
+    "nome": "Resultado final",
+    "casa": 2,
+    "fora": 0
+   }
+  ],
+  "faltas_casa": [
+   1,
+   5
+  ],
+  "faltas_fora": [
+   2,
+   1
+  ],
+  "inicio": [
+   "15:53",
+   "16:19"
+  ],
+  "termo": [
+   "16:14",
+   "16:45"
+  ],
+  "capitao_casa": null,
+  "capitao_fora": null
+ },
+ "merito": [
+  {
+   "equipa": "CACO A",
+   "atletas": 10,
+   "guardas_redes": 2,
+   "participantes": 10,
+   "completa": true,
+   "bonificacao": 14,
+   "penalizacao": 0,
+   "total": 14,
+   "parcelas": [
+    {
+     "regra": "3.1",
+     "texto": "10 atletas participantes",
+     "pontos": 10
+    },
+    {
+     "regra": "3.2",
+     "texto": "marcou mais golos",
+     "pontos": 3
+    },
+    {
+     "regra": "3.4",
+     "texto": "equipa completa (2 GR e 8 JC)",
+     "pontos": 1
+    }
+   ],
+   "avisos": []
+  },
+  {
+   "equipa": "HC LOURINHÃ",
+   "atletas": 10,
+   "guardas_redes": 2,
+   "participantes": 10,
+   "completa": true,
+   "bonificacao": 11,
+   "penalizacao": 0,
+   "total": 11,
+   "parcelas": [
+    {
+     "regra": "3.1",
+     "texto": "10 atletas participantes",
+     "pontos": 10
+    },
+    {
+     "regra": "3.4",
+     "texto": "equipa completa (2 GR e 8 JC)",
+     "pontos": 1
+    }
+   ],
+   "avisos": []
+  }
+ ],
+ "em_pista": [
+  {
+   "equipa": "CACO A",
+   "atletas": [
+    {
+     "numero": "1",
+     "nome": "BERNARDO OLIVAL",
+     "gr": true,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "4",
+     "nome": "SIMAO RAFAEL",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "9",
+     "nome": "ANTÓNIO CABRAL",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "12",
+     "nome": "GABRIEL JOLIVET",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "24",
+     "nome": "HENRIQUE VILELA",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "27",
+     "nome": "HENRIQUE MARIANO",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "49",
+     "nome": "DANIEL SIMÕES",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "numero": "76",
+     "nome": "GUSTAVO ZURGA",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "79",
+     "nome": "VASCO MALHEIRO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "numero": "82",
+     "nome": "MARIA FERREIRA",
+     "gr": true,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "equipa": "HC LOURINHÃ",
+   "atletas": [
+    {
+     "numero": "88",
+     "nome": "NOAH ALVES",
+     "gr": true,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "4",
+     "nome": "THÉO FURTADO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "5",
+     "nome": "VALENTIM MARTINS",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "6",
+     "nome": "DUARTE MARTINS",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "9",
+     "nome": "VASCO FERREIRA",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "16",
+     "nome": "PEDRO PINTO",
+     "gr": false,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "17",
+     "nome": "XAVIER FEIO",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "78",
+     "nome": "MANUEL RODRIGUES",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "99",
+     "nome": "MARTIM TORRÃO",
+     "gr": false,
+     "marcas": [
+      "",
+      "X",
+      "",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "numero": "97",
+     "nome": "TIAGO RIBEIRO",
+     "gr": true,
+     "marcas": [
+      "X",
+      "",
+      "X",
+      ""
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
  "competicao_id": 491,
  "categoria": "ESCOLARES",
  "jornada": "1ª JORNADA",

@@ -3,6 +3,19 @@
  "jogos_considerados": 3,
  "jogadores": [
   {
+   "nome": "CONSTANÇA COSTA",
+   "equipa": "AD OEIRAS A",
+   "jogos": 1,
+   "numero": "7",
+   "golos": 2,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "AFONSO DIAS",
    "equipa": "SPORTING CP A",
    "jogos": 1,
@@ -29,10 +42,36 @@
    "vermelhos": 0
   },
   {
-   "nome": "CONSTANÇA COSTA",
+   "nome": "MARTIM MARREIROS",
    "equipa": "AD OEIRAS A",
    "jogos": 1,
-   "numero": "7",
+   "numero": "3",
+   "golos": 2,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "ANTÓNIO GOMES",
+   "equipa": "AD OEIRAS A",
+   "jogos": 1,
+   "numero": "8",
+   "golos": 1,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DANIEL SIMÕES",
+   "equipa": "CACO A",
+   "jogos": 1,
+   "numero": "49",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -159,6 +198,19 @@
    "vermelhos": 0
   },
   {
+   "nome": "VASCO MALHEIRO",
+   "equipa": "CACO A",
+   "jogos": 1,
+   "numero": "79",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "VASCO RIBEIRO",
    "equipa": "AE FISICA D A",
    "jogos": 1,
@@ -263,19 +315,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "ANTÓNIO GOMES",
-   "equipa": "AD OEIRAS A",
-   "jogos": 1,
-   "numero": "8",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "BERNARDO OLIVAL",
    "equipa": "CACO A",
    "jogos": 1,
@@ -293,19 +332,6 @@
    "equipa": "AE FISICA D A",
    "jogos": 1,
    "numero": "7",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "DANIEL SIMÕES",
-   "equipa": "CACO A",
-   "jogos": 1,
-   "numero": "49",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -588,19 +614,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "MARTIM MARREIROS",
-   "equipa": "AD OEIRAS A",
-   "jogos": 1,
-   "numero": "3",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "MARTIM TORRÃO",
    "equipa": "HC LOURINHÃ",
    "jogos": 1,
@@ -748,19 +761,6 @@
    "equipa": "HC LOURINHÃ",
    "jogos": 1,
    "numero": "9",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "VASCO MALHEIRO",
-   "equipa": "CACO A",
-   "jogos": 1,
-   "numero": "79",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
