@@ -48,8 +48,8 @@
    "hora": "11:30:00",
    "casa": "UD VILAFRANQUENSE",
    "fora": "GD SESIMBRA",
-   "golos_casa": 1,
-   "golos_fora": 4,
+   "golos_casa": 4,
+   "golos_fora": 6,
    "recinto": "PAV. VILAFRANQUENSE",
    "ao_vivo": false
   },
@@ -472,10 +472,10 @@
      "vitorias": 1,
      "empates": 0,
      "derrotas": 0,
-     "golos_marcados": 4,
-     "golos_sofridos": 1,
-     "diferenca": 3,
-     "racio": 4.0,
+     "golos_marcados": 6,
+     "golos_sofridos": 4,
+     "diferenca": 2,
+     "racio": 1.5,
      "pontos": 3
     },
     {
@@ -542,10 +542,10 @@
      "vitorias": 0,
      "empates": 0,
      "derrotas": 1,
-     "golos_marcados": 1,
-     "golos_sofridos": 4,
-     "diferenca": -3,
-     "racio": 0.25,
+     "golos_marcados": 4,
+     "golos_sofridos": 6,
+     "diferenca": -2,
+     "racio": 0.67,
      "pontos": 0
     }
    ]

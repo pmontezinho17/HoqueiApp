@@ -76,8 +76,8 @@
    "hora": "13:45:00",
    "casa": "FSE/AJ SALESIANA A",
    "fora": "CRIAR-T GD",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 5,
+   "golos_fora": 2,
    "recinto": "PAV. SALESIANA",
    "ao_vivo": false
   },
