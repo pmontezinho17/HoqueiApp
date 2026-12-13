@@ -42,7 +42,7 @@
  * segunda saísse também como `1.0`, a caixa não apareceria a ninguém e os seis pontos que o
  * dono reviu nunca seriam lidos. Daí 1.1.
  */
-export const VERSAO = '1.14';
+export const VERSAO = '1.15';
 
 /**
  * **O número que se vê sobe uma vez por entrega; o site de testes ganha uma marca por cima.**
@@ -154,6 +154,18 @@ export type Novidade = {
  * simples: se não se nota a usar, não entra aqui.
  */
 export const NOVIDADES: Novidade[] = [
+	{
+		versao: '1.15',
+		data: '2026-12-14',
+		pontos: [
+			{
+				tipo: 'corrigido',
+				titulo: '⏱️ Um jogo por começar já não mostra 0–0',
+				texto:
+					'Nos minutos antes do apito, um jogo aparecia às vezes com 0–0, como se já estivesse a decorrer ou tivesse acabado empatado. Agora, até a associação dar o jogo como começado, aparece só a hora marcada.'
+			}
+		]
+	},
 	{
 		versao: '1.14',
 		data: '2026-12-07',

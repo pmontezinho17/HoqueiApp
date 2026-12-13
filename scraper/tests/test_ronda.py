@@ -134,6 +134,9 @@ class TestARondaCorre:
         assert (destino / "agenda.json").exists()
         assert (destino / "meta.json").exists()
         assert list((destino / "comp").glob("*.json")), "nenhum ficheiro de prova"
+        # o campo existe sempre, vazio quando a fonte está bem: a consola lê-o sem `?? []`
+        # a esconder uma ronda que deixou de o escrever
+        assert json.loads((destino / "meta.json").read_text())["tabelas_incompletas"] == []
 
     def test_sem_o_interruptor_pede_a_tabela_de_todas(self, correr):
         """A linha de base: duas páginas por prova, como sempre foi."""

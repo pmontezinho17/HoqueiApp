@@ -54,7 +54,8 @@
  *   estado: { saude?: { estado?: string, a_decorrer?: number, dados_com_minutos?: number,
  *                       jogos_hoje?: number, publicacao_velha?: boolean,
  *                       sem_resultado?: string[], ao_vivo_preso?: string[] },
- *             pedidos_fonte?: number, pedidos_falhados?: number } | null,
+ *             pedidos_fonte?: number, pedidos_falhados?: number,
+ *             tabelas_incompletas?: { id: number, nome: string | null, faltam: string[] }[] | null } | null,
  *   rel: { cadencia_s: { mediana: number|null, minimo: number|null, maximo: number|null },
  *          buracos_acima_de_3min: string[], resultados: Evento[], erros: Evento[],
  *          publicacoes: number, eventos: number, publicacoes_hora?: Record<string, number> },
@@ -600,6 +601,25 @@ function dentroDasHorasDeLeitura(quando = new Date()) {
 const ehHojeBase = (d) =>
 	d === new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Lisbon' });
 
+/**
+ * As tabelas da fonte a que falta uma equipa que já jogou — "da fonte" e não "da APL", porque
+ * a consola também tem a vista da FPP.
+ *
+ * De 01/12 a 08/12/2026 a série H e a série L de sub-17 saíram com três equipas em vez de
+ * quatro, e soube-se por um email ao dono. **Fica fora do farol de propósito**: o farol diz se
+ * a nossa cadeia está bem, e está — publicámos o que a fonte publicava. Mas a app está a
+ * mostrar uma tabela incompleta a quem a abre, e isso tem de se ver aqui no próprio dia.
+ *
+ * @param {{ id: number, nome: string | null, faltam: string[] }[] | null | undefined} lista
+ */
+export function tabelasIncompletas(lista) {
+	if (!lista?.length) return '';
+	const itens = lista
+		.map((t) => `<li>${esc(t.nome ?? `prova ${t.id}`)}: falta ${t.faltam.map(esc).join(', ')}</li>`)
+		.join('');
+	return `<div class="incompletas"><p><span class="pior">${lista.length === 1 ? 'Uma tabela da fonte' : `${lista.length} tabelas da fonte`} sem equipas que já jogaram</span> — publicamos a tabela tal como a fonte a dá; confirmar lá.</p><ul>${itens}</ul></div>`;
+}
+
 /** @param {Consola} dados */
 export function pagina({
 	dia,
@@ -849,6 +869,9 @@ export function pagina({
  .estado b { font-size:1.25rem; letter-spacing:-.01em }
  .estado .porque { color:var(--texto2); font-size:.85rem }
  .estado .porque span { color:var(--mal); font-weight:600 }
+ .incompletas { margin-top:10px; font-size:.85rem; color:var(--texto2) }
+ .incompletas .pior { font-weight:600 }
+ .incompletas ul { margin:4px 0 0; padding-left:18px }
 
  .paineis { display:grid; grid-template-columns:repeat(6,1fr); gap:16px }
  @media (max-width:1400px) { .paineis { grid-template-columns:repeat(3,1fr) } }
@@ -1049,6 +1072,7 @@ export function pagina({
 		}
       </span>
     </div>
+    ${tabelasIncompletas(estado?.tabelas_incompletas)}
   </section>
 
   <div class="l12 paineis">

@@ -1,0 +1,98 @@
+name: DEV · Seguir jogos no contentor
+
+# **O botão para o contentor seguir jogos ao vivo, a partir do telemóvel.** Nasceu a 08/12/2026:
+# o dono estava fora do Mac, pediu-me para pôr o contentor a seguir três jogos, e eu não pude — o
+# pedido precisa da `CHAVE_CONTENTOR`, e a única cópia à mão estava no histórico de um terminal
+# dele. Aqui a chave é a que a GitHub já guarda para o "DEV · Ronda no contentor".
+#
+# **O botão em si não faz pedido nenhum à APL.** A hora dos jogos sai da agenda do site de testes,
+# no nosso CDN (ver `scripts/plano_do_contentor.py`), e o resto é falar com o Worker do contentor.
+# **O que custa é o que o contentor faz depois**: a 08/12/2026, três jogos das 14:30 às 16:12
+# foram 303 pedidos (300 fichas e 3 tabelas). Ligar o modo automático soma ~210–250 por dia com um
+# jogo, quase tudo na ronda depois dos jogos — ver "Fase 2" em `docs/02-arquitetura-e-stack.md`.
+#
+# **Seguir substitui o plano que houver.** Para juntar jogos a um plano, escrevem-se todos.
+
+on:
+  workflow_dispatch:
+    inputs:
+      accao:
+        description: O que fazer
+        type: choice
+        default: seguir os jogos indicados
+        options:
+          - seguir os jogos indicados
+          - ver o estado
+          - cancelar o plano
+          - ligar o modo automático
+          - desligar o modo automático
+      jogos:
+        description: Os números dos jogos (o que está no endereço do jogo), separados por espaços ou vírgulas — só para seguir
+        required: false
+        default: ''
+
+# os pedidos ao Worker mudam o mesmo plano: um de cada vez
+concurrency:
+  group: contentor-plano
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plano:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ENDERECO: https://ok4sticks-raspador-dev.torneiopa.workers.dev
+      # os valores escritos no botão entram por variáveis e nunca dentro do `run`: um `${{ }}`
+      # no meio do shell deixava um texto escrito no campo correr como comando
+      ACCAO: ${{ inputs.accao }}
+      JOGOS: ${{ inputs.jogos }}
+      CHAVE: ${{ secrets.CHAVE_CONTENTOR }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+          sparse-checkout-cone-mode: true
+
+      - name: O pedido ao contentor
+        run: |
+          set -euo pipefail
+          auth="Authorization: Bearer $CHAVE"
+          resumo() { echo "$1" >> "$GITHUB_STEP_SUMMARY"; }
+          case "$ACCAO" in
+            "seguir os jogos indicados")
+              # o script recusa o plano inteiro se um só número estiver mal, e diz porquê
+              if ! corpo=$(python3 scripts/plano_do_contentor.py "$JOGOS" 2> linhas.txt); then
+                cat linhas.txt
+                resumo "### Recusado"; resumo ""; resumo "$(cat linhas.txt)"
+                exit 1
+              fi
+              resumo "### Os jogos pedidos"; resumo ""
+              while IFS= read -r l; do resumo "- $l"; done < linhas.txt
+              r=$(curl -sS --max-time 30 -X POST -H "$auth" -H 'Content-Type: application/json' \
+                    -d "$corpo" "$ENDERECO/aovivo")
+              ;;
+            "ver o estado") r='' ;;
+            "cancelar o plano")
+              r=$(curl -sS --max-time 30 -X POST -H "$auth" "$ENDERECO/aovivo/cancelar") ;;
+            "ligar o modo automático")
+              r=$(curl -sS --max-time 30 -X POST -H "$auth" -H 'Content-Type: application/json' \
+                    -d '{"ligado": true}' "$ENDERECO/automatico") ;;
+            "desligar o modo automático")
+              r=$(curl -sS --max-time 30 -X POST -H "$auth" -H 'Content-Type: application/json' \
+                    -d '{"ligado": false}' "$ENDERECO/automatico") ;;
+            *) echo "::error::acção desconhecida: $ACCAO"; exit 1 ;;
+          esac
+          if [ -n "$r" ]; then
+            echo "resposta: $r"
+            resumo ""; resumo "Resposta do contentor: \`$r\`"
+            case "$r" in *'"erro"'*|'sem chave'*) echo "::error::o contentor recusou — ver acima"; exit 1 ;; esac
+          fi
+
+      - name: Como ficou
+        run: |
+          set -euo pipefail
+          e=$(curl -sS --max-time 30 -H "Authorization: Bearer $CHAVE" "$ENDERECO/estado")
+          echo "$e" | python3 scripts/plano_do_contentor.py --resumo | tee -a "$GITHUB_STEP_SUMMARY"
