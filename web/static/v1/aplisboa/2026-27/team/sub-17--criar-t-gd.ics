@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10238@hoquei.pages.dev
-DTSTAMP:20261212T000000Z
-DTSTART:20261212T123000Z
-DTEND:20261212T140000Z
-SUMMARY:🏑 Sub-17 🏑 CD Mafra vs Criar-T GD
-LOCATION:Pavilhão Clube Desportivo de Mafra
-DESCRIPTION:CD Mafra 1–22 Criar-T GD\nCAMP. REG. SUB-17 - 2ª FASE · Sé
- rie M · SUB-17\nPAV. MAFRA\nhttps://hoquei.pages.dev/jogo/10238\nDados da
-  Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10238
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10240@hoquei.pages.dev
 DTSTAMP:20270109T000000Z
 DTSTART:20270109T150000Z

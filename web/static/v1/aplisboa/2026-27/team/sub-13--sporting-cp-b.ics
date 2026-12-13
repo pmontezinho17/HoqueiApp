@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10139@hoquei.pages.dev
-DTSTAMP:20261212T000000Z
-DTSTART:20261212T160000Z
-DTEND:20261212T173000Z
-SUMMARY:🏑 Sub-13 🏑 FSE/AJ Salesiana vs Sporting CP B
-LOCATION:Salesianos do Estoril
-DESCRIPTION:FSE/AJ Salesiana 1–6 Sporting CP B\nCAMP. REG. SUB-13 - 2ª F
- ASE · Série H · SUB-13\nPAV. SALESIANA\nhttps://hoquei.pages.dev/jogo/1
- 0139\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10139
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10141@hoquei.pages.dev
 DTSTAMP:20270109T000000Z
 DTSTART:20270109T144500Z
