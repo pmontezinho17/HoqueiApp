@@ -62,8 +62,8 @@
    "hora": "15:00:00",
    "casa": "S ALENQUER BENFICA",
    "fora": "HC SINTRA",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 7,
+   "golos_fora": 3,
    "recinto": "PAV.S.ALENQUER E BENFICA",
    "ao_vivo": false
   },
@@ -76,8 +76,8 @@
    "hora": "13:45:00",
    "casa": "FSE/AJ SALESIANA A",
    "fora": "CRIAR-T GD",
-   "golos_casa": 5,
-   "golos_fora": 2,
+   "golos_casa": 10,
+   "golos_fora": 3,
    "recinto": "PAV. SALESIANA",
    "ao_vivo": false
   },
