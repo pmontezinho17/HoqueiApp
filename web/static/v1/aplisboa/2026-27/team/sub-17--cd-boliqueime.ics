@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10228@hoquei.pages.dev
-DTSTAMP:20261212T000000Z
-DTSTART:20261212T180000Z
-DTEND:20261212T193000Z
-SUMMARY:🏑 Sub-17 🏑 AD Oeiras B vs CD Boliqueime
-LOCATION:Sports Association of Oeiras
-DESCRIPTION:AD Oeiras B 4–2 CD Boliqueime\nCAMP. REG. SUB-17 - 2ª FASE 
- · Série L · SUB-17\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/1022
- 8\nDados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10228
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10231@hoquei.pages.dev
 DTSTAMP:20261219T000000Z
 DTSTART:20261219T183000Z

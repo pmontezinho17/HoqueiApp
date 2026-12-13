@@ -8,17 +8,4 @@ X-WR-CALDESC:Jogos de HC Lourinhã (Benjamins)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:jogo-10088@hoquei.pages.dev
-DTSTAMP:20261212T000000Z
-DTSTART:20261212T144500Z
-DTEND:20261212T161500Z
-SUMMARY:🏑 Benjamins 🏑 Sporting CP vs HC Lourinhã
-LOCATION:Pavilhão do Sacavenense ( Hóquei Formação SCP)
-DESCRIPTION:Sporting CP 11–2 HC Lourinhã\nENCONTROS DISTRITAIS BENJAMINS
-  - 1ª FASE NIVEL II · Série C · BENJAMINS\nPAV.G.S.SACAVENENSE\nhttps:
- //hoquei.pages.dev/jogo/10088\nDados da Associação de Patinagem de Lisbo
- a. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10088
-END:VEVENT
 END:VCALENDAR

@@ -9,19 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10103@hoquei.pages.dev
-DTSTAMP:20261212T000000Z
-DTSTART:20261212T180000Z
-DTEND:20261212T193000Z
-SUMMARY:🏑 Sub-13 🏑 CD Paço Arcos A vs UD Vilafranquense
-LOCATION:Pavilhão do Clube Desportivo de Paço de Arcos (CDPA)
-DESCRIPTION:CD Paço Arcos A 5–2 UD Vilafranquense\nCAMP. REG. SUB-13 - 2
- ª FASE · Série E · SUB-13\nPAV. PAÇO DE ARCOS\nhttps://hoquei.pages.d
- ev/jogo/10103\nDados da Associação de Patinagem de Lisboa. Site não ofi
- cial.
-URL:https://hoquei.pages.dev/jogo/10103
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10099@hoquei.pages.dev
 DTSTAMP:20261219T000000Z
 DTSTART:20261219T200000Z

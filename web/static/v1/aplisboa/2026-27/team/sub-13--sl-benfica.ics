@@ -9,18 +9,6 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:jogo-10116@hoquei.pages.dev
-DTSTAMP:20261212T000000Z
-DTSTART:20261212T163000Z
-DTEND:20261212T180000Z
-SUMMARY:🏑 Sub-13 🏑 AD Oeiras A vs SL Benfica
-LOCATION:Sports Association of Oeiras
-DESCRIPTION:AD Oeiras A 2–6 SL Benfica\nCAMP. REG. SUB-13 - 2ª FASE · S
- érie F · SUB-13\nPAV. A.D.OEIRAS\nhttps://hoquei.pages.dev/jogo/10116\nD
- ados da Associação de Patinagem de Lisboa. Site não oficial.
-URL:https://hoquei.pages.dev/jogo/10116
-END:VEVENT
-BEGIN:VEVENT
 UID:jogo-10114@hoquei.pages.dev
 DTSTAMP:20261217T000000Z
 DTSTART:20261217T194500Z
