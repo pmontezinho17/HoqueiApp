@@ -49,7 +49,7 @@
    "casa": "AE FISICA D B",
    "fora": "A STUART HCM A",
    "golos_casa": 1,
-   "golos_fora": 5,
+   "golos_fora": 6,
    "recinto": "PAV.PROF.JOÃO CAMPELO",
    "ao_vivo": false
   },
@@ -62,8 +62,8 @@
    "hora": "14:00:00",
    "casa": "AD OEIRAS B",
    "fora": "FSE/AJ SALESIANA B",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 1,
+   "golos_fora": 0,
    "recinto": "PAV. A.D.OEIRAS",
    "ao_vivo": false
   },
