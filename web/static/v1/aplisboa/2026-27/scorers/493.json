@@ -1,12 +1,77 @@
 {
  "competicao_id": 493,
- "jogos_considerados": 2,
+ "jogos_considerados": 3,
  "jogadores": [
+  {
+   "nome": "AFONSO COSTA",
+   "equipa": "AD OEIRAS B",
+   "jogos": 1,
+   "numero": "4",
+   "golos": 4,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARIA ROCHA",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 1,
+   "numero": "6",
+   "golos": 3,
+   "assistencias": 2,
+   "defesas": 0,
+   "pontos": 5,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "SANTIAGO REIS",
+   "equipa": "AD OEIRAS B",
+   "jogos": 1,
+   "numero": "8",
+   "golos": 3,
+   "assistencias": 2,
+   "defesas": 0,
+   "pontos": 5,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "BALTASAR PELIZ",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 1,
+   "numero": "7",
+   "golos": 2,
+   "assistencias": 2,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
   {
    "nome": "DIOGO REIS",
    "equipa": "A STUART HCM A",
    "jogos": 1,
    "numero": "11",
+   "golos": 2,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARIANA GOARMON",
+   "equipa": "FSE/AJ SALESIANA B",
+   "jogos": 1,
+   "numero": "6",
    "golos": 2,
    "assistencias": 0,
    "defesas": 0,
@@ -24,6 +89,58 @@
    "assistencias": 0,
    "defesas": 0,
    "pontos": 2,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "VALENTIM SANTOS",
+   "equipa": "SC TORRES",
+   "jogos": 1,
+   "numero": "9",
+   "golos": 2,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MANUEL FIRMO",
+   "equipa": "AD OEIRAS B",
+   "jogos": 1,
+   "numero": "5",
+   "golos": 1,
+   "assistencias": 2,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "JOANA DUARTE",
+   "equipa": "AD OEIRAS B",
+   "jogos": 1,
+   "numero": "7",
+   "golos": 1,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "ALBERTO NÓVOA",
+   "equipa": "AD OEIRAS B",
+   "jogos": 1,
+   "numero": "3",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -68,6 +185,32 @@
    "vermelhos": 0
   },
   {
+   "nome": "RAFAEL GARCIA",
+   "equipa": "FSE/AJ SALESIANA B",
+   "jogos": 1,
+   "numero": "8",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "TIAGO SILVA",
+   "equipa": "SC TORRES",
+   "jogos": 1,
+   "numero": "7",
+   "golos": 1,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 1,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "VASCO SANCHES",
    "equipa": "AE FISICA D B",
    "jogos": 1,
@@ -81,10 +224,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "MATILDE VENTURA",
-   "equipa": "A STUART HCM A",
+   "nome": "LOURENÇO CARVALHO",
+   "equipa": "AD OEIRAS B",
    "jogos": 1,
-   "numero": "77",
+   "numero": "9",
    "golos": 0,
    "assistencias": 1,
    "defesas": 0,
@@ -94,10 +237,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "SANTIAGO REIS",
-   "equipa": "AD OEIRAS B",
+   "nome": "MATILDE VENTURA",
+   "equipa": "A STUART HCM A",
    "jogos": 1,
-   "numero": "8",
+   "numero": "77",
    "golos": 0,
    "assistencias": 1,
    "defesas": 0,
@@ -120,32 +263,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "AFONSO COSTA",
-   "equipa": "AD OEIRAS B",
-   "jogos": 1,
-   "numero": "4",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "ALBERTO NÓVOA",
-   "equipa": "AD OEIRAS B",
-   "jogos": 1,
-   "numero": "3",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "ALICE ALVES",
    "equipa": "AE FISICA D B",
    "jogos": 1,
@@ -159,10 +276,36 @@
    "vermelhos": 0
   },
   {
+   "nome": "ANTÓNIO CORREIA",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 1,
+   "numero": "8",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "DANIEL ALVES",
    "equipa": "AE FISICA D B",
    "jogos": 1,
    "numero": "4",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DAVID LEU",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 1,
+   "numero": "2",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -200,6 +343,19 @@
   {
    "nome": "DUARTE CASTRO",
    "equipa": "FSE/AJ SALESIANA B",
+   "jogos": 1,
+   "numero": "2",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "EDUARDO BOTELHO",
+   "equipa": "SC TORRES",
    "jogos": 1,
    "numero": "2",
    "golos": 0,
@@ -250,10 +406,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "GONÇALO POVOA",
-   "equipa": "AE FISICA D B",
+   "nome": "GONÇALO LOURENÇO",
+   "equipa": "SC TORRES",
    "jogos": 1,
-   "numero": "10",
+   "numero": "1",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -263,10 +419,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "JOANA DUARTE",
-   "equipa": "AD OEIRAS B",
+   "nome": "GONÇALO POVOA",
+   "equipa": "AE FISICA D B",
    "jogos": 1,
-   "numero": "7",
+   "numero": "10",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -302,10 +458,49 @@
    "vermelhos": 0
   },
   {
+   "nome": "JOSÉ VIEIRA",
+   "equipa": "SC TORRES",
+   "jogos": 1,
+   "numero": "3",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "JOÃO VENÂNCIO",
    "equipa": "A STUART HCM A",
    "jogos": 1,
    "numero": "67",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "KHEMY XAVIER",
+   "equipa": "SC TORRES",
+   "jogos": 1,
+   "numero": "6",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "LEIGH XAVIER",
+   "equipa": "SC TORRES",
+   "jogos": 1,
+   "numero": "5",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -328,19 +523,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "LOURENÇO CARVALHO",
-   "equipa": "AD OEIRAS B",
-   "jogos": 1,
-   "numero": "9",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "LOURENÇO SIMONS",
    "equipa": "AD OEIRAS B",
    "jogos": 1,
@@ -354,36 +536,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "MANUEL FIRMO",
-   "equipa": "AD OEIRAS B",
-   "jogos": 1,
-   "numero": "5",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "MANUEL MARTINHO",
    "equipa": "AE FISICA D B",
    "jogos": 1,
    "numero": "5",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "MARIANA GOARMON",
-   "equipa": "FSE/AJ SALESIANA B",
-   "jogos": 1,
-   "numero": "6",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -412,17 +568,17 @@
    "numero": "1",
    "golos": 0,
    "assistencias": 0,
-   "defesas": 0,
+   "defesas": 1,
    "pontos": 0,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
   },
   {
-   "nome": "RAFAEL GARCIA",
-   "equipa": "FSE/AJ SALESIANA B",
+   "nome": "RAPHAEL SILVA",
+   "equipa": "CD PAÇO ARCOS A",
    "jogos": 1,
-   "numero": "8",
+   "numero": "1",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -445,10 +601,49 @@
    "vermelhos": 0
   },
   {
+   "nome": "RODRIGO ROUPA",
+   "equipa": "CD PAÇO ARCOS A",
+   "jogos": 1,
+   "numero": "5",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "VALENTIM PINTO",
+   "equipa": "SC TORRES",
+   "jogos": 1,
+   "numero": "4",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "VASCO RODRIGUES",
    "equipa": "FSE/AJ SALESIANA B",
    "jogos": 1,
    "numero": "9",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "VICENTE VILHENA",
+   "equipa": "SC TORRES",
+   "jogos": 1,
+   "numero": "8",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -471,6 +666,12 @@
    "vermelhos": 0
   }
  ],
- "tem_defesas": false,
- "defesas_por_equipa": []
+ "tem_defesas": true,
+ "defesas_por_equipa": [
+  {
+   "equipa": "AD OEIRAS B",
+   "contra": 1,
+   "defendidos": 1
+  }
+ ]
 }

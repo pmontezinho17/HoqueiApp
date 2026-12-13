@@ -150,8 +150,8 @@
    "hora": "15:00:00",
    "casa": "HC LOURINHÃ",
    "fora": "CD PAÇO ARCOS B",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 1,
+   "golos_fora": 5,
    "recinto": "PAV. PAÇO DE ARCOS",
    "ao_vivo": false
   },
@@ -218,6 +218,20 @@
     },
     {
      "posicao": 2,
+     "equipa": "CD PAÇO ARCOS B",
+     "logo": "/intranet/logos/7.png",
+     "jogos": 5,
+     "vitorias": 2,
+     "empates": 2,
+     "derrotas": 1,
+     "golos_marcados": 16,
+     "golos_sofridos": 10,
+     "diferenca": 6,
+     "racio": 1.6,
+     "pontos": 8
+    },
+    {
+     "posicao": 3,
      "equipa": "CRIAR-T GD",
      "logo": "/intranet/logos/17.png",
      "jogos": 5,
@@ -231,30 +245,16 @@
      "pontos": 7
     },
     {
-     "posicao": 3,
-     "equipa": "CD PAÇO ARCOS B",
-     "logo": "/intranet/logos/7.png",
-     "jogos": 4,
-     "vitorias": 1,
-     "empates": 2,
-     "derrotas": 1,
-     "golos_marcados": 11,
-     "golos_sofridos": 9,
-     "diferenca": 2,
-     "racio": 1.22,
-     "pontos": 5
-    },
-    {
      "posicao": 4,
      "equipa": "HC LOURINHÃ",
      "logo": "/intranet/logos/21.png",
-     "jogos": 4,
+     "jogos": 5,
      "vitorias": 0,
      "empates": 0,
-     "derrotas": 4,
-     "golos_marcados": 3,
-     "golos_sofridos": 14,
-     "diferenca": -11,
+     "derrotas": 5,
+     "golos_marcados": 4,
+     "golos_sofridos": 19,
+     "diferenca": -15,
      "racio": 0.21,
      "pontos": 0
     }

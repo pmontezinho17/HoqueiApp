@@ -48,8 +48,8 @@
    "hora": "15:45:00",
    "casa": "CACO A",
    "fora": "HC LOURINHÃ",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 0,
+   "golos_fora": 0,
    "recinto": "PAV.C.A.C.OURIQUE",
    "ao_vivo": false
   },
@@ -62,8 +62,8 @@
    "hora": "15:30:00",
    "casa": "AD OEIRAS A",
    "fora": "AE FISICA D A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 3,
+   "golos_fora": 1,
    "recinto": "PAV. A.D.OEIRAS",
    "ao_vivo": false
   },
@@ -76,8 +76,8 @@
    "hora": "14:30:00",
    "casa": "SPORTING CP A",
    "fora": "PAREDE FC A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 9,
+   "golos_fora": 2,
    "recinto": "PAV.G.S.SACAVENENSE",
    "ao_vivo": false
   },

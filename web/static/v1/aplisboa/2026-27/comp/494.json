@@ -62,8 +62,8 @@
    "hora": "14:30:00",
    "casa": "A STUART HCM B",
    "fora": "CACO B",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 12,
+   "golos_fora": 0,
    "recinto": "PAV.C.A.C.OURIQUE",
    "ao_vivo": false
   },
