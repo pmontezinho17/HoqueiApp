@@ -48,8 +48,8 @@
    "hora": "11:15:00",
    "casa": "AE FISICA D B",
    "fora": "A STUART HCM A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 1,
+   "golos_fora": 5,
    "recinto": "PAV.PROF.JOÃO CAMPELO",
    "ao_vivo": false
   },
