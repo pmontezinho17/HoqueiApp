@@ -48,8 +48,8 @@
    "hora": "17:30:00",
    "casa": "PAREDE FC B",
    "fora": "CD PAÇO ARCOS B",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 7,
+   "golos_fora": 3,
    "recinto": "PAV. PAREDE",
    "ao_vivo": false
   },

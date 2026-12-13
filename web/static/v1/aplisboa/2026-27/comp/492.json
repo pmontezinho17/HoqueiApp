@@ -48,8 +48,8 @@
    "hora": "20:00:00",
    "casa": "UD VILAFRANQUENSE A",
    "fora": "APAC TOJAL",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 6,
+   "golos_fora": 1,
    "recinto": "PAV. VILAFRANQUENSE",
    "ao_vivo": false
   },

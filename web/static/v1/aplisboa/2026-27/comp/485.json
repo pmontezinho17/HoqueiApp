@@ -151,7 +151,7 @@
    "casa": "HC LOURINHÃ",
    "fora": "CD PAÇO ARCOS B",
    "golos_casa": 1,
-   "golos_fora": 5,
+   "golos_fora": 8,
    "recinto": "PAV. PAÇO DE ARCOS",
    "ao_vivo": false
   },
@@ -224,10 +224,10 @@
      "vitorias": 2,
      "empates": 2,
      "derrotas": 1,
-     "golos_marcados": 16,
+     "golos_marcados": 19,
      "golos_sofridos": 10,
-     "diferenca": 6,
-     "racio": 1.6,
+     "diferenca": 9,
+     "racio": 1.9,
      "pontos": 8
     },
     {
@@ -253,9 +253,9 @@
      "empates": 0,
      "derrotas": 5,
      "golos_marcados": 4,
-     "golos_sofridos": 19,
-     "diferenca": -15,
-     "racio": 0.21,
+     "golos_sofridos": 22,
+     "diferenca": -18,
+     "racio": 0.18,
      "pontos": 0
     }
    ]

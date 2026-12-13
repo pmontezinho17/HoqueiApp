@@ -1,12 +1,12 @@
 {
  "competicao_id": 491,
  "nome": "ENCONTROS DISTRITAIS ESCOLARES - 2ª FASE NIVEL I - SERIE F",
- "jogos_lidos": 1,
- "jogos_sem_boletim": 2,
+ "jogos_lidos": 3,
+ "jogos_sem_boletim": 0,
  "linhas": [
   {
    "posicao": 1,
-   "equipa": "SPORTING CP A",
+   "equipa": "AD OEIRAS A",
    "jogos": 1,
    "participantes": 10,
    "bonificacao": 14,
@@ -17,6 +17,50 @@
   },
   {
    "posicao": 2,
+   "equipa": "CACO A",
+   "jogos": 1,
+   "participantes": 10,
+   "bonificacao": 14,
+   "penalizacao": 0,
+   "pontos": 14,
+   "media": 14.0,
+   "por_confirmar": 0
+  },
+  {
+   "posicao": 3,
+   "equipa": "SPORTING CP A",
+   "jogos": 1,
+   "participantes": 10,
+   "bonificacao": 14,
+   "penalizacao": 0,
+   "pontos": 14,
+   "media": 14.0,
+   "por_confirmar": 0
+  },
+  {
+   "posicao": 4,
+   "equipa": "AE FISICA D A",
+   "jogos": 1,
+   "participantes": 10,
+   "bonificacao": 11,
+   "penalizacao": 0,
+   "pontos": 11,
+   "media": 11.0,
+   "por_confirmar": 0
+  },
+  {
+   "posicao": 5,
+   "equipa": "HC LOURINHÃ",
+   "jogos": 1,
+   "participantes": 10,
+   "bonificacao": 11,
+   "penalizacao": 0,
+   "pontos": 11,
+   "media": 11.0,
+   "por_confirmar": 0
+  },
+  {
+   "posicao": 6,
    "equipa": "PAREDE FC A",
    "jogos": 1,
    "participantes": 10,
