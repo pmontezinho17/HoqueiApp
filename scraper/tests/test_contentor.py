@@ -338,3 +338,48 @@ class TestOPlanoDaAgenda:
 
     def test_sem_agenda_o_plano_e_vazio_e_nao_rebenta(self, tmp_path):
         assert contentor.plano_da_agenda(tmp_path, datetime(2026, 12, 5, 23, 30)) == []
+
+
+class TestASementeEOCaminhoDeVolta:
+    """A troca de 13/12/2026: o arquivo nasce do git, e volta ao git se for preciso."""
+
+    def _arvore(self, raiz, texto="{}"):
+        (raiz / "v1" / "aplisboa" / "2026-27").mkdir(parents=True)
+        (raiz / "v1" / "aplisboa" / "2026-27" / "agenda.json").write_text(texto)
+        (raiz / "emblemas").mkdir()
+        (raiz / "emblemas" / "0.webp").write_bytes(b"x")
+
+    def test_semeia_o_arquivo_a_partir_da_arvore_do_git(self, tmp_path):
+        self._arvore(tmp_path)
+        balde = BaldeFalso()
+        assert contentor.semear(balde, tmp_path)["codigo"] == 0
+        fora = tmp_path / "fora"
+        contentor.abrir(balde.objectos[contentor.ESTADO], fora)
+        assert (fora / "v1" / "aplisboa" / "2026-27" / "agenda.json").read_text() == "{}"
+        assert (fora / "emblemas" / "0.webp").exists()
+
+    def test_nao_se_poe_por_cima_de_um_arquivo_que_ja_exista(self, tmp_path):
+        self._arvore(tmp_path)
+        balde = BaldeFalso({contentor.ESTADO: b"o mais novo"})
+        assert contentor.semear(balde, tmp_path)["codigo"] == 3
+        assert balde.objectos[contentor.ESTADO] == b"o mais novo"
+        assert contentor.semear(balde, tmp_path, por_cima=True)["codigo"] == 0
+        assert balde.objectos[contentor.ESTADO] != b"o mais novo"
+
+    def test_sem_arvore_nao_semeia_nada(self, tmp_path):
+        balde = BaldeFalso()
+        assert contentor.semear(balde, tmp_path)["codigo"] == 2
+        assert contentor.ESTADO not in balde.objectos
+
+    def test_o_caminho_de_volta_poe_o_arquivo_do_balde_sobre_o_git(self, tmp_path):
+        novo = tmp_path / "novo"
+        self._arvore(novo, '{"jogos": [1]}')
+        balde = BaldeFalso()
+        contentor.semear(balde, novo)
+        git = tmp_path / "git"
+        self._arvore(git, "{}")
+        assert contentor.trazer(balde, git)["codigo"] == 0
+        assert (git / "v1" / "aplisboa" / "2026-27" / "agenda.json").read_text() == '{"jogos": [1]}'
+
+    def test_sem_arquivo_no_balde_nao_traz_nada(self, tmp_path):
+        assert contentor.trazer(BaldeFalso(), tmp_path)["codigo"] == 3

@@ -42,7 +42,7 @@
  * segunda saísse também como `1.0`, a caixa não apareceria a ninguém e os seis pontos que o
  * dono reviu nunca seriam lidos. Daí 1.1.
  */
-export const VERSAO = '1.15';
+export const VERSAO = '1.16';
 
 /**
  * **O número que se vê sobe uma vez por entrega; o site de testes ganha uma marca por cima.**
@@ -155,8 +155,8 @@ export type Novidade = {
  */
 export const NOVIDADES: Novidade[] = [
 	{
-		versao: '1.15',
-		data: '2026-12-14',
+		versao: '1.16',
+		data: '2026-12-21',
 		pontos: [
 			{
 				tipo: 'novo',
@@ -170,6 +170,18 @@ export const NOVIDADES: Novidade[] = [
 				texto:
 					'Por baixo dos dias há agora um botão por liga — Todos, APL, Placard, Feminino, 2.ª e 3.ª Divisão e Sub-23 —, cada um com quantos jogos tem nesse dia. Ao lado escolhes o escalão na APL, ou a zona numa liga nacional.'
 			},
+		]
+	},
+	{
+		versao: '1.15',
+		data: '2026-12-14',
+		pontos: [
+			{
+				tipo: 'corrigido',
+				titulo: '⏱️ Um jogo por começar já não mostra 0–0',
+				texto:
+					'Nos minutos antes do apito, um jogo aparecia às vezes com 0–0, como se já estivesse a decorrer ou tivesse acabado empatado. Agora, até a associação dar o jogo como começado, aparece só a hora marcada.'
+			}
 		]
 	},
 	{

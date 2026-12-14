@@ -116,6 +116,31 @@ def ronda_na_arvore(balde: r2.Balde, raiz: pathlib.Path, publicar=None, prejogo=
             "segundos": round(time.monotonic() - t0, 1)}
 
 
+def semear(balde, raiz: pathlib.Path, *, por_cima: bool = False) -> dict:
+    """**A semente do arquivo de produção**, na troca de 13/12/2026 (`docs/02`, "A fase 2 em
+    produção"): o `estado/v1.tar.gz` feito da árvore commitada, que é a que está no ar. **0 pedidos
+    à APL.** Recusa pôr-se por cima de um arquivo que já exista: depois da troca, o do balde é o
+    mais novo, e o do git ficou para trás — a menos que se peça (`por_cima`), para voltar a trocar
+    depois de um regresso às Actions."""
+    if not (raiz / "v1").is_dir():
+        return {"codigo": 2, "erro": f"não há {raiz / 'v1'} — nada a semear"}
+    if not por_cima and balde.obter(ESTADO) is not None:
+        return {"codigo": 3, "erro": f"o balde já tem {ESTADO}, e é mais novo do que o git — nada feito"}
+    novo = fechar(raiz)
+    balde.por(ESTADO, novo, "application/gzip")
+    return {"codigo": 0, "arquivo_mib": round(len(novo) / 2**20, 2)}
+
+
+def trazer(balde, raiz: pathlib.Path) -> dict:
+    """**O caminho de volta**: o arquivo do balde aberto sobre a árvore do git, para as Actions
+    voltarem a partir do estado mais novo. O workflow comita-o. **0 pedidos à APL.**"""
+    arquivo = balde.obter(ESTADO)
+    if arquivo is None:
+        return {"codigo": 3, "erro": f"o balde não tem {ESTADO} — nada a trazer"}
+    abrir(arquivo, raiz)
+    return {"codigo": 0, "arquivo_mib": round(len(arquivo) / 2**20, 2)}
+
+
 #: quanto à frente olha o plano que a ronda deixa ao Worker: o resto de hoje e amanhã inteiro
 PLANO_HORAS = 36
 
@@ -343,7 +368,7 @@ def _avisar_o_worker(estado: dict) -> None:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="hoquei.contentor", description=__doc__.splitlines()[0])
-    p.add_argument("tarefa", choices=["ronda", "aovivo"])
+    p.add_argument("tarefa", choices=["ronda", "aovivo", "semear", "trazer"])
     p.add_argument("--raiz", default="/tmp/static")
     p.add_argument("--jogos", default="", help="no `aovivo`: os ids a seguir, separados por vírgulas")
     p.add_argument("--noite", action="store_true",
@@ -352,6 +377,8 @@ def main(argv=None) -> int:
                    help="no `aovivo`: fazer a ronda depois dos jogos (modo automático)")
     p.add_argument("--intervalo", type=float, default=INTERVALO_PILOTO,
                    help="no `aovivo`: segundos entre pedidos à fonte (DEV 2, produção 1)")
+    p.add_argument("--por-cima", action="store_true",
+                   help="no `semear`: pôr o arquivo do git por cima do que o balde tem")
     p.add_argument("--todos", action="store_true",
                    help="no `aovivo`: seguir todos os jogos do dia, e não só os da lista (produção)")
     a = p.parse_args(argv)
@@ -376,7 +403,11 @@ def main(argv=None) -> int:
         return sair(self, *exc)
     cli.Fonte.__exit__ = contar  # type: ignore[method-assign]
     try:
-        if a.tarefa == "ronda":
+        if a.tarefa == "semear":
+            medida = semear(r2._balde_do_ambiente(), raiz, por_cima=a.por_cima)
+        elif a.tarefa == "trazer":
+            medida = trazer(r2._balde_do_ambiente(), raiz)
+        elif a.tarefa == "ronda":
             medida = ronda(r2._balde_do_ambiente(), raiz, noite=a.noite)
         else:
             ids = [int(x) for x in a.jogos.split(",") if x.strip()]
