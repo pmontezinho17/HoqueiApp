@@ -127,6 +127,9 @@ def _volta_ao_vivo(estados):
 
     def correr(argv):
         assert "--so-jogos" in argv and argv[argv.index("--intervalo") + 1] == "2.0"
+        # o registo do intervalo vai para dentro do arquivo, e não para o `v1` público
+        registo = argv[argv.index("--registo-intervalos") + 1]
+        assert registo.endswith("medicoes/intervalos.jsonl") and "/v1/" not in registo
         destino = __import__("pathlib").Path(argv[argv.index("--destino") + 1])
         estado, decorrer, proximo = next(voltas)
         if estado:
@@ -383,3 +386,16 @@ class TestASementeEOCaminhoDeVolta:
 
     def test_sem_arquivo_no_balde_nao_traz_nada(self, tmp_path):
         assert contentor.trazer(BaldeFalso(), tmp_path)["codigo"] == 3
+
+
+class TestAMedicaoDosIntervalos:
+    def test_o_registo_viaja_no_arquivo_e_le_se_sem_pedidos(self, tmp_path):
+        (tmp_path / "v1").mkdir()
+        (tmp_path / "medicoes").mkdir()
+        (tmp_path / "medicoes" / "intervalos.jsonl").write_text(
+            '{"t": "2026-12-20T10:00:00+00:00", "id": 1, "escalao": "SUB-15", "evento": "entrou"}\n'
+            '{"t": "2026-12-20T10:12:00+00:00", "id": 1, "escalao": "SUB-15", "evento": "saiu"}\n')
+        balde = BaldeFalso({contentor.ESTADO: contentor.fechar(tmp_path)})
+        r = contentor.medir_intervalos(balde, tmp_path / "fora")
+        assert r["codigo"] == 0 and r["por_escalao"]["SUB-15"]["mediana_min"] == 12.0
+        assert balde.ordem == []                       # não escreveu nada no balde

@@ -13,6 +13,8 @@ name: PRODUÇÃO · Contentor — troca e emergência
 # * **ronda de emergência nas Actions** — a ronda do contentor, num runner da GitHub, a partir do
 #   mesmo arquivo. ~59 pedidos. Desliga primeiro o contentor, para nunca haver dois escritores.
 # * **ao vivo de emergência nas Actions** — o ao vivo de hoje, idem, até 5 h. ~100 por jogo.
+# * **medir os intervalos** — quanto dura o intervalo por escalão, do registo que o ciclo ao vivo
+#   deixa no arquivo desde 14/12/2026 (`hoquei.intervalos`). Só lê. 0 pedidos.
 # * **trazer o arquivo de volta ao git** — o caminho de volta para as Actions: o arquivo do balde
 #   comitado no `main`. 0 pedidos. Depois disto, a variável volta a `nao`.
 #
@@ -33,6 +35,7 @@ on:
           - semear o arquivo a partir do git
           - ronda de emergência nas Actions
           - ao vivo de emergência nas Actions
+          - medir os intervalos
           - trazer o arquivo de volta ao git
       por_cima:
         description: Ao semear, pôr o arquivo do git por cima do que o balde já tem (só para voltar a trocar)
@@ -161,6 +164,21 @@ jobs:
           uv run python -m hoquei.contentor aovivo --raiz "$RUNNER_TEMP/static" --jogos "$ids" \
             --intervalo 1 --todos --rondas | tee "$RUNNER_TEMP/saida"
           echo "ao vivo de emergência: \`$(tail -1 "$RUNNER_TEMP/saida")\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Medir os intervalos por escalão — 0 pedidos à APL
+        if: env.ACCAO == 'medir os intervalos'
+        working-directory: scraper
+        run: |
+          set -euo pipefail
+          uv run python -m hoquei.contentor intervalos --raiz "$RUNNER_TEMP/arquivo" | tail -1 | tee "$RUNNER_TEMP/saida"
+          python3 - "$RUNNER_TEMP/saida" >> "$GITHUB_STEP_SUMMARY" <<'PY2'
+          import json, sys
+          d = json.loads(open(sys.argv[1]).read())["intervalos"]
+          print(f"### O intervalo por escalão\n\n{d.get('linhas', 0)} linhas no registo.\n")
+          print("| escalão | jogos | intervalos | mediana (min) | mínimo | máximo |\n|---|---|---|---|---|---|")
+          for e, v in (d.get("por_escalao") or {}).items():
+              print(f"| {e} | {v['jogos']} | {v['intervalos']} | {v['mediana_min']} | {v['minimo_min']} | {v['maximo_min']} |")
+          PY2
 
       - name: Trazer o arquivo de volta ao git — 0 pedidos à APL
         if: env.ACCAO == 'trazer o arquivo de volta ao git'
