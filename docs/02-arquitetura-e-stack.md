@@ -224,8 +224,8 @@ leitor da APL no DEV a duplicar os pedidos.
 |---|---|---|
 | 11/12 (sex) | **A fase 1 em produção** (#319): o balde, a semente (2453 ficheiros), a ligação `DADOS_V1`. **Feito** | dono e eu |
 | 12–13/12 (62 jogos) | O primeiro fim-de-semana de produção a ler do R2. Sábado às 18:00: 35 jogos, 1720 pedidos à APL, 0 falhados, o ao vivo a chegar ao balde num segundo | — |
-| 14–17/12 (1 a 4 jogos/dia) | **O código da fase 2 de produção**, PR a PR, para o `dev` e depois para o `main`; o contentor de produção publicado e a correr o ensaio, sem pedidos e sem escrever no balde | eu; o dono funde e cria dois segredos |
-| 18/12 (sex, 0 jogos) | **A troca:** o arquivo do estado semeado a partir do `main`, o modo automático ligado no contentor de produção, o relógio deixa de lançar as rondas e o ao vivo nas Actions, e os commits "Dados:" acabam | dono dá a ordem; eu o resto |
+| 13/12 (dom, depois dos jogos) | **A troca**, antecipada pelo dono a 12/12 para haver a segunda para testar: o contentor de produção publicado (#324), o arquivo semeado a partir do `main`, o modo automático ligado às 22:43, as Actions caladas pela variável `DADOS_NO_CONTENTOR`. **Feito** — ver "Fase 2 em produção — a troca" | dono e eu |
+| 14–18/12 (1 jogo/dia) | **A semana de prova**, com a rede de emergência nas Actions; e os cortes nos pedidos das rondas que a troca pôs à vista (124 pedidos numa ronda uma hora depois de outra de 112) | eu; o dono valida |
 | 19–20/12 (21 jogos) | **Primeiro fim-de-semana com o ao vivo fora das Actions**, com a ronda de emergência nas Actions pronta a correr do mesmo arquivo | — |
 | 23/12 a 08/01 (0 jogos) | **A fase 3 por inteiro** (os testes lêem uma fotografia datada, o `/v1` sai do build do site) **e a 4** (o ambiente `producao`, o repositório fechado, #316) | eu, com o dono a validar no fim |
 | 09–10/01 (59 jogos) | Primeiro fim-de-semana inteiro na arquitectura nova | — |
@@ -547,6 +547,68 @@ mexe no raspador de produção. Faz-se depois de a medição dizer que o desenho
 decidir: uma leitura da APL, e o que se reparte entre ambientes é a página lida e não o JSON, para
 cada um a interpretar com o seu código — senão o site de testes voltava a depender do raspador de
 produção, que é o que o dono recusou a 30/10/2026.
+
+### Fase 2 em produção — a troca (domingo, 13/12/2026, depois dos jogos)
+
+**A data é do dono, a 12/12/2026:** *"no decorrer da próxima semana temos 1 jogo em cada dia (à
+exceção de sexta), e se fizermos o deploy no domingo após os jogos, temos a segunda-feira para
+testar a nova solução, e corrigi-la durante a semana com poucos jogos"*. O desenho e as razões
+estão na secção "A fase 2 em produção — o desenho (12/12/2026)", acima; aqui ficam as peças e
+a ordem da troca.
+
+**Feita a 13/12/2026, às 22:43**, e a primeira ronda do contentor correu às 23:30 com código 0:
+124 pedidos, 111 MiB, o plano com o jogo de segunda, e o site a servir o que ela escreveu
+(`X-Dados: r2`). Antes da troca apareceu um bloqueio que não estava no guião: as rondas das 18:00,
+20:00 e 22:00 tinham abortado num teste do pré-jogo preso a um número (#328), e o git estava nos
+dados das 16:04. Semear assim punha o contentor a arrancar de um estado velho; corrigiu-se o teste,
+correu-se uma ronda à mão, e só depois se semeou.
+
+**A rede fica até ao fim da semana de 14/12**, por decisão do dono a 13/12: *"no final da semana se
+tudo estiver a correr bem, tiramos a rede"*.
+
+**A fase 2 e o princípio da fase 3 vão juntas.** No dia em que o contentor escreve, a árvore do git
+deixa de ser a mais nova, e quem partir dela põe dados velhos por cima dos novos. Por isso, na
+troca, as rondas e o ao vivo das Actions calam-se, e os commits "Dados:" acabam.
+
+| peça | onde |
+|---|---|
+| O Worker `ok4sticks-raspador`, com o balde de produção, a origem `producao` e o ao vivo de todos os jogos a um pedido por segundo | `worker/raspador/wrangler.producao.toml`, `AMBIENTES` em `src/regras.js` |
+| Quem o publica, a partir do `main`, e recusa com o contentor a trabalhar | "PRODUÇÃO · Publicar o contentor" (`contentor-producao.yml`) |
+| A semente do arquivo, a emergência nas Actions e o caminho de volta | "PRODUÇÃO · Contentor — troca e emergência" (`contentor-troca.yml`), e `semear`/`trazer` no `hoquei.contentor` |
+| O interruptor | a variável do repositório `DADOS_NO_CONTENTOR`: a `sim`, o `dados.yml` não pede, não comita e não escreve no balde, e o `aovivo.yml` não corre |
+
+**A troca, por esta ordem**, depois da ronda das 22:00 e antes das 23:30:
+
+1. **O dono** cria o segredo `CHAVE_CONTENTOR_PRODUCAO`, e funde a 1.15 e este PR. O push publica o
+   site ("Só publicar", 0 pedidos), o observador e o contentor de produção, que corre o ensaio
+   (0 pedidos, não escreve no balde). As três corridas têm de ficar verdes.
+2. **O dono** põe a variável `DADOS_NO_CONTENTOR` a `sim` (Settings → Secrets and variables →
+   Actions → Variables). A partir daqui as Actions não escrevem.
+3. "Troca e emergência" → **semear o arquivo a partir do git**. Recusa com uma ronda das Actions a
+   correr ou em fila. 0 pedidos.
+4. "Troca e emergência" → **ligar o contentor**. Recusa sem a variável a `sim`.
+5. **A prova**, às 23:30: o `/estado` do contentor com a ronda `codigo 0` no histórico e o plano com o
+   jogo de segunda; o `meta.json` do site com o `generated_at` dessa ronda; a consola a contar os
+   pedidos com a origem `producao`.
+
+**Voltar às Actions:** "troca e emergência" → **desligar o contentor**, depois **trazer o arquivo de
+volta ao git** (comita no `main` o estado mais novo), e a variável a `nao`. A ronda seguinte das
+Actions parte dele.
+
+**A rede do primeiro fim-de-semana:** a **ronda de emergência** e o **ao vivo de emergência**, nas
+Actions, a partir do mesmo arquivo. Desligam primeiro o contentor, para nunca haver dois escritores.
+O observador continua a vigiar a idade dos dados e os jogos sem resultado, como antes, e é ele que
+avisa.
+
+**O que fica para depois da troca:** o relógio continua a lançar o `dados.yml` e o `aovivo.yml`
+nas horas de sempre — saem sem pedir nada, e o `dados.yml` das 23:30 tira a fotografia do dia a
+partir do arquivo do balde. Ensiná-lo a vigiar o contentor e a lançar a emergência sozinho é a peça
+seguinte, com a semana de poucos jogos para a fazer.
+
+**E um limite conhecido: os emblemas novos.** Um clube que apareça pela primeira vez traz o
+emblema para o arquivo do balde, mas os emblemas são ficheiros do site, e o site só os leva quando
+o Pages é publicado a partir do git — que já não os tem. Até à fase 3 servir os emblemas do balde,
+um emblema novo fica pelo emblema por omissão. Acontece poucas vezes por época.
 
 ## Contrato de dados (v1)
 
