@@ -35,6 +35,7 @@ from .rondas import (TOLERANCIA, acumular_pedidos, contar, diario_de, quedas,
                      registar, ultima)
 from .provas_a_pedir import pedir_tabela, resumir
 from . import tabelas_incompletas
+from . import intervalos
 
 
 def _temporada_corrente(fonte: Fonte) -> int:
@@ -768,6 +769,10 @@ def comando_aovivo(args) -> int:
             comecou = not por_comecar(fx.situacao or fx.estado)
             alvo = destino / "match" / f"{j['id']}.json"
             antigo = json.loads(alvo.read_text()) if alvo.exists() else {}
+            if (registo := getattr(args, "registo_intervalos", None)):
+                # a medição do intervalo por escalão (14/12/2026): a mesma ficha, 0 pedidos
+                intervalos.registar(pathlib.Path(registo), j, antigo.get("periodo"), fx.periodo,
+                                    _agora())
             dados = para_dicionario(fx)
             if not comecou:
                 dados["golos_casa"] = dados["golos_fora"] = None
@@ -1487,6 +1492,9 @@ def main(argv=None) -> int:
     v.add_argument("--cada-atraso", type=int, default=10, metavar="N",
                    help="de quantas em quantas rondas se vai buscar os jogos de hoje que "
                         "ficaram sem resultado (default 10, ou 5 min a 30 s por ronda)")
+    v.add_argument("--registo-intervalos", default=None, metavar="FICHEIRO",
+                   help="escrever aqui a hora a que cada jogo entra e sai do intervalo — ver "
+                        "`hoquei.intervalos`; sem isto não se regista nada")
     v.add_argument("--so-jogos", default=None, metavar="IDS",
                    help="seguir só estes jogos, ids separados por vírgulas (o piloto do site de "
                         "testes, 05/12/2026); sem isto, todos")

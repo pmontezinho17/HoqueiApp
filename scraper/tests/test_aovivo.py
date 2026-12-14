@@ -927,3 +927,33 @@ def test_o_ciclo_ao_vivo_tambem_escreve_as_tabelas_incompletas(tmp_path, monkeyp
     _correr(tmp_path, _ficha(None, "2ª Parte", "7:42", "2ª Parte (7:42)", 2, 1), monkeypatch)
     meta = json.loads((tmp_path / "meta.json").read_text())
     assert meta["tabelas_incompletas"] == [{"id": COMP, "nome": "P", "faltam": ["B"]}]
+
+
+class TestORegistoDoIntervalo:
+    """A medição do intervalo por escalão (14/12/2026): o ciclo escreve a hora a que vê um jogo entrar
+    e sair do intervalo, com a ficha que já pediu — 0 pedidos a mais."""
+
+    def _volta(self, tmp_path, monkeypatch, periodo, situacao):
+        registo = tmp_path / "medicoes" / "intervalos.jsonl"
+        monkeypatch.setattr(cli, "Fonte", _FonteFalsa)
+        monkeypatch.setattr(cli, "ficha", lambda _h, _i: _ficha(None, periodo, None, situacao, 2, 1))
+        assert cli.comando_aovivo(_args(tmp_path, registo_intervalos=str(registo))) == 0
+        return registo
+
+    def test_regista_a_entrada_e_a_saida_e_nada_entre_elas(self, tmp_path, monkeypatch):
+        _agenda(tmp_path)
+        self._volta(tmp_path, monkeypatch, "1ª Parte", "1ª Parte (0:12)")
+        self._volta(tmp_path, monkeypatch, "Intervalo", "Intervalo")
+        self._volta(tmp_path, monkeypatch, "Intervalo", "Intervalo")
+        registo = self._volta(tmp_path, monkeypatch, "2ª Parte", "2ª Parte (24:50)")
+        linhas = [json.loads(l) for l in registo.read_text().splitlines()]
+        assert [l["evento"] for l in linhas] == ["entrou", "saiu"]
+        assert {l["escalao"] for l in linhas} == {"SUB-15"}
+        assert all(l["id"] == ID for l in linhas)
+
+    def test_sem_a_opcao_nao_escreve_nada(self, tmp_path, monkeypatch):
+        _agenda(tmp_path)
+        monkeypatch.setattr(cli, "Fonte", _FonteFalsa)
+        monkeypatch.setattr(cli, "ficha", lambda _h, _i: _ficha(None, "Intervalo", None, "Intervalo", 2, 1))
+        assert cli.comando_aovivo(_args(tmp_path)) == 0
+        assert not (tmp_path / "medicoes").exists()

@@ -313,6 +313,15 @@ nas horas de sempre — saem sem pedir nada, e o `dados.yml` das 23:30 tira a fo
 partir do arquivo do balde. Ensiná-lo a vigiar o contentor e a lançar a emergência sozinho é a peça
 seguinte, com a semana de poucos jogos para a fazer.
 
+**A medição do intervalo por escalão (desde 14/12/2026).** Ao intervalo o ciclo ao vivo pede a
+ficha de 30 em 30 s, como em tempo de jogo, e o dono propôs deixar de pedir e voltar um ou dois
+minutos antes do fim — com o tempo de cada escalão, porque varia. A ficha não guarda a hora do
+intervalo, por isso o ciclo passou a escrevê-la no arquivo privado do contentor
+(`medicoes/intervalos.jsonl`, ver `hoquei.intervalos`), 0 pedidos. Lê-se com "troca e emergência" →
+**medir os intervalos**, que dá a mediana por escalão. Foi ao `main` sem esperar pela entrega de
+21/12, por decisão do dono a 14/12: entre o Natal e 09/01 quase não há jogos, e a medição só
+começaria em janeiro.
+
 **E um limite conhecido: os emblemas novos.** Um clube que apareça pela primeira vez traz o
 emblema para o arquivo do balde, mas os emblemas são ficheiros do site, e o site só os leva quando
 o Pages é publicado a partir do git — que já não os tem. Até à fase 3 servir os emblemas do balde,

@@ -41,7 +41,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import httpx
 
-from . import cli, r2
+from . import cli, intervalos, r2
 
 #: a chave do arquivo no balde de testes — fora do `v1/`, que é o que a Function serve
 ESTADO = "estado/v1.tar.gz"
@@ -55,10 +55,11 @@ def abrir(arquivo: bytes, raiz: pathlib.Path) -> None:
 
 
 def fechar(raiz: pathlib.Path) -> bytes:
-    """O arquivo com o `v1` e os `emblemas`, como o botão do site de testes o faz."""
+    """O arquivo com o `v1` e os `emblemas`, como o botão do site de testes o faz, e as `medicoes`,
+    que são nossas e não vão para o balde público (ver `hoquei.intervalos`)."""
     b = io.BytesIO()
     with tarfile.open(fileobj=b, mode="w:gz") as t:
-        for nome in ("v1", "emblemas"):
+        for nome in ("v1", "emblemas", "medicoes"):
             if (raiz / nome).exists():
                 t.add(raiz / nome, arcname=nome)
     return b.getvalue()
@@ -114,6 +115,21 @@ def ronda_na_arvore(balde: r2.Balde, raiz: pathlib.Path, publicar=None, prejogo=
     return {"codigo": 1 if falhados else 0, "mudaram": len(mudaram), "apagados": len(sumiram),
             "falhados": len(falhados), "arquivo_mib": round(len(novo) / 2**20, 2),
             "segundos": round(time.monotonic() - t0, 1)}
+
+
+#: onde o ciclo ao vivo escreve a hora a que cada jogo entra e sai do intervalo, dentro do arquivo
+REGISTO_INTERVALOS = "medicoes/intervalos.jsonl"
+
+
+def medir_intervalos(balde, raiz: pathlib.Path) -> dict:
+    """O resumo por escalão do que o ciclo ao vivo registou (ver `hoquei.intervalos`). Só lê o
+    arquivo do balde: **0 pedidos à APL**, e não escreve nada."""
+    arquivo = balde.obter(ESTADO)
+    if arquivo is None:
+        return {"codigo": 3, "erro": f"o balde não tem {ESTADO}"}
+    abrir(arquivo, raiz)
+    linhas = intervalos.ler(raiz / REGISTO_INTERVALOS)
+    return {"codigo": 0, "linhas": len(linhas), "por_escalao": intervalos.por_escalao(linhas)}
 
 
 def semear(balde, raiz: pathlib.Path, *, por_cima: bool = False) -> dict:
@@ -292,7 +308,8 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
         with contextlib.redirect_stdout(buf):
             codigo = correr(["aovivo", "--tenant", "aplisboa", "--destino", str(destino),
                              "--ronda", str(volta), *([] if todos else ["--so-jogos", so]),
-                             "--intervalo", str(intervalo)])
+                             "--intervalo", str(intervalo),
+                             "--registo-intervalos", str(raiz / REGISTO_INTERVALOS)])
         linhas = _linhas_do_aovivo(buf.getvalue())
         depois = r2.retrato(raiz, PREFIXO)
         mudaram = r2.a_enviar(depois, antes)
@@ -368,7 +385,7 @@ def _avisar_o_worker(estado: dict) -> None:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="hoquei.contentor", description=__doc__.splitlines()[0])
-    p.add_argument("tarefa", choices=["ronda", "aovivo", "semear", "trazer"])
+    p.add_argument("tarefa", choices=["ronda", "aovivo", "semear", "trazer", "intervalos"])
     p.add_argument("--raiz", default="/tmp/static")
     p.add_argument("--jogos", default="", help="no `aovivo`: os ids a seguir, separados por vírgulas")
     p.add_argument("--noite", action="store_true",
@@ -407,6 +424,8 @@ def main(argv=None) -> int:
             medida = semear(r2._balde_do_ambiente(), raiz, por_cima=a.por_cima)
         elif a.tarefa == "trazer":
             medida = trazer(r2._balde_do_ambiente(), raiz)
+        elif a.tarefa == "intervalos":
+            medida = medir_intervalos(r2._balde_do_ambiente(), raiz)
         elif a.tarefa == "ronda":
             medida = ronda(r2._balde_do_ambiente(), raiz, noite=a.noite)
         else:
