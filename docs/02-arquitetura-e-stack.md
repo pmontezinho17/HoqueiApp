@@ -322,6 +322,21 @@ intervalo, por isso o ciclo passou a escrevê-la no arquivo privado do contentor
 21/12, por decisão do dono a 14/12: entre o Natal e 09/01 quase não há jogos, e a medição só
 começaria em janeiro.
 
+**Uma volta que falha não pára o ciclo, e o erro fica onde se lê (desde 16/12/2026).** Na noite de
+16/12 o ciclo ao vivo do contentor parou duas vezes, ~10 min de cada, com 3 e 2 jogos a decorrer: nas
+Actions cada volta era um processo e uma falha só atrasava a seguinte, e no contentor são todas o
+mesmo processo — uma excepção numa volta acabava com a corrida. E **não se soube porquê**: o erro da
+primeira ficou só no registo `ultimo` do Worker, que a corrida seguinte apagou, e a segunda morreu sem
+o Worker receber o fim do `exec` e não deixou linha nenhuma no histórico. Desde então:
+
+| onde | o que fica |
+|---|---|
+| o ciclo (`contentor.aovivo`) | uma volta que falha regista-se e o ciclo continua; só desiste ao fim de `FALHAS_SEGUIDAS_MAX` (10, 5 min) seguidas, com código 1, e o despertador relança |
+| `medicoes/erros.jsonl`, no arquivo | cada falha com a hora, a volta, o sítio do nosso código e o rasto inteiro |
+| o `/estado` do Worker | `erros`: as últimas 30 voltas que falharam; e no `historico` cada corrida com `erro`, `onde` e `motivo` |
+| corrida perdida | quando a seguinte arranca e a anterior ainda diz "a correr", fica no histórico como "sem registo do fim", com o último aviso dela |
+| "ver o estado" | o resumo do "PRODUÇÃO · Contentor — troca e emergência" mostra tudo isto em tabelas (`scripts/estado_do_contentor.py`) |
+
 **E um limite conhecido: os emblemas novos.** Um clube que apareça pela primeira vez traz o
 emblema para o arquivo do balde, mas os emblemas são ficheiros do site, e o site só os leva quando
 o Pages é publicado a partir do git — que já não os tem. Até à fase 3 servir os emblemas do balde,

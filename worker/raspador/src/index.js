@@ -1,7 +1,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import {
-  HISTORICO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, decidir, fimDoExec, juntarTerminados, planoDaRonda,
-  planoValido, resumoDaCorrida,
+  ERROS_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDoExec,
+  juntarTerminados, planoDaRonda, planoValido, resumoDaCorrida,
 } from './regras.js';
 
 /**
@@ -16,6 +16,8 @@ export class Raspador extends DurableObject {
     const tarefa = TAREFAS[nome];
     const c = this.ctx.container;
     if (c.running) return { estado: 'a correr', ...(await this.ctx.storage.get('ultimo')) };
+    const perdida = corridaPerdida(await this.ctx.storage.get('ultimo'), await this.ctx.storage.get('progresso'));
+    if (perdida) await this.historiar(perdida);
     const inicio = new Date().toISOString();
     await this.ctx.storage.put('ultimo', { estado: 'a correr', tarefa: nome, inicio });
     // O contentor arranca a dormir, e a tarefa corre lá dentro por `exec`: é a única forma de a
@@ -53,8 +55,7 @@ export class Raspador extends DurableObject {
         erro: String(e?.message ?? e) };
     }
     await this.ctx.storage.put('ultimo', { ...r, tarefa: nome });
-    const historico = (await this.ctx.storage.get('historico')) ?? [];
-    await this.ctx.storage.put('historico', [...historico, resumoDaCorrida(nome, r)].slice(-HISTORICO_MAX));
+    await this.historiar(resumoDaCorrida(nome, r));
     // acabada a tarefa, não há razão para pagar mais um segundo de contentor
     await c.destroy().catch(() => undefined);
     // **No modo automático, a ronda deixa o plano dos jogos a seguir.** Uma ronda que falhou não
@@ -68,6 +69,11 @@ export class Raspador extends DurableObject {
     if (nome === 'aovivo' || (await this.ctx.storage.get('noite_pendente'))) {
       await this.ctx.storage.setAlarm(Date.now() + 5000);
     }
+  }
+
+  async historiar(linha) {
+    const historico = (await this.ctx.storage.get('historico')) ?? [];
+    await this.ctx.storage.put('historico', [...historico, linha].slice(-HISTORICO_MAX));
   }
 
   /**
@@ -116,8 +122,14 @@ export class Raspador extends DurableObject {
     // só os terminados passam de um aviso para o seguinte: o `fim` de uma corrida antiga, se
     // passasse, fazia o despertador dar por acabada a corrida nova
     const antes = (await this.ctx.storage.get('progresso')) ?? {};
-    await this.ctx.storage.put('progresso', { ...p, terminados: juntarTerminados(antes.terminados, p.terminados),
-      em: new Date().toISOString() });
+    const em = new Date().toISOString();
+    await this.ctx.storage.put('progresso', { ...p, terminados: juntarTerminados(antes.terminados, p.terminados), em });
+    // cada volta que falhou fica na lista, mesmo que a corrida continue e acabe bem
+    const erro = erroDaVolta(p, em);
+    if (erro) {
+      const erros = (await this.ctx.storage.get('erros')) ?? [];
+      await this.ctx.storage.put('erros', [...erros, erro].slice(-ERROS_MAX));
+    }
   }
 
   /**
@@ -164,14 +176,14 @@ export class Raspador extends DurableObject {
   }
 
   async ultimo() {
-    const [ultimo, plano, progresso, alarme, automatico, historico] = await Promise.all([
+    const [ultimo, plano, progresso, alarme, automatico, historico, erros] = await Promise.all([
       this.ctx.storage.get('ultimo'), this.ctx.storage.get('plano'),
       this.ctx.storage.get('progresso'), this.ctx.storage.getAlarm(),
-      this.ctx.storage.get('automatico'), this.ctx.storage.get('historico'),
+      this.ctx.storage.get('automatico'), this.ctx.storage.get('historico'), this.ctx.storage.get('erros'),
     ]);
     return { ...(ultimo ?? { estado: 'nunca correu' }), automatico: !!automatico,
       ...(plano && { plano, progresso, acorda: alarme && new Date(alarme).toISOString() }),
-      historico: historico ?? [] };
+      historico: historico ?? [], erros: erros ?? [] };
   }
 }
 
