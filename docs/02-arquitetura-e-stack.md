@@ -524,7 +524,9 @@ no site de testes **antes** de tocar no relógio de produção.
   agenda da noite acertou em 691 de 692 jogos — um mudou de dia, e 6 foram adiados, que o
   pré-jogo de 5 em 5 min (B9.34) larga sozinho.
 - **O ao vivo de cada jogo** é o que já era: o despertador acorda 30 min antes e lança o contentor.
-- **Uma ronda 40 min depois do último jogo de cada bloco**, dentro da mesma corrida, e nunca mais
+- ~~**Uma ronda 40 min depois do último jogo de cada bloco**~~ — **substituída a 17/12/2026** pela
+  ficha de cada jogo até ao boletim e pela tabela depois do último jogo da prova (secção "As
+  leituras seguem os jogos", abaixo). O que se segue é o desenho de 06/12: dentro da mesma corrida, e nunca mais
   de 2 h depois do primeiro. É ela que traz a classificação, o boletim e os jogos que não se
   seguiram. Dois jogos às 14:00 e um às 14:30 dão **uma** ronda, às ~16:10, e não três.
 - **Os terminados acumulam-se entre avisos**, e o `fim` de uma corrida antiga já não passa para a
@@ -634,6 +636,47 @@ emblema para o arquivo do balde, mas os emblemas são ficheiros do site, e o sit
 o Pages é publicado a partir do git — que já não os tem. Até à fase 3 servir os emblemas do balde,
 um emblema novo fica pelo emblema por omissão. Acontece poucas vezes por época.
 
+### As leituras seguem os jogos, e não o relógio (17/12/2026)
+
+**Pedido do dono a 15/12/2026:** *"quero tornar esta aplicação leve como uma pena"*. As regras são
+as do item A em `docs/03-backlog.md` ("As leituras à APL passam a seguir os jogos"), e vivem em
+`scraper/src/hoquei/leituras.py`, uma função pura cada:
+
+| quando | o que se pede | antes |
+|---|---|---|
+| à noite (23:30) | **1** pedido à agenda da fonte; os calendários só das provas em que ela difere da nossa | os 65 calendários: 77 a 79 pedidos |
+| segunda-feira à noite, ou agenda que não se lê ou vem estranha | tudo, como antes | — |
+| no início de cada bloco de jogos | **1** pedido à agenda; o calendário só das provas com mudanças **hoje** | nada |
+| quando acaba o último jogo de uma prova no dia | **1** pedido à tabela dela | uma tabela por jogo terminado |
+| depois de cada jogo | a ficha de 10 em 10 min até chegar o boletim, **4 no máximo** | uma ronda completa 40 min depois do bloco, ~60 a 77 pedidos |
+
+Pelas contas de `leituras.custo_do_dia`: um dia sem jogos custa **1** pedido; um jogo, 100; quatro a
+horas diferentes, 397; um domingo de 27 jogos em 17 provas, 2 638 — dos quais ~2 565 são o ciclo ao
+vivo, que não mudou. São contas de um modelo e não uma medição: a medição faz-se no site de testes.
+
+**A peça que tudo isto pede é o `publicar` ler calendários do disco** (`--calendarios`,
+`--competicoes-do-disco`): reconstrói-se o `Calendario` a partir do `comp/<id>.json` publicado,
+incluindo os emblemas, que voltam ao endereço da fonte. Provado por um teste que publica a árvore
+inteira dos dois modos e compara todos os ficheiros da app — iguais, byte a byte.
+
+**Porque é que a ficha depois do jogo não é um `publicar`.** Medido a 17/12/2026, no portátil, sobre
+a árvore real (64 provas, 977 fichas): um `publicar` com tudo do disco e **um** pedido gastou 1,5 a
+4,5 s de CPU e 4 a 16 s de parede, a reescrever tudo. A instância do ciclo ao vivo é a `lite`, 1/16 de
+vCPU: seriam dezenas de segundos parado a cada ficha, com o relógio do ao vivo a correr. Por isso há
+um comando próprio, o `cli fichas`, que pede só as fichas dadas e reescreve só o que elas tocam (o
+jogo, o Mérito da prova e a agenda).
+
+**O que fica escrito, para se ver depois se a agenda falhou alguma coisa:** cada leitura dela, com o
+que mudou e o que se decidiu ler, vai para `medicoes/agenda_da_fonte.jsonl` no arquivo do balde. No
+histórico do `/estado` cada corrida diz a leitura (`leitura`, `calendarios`, `inicio_do_bloco`), as
+`fichas_depois_dos_jogos` e os jogos que ficaram `sem_boletim` — e o "ver o estado" mostra-o numa
+coluna "leituras". Uma agenda que falha fica também em `medicoes/erros.jsonl`, com o rasto.
+
+**E a suite deixou de poder ir à rede.** Ao ligar isto, quatro testes antigos chegaram ao leitor
+verdadeiro da agenda e fizeram **até 4 pedidos reais à APL**, um por teste — pelo menos um
+respondeu, porque o teste chegou ao passo seguinte —, antes de falharem por outra razão. Desde
+17/12 o `conftest.py` recusa qualquer pedido HTTP fora de um `MockTransport`.
+
 ## Contrato de dados (v1)
 
 Ficheiros estáticos, versionados por caminho para nunca quebrar clientes antigos:
@@ -645,7 +688,10 @@ Ficheiros estáticos, versionados por caminho para nunca quebrar clientes antigo
 /v1/{tenant}/{season}/comp/{id}.json      → calendário + classificação da competição
                                             (`classificacao` é a da fonte;
                                              `classificacao_calculada` é a nossa, e só existe
-                                             onde a fonte não publica nenhuma)
+                                             onde a fonte não publica nenhuma). Desde
+                                            17/12/2026, `tabela_depois_do_ultimo_jogo`: o dia
+                                            em que a tabela se leu depois do último jogo da
+                                            prova — é do raspador, a app não a lê
 /v1/{tenant}/{season}/match/{id}.json     → ficha de jogo: cabeçalho, estatística por
                                             jogador, cronologia e boletim oficial; nos
                                             Escolares e Benjamins, `em_pista` — quem jogou

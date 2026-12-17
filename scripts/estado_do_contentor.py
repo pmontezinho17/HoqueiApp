@@ -15,6 +15,22 @@ def _c(v) -> str:
     return "—" if v in (None, "", [], {}) else str(v).replace("|", "\\|").replace("\n", " ")
 
 
+def _leituras(x: dict) -> str:
+    """O que a corrida decidiu ler (17/12/2026, ver `scraper/src/hoquei/leituras.py`)."""
+    partes = []
+    if x.get("leitura"):
+        cal = x.get("calendarios")
+        partes.append(f"{x['leitura']}" + (f" ({cal} calendários)" if isinstance(cal, int) else ""))
+    if (b := x.get("inicio_do_bloco")):
+        partes.append(f"agenda {b.get('agenda', '?')}" + (f", {len(b['calendarios'])} calendário(s)"
+                                                        if b.get("calendarios") else ""))
+    if x.get("fichas_depois_dos_jogos") is not None:
+        partes.append(f"{x['fichas_depois_dos_jogos']} fichas depois dos jogos")
+    if x.get("sem_boletim"):
+        partes.append(f"sem boletim: {', '.join(map(str, x['sem_boletim']))}")
+    return "; ".join(partes)
+
+
 def markdown(e: dict) -> str:
     linhas = ["### Contentor de produção", "",
               f"**{_c(e.get('estado'))}** · tarefa {_c(e.get('tarefa'))} · desde {_c(e.get('inicio'))} · "
@@ -23,15 +39,15 @@ def markdown(e: dict) -> str:
         linhas += [f"Erro da última corrida: `{_c(e.get('erro') or (e.get('medida') or {}))}`", ""]
     h = (e.get("historico") or [])[-CORRIDAS:]
     if h:
-        linhas += ["| tarefa | início | fim | estado | código | pedidos | motivo | erro |",
-                   "|---|---|---|---|---|---|---|---|"]
+        linhas += ["| tarefa | início | fim | estado | código | pedidos | leituras | motivo | erro |",
+                   "|---|---|---|---|---|---|---|---|---|"]
         for x in reversed(h):
             erro = x.get("erro")
             if erro and x.get("onde"):
                 erro = f"{erro} ({x['onde']})"
             linhas.append(f"| {_c(x.get('tarefa'))} | {_c(x.get('inicio'))} | {_c(x.get('fim'))} | "
                           f"{_c(x.get('estado'))} | {_c(x.get('codigo'))} | {_c(x.get('pedidos'))} | "
-                          f"{_c(x.get('motivo'))} | {_c(erro)} |")
+                          f"{_c(_leituras(x))} | {_c(x.get('motivo'))} | {_c(erro)} |")
         linhas.append("")
     erros = e.get("erros") or []
     if erros:

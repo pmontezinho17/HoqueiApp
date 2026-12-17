@@ -1,7 +1,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import {
   ERROS_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDoExec,
-  juntarTerminados, planoDaRonda, planoValido, resumoDaCorrida,
+  juntarTerminados, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida,
 } from './regras.js';
 
 /**
@@ -65,6 +65,8 @@ export class Raspador extends DurableObject {
       if (plano?.length) await this.planear(plano);
       else if (plano) await this.ctx.storage.delete('plano');
     }
+    // e o ao vivo deixa um plano novo quando a agenda do início do bloco mudou hoje
+    if (nome === 'aovivo') await this.trocarPlano(planoDaCorrida('aovivo', r.medida));
     // e o despertador decide já o que vem a seguir, em vez de esperar pelo pulso
     if (nome === 'aovivo' || (await this.ctx.storage.get('noite_pendente'))) {
       await this.ctx.storage.setAlarm(Date.now() + 5000);
@@ -118,12 +120,25 @@ export class Raspador extends DurableObject {
     return { estado: 'cancelado' };
   }
 
+  /**
+   * O plano novo que o ao vivo trouxe (ver `planoDaCorrida`). Sem mexer no progresso nem no
+   * despertador, ao contrário do `planear`: a corrida ainda pode estar a acabar, e o pulso segue.
+   * Chega pelo aviso final e pelo fim do `exec` — o que vier primeiro; o segundo é igual.
+   */
+  async trocarPlano(jogos) {
+    if (!jogos || !(await this.ctx.storage.get('automatico'))) return;
+    if (jogos.length) await this.ctx.storage.put('plano', { jogos, criado: new Date().toISOString(), de: 'início do bloco' });
+    else await this.ctx.storage.delete('plano');
+  }
+
   async progresso(p) {
     // só os terminados passam de um aviso para o seguinte: o `fim` de uma corrida antiga, se
     // passasse, fazia o despertador dar por acabada a corrida nova
     const antes = (await this.ctx.storage.get('progresso')) ?? {};
     const em = new Date().toISOString();
     await this.ctx.storage.put('progresso', { ...p, terminados: juntarTerminados(antes.terminados, p.terminados), em });
+    // o aviso final pode ser o único fim que chega, se o objecto for despejado (16/12/2026)
+    if (p?.fim !== undefined) await this.trocarPlano(planoDaCorrida('aovivo', { aovivo: p }));
     // cada volta que falhou fica na lista, mesmo que a corrida continue e acabe bem
     const erro = erroDaVolta(p, em);
     if (erro) {

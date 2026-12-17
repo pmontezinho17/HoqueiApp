@@ -20,6 +20,22 @@ def pytest_collection_modifyitems(config, items):
 AMOSTRAS = pathlib.Path(__file__).resolve().parent.parent.parent / "data-samples" / "paginas"
 
 
+@pytest.fixture(autouse=True)
+def _sem_rede(monkeypatch):
+    """**Nenhum teste fala com a rede — e agora é a suite que o garante, não quem escreve o teste.**
+
+    A 17/12/2026, ao acrescentar a leitura da agenda da fonte ao contentor, quatro testes antigos
+    passaram a chegar a ela sem ninguém dar por isso — o caminho novo corria com o leitor por
+    omissão, que é o verdadeiro — e fizeram **até 4 pedidos reais à APL**, um por teste, antes de
+    falharem por outra razão. Os testes que precisam de HTTP usam o `httpx.MockTransport`, que não passa por aqui.
+    """
+    import httpx
+
+    def recusar(self, request, *a, **k):
+        raise AssertionError(f"um teste tentou ir à rede: {request.url}")
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", recusar)
+
+
 def _ler(nome: str) -> str:
     # as páginas ?seccion= vêm em UTF-8 (só o partido.asp é que é cp1252)
     return (AMOSTRAS / nome).read_bytes().decode("utf-8")

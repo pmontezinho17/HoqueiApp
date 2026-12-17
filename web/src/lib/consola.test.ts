@@ -145,6 +145,25 @@ describe('o número por cima de cada barra', () => {
  * ordem" a noite toda, com a última leitura de catorze horas antes. O farol estava verde
  * porque o último estado conhecido era verde, e ninguém perguntava de quando era.
  */
+describe('a agenda da fonte, desde 17/12/2026', () => {
+	/** 1 pedido à noite e um no início de cada bloco de jogos: decide que calendários se lêem. */
+	it('num dia com agenda, ela entra na legenda com o seu total e a sua cor', () => {
+		const html = pagina({
+			...minimo, vista: 'sistema',
+			horas: { 19: { agenda: 1, ficha: 40 }, 23: { agenda: 1, calendario: 2 } }
+		});
+		expect(html).toContain('agenda da fonte');
+		expect(html).toContain('--t-agenda:#ee7fac');
+		expect(html).toContain('--t-agenda:#e24d8b');
+		expect(html).toContain('>41</b>');           // a hora das 19: 1 + 40
+	});
+
+	it('num dia antes dela, a legenda não a menciona', () => {
+		const html = pagina({ ...minimo, vista: 'sistema', horas: { 11: { ficha: 3 } } });
+		expect(html).not.toContain('agenda da fonte');
+	});
+});
+
 describe('o pulso do observador', () => {
 	const comPulso = (minutosAtras: number | null) => {
 		const d = new Date(Date.now() - (minutosAtras ?? 0) * 60000);

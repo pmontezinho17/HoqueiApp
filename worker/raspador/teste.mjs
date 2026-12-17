@@ -1,4 +1,4 @@
-import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaRonda, planoValido, resumoDaCorrida } from './src/regras.js';
+import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -190,6 +190,25 @@ await t('um Worker sem OBJECTO, ou com um desconhecido, não lança nada nem esc
 await t('os dois ambientes nunca partilham balde, origem nem endereço', () => {
   const [d, p] = [AMBIENTES.dev, AMBIENTES.producao];
   for (const k of ['R2_BALDE', 'ORIGEM_RONDA', 'ENDERECO']) assert.notEqual(d[k], p[k]);
+});
+await t('17/12: o ao vivo deixa plano novo quando a agenda do bloco mudou, e só aí', () => {
+  const um = [{ id: 7, inicio: '2026-12-17T20:00:00+00:00' }];
+  assert.deepEqual(planoDaCorrida('aovivo', { aovivo: { plano: um } }), [{ id: 7, inicio: '2026-12-17T20:00:00.000Z' }]);
+  assert.equal(planoDaCorrida('aovivo', { aovivo: { voltas: 3 } }), null, 'sem plano fica o que havia');
+  assert.equal(planoDaCorrida('aovivo', { ronda: { plano: um } }), null, 'o da ronda não conta como do ao vivo');
+});
+
+await t('17/12: o histórico diz as fichas depois dos jogos e o que a agenda decidiu', () => {
+  const h = resumoDaCorrida('aovivo', { estado: 'acabou', medida: { aovivo: {
+    fichas_depois_dos_jogos: 3, sem_boletim: [7], inicio_do_bloco: { agenda: 'lida' } } } });
+  assert.equal(h.fichas_depois_dos_jogos, 3);
+  assert.deepEqual(h.sem_boletim, [7]);
+  assert.deepEqual(h.inicio_do_bloco, { agenda: 'lida' });
+  const n = resumoDaCorrida('ronda', { estado: 'acabou', medida: { ronda: {
+    leitura: 'a agenda da fonte bate com a nossa', calendarios: 0 } } });
+  assert.equal(n.leitura, 'a agenda da fonte bate com a nossa');
+  assert.equal(n.calendarios, 0, 'zero calendários também se diz');
+  assert.equal(resumoDaCorrida('aovivo', { medida: { aovivo: { sem_boletim: [] } } }).sem_boletim, undefined);
 });
 
 await t('os dois ficheiros do wrangler dizem cada um o seu OBJECTO, e o de produção não reusa o contentor do DEV', async () => {

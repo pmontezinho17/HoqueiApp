@@ -4150,16 +4150,21 @@ conversa desse dia, e o que conta dela é isto: **depois de arrumadas as rondas,
 | ID | o quê | critério de aceitação | estado |
 |---|---|---|---|
 | A1 | o ciclo ao vivo sobrevive a uma volta que falha, e o erro fica escrito | uma excepção numa volta não acaba a corrida; o `/estado` mostra o erro, o sítio e a hora | ✅ PR #340 para o `main`, 17/12 |
-| A2 | ler a agenda da fonte e compará-la com a nossa | `parsers/agenda.py` e `agenda_da_fonte.py`, testados sobre a página real de 16/12 | ✅ neste PR |
-| A3 | a agenda no início de cada bloco de jogos | 1 pedido; um jogo que entrou ou mudou de hora hoje entra no plano; um que sumiu pede o calendário da prova dele, e só esse | por fazer |
-| A4 | a ronda da noite lê a agenda em vez dos 65 calendários | os calendários só das provas que a comparação aponta, e todos na varredura de segunda-feira; com a agenda vazia ou estranha lêem-se todos, como hoje | por fazer |
-| A5 | a tabela de cada prova depois do último jogo dela no dia, e não nas rondas | 1 pedido por prova que jogou; nenhuma ronda completa durante o dia | por fazer |
-| A6 | depois do jogo, só a ficha até o boletim chegar | no máximo 4 pedidos por jogo, de 10 em 10 min; sai a ronda completa de 40 min depois | por fazer |
+| A2 | ler a agenda da fonte e compará-la com a nossa | `parsers/agenda.py` e `agenda_da_fonte.py`, testados sobre a página real de 16/12 | ✅ PR #341, 17/12 |
+| A3 | a agenda no início de cada bloco de jogos | 1 pedido; um jogo que entrou ou mudou de hora hoje entra no plano; um que sumiu pede o calendário da prova dele, e só esse | ✅ no `dev`, 17/12 — `contentor.inicio_do_bloco`; o plano novo segue para o despertador (`planoDaCorrida`) |
+| A4 | a ronda da noite lê a agenda em vez dos 65 calendários | os calendários só das provas que a comparação aponta, e todos na varredura de segunda-feira; com a agenda vazia ou estranha lêem-se todos, como hoje | ✅ no `dev`, 17/12 — `leituras.da_noite` e `publicar --calendarios`; cada leitura fica em `medicoes/agenda_da_fonte.jsonl` |
+| A5 | a tabela de cada prova depois do último jogo dela no dia, e não nas rondas | 1 pedido por prova que jogou; nenhuma ronda completa durante o dia | ✅ no `dev`, 17/12 — `comp/<id>.json` ganha a chave `tabela_depois_do_ultimo_jogo` |
+| A6 | depois do jogo, só a ficha até o boletim chegar | no máximo 4 pedidos por jogo, de 10 em 10 min; sai a ronda completa de 40 min depois | ✅ no `dev`, 17/12 — o `cli fichas`, e não um `publicar` (ver `docs/02`) |
 | A7 | o intervalo por escalão | a regra sai de 2–3 fins-de-semana de medição ("medir os intervalos") | a medir desde 14/12 |
-| A8 | o planeador como função pura, com os quatro cenários como testes que contam pedidos | 1 jogo ≈ 105; 4 a horas diferentes ≈ 410; domingo de 27 ≈ 2 650; dia sem jogos = 1 | por fazer |
+| A8 | o planeador como função pura, com os quatro cenários como testes que contam pedidos | 1 jogo ≈ 105; 4 a horas diferentes ≈ 410; domingo de 27 ≈ 2 650; dia sem jogos = 1 | ✅ no `dev`, 17/12 — `leituras.custo_do_dia`: 100, 397, 2 638 e 1, fixados em `test_leituras.py` |
 
 Cada um vai ao `dev` com o ensaio antes e depois, e a produção só depois de validado no site de
-testes. Pelas contas de 16/12 não fica pronto para a entrega de 21/12, e entre o Natal e 09/01 quase
+testes. **A3 a A6 e A8 foram juntos ao `dev` a 17/12**, num só PR, porque partilham a mesma peça —
+ler calendários do disco —, provada por um teste que publica a árvore inteira dos dois modos e
+compara ficheiro a ficheiro. O que se mede no site de testes: os pedidos da noite num dia em que a
+agenda bate (o esperado é 1, mais fichas e tabelas que a noite reveja), o registo
+`medicoes/agenda_da_fonte.jsonl` contra os jogos que de facto mudaram, e quantos jogos ficam
+`sem_boletim` ao fim das quatro fichas. Pelas contas de 16/12 não fica pronto para a entrega de 21/12, e entre o Natal e 09/01 quase
 não há jogos: a entrega proposta é a do início de janeiro.
 
 **Adiado por decisão do dono a 17/12/2026 — o aviso da cadeia fora da GitHub.** O observador já

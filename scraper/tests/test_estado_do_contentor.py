@@ -22,3 +22,13 @@ def test_o_erro_de_cada_corrida_e_cada_volta_que_falhou_aparecem():
 
 def test_sem_erros_di_lo():
     assert "Nenhuma volta falhou" in estado.markdown({"estado": "acabou", "historico": []})
+
+
+def test_as_leituras_de_cada_corrida_aparecem():
+    """17/12/2026: o que a noite e o início do bloco decidiram ler, e as fichas depois dos jogos."""
+    md = estado.markdown({"estado": "acabou", "historico": [
+        {"tarefa": "ronda", "leitura": "a agenda da fonte bate com a nossa", "calendarios": 0, "pedidos": 1},
+        {"tarefa": "aovivo", "inicio_do_bloco": {"agenda": "lida"}, "fichas_depois_dos_jogos": 5,
+         "sem_boletim": [10114]}]})
+    assert "a agenda da fonte bate com a nossa (0 calendários)" in md
+    assert "agenda lida; 5 fichas depois dos jogos; sem boletim: 10114" in md

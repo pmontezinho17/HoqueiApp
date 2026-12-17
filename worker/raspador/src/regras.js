@@ -118,7 +118,8 @@ export const TAREFAS = {
   },
   aovivo: {
     internet: true, tecto: 6 * 3600, inactividade: 6 * 3600 * 1000,
-    // `rondas`: no modo automático, a ronda 40 min depois dos jogos, para o boletim
+    // `rondas`: o modo automático — a agenda da fonte no arranque e a ficha de cada jogo até ao
+    // boletim (17/12/2026; até aí era uma ronda completa 40 min depois dos jogos)
     // no DEV, só os escolhidos a meio ritmo; em produção, todos os do dia a um pedido por segundo
     comando: ({ jogos, rondas }, env) => {
       const a = ambiente(env);
@@ -196,7 +197,16 @@ export const PLANO_MAX = 150;
  * aí fica o que havia. Uma lista vazia quer dizer "amanhã não há jogos", e vale.
  */
 export function planoDaRonda(medida) {
-  const plano = medida?.ronda?.plano;
+  return planoDaCorrida('ronda', medida);
+}
+
+/**
+ * O plano que uma corrida deixou: o da ronda da noite, ou o do ao vivo quando a agenda da fonte, no
+ * início do bloco, mudou alguma coisa hoje (17/12/2026, A3 em `docs/03-backlog.md`) — um jogo que
+ * entrou passa a ser seguido, e um que saiu de hoje deixa de relançar o contentor.
+ */
+export function planoDaCorrida(nome, medida) {
+  const plano = medida?.[nome]?.plano;
   if (!Array.isArray(plano)) return null;
   const bons = [];
   for (const j of plano.slice(0, PLANO_MAX)) {
@@ -237,6 +247,12 @@ export function resumoDaCorrida(nome, r) {
     pedidos: m.pedidos ?? null, por_tipo: m.por_tipo ?? null, memoria_pico_mib: m.memoria_pico_mib ?? null,
     ...(m.voltas !== undefined && { voltas: m.voltas }),
     ...(m.rondas_depois_dos_jogos !== undefined && { rondas_depois_dos_jogos: m.rondas_depois_dos_jogos }),
+    // as leituras que seguem os jogos (17/12/2026, ver `scraper/src/hoquei/leituras.py`)
+    ...(m.fichas_depois_dos_jogos !== undefined && { fichas_depois_dos_jogos: m.fichas_depois_dos_jogos }),
+    ...(m.sem_boletim?.length && { sem_boletim: m.sem_boletim }),
+    ...(m.leitura && { leitura: m.leitura }),
+    ...(m.calendarios !== undefined && { calendarios: m.calendarios }),
+    ...(m.inicio_do_bloco && { inicio_do_bloco: m.inicio_do_bloco }),
     ...(m.plano && { jogos_no_plano: m.plano.length }),
     ...(m.fim && { motivo: m.fim }),
     ...(m.falhas && { falhas: m.falhas }),
