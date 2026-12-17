@@ -672,6 +672,17 @@ histórico do `/estado` cada corrida diz a leitura (`leitura`, `calendarios`, `i
 `fichas_depois_dos_jogos` e os jogos que ficaram `sem_boletim` — e o "ver o estado" mostra-o numa
 coluna "leituras". Uma agenda que falha fica também em `medicoes/erros.jsonl`, com o rasto.
 
+**Para testar a noite no site de testes sem ligar o automático**, o "DEV · Ronda no contentor" tem
+a caixa **noite** (17/12/2026): corre a ronda das 23:30 à mão. Ligar o automático num dia de jogos
+punha o DEV a seguir os jogos também, ~100 pedidos a mais à APL por jogo.
+
+**E as guardas dos botões do DEV passaram a ver o contentor de produção** (17/12/2026). Desde a
+troca de 13/12 o ao vivo de produção corre no contentor, e as guardas do "DEV · Ronda no contentor"
+e do "DEV · Site de testes" só olhavam para o `aovivo.yml` das Actions: durante um jogo, um clique
+no DEV passava, e a APL recebia dois pedidos por segundo. Agora lêem o `/estado` de produção
+(`scripts/producao_a_pedir.py`, 0 pedidos à APL): o ao vivo recusa, uma ronda faz esperar, e um
+estado que não se lê recusa também — em dúvida, não se pede.
+
 **E a suite deixou de poder ir à rede.** Ao ligar isto, quatro testes antigos chegaram ao leitor
 verdadeiro da agenda e fizeram **até 4 pedidos reais à APL**, um por teste — pelo menos um
 respondeu, porque o teste chegou ao passo seguinte —, antes de falharem por outra razão. Desde
