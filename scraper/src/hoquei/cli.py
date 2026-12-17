@@ -150,35 +150,27 @@ def comando_jogos(args) -> int:
 
 
 def comando_despejar(args) -> int:
+    """Todas as competições da época em JSON, com a tabela de cada uma — para amostras e consultas.
+
+    **Esteve partido desde 30/09/2026 até 17/12/2026**, sem ninguém dar por isso, porque nenhum
+    teste o corria. A 30/09 a colecta dos emblemas foi copiada do `publicar` com os dois nomes que
+    só existem lá (`logos` e `emblema_da_equipa`), e a 12/10 uma edição pensada para o `publicar`
+    caiu aqui por ser a primeira ocorrência do mesmo bloco: trouxe o `_quer_tabela`, o `_anterior`
+    e o `tabelas_saltadas`. O `ruff --select F821` contava 5 nomes indefinidos (R2 no backlog). O
+    despejo não descarrega emblemas nem salta tabelas — pede sempre as duas páginas de cada prova —,
+    por isso nada disso lhe faz falta: só reescreve o campo `logo` para a nossa origem.
+    """
     destino = pathlib.Path(args.destino)
     (destino / "comp").mkdir(parents=True, exist_ok=True)
     with Fonte(args.tenant) as fonte:
         id_temp = args.id_temp or _temporada_corrente(fonte)
         provas, total = [], 0
         for prova, cal, tabela in _tudo(fonte, id_temp, com_classificacao=True,
-                                        quer_tabela=_quer_tabela,
                                         categorias=getattr(args, "categorias", None)):
-            # emblemas: guardamos o id da fonte e reescrevemos o campo para a nossa origem,
-            # o que também resolve a inconsistência de URLs absolutos vs relativos
-            for eq in cal.equipas:
-                if (idl := id_do_logo(eq.logo)):
-                    chave = chave_do_emblema(idl, args.tenant)
-                    logos.setdefault(chave, f"https://{args.tenant}.assyssoftware.es/intranet/logos/{idl}.png")
-                    emblema_da_equipa[eq.nome] = caminho_publico(chave)
-
             provas.append({**para_dicionario(prova), **identificar(prova.categoria, prova.nome)})
-            # **Saltar a tabela não é publicar uma tabela vazia.** Reutiliza-se a da última
-            # publicação; um `[]` aqui fazia o `vale_calcular` concluir que a fonte não
-            # publica tabela nenhuma e punha a nossa calculada no lugar dela — uma tabela
-            # diferente por causa de uma poupança de pedidos, que é inaceitável.
-            if tabela is not None:
-                classif = para_dicionario(tabela)["grupos"]
-            else:
-                classif = ((_anterior(prova.id) or {}).get("classificacao") or []
-                           if prova.id in tabelas_saltadas else [])
             conteudo = _com_tabela_calculada(
                 {"competicao": para_dicionario(prova), **para_dicionario(cal),
-                 "classificacao": classif},
+                 "classificacao": para_dicionario(tabela)["grupos"] if tabela else []},
                 prova.nome, cal.jogos)
             # aponta os emblemas para a nossa origem; resolve de caminho a inconsistência
             # entre os URLs absolutos do calendário e os relativos da classificação
@@ -1522,6 +1514,11 @@ def comando_publicar(args) -> int:
     pasta_ics = destino / "team"
     pasta_ics.mkdir(exist_ok=True)
     escritos = set()
+    # **o "de hoje em diante" do calendário é o relógio da ronda**, e não o do sistema. Até
+    # 17/12/2026 o `feed` lia a data sozinho, e o resto da ronda o `_agora()`: medido com o
+    # relógio adiantado, o `test_os_calendarios_das_equipas_tem_uid_proprio` passava a falhar a
+    # 23/05/2027, o dia a seguir ao último jogo das amostras da FPP — os ficheiros saíam vazios.
+    hoje_ics = _agora().date().isoformat()
     for (cat, eq) in equipas_por_escalao:
         seus = [j for j in agenda if j["cat"] == cat and eq in (j["casa"], j["fora"])]
         if not seus:
@@ -1529,7 +1526,7 @@ def comando_publicar(args) -> int:
         nome = nome_ficheiro(eq, cat)
         escritos.add(nome)
         alvo = pasta_ics / nome
-        novo = feed(eq, cat, seus, tenant=args.tenant)
+        novo = feed(eq, cat, seus, hoje=hoje_ics, tenant=args.tenant)
         # só escreve quando muda: o ficheiro é determinista de propósito, e reescrevê-lo
         # igual faria o git ver alterações e a app republicar a cada corrida do cron
         if not alvo.exists() or alvo.read_text(encoding="utf-8") != novo:
