@@ -86,6 +86,20 @@ def e_dia_de_varredura(hoje: dt.date) -> bool:
     return hoje.weekday() == DIA_DA_VARREDURA
 
 
+def _golos(j: dict) -> tuple:
+    """O resultado de um jogo, venha ele com os nomes da agenda (`gc`/`gf`) ou com os do calendário
+    e do `comp/<id>.json` (`golos_casa`/`golos_fora`).
+
+    **A regra lia só `gc`, e o que lhe chega são jogos do calendário.** Medido a 13/12/2026: para
+    ela nenhum jogo tinha resultado, nunca. Três consequências desde 12/10/2026 — a tabela de cada
+    prova que jogou na véspera pedida em todas as rondas do dia seguinte (17 por ronda nesse
+    domingo, 29 em vez de 12), o travão "os resultados mudaram" sempre desligado, e nenhuma prova
+    reconhecida como terminada. Os testes passavam porque construíam os jogos com `gc`."""
+    if "gc" in j or "gf" in j:
+        return j.get("gc"), j.get("gf")
+    return j.get("golos_casa"), j.get("golos_fora")
+
+
 def _resultados(jogos) -> list[tuple]:
     """A assinatura dos resultados de uma prova, para detectar o que mudou.
 
@@ -93,7 +107,7 @@ def _resultados(jogos) -> list[tuple]:
     que reagisse a isso pedia a tabela por nada.
     """
     return sorted(
-        (j.get("id"), j.get("gc"), j.get("gf"))
+        (j.get("id"), *_golos(j))
         for j in jogos
         if isinstance(j, dict)
     )
@@ -105,6 +119,7 @@ def pedir_tabela(
     jogos_antes: list[dict] | None,
     hoje: dt.date,
     varredura: bool | None = None,
+    lida_depois_do_ultimo_jogo: bool = False,
 ) -> tuple[bool, str]:
     """`(pedir, porque)` para **uma** prova. Pura.
 
@@ -112,7 +127,14 @@ def pedir_tabela(
     porque não há nada para reutilizar.
 
     Os jogos entram como dicionários, no formato que a agenda e o `comp/<id>.json` publicam:
-    `data` em `AAAA-MM-DD` e `gc`/`gf` a `None` enquanto não houver resultado.
+    `data` em `AAAA-MM-DD`, e o resultado em `gc`/`gf` ou em `golos_casa`/`golos_fora` — a `None`
+    enquanto não houver. Em produção chegam com os nomes do calendário; ver `_golos`.
+
+    `lida_depois_do_ultimo_jogo`: o ciclo ao vivo já pediu a tabela hoje, quando acabou o último
+    jogo da prova (17/12/2026, A5 em `docs/03-backlog.md`). Com todos os jogos de hoje com
+    resultado, a ronda da noite não a pede outra vez — era o mesmo pedido duas vezes no mesmo dia,
+    uma por cada prova que jogou. Com um jogo de hoje ainda sem resultado, pede-se: o ciclo pode
+    ter pedido a tabela antes de um jogo que só acabou depois.
     """
     if varredura is None:
         varredura = e_dia_de_varredura(hoje)
@@ -125,16 +147,19 @@ def pedir_tabela(
     ontem = (hoje - dt.timedelta(days=1)).isoformat()
     hoje_iso = hoje.isoformat()
 
-    if any(j.get("data") == hoje_iso for j in jogos_agora):
+    de_hoje = [j for j in jogos_agora if j.get("data") == hoje_iso]
+    if de_hoje:
+        if lida_depois_do_ultimo_jogo and all(_golos(j)[0] is not None for j in de_hoje):
+            return False, "lida depois do último jogo de hoje"
         return True, "tem jogo hoje"
-    if any(j.get("data") == ontem and j.get("gc") is None for j in jogos_agora):
+    if any(j.get("data") == ontem and _golos(j)[0] is None for j in jogos_agora):
         return True, "jogo de ontem ainda sem resultado"
     if _resultados(jogos_agora) != _resultados(jogos_antes):
         return True, "os resultados mudaram desde a última publicação"
     if not jogos_agora:
         # `all([])` é `True`: sem esta guarda, uma prova nova sem jogos passava por terminada
         return True, "prova sem jogos conhecidos"
-    if all(j.get("gc") is not None for j in jogos_agora):
+    if all(_golos(j)[0] is not None for j in jogos_agora):
         return False, "terminada"
     return False, "sem jogos no dia"
 

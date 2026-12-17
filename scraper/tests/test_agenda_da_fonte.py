@@ -22,9 +22,11 @@ def lidos(pagina):
 
 
 def _como_a_nossa(lidos):
-    """A nossa agenda tal como a ronda a escreve: sem os jogos por definir, hora em HH:MM."""
+    """A nossa agenda tal como a ronda a escreve: sem os jogos por definir, hora em HH:MM, e o
+    resultado em `gc`/`gf`."""
     return [{"id": x.jogo.id, "prova": x.prova, "data": x.jogo.data.isoformat(),
-             "hora": x.jogo.hora.strftime("%H:%M"), "casa": x.jogo.casa, "fora": x.jogo.fora}
+             "hora": x.jogo.hora.strftime("%H:%M"), "casa": x.jogo.casa, "fora": x.jogo.fora,
+             "gc": x.jogo.golos_casa, "gf": x.jogo.golos_fora}
             for x in lidos if x.jogo.casa != "-"]
 
 
@@ -86,6 +88,24 @@ class TestAComparacao:
         # cada prova tocada é um calendário a pedir: 3, e não 65
         assert r["provas_a_confirmar"] == ["CAMP. REG. SUB-19 - 2ª FASE - SERIE E", "CAMP. X",
                                            "CHALLENGE NATAL APL 26"]
+
+    def test_um_resultado_que_a_fonte_tem_e_nos_nao_aponta_a_prova(self, lidos):
+        """O jogo que o ciclo ao vivo perdeu (17/12/2026): a agenda da fonte traz o resultado dos
+        jogos de hoje, e a nossa ficou sem ele."""
+        nossa = _como_a_nossa(lidos)
+        for j in nossa:
+            if j["id"] == 10345:
+                j["gc"] = j["gf"] = None
+        r = comparar(lidos, nossa, date(2026, 12, 16))
+        assert r["resultados"] == [{"id": 10345, "prova": "CAMP. REG. SUB-19 - 2ª FASE - SERIE E",
+                                    "data": "2026-12-16", "nosso": [None, None], "deles": [10, 2]}]
+        assert r["provas_a_confirmar"] == ["CAMP. REG. SUB-19 - 2ª FASE - SERIE E"]
+        assert r["iguais"] == 47
+
+    def test_um_jogo_por_jogar_sem_resultado_dos_dois_lados_e_igual(self, lidos):
+        nossa = _como_a_nossa(lidos)
+        assert any(j["gc"] is None for j in nossa), "a página tem jogos por jogar"
+        assert comparar(lidos, nossa, date(2026, 12, 16))["resultados"] == []
 
     def test_a_hora_com_segundos_dos_ficheiros_das_provas_conta_igual(self, lidos):
         nossa = _como_a_nossa(lidos)

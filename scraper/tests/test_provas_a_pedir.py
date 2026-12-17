@@ -206,3 +206,38 @@ class TestContraAAgendaReal:
             for js in por_prova.values()
         )
         assert pedidas == 0, f"{pedidas} tabelas pedidas num dia sem jogos"
+
+
+class TestComOsJogosQueChegamEmProducao:
+    """**A regra recebe jogos do calendário, e não da agenda.** Até 13/12/2026 estes testes só usavam
+    `gc`/`gf`, e a regra só lia isso; em produção chegam `golos_casa`/`golos_fora`, e para ela nenhum
+    jogo tinha resultado. Estes passam pela página de calendário gravada e pelo `para_dicionario`,
+    que é exactamente o caminho do `comando_publicar`."""
+
+    @pytest.fixture
+    def jogos_reais(self, html_calendario):
+        from hoquei.modelos import para_dicionario
+        from hoquei.parsers.calendario import calendario
+        return [para_dicionario(j) for j in calendario(html_calendario, 432, 5).jogos]
+
+    def test_um_jogo_disputado_conta_como_com_resultado(self, jogos_reais):
+        j = next(x for x in jogos_reais if x["id"] == 9289)
+        dia = dt.date.fromisoformat(j["data"]) + dt.timedelta(days=1)
+        pedir, porque = pedir_tabela(jogos_agora=[j], jogos_antes=[j], hoje=dia, varredura=False)
+        assert porque != "jogo de ontem ainda sem resultado"
+        assert (pedir, porque) == (False, "terminada")
+
+    def test_um_resultado_que_muda_pede_a_tabela(self, jogos_reais):
+        j = next(x for x in jogos_reais if x["id"] == 9289)
+        antes = {**j, "golos_casa": j["golos_casa"] + 1}
+        hoje = dt.date.fromisoformat(j["data"]) + dt.timedelta(days=5)
+        assert pedir_tabela(jogos_agora=[j], jogos_antes=[antes], hoje=hoje, varredura=False) == (
+            True, "os resultados mudaram desde a última publicação")
+
+    def test_um_jogo_por_disputar_continua_sem_resultado(self, jogos_reais):
+        por_disputar = [x for x in jogos_reais if x["golos_casa"] is None]
+        assert por_disputar, "a página gravada deixou de ter jogos por disputar"
+        j = por_disputar[0]
+        dia = dt.date.fromisoformat(j["data"]) + dt.timedelta(days=1)
+        assert pedir_tabela(jogos_agora=[j], jogos_antes=[j], hoje=dia, varredura=False) == (
+            True, "jogo de ontem ainda sem resultado")

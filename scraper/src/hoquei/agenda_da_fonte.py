@@ -43,7 +43,7 @@ def comparar(lidos: list[JogoDaAgenda], nossos: list[dict], hoje: date) -> dict:
                         if j.get("data") and hoje.isoformat() <= j["data"] <= ate.isoformat()
                         and _definido(j.get("casa"), j.get("fora"))}
     todos_nossos = {j["id"]: j for j in nossos}
-    novos, mudaram, iguais = [], [], 0
+    novos, mudaram, resultados, iguais = [], [], [], 0
     for i, x in deles.items():
         quando = (x.jogo.data.isoformat() if x.jogo.data else None, _hhmm(x.jogo.hora))
         meu = todos_nossos.get(i)
@@ -52,14 +52,22 @@ def comparar(lidos: list[JogoDaAgenda], nossos: list[dict], hoje: date) -> dict:
         elif (meu.get("data"), _hhmm(meu.get("hora"))) != quando:
             mudaram.append({"id": i, "prova": x.prova, "antes": [meu.get("data"), _hhmm(meu.get("hora"))],
                             "depois": list(quando)})
+        elif x.jogo.golos_casa is not None and (meu.get("gc"), meu.get("gf")) != (x.jogo.golos_casa, x.jogo.golos_fora):
+            # **Um resultado que a fonte tem e nós não** (17/12/2026). A agenda da fonte traz o
+            # resultado dos jogos de hoje; um jogo que o ciclo ao vivo perdeu — uma corrida que
+            # caiu, uma mesa que fechou a ficha tarde — aparece aqui, e a prova dele lê-se.
+            resultados.append({"id": i, "prova": x.prova, "data": quando[0],
+                               "nosso": [meu.get("gc"), meu.get("gf")],
+                               "deles": [x.jogo.golos_casa, x.jogo.golos_fora]})
         else:
             iguais += 1
     sumiram = [{"id": i, "prova": j.get("prova"), "data": j.get("data"), "hora": _hhmm(j.get("hora"))}
                for i, j in nossos_na_janela.items() if i not in deles]
-    provas = sorted({d["prova"] for d in novos + mudaram + sumiram if d.get("prova")})
+    provas = sorted({d["prova"] for d in novos + mudaram + sumiram + resultados if d.get("prova")})
     return {"janela": [hoje.isoformat(), ate.isoformat()], "iguais": iguais,
             "novos": sorted(novos, key=lambda d: d["id"]), "mudaram": sorted(mudaram, key=lambda d: d["id"]),
-            "sumiram": sorted(sumiram, key=lambda d: d["id"]), "provas_a_confirmar": provas}
+            "sumiram": sorted(sumiram, key=lambda d: d["id"]),
+            "resultados": sorted(resultados, key=lambda d: d["id"]), "provas_a_confirmar": provas}
 
 
 def confiavel(vazia: bool, lidos: list[JogoDaAgenda], ignoradas: int, esperados: int) -> bool:

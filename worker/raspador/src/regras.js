@@ -118,7 +118,8 @@ export const TAREFAS = {
   },
   aovivo: {
     internet: true, tecto: 6 * 3600, inactividade: 6 * 3600 * 1000,
-    // `rondas`: no modo automático, a ronda 40 min depois dos jogos, para o boletim
+    // `rondas`: o modo automático — a agenda da fonte no arranque e a ficha de cada jogo até ao
+    // boletim (17/12/2026; até aí era uma ronda completa 40 min depois dos jogos)
     // no DEV, só os escolhidos a meio ritmo; em produção, todos os do dia a um pedido por segundo
     comando: ({ jogos, rondas }, env) => {
       const a = ambiente(env);
@@ -196,7 +197,16 @@ export const PLANO_MAX = 150;
  * aí fica o que havia. Uma lista vazia quer dizer "amanhã não há jogos", e vale.
  */
 export function planoDaRonda(medida) {
-  const plano = medida?.ronda?.plano;
+  return planoDaCorrida('ronda', medida);
+}
+
+/**
+ * O plano que uma corrida deixou: o da ronda da noite, ou o do ao vivo quando a agenda da fonte, no
+ * início do bloco, mudou alguma coisa hoje (17/12/2026, A3 em `docs/03-backlog.md`) — um jogo que
+ * entrou passa a ser seguido, e um que saiu de hoje deixa de relançar o contentor.
+ */
+export function planoDaCorrida(nome, medida) {
+  const plano = medida?.[nome]?.plano;
   if (!Array.isArray(plano)) return null;
   const bons = [];
   for (const j of plano.slice(0, PLANO_MAX)) {
@@ -229,11 +239,61 @@ export const HISTORICO_MAX = 40;
  */
 export function resumoDaCorrida(nome, r) {
   const m = r?.medida?.[nome] ?? {};
+  // **O erro vai para o histórico** (16/12/2026). Até aqui só o `ultimo` o tinha, e a corrida
+  // seguinte apagava-o dez minutos depois: das duas paragens dessa noite não se soube a causa.
+  const erro = m.erro ?? r?.erro ?? ultimaLinha(r?.saida);
   return {
     tarefa: nome, inicio: r?.inicio, fim: r?.fim, estado: r?.estado, codigo: r?.codigo,
     pedidos: m.pedidos ?? null, por_tipo: m.por_tipo ?? null, memoria_pico_mib: m.memoria_pico_mib ?? null,
     ...(m.voltas !== undefined && { voltas: m.voltas }),
     ...(m.rondas_depois_dos_jogos !== undefined && { rondas_depois_dos_jogos: m.rondas_depois_dos_jogos }),
+    // as leituras que seguem os jogos (17/12/2026, ver `scraper/src/hoquei/leituras.py`)
+    ...(m.fichas_depois_dos_jogos !== undefined && { fichas_depois_dos_jogos: m.fichas_depois_dos_jogos }),
+    ...(m.sem_boletim?.length && { sem_boletim: m.sem_boletim }),
+    ...(m.leitura && { leitura: m.leitura }),
+    ...(m.calendarios !== undefined && { calendarios: m.calendarios }),
+    ...(m.inicio_do_bloco && { inicio_do_bloco: m.inicio_do_bloco }),
     ...(m.plano && { jogos_no_plano: m.plano.length }),
+    ...(m.fim && { motivo: m.fim }),
+    ...(m.falhas && { falhas: m.falhas }),
+    ...(erro && { erro: String(erro).slice(0, ERRO_MAX) }),
+    ...(m.onde && { onde: m.onde }),
   };
+}
+
+/** o tamanho de um erro no histórico: a mensagem e o sítio; o rasto inteiro fica no arquivo */
+export const ERRO_MAX = 400;
+
+function ultimaLinha(texto) {
+  const linhas = String(texto ?? '').trim().split('\n').filter(Boolean);
+  return linhas.length ? linhas[linhas.length - 1] : undefined;
+}
+
+/**
+ * **Uma corrida que acabou sem deixar registo** (16/12/2026). Se o objecto for despejado a meio,
+ * ninguém recebe o fim do `exec`, e a corrida não chega ao histórico: a das 21:17 dessa noite
+ * desapareceu assim, e só se soube que existiu pelos alertas. Quando a seguinte arranca e o
+ * `ultimo` ainda diz "a correr", fica uma linha a dizê-lo, com o último aviso que ela mandou.
+ */
+export function corridaPerdida(ultimo, progresso) {
+  if (ultimo?.estado !== 'a correr') return null;
+  const p = progresso && (progresso.em ?? '') > (ultimo.inicio ?? '') ? progresso : null;
+  return {
+    tarefa: ultimo.tarefa, inicio: ultimo.inicio, fim: p?.em ?? null, estado: 'sem registo do fim',
+    codigo: p?.codigo ?? null, pedidos: null, por_tipo: null, memoria_pico_mib: null,
+    ...(p?.volta !== undefined && { voltas: p.volta }),
+    ...(p?.fim && { motivo: p.fim }),
+    erro: p?.erro ? String(p.erro).slice(0, ERRO_MAX)
+      : 'o objecto não recebeu o fim do exec; ver os erros e o medicoes/erros.jsonl do arquivo',
+  };
+}
+
+/** quantas falhas de volta o `/estado` guarda: um dia de jogos com problemas cabe lá */
+export const ERROS_MAX = 30;
+
+/** Um aviso de volta que falhou, como fica na lista `erros` do `/estado`. */
+export function erroDaVolta(p, em) {
+  if (!p?.erro || p.fim !== undefined) return null;   // o aviso final repete o último erro
+  return { em, volta: p.volta ?? null, erro: String(p.erro).slice(0, ERRO_MAX), onde: p.onde ?? null,
+    falhas_seguidas: p.falhas_seguidas ?? null };
 }
