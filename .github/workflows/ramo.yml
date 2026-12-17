@@ -236,10 +236,14 @@ jobs:
           echo "guardar=$guardar" >> "$GITHUB_OUTPUT"
           echo "### Dados: $origem — $FINALIDADE" >> "$GITHUB_STEP_SUMMARY"
 
+      # **E o contentor de produção** (17/12/2026): desde a troca de 13/12 o ao vivo de produção
+      # corre lá e não no `aovivo.yml`, e esta guarda não o via — ver `scripts/producao_a_pedir.py`.
       - name: Ninguém mais a pedir à APL
         if: steps.origem.outputs.pede == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          ENDERECO: https://ok4sticks-raspador.torneiopa.workers.dev
+          CHAVE: ${{ secrets.CHAVE_CONTENTOR_PRODUCAO }}
         run: |
           set -euo pipefail
           a_correr() { gh run list --repo "$GITHUB_REPOSITORY" --workflow "$1" --status in_progress --json databaseId --jq length; }
@@ -251,6 +255,16 @@ jobs:
             if [ "${{ steps.origem.outputs.fonte }}" != fpp ] && [ "$(a_correr aovivo.yml)" != 0 ]; then
               echo "::error::O ciclo ao vivo está a correr: há jogos a decorrer e ele já está a pedir à APL. Tenta quando acabarem."
               exit 1
+            fi
+            if [ "${{ steps.origem.outputs.fonte }}" != fpp ]; then
+              set +e; porque=$(python3 scripts/producao_a_pedir.py); c=$?; set -e
+              echo "$porque"
+              case "$c" in
+                0) ;;
+                10) echo "espero 30 s"; sleep 30; continue ;;
+                11) echo "::error::$porque. Tenta quando os jogos acabarem."; exit 1 ;;
+                *) echo "::error::$porque — em dúvida não se pede à APL."; exit 1 ;;
+              esac
             fi
             [ "$(a_correr dados.yml)" = 0 ] && exit 0
             echo "uma ronda de produção está a correr; espero 30 s"

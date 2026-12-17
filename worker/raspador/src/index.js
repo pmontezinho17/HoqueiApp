@@ -236,7 +236,14 @@ export default {
       return new Response(null, { status: 204 });
     }
     const nome = pathname.slice(1);
-    if (post && (nome === 'ensaio' || nome === 'ronda')) return Response.json(await raspador.lancar(nome));
+    // `{"noite": true}` corre a ronda das 23:30 à mão — a que lê a agenda da fonte (17/12/2026).
+    // Sem isto ela só corria pelo `cron`, com o automático ligado, e ligá-lo num dia de jogos põe o
+    // DEV a seguir os jogos também: ~100 pedidos a mais à APL por jogo, só para testar a noite.
+    if (post && nome === 'ronda') {
+      const corpo = await pedido.json().catch(() => null);
+      return Response.json(await raspador.lancar('ronda', { noite: corpo?.noite === true }));
+    }
+    if (post && nome === 'ensaio') return Response.json(await raspador.lancar(nome));
     if (pathname === '/estado') return Response.json(await raspador.ultimo());
     return new Response('nada aqui\n', { status: 404 });
   },
