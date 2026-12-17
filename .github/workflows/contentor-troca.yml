@@ -104,24 +104,22 @@ jobs:
           case "$e" in *'"a correr"'*) echo "::error::o contentor continua a correr — nada mais feito"; exit 1 ;; esac
           echo "contentor de produção desligado: \`$e\`" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Nenhuma ronda das Actions a correr
-        if: env.ACCAO == 'semear o arquivo a partir do git' || env.ACCAO == 'trazer o arquivo de volta ao git'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          for w in dados.yml aovivo.yml; do
-            n=$(gh api "repos/${{ github.repository }}/actions/workflows/$w/runs?status=in_progress" --jq '.total_count')
-            q=$(gh api "repos/${{ github.repository }}/actions/workflows/$w/runs?status=queued" --jq '.total_count')
-            echo "$w: $n a correr, $q em fila"
-            [ "$n" = 0 ] && [ "$q" = 0 ] || { echo "::error::$w tem corridas a correr ou em fila — espera que acabem."; exit 1; }
-          done
-
       - uses: actions/checkout@v4
         if: env.ACCAO != 'ver o estado' && env.ACCAO != 'ligar o contentor' && env.ACCAO != 'desligar o contentor'
         with:
           # só o "trazer" escreve no `main`, e é pela chave de implantação, como o robô dos dados
           ssh-key: ${{ env.ACCAO == 'trazer o arquivo de volta ao git' && secrets.CHAVE_ESCRITA || '' }}
+
+      # **Depois do checkout**, porque a pergunta vive em `scripts/corridas_a_correr.py`. Até
+      # 17/12/2026 era um `gh api` à lista filtrada por estado, que se atrasa: o primeiro "semear"
+      # de 13/12 foi recusado às 22:40:28 por "dados.yml: 1 a correr", com a última corrida acabada
+      # às 22:33:25. Agora cada corrida confirma-se pelo id, pergunta-se 3 vezes antes de recusar,
+      # e a recusa diz qual corrida, o estado e desde quando.
+      - name: Nenhuma ronda das Actions a correr
+        if: env.ACCAO == 'semear o arquivo a partir do git' || env.ACCAO == 'trazer o arquivo de volta ao git'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/corridas_a_correr.py --fila dados.yml aovivo.yml
       - uses: astral-sh/setup-uv@v5
         if: env.ACCAO != 'ver o estado' && env.ACCAO != 'ligar o contentor' && env.ACCAO != 'desligar o contentor'
 
