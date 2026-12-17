@@ -62,9 +62,10 @@ jobs:
           CHAVE: ${{ secrets.CHAVE_CONTENTOR_PRODUCAO }}
         run: |
           set -euo pipefail
-          a_correr() { gh run list --repo "$GITHUB_REPOSITORY" --workflow "$1" --status in_progress --json databaseId --jq length; }
           for _ in $(seq 1 20); do
-            if [ "$(a_correr aovivo.yml)" != 0 ]; then
+            # `scripts/corridas_a_correr.py` confirma cada corrida pelo id e pergunta 3 vezes antes
+            # de recusar: a lista filtrada da GitHub atrasa-se minutos (13/12/2026, ver o script)
+            if ! python3 scripts/corridas_a_correr.py aovivo.yml; then
               echo "::error::O ciclo ao vivo está a correr: há jogos a decorrer e ele já está a pedir à APL. Tenta quando acabarem."
               exit 1
             fi
@@ -76,7 +77,8 @@ jobs:
               11) echo "::error::$porque. Tenta quando os jogos acabarem."; exit 1 ;;
               *) echo "::error::$porque — em dúvida não se pede à APL."; exit 1 ;;
             esac
-            [ "$(a_correr dados.yml)" = 0 ] && exit 0
+            # uma pergunta só: o ciclo à volta já é a repetição, de 30 em 30 s
+            python3 scripts/corridas_a_correr.py --tentativas 1 dados.yml && exit 0
             echo "uma ronda de produção está a correr; espero 30 s"
             sleep 30
           done

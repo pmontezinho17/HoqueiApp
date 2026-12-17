@@ -587,7 +587,7 @@ troca, as rondas e o ao vivo das Actions calam-se, e os commits "Dados:" acabam.
 2. **O dono** põe a variável `DADOS_NO_CONTENTOR` a `sim` (Settings → Secrets and variables →
    Actions → Variables). A partir daqui as Actions não escrevem.
 3. "Troca e emergência" → **semear o arquivo a partir do git**. Recusa com uma ronda das Actions a
-   correr ou em fila. 0 pedidos.
+   correr ou em fila, confirmada pelo id e perguntada 3 vezes (ver abaixo, 17/12). 0 pedidos.
 4. "Troca e emergência" → **ligar o contentor**. Recusa sem a variável a `sim`.
 5. **A prova**, às 23:30: o `/estado` do contentor com a ronda `codigo 0` no histórico e o plano com o
    jogo de segunda; o `meta.json` do site com o `generated_at` dessa ronda; a consola a contar os
@@ -682,6 +682,16 @@ e do "DEV · Site de testes" só olhavam para o `aovivo.yml` das Actions: durant
 no DEV passava, e a APL recebia dois pedidos por segundo. Agora lêem o `/estado` de produção
 (`scripts/producao_a_pedir.py`, 0 pedidos à APL): o ao vivo recusa, uma ronda faz esperar, e um
 estado que não se lê recusa também — em dúvida, não se pede.
+
+**E a pergunta "há uma corrida das Actions a correr?" deixou de confiar na lista da GitHub**
+(17/12/2026). O primeiro "semear" de 13/12 foi recusado às 22:40:28 por "dados.yml: 1 a correr",
+quando a última corrida do `dados.yml` tinha acabado às 22:33:25 e nenhuma outra começou antes das
+23:30: a lista filtrada por estado atrasou-se uns 7 minutos, e a mesma pergunta 65 s depois deu 0.
+As guardas do "troca e emergência", do "DEV · Ronda no contentor" e do "DEV · Site de testes"
+perguntam agora por `scripts/corridas_a_correr.py`: cada corrida que a lista dá como a correr
+confirma-se pelo id, pergunta-se 3 vezes de 10 em 10 s antes de recusar, e a recusa diz qual
+corrida, o estado, desde quando e o endereço. Não sabemos qual era a corrida de 13/12, porque a
+guarda de então só escrevia a contagem.
 
 **E a suite deixou de poder ir à rede.** Ao ligar isto, quatro testes antigos chegaram ao leitor
 verdadeiro da agenda e fizeram **até 4 pedidos reais à APL**, um por teste — pelo menos um
