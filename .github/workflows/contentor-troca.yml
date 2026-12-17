@@ -70,9 +70,12 @@ jobs:
       - name: Ver o estado
         if: env.ACCAO == 'ver o estado'
         run: |
+          set -euo pipefail
           e=$(curl -sS --max-time 30 -H "Authorization: Bearer $CHAVE" "$ENDERECO/estado")
           echo "$e"
-          echo "estado do contentor de produção: \`$e\`" >> "$GITHUB_STEP_SUMMARY"
+          # Em tabelas, e não numa linha de JSON: um erro que não se vê à primeira não foi registado
+          # (16/12/2026 — o das 21:06 estava lá e ninguém o leu antes de a corrida seguinte o apagar).
+          echo "$e" | python3 scripts/estado_do_contentor.py >> "$GITHUB_STEP_SUMMARY"
 
       - name: Ligar o contentor
         if: env.ACCAO == 'ligar o contentor'

@@ -213,6 +213,60 @@ class TestOAoVivoNoContentor:
         assert m["codigo"] == 3
 
 
+class TestUmaVoltaQueFalha:
+    """16/12/2026: uma excepção numa volta matava o ciclo inteiro, com jogos a decorrer, e o erro
+    não ficava em sítio nenhum que se lesse depois."""
+
+    def _balde(self):
+        return BaldeFalso({contentor.ESTADO: _estado({f"{P}/agenda.json": "{}"})})
+
+    def test_uma_volta_que_falha_nao_para_a_corrida_e_fica_escrita(self, tmp_path):
+        boa = _volta_ao_vivo([("1ª Parte", 1, ""), ("Jogo Terminado", 0, "")])
+        voltas = iter([boa, "falha", boa])
+
+        def correr(argv):
+            f = next(voltas)
+            if f == "falha":
+                raise RuntimeError("falhou: partido.asp {'id': 7} (ReadTimeout)")
+            return f(argv)
+        rel, avisos = Relogio(), []
+        m = contentor.aovivo(self._balde(), tmp_path, [7], relogio=rel, dormir=rel.dormir,
+                             avisar=avisos.append, correr=correr)
+        assert m["fim"] == "todos os jogos escolhidos terminaram" and m["codigo"] == 0
+        assert m["voltas"] == 3 and m["falhas"] == 1
+        assert m["erro"].startswith("RuntimeError: falhou: partido.asp") and m["erro_na_volta"] == 2
+        # o aviso da volta diz o quê e onde, e o registo guarda o rasto
+        aviso = next(a for a in avisos if "erro" in a and "fim" not in a)
+        assert aviso["volta"] == 2 and aviso["falhas_seguidas"] == 1 and "test_contentor.py" in aviso["onde"]
+        linha = json.loads((tmp_path / contentor.REGISTO_ERROS).read_text().splitlines()[0])
+        assert linha["volta"] == 2 and "Traceback" in linha["rasto"] and linha["t"]
+        # e vai dentro do arquivo, que é por onde sobrevive ao contentor
+        assert "medicoes/erros.jsonl" in tarfile.open(fileobj=io.BytesIO(contentor.fechar(tmp_path))).getnames()
+
+    def test_dez_voltas_seguidas_a_falhar_desistem_com_o_erro(self, tmp_path):
+        def correr(argv):
+            raise OSError("R2 recusou")
+        rel = Relogio()
+        m = contentor.aovivo(self._balde(), tmp_path, [7], relogio=rel, dormir=rel.dormir, correr=correr)
+        assert m["codigo"] == 1 and m["voltas"] == contentor.FALHAS_SEGUIDAS_MAX
+        assert m["fim"] == f"{contentor.FALHAS_SEGUIDAS_MAX} voltas seguidas a falhar"
+        assert m["erro"] == "OSError: R2 recusou"
+        assert len((tmp_path / contentor.REGISTO_ERROS).read_text().splitlines()) == contentor.FALHAS_SEGUIDAS_MAX
+
+    def test_uma_falha_fora_do_ciclo_diz_onde_na_linha_de_medida(self, monkeypatch, tmp_path, capsys):
+        monkeypatch.setattr(contentor.r2, "_balde_do_ambiente", lambda: None)
+
+        def rebenta(*a, **k):
+            raise KeyError("ESTADO")
+        monkeypatch.setattr(contentor, "ronda", rebenta)
+        assert contentor.main(["ronda", "--raiz", str(tmp_path)]) == 1
+        saida = capsys.readouterr()
+        medida = json.loads(saida.out.strip().splitlines()[-1])["ronda"]
+        assert medida["erro"] == "KeyError: 'ESTADO'" and "em rebenta" in medida["onde"]
+        # o rasto vai para o stderr, que o Worker guarda em `saida`
+        assert "Traceback" in saida.err
+
+
 class TestAMedidaNaoPrendeAsFontes:
     """Até 06/12/2026 o `main` guardava cada `Fonte` para somar os pedidos no fim — uma por volta
     no ciclo ao vivo, cada uma com o seu cliente `httpx`. No piloto a memória subiu 0,7 MiB por
