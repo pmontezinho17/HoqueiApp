@@ -237,7 +237,9 @@ class TestUmaVoltaQueFalha:
         assert m["erro"].startswith("RuntimeError: falhou: partido.asp") and m["erro_na_volta"] == 2
         # o aviso da volta diz o quê e onde, e o registo guarda o rasto
         aviso = next(a for a in avisos if "erro" in a and "fim" not in a)
-        assert aviso["volta"] == 2 and aviso["falhas_seguidas"] == 1 and "test_contentor.py" in aviso["onde"]
+        assert aviso["volta"] == 2 and aviso["falhas_seguidas"] == 1
+        # o sítio é o nosso código mais fundo, e não o do teste nem o de uma biblioteca
+        assert aviso["onde"].startswith("contentor.py:") and aviso["onde"].endswith("em volta_do_ciclo")
         linha = json.loads((tmp_path / contentor.REGISTO_ERROS).read_text().splitlines()[0])
         assert linha["volta"] == 2 and "Traceback" in linha["rasto"] and linha["t"]
         # e vai dentro do arquivo, que é por onde sobrevive ao contentor
@@ -262,7 +264,7 @@ class TestUmaVoltaQueFalha:
         assert contentor.main(["ronda", "--raiz", str(tmp_path)]) == 1
         saida = capsys.readouterr()
         medida = json.loads(saida.out.strip().splitlines()[-1])["ronda"]
-        assert medida["erro"] == "KeyError: 'ESTADO'" and "em rebenta" in medida["onde"]
+        assert medida["erro"] == "KeyError: 'ESTADO'" and medida["onde"].endswith("em main")
         # o rasto vai para o stderr, que o Worker guarda em `saida`
         assert "Traceback" in saida.err
 

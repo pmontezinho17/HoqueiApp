@@ -227,10 +227,16 @@ FALHAS_SEGUIDAS_MAX = 10
 REGISTO_ERROS = "medicoes/erros.jsonl"
 
 
+#: a pasta do pacote `hoquei`, para o sítio de uma falha apontar para o nosso código
+_PACOTE = pathlib.Path(__file__).resolve().parent
+
+
 def _a_falha(e: BaseException, **contexto) -> dict:
     """A falha como se lê depois: o quê, onde no nosso código, quando, e o rasto."""
     quadros = traceback.extract_tb(e.__traceback__)
-    nossos = [q for q in quadros if "hoquei" in q.filename] or quadros
+    # "nosso" é o que está dentro do pacote, e não um caminho com "hoquei" lá dentro: a 17/12/2026
+    # isso passou no portátil (a pasta chama-se `hoqueiAPP`) e falhou no CI (`HoqueiApp`)
+    nossos = [q for q in quadros if pathlib.Path(q.filename).resolve().is_relative_to(_PACOTE)] or quadros
     onde = f"{pathlib.Path(nossos[-1].filename).name}:{nossos[-1].lineno} em {nossos[-1].name}" if nossos else "?"
     return {"t": datetime.now(timezone.utc).isoformat(timespec="seconds"), **contexto,
             "erro": f"{type(e).__name__}: {e}"[:500], "onde": onde,
