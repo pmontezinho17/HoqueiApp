@@ -174,6 +174,18 @@ GET /intranet/web/?seccion=agenda&id_temp={t}&id_modal=1
 Em 26/07/2026 devolve "No existen partidos próximos" (fora de época — a temporada corre de
 setembro a junho). Útil para pré-carregar próximos jogos durante a época.
 
+**Em plena época funciona (medido a 16/12/2026, 23:45):** um pedido devolveu 50 jogos de 16 a 22/12,
+de 17 provas, com data, hora, equipas, recinto e, nos de hoje, o resultado. Os blocos são os
+`div.boxJornada` do calendário, mas o cabeçalho de cada um é o **nome da prova** (igual ao nosso
+campo `prova`, 17 em 17) e não há `id_comp` na página. As colunas mudam de prova para prova — 10
+com "Jor.", 11 com "Gr." e "Jor." — e por isso lêem-se pelo cabeçalho (`parsers/agenda.py`).
+Comparada com a nossa agenda nessa noite: 47 iguais; os dois "novos" eram jogos por definir, que a
+nossa agenda não mostra mas o ficheiro da prova tem; e o 10349, que nós tínhamos a 20/12, **tinha
+sido remarcado para 07/01** — a agenda da fonte já o sabia, os nossos calendários da noite anterior
+ainda não. A ronda seguinte (17/12, 00:16), com os 65 calendários, chegou exactamente ao mesmo: 48
+iguais, zero diferenças. **Um pedido deu o que 65 davam.** Gravada em
+`data-samples/paginas/apl-agenda-2026-12-16.html`.
+
 ## Riscos e considerações legais
 
 1. **Sem contrato nem API oficial.** O HTML pode mudar sem aviso e quebrar o parser. Mitigação:
@@ -256,7 +268,9 @@ como sinal de alteração, sem normalização prévia.
 1. **Os `id_temp` mudaram — a época 2026/27 já existe.** FPP: `11` = 2026/27 (o `10` é 2025/26).
    APLisboa: `5` = 2026/27. Confirma-se a regra de ler sempre o `<select id="temporada">`; qualquer
    mapa fixo em documentação envelhece numa época.
-2. **A `seccion=agenda` não serve para nada.** Devolve "No existen partidos próximos" em
+2. ~~**A `seccion=agenda` não serve para nada.**~~ **Corrigido a 16/12/2026: serve** — ver "5.
+   Agenda", acima. O que se segue é o que se viu a 18/09, e é por isso que, em dúvida, se lêem os
+   calendários (`agenda_da_fonte.confiavel`). Devolve "No existen partidos próximos" em
    `id_temp=10` *e* em `id_temp=11`, a 18/09/2026, com jogos marcados para o dia seguinte no mesmo
    tenant. Está partida ou alimentada por outro critério. **Não construir nada em cima dela** —
    os próximos jogos tiram-se dos calendários das competições.

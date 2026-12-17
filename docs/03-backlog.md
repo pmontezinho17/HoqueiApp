@@ -4129,6 +4129,46 @@ solo. Proposta: uma revisão cruzada, com o Codex só de leitura, ao PR semanal 
 número), estado (`produção` ou `só no dev`) e esforço. Uma corrida por semana, na entrega de
 segunda-feira. **Por decidir pelo dono.**
 
+## As leituras à APL passam a seguir os jogos, e não o relógio (16–17/12/2026)
+
+O dono, a 15/12: *"se fosse um humano a fazer isto, só quereria ver o resultado das tabelas de um
+escalão após todos os jogos desse escalão terem terminado"*. A análise por cenários está na
+conversa desse dia, e o que conta dela é isto: **depois de arrumadas as rondas, o ciclo ao vivo é
+~95% dos pedidos**, e as rondas completas a horas fixas eram quase todo o desperdício que sobrava.
+
+**Decidido pelo dono a 16/12/2026:**
+
+| | decisão |
+|---|---|
+| tabela | uma por prova, **depois do último jogo dela nesse dia** — e não no fim do dia: custam o mesmo (1 pedido por prova que jogou) e a primeira fica certa mais cedo |
+| cadência ao vivo | **30 s**, como está |
+| a ronda ao meio-dia | **não**: em vez dela, **1 pedido à agenda da fonte no início de cada bloco de jogos**. Medido: nas 200 versões da agenda de 01/10 a 13/12 (1 264 jogos), depois da ronda da noite, 1 jogo entrou no próprio dia, 2 saíram, 0 mudaram de hora |
+| a agenda da fonte | pode gastar-se um pedido a testá-la. Feito a 16/12, 23:45: **funciona** — 50 jogos de sete dias, de 17 provas, num pedido. O "não serve para nada" de 18/09 está corrigido em `docs/01` |
+
+**Os itens, por ordem:**
+
+| ID | o quê | critério de aceitação | estado |
+|---|---|---|---|
+| A1 | o ciclo ao vivo sobrevive a uma volta que falha, e o erro fica escrito | uma excepção numa volta não acaba a corrida; o `/estado` mostra o erro, o sítio e a hora | ✅ PR #340 para o `main`, 17/12 |
+| A2 | ler a agenda da fonte e compará-la com a nossa | `parsers/agenda.py` e `agenda_da_fonte.py`, testados sobre a página real de 16/12 | ✅ neste PR |
+| A3 | a agenda no início de cada bloco de jogos | 1 pedido; um jogo que entrou ou mudou de hora hoje entra no plano; um que sumiu pede o calendário da prova dele, e só esse | por fazer |
+| A4 | a ronda da noite lê a agenda em vez dos 65 calendários | os calendários só das provas que a comparação aponta, e todos na varredura de segunda-feira; com a agenda vazia ou estranha lêem-se todos, como hoje | por fazer |
+| A5 | a tabela de cada prova depois do último jogo dela no dia, e não nas rondas | 1 pedido por prova que jogou; nenhuma ronda completa durante o dia | por fazer |
+| A6 | depois do jogo, só a ficha até o boletim chegar | no máximo 4 pedidos por jogo, de 10 em 10 min; sai a ronda completa de 40 min depois | por fazer |
+| A7 | o intervalo por escalão | a regra sai de 2–3 fins-de-semana de medição ("medir os intervalos") | a medir desde 14/12 |
+| A8 | o planeador como função pura, com os quatro cenários como testes que contam pedidos | 1 jogo ≈ 105; 4 a horas diferentes ≈ 410; domingo de 27 ≈ 2 650; dia sem jogos = 1 | por fazer |
+
+Cada um vai ao `dev` com o ensaio antes e depois, e a produção só depois de validado no site de
+testes. Pelas contas de 16/12 não fica pronto para a entrega de 21/12, e entre o Natal e 09/01 quase
+não há jogos: a entrega proposta é a do início de janeiro.
+
+**Adiado por decisão do dono a 17/12/2026 — o aviso da cadeia fora da GitHub.** O observador já
+corre na Cloudflare; só a última perna, a notificação, é uma issue aberta pelo "PRODUÇÃO · Aviso da
+cadeia", porque a atribuição era a única forma gratuita de lhe chegar um email (secção de 09/10,
+acima). A proposta era um Web Push do Worker para a consola instalada no telemóvel dele, e o
+observador a vigiar o sinal de vida do contentor em vez da idade dos dados — dos 7 alertas de 14 a
+16/12, só 2 eram paragens a sério. Resposta: *"deixa as notificações para outra altura"*.
+
 ## Próximo incremento (revisto a 05/10/2026)
 
 A lista que estava aqui — publicar no Cloudflare, ecrã de equipa, quadro de marcadores,
