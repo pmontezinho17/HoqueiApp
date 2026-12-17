@@ -36,12 +36,13 @@ import resource
 import sys
 import tarfile
 import time
+import traceback
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 
 import httpx
 
-from . import cli, r2
+from . import cli, intervalos, r2
 
 #: a chave do arquivo no balde de testes — fora do `v1/`, que é o que a Function serve
 ESTADO = "estado/v1.tar.gz"
@@ -55,10 +56,11 @@ def abrir(arquivo: bytes, raiz: pathlib.Path) -> None:
 
 
 def fechar(raiz: pathlib.Path) -> bytes:
-    """O arquivo com o `v1` e os `emblemas`, como o botão do site de testes o faz."""
+    """O arquivo com o `v1` e os `emblemas`, como o botão do site de testes o faz, e as `medicoes`,
+    que são nossas e não vão para o balde público (ver `hoquei.intervalos`)."""
     b = io.BytesIO()
     with tarfile.open(fileobj=b, mode="w:gz") as t:
-        for nome in ("v1", "emblemas"):
+        for nome in ("v1", "emblemas", "medicoes"):
             if (raiz / nome).exists():
                 t.add(raiz / nome, arcname=nome)
     return b.getvalue()
@@ -114,6 +116,21 @@ def ronda_na_arvore(balde: r2.Balde, raiz: pathlib.Path, publicar=None, prejogo=
     return {"codigo": 1 if falhados else 0, "mudaram": len(mudaram), "apagados": len(sumiram),
             "falhados": len(falhados), "arquivo_mib": round(len(novo) / 2**20, 2),
             "segundos": round(time.monotonic() - t0, 1)}
+
+
+#: onde o ciclo ao vivo escreve a hora a que cada jogo entra e sai do intervalo, dentro do arquivo
+REGISTO_INTERVALOS = "medicoes/intervalos.jsonl"
+
+
+def medir_intervalos(balde, raiz: pathlib.Path) -> dict:
+    """O resumo por escalão do que o ciclo ao vivo registou (ver `hoquei.intervalos`). Só lê o
+    arquivo do balde: **0 pedidos à APL**, e não escreve nada."""
+    arquivo = balde.obter(ESTADO)
+    if arquivo is None:
+        return {"codigo": 3, "erro": f"o balde não tem {ESTADO}"}
+    abrir(arquivo, raiz)
+    linhas = intervalos.ler(raiz / REGISTO_INTERVALOS)
+    return {"codigo": 0, "linhas": len(linhas), "por_escalao": intervalos.por_escalao(linhas)}
 
 
 def semear(balde, raiz: pathlib.Path, *, por_cima: bool = False) -> dict:
@@ -197,6 +214,46 @@ DEPOIS_DO_JOGO_S = 40 * 60
 ENTRE_RONDAS_S = 2 * 3600
 #: o tecto de uma corrida; a seguinte começa no despertador
 HORAS_MAX = 5.0
+#: **Uma volta que falha não acaba com a corrida** (16/12/2026). No `aovivo.sh` das Actions cada
+#: volta era um processo, e uma que falhasse só atrasava a seguinte; no contentor são todas o
+#: mesmo processo, e até esta data uma excepção numa volta — um pedido à APL que falhou três
+#: vezes, uma escrita no R2 — matava o ciclo inteiro. Medido a 16/12: duas paragens de ~10 min,
+#: com 3 e 2 jogos a decorrer, até o despertador relançar. Só depois de tantas seguidas (5 min)
+#: se desiste, porque aí o erro não é passageiro e relançar daqui a 10 min é mais honesto.
+FALHAS_SEGUIDAS_MAX = 10
+#: onde fica cada falha de uma volta, com o sítio do código e o rasto, dentro do arquivo (vai
+#: com as `medicoes`, que não são públicas). A 16/12/2026 o erro das 21:06 ficou só no registo
+#: `ultimo` do Worker e a corrida seguinte apagou-o; o desta noite não ficou em sítio nenhum.
+REGISTO_ERROS = "medicoes/erros.jsonl"
+
+
+#: a pasta do pacote `hoquei`, para o sítio de uma falha apontar para o nosso código
+_PACOTE = pathlib.Path(__file__).resolve().parent
+
+
+def _a_falha(e: BaseException, **contexto) -> dict:
+    """A falha como se lê depois: o quê, onde no nosso código, quando, e o rasto."""
+    quadros = traceback.extract_tb(e.__traceback__)
+    # "nosso" é o que está dentro do pacote, e não um caminho com "hoquei" lá dentro: a 17/12/2026
+    # isso passou no portátil (a pasta chama-se `hoqueiAPP`) e falhou no CI (`HoqueiApp`)
+    nossos = [q for q in quadros if pathlib.Path(q.filename).resolve().is_relative_to(_PACOTE)] or quadros
+    onde = f"{pathlib.Path(nossos[-1].filename).name}:{nossos[-1].lineno} em {nossos[-1].name}" if nossos else "?"
+    return {"t": datetime.now(timezone.utc).isoformat(timespec="seconds"), **contexto,
+            "erro": f"{type(e).__name__}: {e}"[:500], "onde": onde,
+            "rasto": "".join(traceback.format_exception(e))[-2000:]}
+
+
+def _registar_falha(raiz: pathlib.Path, falha: dict) -> None:
+    """Acrescenta a falha ao registo e escreve o rasto no stderr, que o Worker guarda. Nunca
+    levanta: um registo que falha não pode ser ele a parar o ciclo."""
+    print(falha["rasto"], file=sys.stderr)
+    try:
+        caminho = raiz / REGISTO_ERROS
+        caminho.parent.mkdir(parents=True, exist_ok=True)
+        with caminho.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(falha, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
 
 
 def _linhas_do_aovivo(saida: str) -> dict:
@@ -280,19 +337,21 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
     cobertos: set[int] = set()
     ultima_ronda: float | None = None
     feitas = 0
+    falhas, seguidas, ultima_falha, codigo_final = 0, 0, None, 0
 
     def ronda_por_fazer() -> bool:
         return rondas and any(i not in cobertos for i in fins)
 
-    while relogio() - t0 < horas_max * 3600:
-        volta += 1
-        v0 = relogio()
+    def volta_do_ciclo(volta: int):
+        """Uma volta: o `cli aovivo`, o que mudou para o balde, e a ronda depois dos jogos."""
+        nonlocal enviados, ultima_ronda, feitas, cobertos
         antes = r2.retrato(raiz, PREFIXO)
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             codigo = correr(["aovivo", "--tenant", "aplisboa", "--destino", str(destino),
                              "--ronda", str(volta), *([] if todos else ["--so-jogos", so]),
-                             "--intervalo", str(intervalo)])
+                             "--intervalo", str(intervalo),
+                             "--registo-intervalos", str(raiz / REGISTO_INTERVALOS)])
         linhas = _linhas_do_aovivo(buf.getvalue())
         depois = r2.retrato(raiz, PREFIXO)
         mudaram = r2.a_enviar(depois, antes)
@@ -320,6 +379,24 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
                 cobertos |= {i for i, t in fins.items() if t + DEPOIS_DO_JOGO_S <= r0}
                 avisar({"volta": volta, "ronda_depois_dos_jogos": r.get("codigo"),
                         "mudaram": r.get("mudaram")})
+        return codigo, linhas, terminados, mudaram
+
+    while relogio() - t0 < horas_max * 3600:
+        volta += 1
+        v0 = relogio()
+        try:
+            codigo, linhas, terminados, mudaram = volta_do_ciclo(volta)
+        except Exception as e:                  # ver FALHAS_SEGUIDAS_MAX
+            falha = _a_falha(e, volta=volta)
+            _registar_falha(raiz, falha)
+            falhas, seguidas, ultima_falha = falhas + 1, seguidas + 1, falha
+            avisar({"volta": volta, "erro": falha["erro"], "onde": falha["onde"], "falhas_seguidas": seguidas})
+            if seguidas >= FALHAS_SEGUIDAS_MAX:
+                fim, codigo_final = f"{seguidas} voltas seguidas a falhar", 1
+                break
+            dormir(max(0.0, VOLTA_S - (relogio() - v0)))
+            continue
+        seguidas = 0
         avisar({"volta": volta, "codigo": codigo, **linhas, "mudaram": len(mudaram),
                 "terminados": terminados})
         if ronda_por_fazer():
@@ -344,9 +421,13 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
         else:
             vazias = 0
         dormir(max(0.0, VOLTA_S - (relogio() - v0)))
-    medida = {"codigo": 0, "voltas": volta, "enviados": enviados, "fim": fim,
+    medida = {"codigo": codigo_final, "voltas": volta, "enviados": enviados, "fim": fim,
               "terminados": _terminados(destino, jogos), "rondas_depois_dos_jogos": feitas,
-              "segundos": round(relogio() - t0, 1)}
+              "segundos": round(relogio() - t0, 1), "falhas": falhas}
+    if ultima_falha:
+        # o Worker copia `erro` e `onde` para o histórico (`resumoDaCorrida`), e o rasto está no
+        # `medicoes/erros.jsonl` do arquivo
+        medida.update(erro=ultima_falha["erro"], onde=ultima_falha["onde"], erro_na_volta=ultima_falha["volta"])
     # o aviso final: é por ele que o despertador sabe que a corrida acabou, mesmo que o objecto
     # tenha sido despejado e ninguém tenha recebido o fim do `exec`
     avisar(medida)
@@ -368,7 +449,7 @@ def _avisar_o_worker(estado: dict) -> None:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="hoquei.contentor", description=__doc__.splitlines()[0])
-    p.add_argument("tarefa", choices=["ronda", "aovivo", "semear", "trazer"])
+    p.add_argument("tarefa", choices=["ronda", "aovivo", "semear", "trazer", "intervalos"])
     p.add_argument("--raiz", default="/tmp/static")
     p.add_argument("--jogos", default="", help="no `aovivo`: os ids a seguir, separados por vírgulas")
     p.add_argument("--noite", action="store_true",
@@ -407,6 +488,8 @@ def main(argv=None) -> int:
             medida = semear(r2._balde_do_ambiente(), raiz, por_cima=a.por_cima)
         elif a.tarefa == "trazer":
             medida = trazer(r2._balde_do_ambiente(), raiz)
+        elif a.tarefa == "intervalos":
+            medida = medir_intervalos(r2._balde_do_ambiente(), raiz)
         elif a.tarefa == "ronda":
             medida = ronda(r2._balde_do_ambiente(), raiz, noite=a.noite)
         else:
@@ -415,7 +498,9 @@ def main(argv=None) -> int:
                               rondas=a.rondas, intervalo=a.intervalo, todos=a.todos) if ids
                       else {"codigo": 2, "erro": "sem jogos escolhidos"})
     except Exception as e:                      # rede, credenciais, R2: a linha de medida diz o quê
-        medida = {"codigo": 1, "erro": f"{type(e).__name__}: {e}"}
+        falha = _a_falha(e, tarefa=a.tarefa)
+        _registar_falha(raiz, falha)
+        medida = {"codigo": 1, "erro": falha["erro"], "onde": falha["onde"]}
     finally:
         cli.Fonte.__exit__ = sair  # type: ignore[method-assign]
     medida["pedidos"] = contagem["pedidos"]

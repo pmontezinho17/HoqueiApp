@@ -127,6 +127,9 @@ def _volta_ao_vivo(estados):
 
     def correr(argv):
         assert "--so-jogos" in argv and argv[argv.index("--intervalo") + 1] == "2.0"
+        # o registo do intervalo vai para dentro do arquivo, e não para o `v1` público
+        registo = argv[argv.index("--registo-intervalos") + 1]
+        assert registo.endswith("medicoes/intervalos.jsonl") and "/v1/" not in registo
         destino = __import__("pathlib").Path(argv[argv.index("--destino") + 1])
         estado, decorrer, proximo = next(voltas)
         if estado:
@@ -208,6 +211,62 @@ class TestOAoVivoNoContentor:
     def test_sem_arquivo_nao_pede_nada(self, tmp_path):
         m = contentor.aovivo(BaldeFalso(), tmp_path, [7], correr=lambda a: 1 / 0)
         assert m["codigo"] == 3
+
+
+class TestUmaVoltaQueFalha:
+    """16/12/2026: uma excepção numa volta matava o ciclo inteiro, com jogos a decorrer, e o erro
+    não ficava em sítio nenhum que se lesse depois."""
+
+    def _balde(self):
+        return BaldeFalso({contentor.ESTADO: _estado({f"{P}/agenda.json": "{}"})})
+
+    def test_uma_volta_que_falha_nao_para_a_corrida_e_fica_escrita(self, tmp_path):
+        boa = _volta_ao_vivo([("1ª Parte", 1, ""), ("Jogo Terminado", 0, "")])
+        voltas = iter([boa, "falha", boa])
+
+        def correr(argv):
+            f = next(voltas)
+            if f == "falha":
+                raise RuntimeError("falhou: partido.asp {'id': 7} (ReadTimeout)")
+            return f(argv)
+        rel, avisos = Relogio(), []
+        m = contentor.aovivo(self._balde(), tmp_path, [7], relogio=rel, dormir=rel.dormir,
+                             avisar=avisos.append, correr=correr)
+        assert m["fim"] == "todos os jogos escolhidos terminaram" and m["codigo"] == 0
+        assert m["voltas"] == 3 and m["falhas"] == 1
+        assert m["erro"].startswith("RuntimeError: falhou: partido.asp") and m["erro_na_volta"] == 2
+        # o aviso da volta diz o quê e onde, e o registo guarda o rasto
+        aviso = next(a for a in avisos if "erro" in a and "fim" not in a)
+        assert aviso["volta"] == 2 and aviso["falhas_seguidas"] == 1
+        # o sítio é o nosso código mais fundo, e não o do teste nem o de uma biblioteca
+        assert aviso["onde"].startswith("contentor.py:") and aviso["onde"].endswith("em volta_do_ciclo")
+        linha = json.loads((tmp_path / contentor.REGISTO_ERROS).read_text().splitlines()[0])
+        assert linha["volta"] == 2 and "Traceback" in linha["rasto"] and linha["t"]
+        # e vai dentro do arquivo, que é por onde sobrevive ao contentor
+        assert "medicoes/erros.jsonl" in tarfile.open(fileobj=io.BytesIO(contentor.fechar(tmp_path))).getnames()
+
+    def test_dez_voltas_seguidas_a_falhar_desistem_com_o_erro(self, tmp_path):
+        def correr(argv):
+            raise OSError("R2 recusou")
+        rel = Relogio()
+        m = contentor.aovivo(self._balde(), tmp_path, [7], relogio=rel, dormir=rel.dormir, correr=correr)
+        assert m["codigo"] == 1 and m["voltas"] == contentor.FALHAS_SEGUIDAS_MAX
+        assert m["fim"] == f"{contentor.FALHAS_SEGUIDAS_MAX} voltas seguidas a falhar"
+        assert m["erro"] == "OSError: R2 recusou"
+        assert len((tmp_path / contentor.REGISTO_ERROS).read_text().splitlines()) == contentor.FALHAS_SEGUIDAS_MAX
+
+    def test_uma_falha_fora_do_ciclo_diz_onde_na_linha_de_medida(self, monkeypatch, tmp_path, capsys):
+        monkeypatch.setattr(contentor.r2, "_balde_do_ambiente", lambda: None)
+
+        def rebenta(*a, **k):
+            raise KeyError("ESTADO")
+        monkeypatch.setattr(contentor, "ronda", rebenta)
+        assert contentor.main(["ronda", "--raiz", str(tmp_path)]) == 1
+        saida = capsys.readouterr()
+        medida = json.loads(saida.out.strip().splitlines()[-1])["ronda"]
+        assert medida["erro"] == "KeyError: 'ESTADO'" and medida["onde"].endswith("em main")
+        # o rasto vai para o stderr, que o Worker guarda em `saida`
+        assert "Traceback" in saida.err
 
 
 class TestAMedidaNaoPrendeAsFontes:
@@ -383,3 +442,16 @@ class TestASementeEOCaminhoDeVolta:
 
     def test_sem_arquivo_no_balde_nao_traz_nada(self, tmp_path):
         assert contentor.trazer(BaldeFalso(), tmp_path)["codigo"] == 3
+
+
+class TestAMedicaoDosIntervalos:
+    def test_o_registo_viaja_no_arquivo_e_le_se_sem_pedidos(self, tmp_path):
+        (tmp_path / "v1").mkdir()
+        (tmp_path / "medicoes").mkdir()
+        (tmp_path / "medicoes" / "intervalos.jsonl").write_text(
+            '{"t": "2026-12-20T10:00:00+00:00", "id": 1, "escalao": "SUB-15", "evento": "entrou"}\n'
+            '{"t": "2026-12-20T10:12:00+00:00", "id": 1, "escalao": "SUB-15", "evento": "saiu"}\n')
+        balde = BaldeFalso({contentor.ESTADO: contentor.fechar(tmp_path)})
+        r = contentor.medir_intervalos(balde, tmp_path / "fora")
+        assert r["codigo"] == 0 and r["por_escalao"]["SUB-15"]["mediana_min"] == 12.0
+        assert balde.ordem == []                       # não escreveu nada no balde

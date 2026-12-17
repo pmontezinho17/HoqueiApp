@@ -1,4 +1,4 @@
-import { AMBIENTES, ANTES_MS, PULSO_MS, TAREFAS, ambiente, autorizado, decidir, fimDaCorrida, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaRonda, planoValido, resumoDaCorrida } from './src/regras.js';
+import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaRonda, planoValido, resumoDaCorrida } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -132,6 +132,42 @@ await t('o histórico guarda pedidos e memória de cada corrida', () => {
     pedidos: 175, por_tipo: { ficha: 174 }, memoria_pico_mib: 182.1, voltas: 184, rondas_depois_dos_jogos: 1 });
   assert.equal(resumoDaCorrida('ronda', { estado: 'falhou', medida: null }).pedidos, null);
   assert.equal(resumoDaCorrida('ronda', { medida: { ronda: { plano: [{}, {}] } } }).jogos_no_plano, 2);
+});
+
+await t('16/12: o erro de uma corrida vai para o histórico, e não só para o ultimo', () => {
+  const r = { estado: 'falhou', codigo: 1, inicio: 'i', fim: 'f', saida: 'Traceback\n  ...\nRuntimeError: x\n',
+    medida: { aovivo: { codigo: 1, erro: 'RuntimeError: falhou: partido.asp', onde: 'fonte.py:77 em _obter',
+      fim: '10 voltas seguidas a falhar', falhas: 10, pedidos: 110 } } };
+  const h = resumoDaCorrida('aovivo', r);
+  assert.equal(h.erro, 'RuntimeError: falhou: partido.asp');
+  assert.equal(h.onde, 'fonte.py:77 em _obter');
+  assert.equal(h.motivo, '10 voltas seguidas a falhar');
+  assert.equal(h.falhas, 10);
+  // sem linha de medida (o processo morreu), fica a última linha do stderr
+  assert.equal(resumoDaCorrida('aovivo', { estado: 'falhou', saida: r.saida, medida: null }).erro, 'RuntimeError: x');
+  assert.equal(resumoDaCorrida('ronda', { estado: 'falhou', erro: 'x'.repeat(900) }).erro.length, ERRO_MAX);
+});
+
+await t('16/12: uma corrida que acabou sem registo fica no histórico com o último aviso', () => {
+  assert.equal(corridaPerdida({ estado: 'acabou', inicio: 'a' }, {}), null);
+  const p = corridaPerdida({ estado: 'a correr', tarefa: 'aovivo', inicio: '2026-12-16T21:16:54Z' },
+    { volta: 180, em: '2026-12-16T22:46:50Z', erro: 'OSError: R2', fim: '10 voltas seguidas a falhar', codigo: 1 });
+  assert.equal(p.estado, 'sem registo do fim');
+  assert.equal(p.fim, '2026-12-16T22:46:50Z');
+  assert.equal(p.voltas, 180);
+  assert.equal(p.erro, 'OSError: R2');
+  // um aviso mais velho do que a corrida é da anterior, e não conta
+  const velho = corridaPerdida({ estado: 'a correr', tarefa: 'aovivo', inicio: '2026-12-16T21:16:54Z' },
+    { volta: 9, em: '2026-12-16T21:00:00Z' });
+  assert.equal(velho.fim, null);
+  assert.match(velho.erro, /não recebeu o fim do exec/);
+});
+
+await t('16/12: as voltas que falham ficam na lista de erros; o aviso final não se repete', () => {
+  assert.deepEqual(erroDaVolta({ volta: 12, erro: 'E', onde: 'x.py:1 em f', falhas_seguidas: 1 }, 'agora'),
+    { em: 'agora', volta: 12, erro: 'E', onde: 'x.py:1 em f', falhas_seguidas: 1 });
+  assert.equal(erroDaVolta({ volta: 12, codigo: 0 }, 'agora'), null);
+  assert.equal(erroDaVolta({ voltas: 30, erro: 'E', fim: '10 voltas seguidas a falhar' }, 'agora'), null);
 });
 
 
