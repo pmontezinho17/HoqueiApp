@@ -264,3 +264,39 @@ def em_curso(situacao: str | None) -> bool:
         return False
     s = situacao.strip()
     return not any(s.startswith(f) for f in FECHADO) and "come" not in s.lower()
+
+
+def _como_data(valor) -> date | None:
+    if isinstance(valor, date):
+        return valor
+    try:
+        return date.fromisoformat(str(valor)[:10]) if valor else None
+    except ValueError:
+        return None
+
+
+def ficha_de_outro_dia(data_da_ficha, data_do_jogo, hoje: date) -> bool:
+    """**A ficha é de um dia anterior ao do jogo, e o jogo ainda está para vir**: o que ela traz
+    não é o resultado deste jogo, e o jogo conta como por disputar.
+
+    Nasceu do 10121 (CRIAR-T GD–SC TORRES), a 11/12/2026: marcado para as 21:00 desse dia, tinha
+    na APL a ficha de quando estivera marcado, 01/12 às 11:00, com "Jogo Terminado" 0–0 — um jogo
+    adiado cuja ficha ficou como estava. O calendário da APL dava o mesmo 0–0. A agenda mostrou
+    0–0 antes do apito, o ciclo ao vivo não o seguiu (julgava-o terminado) e o planeador do modo
+    automático deixou-o fora do plano. O resultado verdadeiro, 3–2, só entrou na ronda seguinte.
+
+    Medido a 17/12/2026 nas 67 versões diárias da agenda de 01/10 a 13/12: **dois** jogos com a
+    ficha de outro dia — o 9817 (ficha de 08/11, jogo a 18/11) e o 10121 —, ambos com a ficha
+    **anterior** ao jogo, ambos 0–0, ambos com o jogo ainda por vir. Nenhum caso do contrário, um
+    resultado verdadeiro com a data do calendário mudada depois do jogo.
+
+    Por isso as duas condições, e não "datas diferentes" só:
+
+    * **a ficha é anterior ao jogo** — um jogo movido para trás depois de jogado (a ficha é de
+      depois do calendário) é um calendário corrigido, e o resultado é bom;
+    * **o jogo é hoje ou mais tarde** — passado o dia, uma ficha que a APL não actualizou volta a
+      contar como antes, em vez de esconder um resultado para sempre. É também o que limita o
+      estrago de um calendário mudado por engano para a frente: o resultado volta no dia seguinte.
+    """
+    ficha, jogo = _como_data(data_da_ficha), _como_data(data_do_jogo)
+    return ficha is not None and jogo is not None and ficha < jogo and jogo >= hoje

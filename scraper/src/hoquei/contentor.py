@@ -45,6 +45,7 @@ import httpx
 from . import cli, intervalos, leituras, r2
 from .agenda_da_fonte import comparar, confiavel
 from .merito import vale_merito
+from .modelos import ficha_de_outro_dia
 from .parsers import agenda as pagina_da_agenda
 
 #: a chave do arquivo no balde de testes — fora do `v1/`, que é o que a Function serve
@@ -290,7 +291,7 @@ def plano_da_agenda(destino: pathlib.Path, agora) -> list[dict]:
         # um jogo que começou há pouco ainda conta: o despertador segue-o até 3 h depois
         if not (agora - timedelta(hours=3) <= inicio <= fim):
             continue
-        if j["id"] in _terminados(destino, [j["id"]]):
+        if j["id"] in _terminados(destino, [j["id"]], agora.date()):
             continue
         plano.append({"id": j["id"], "inicio": inicio.astimezone(timezone.utc).isoformat()})
     return sorted(plano, key=lambda x: (x["inicio"], x["id"]))
@@ -369,15 +370,36 @@ def _minutos_ate(hora: str, agora) -> float | None:
     return h * 60 + m - (agora.hour * 60 + agora.minute + agora.second / 60)
 
 
-def _terminados(destino: pathlib.Path, ids: list[int]) -> list[int]:
-    fora = []
+def _terminados(destino: pathlib.Path, ids: list[int], hoje: date | None = None) -> list[int]:
+    """Os jogos cuja ficha guardada diz "Jogo Terminado" — **e é do dia do jogo**.
+
+    Desde 17/12/2026 uma ficha de outro dia não conta (ver `modelos.ficha_de_outro_dia`): a 11/12
+    o 10121 tinha a ficha de 01/12, terminado 0–0, e por isso o planeador deixou-o fora do plano
+    e o ao vivo do contentor dava-o por acabado antes de começar. A agenda só se lê quando há
+    uma ficha terminada para confirmar, e uma vez por chamada.
+    """
+    fora, datas = [], None
     for i in ids:
         try:
-            if json.loads((destino / "match" / f"{i}.json").read_text()).get("estado") == "Jogo Terminado":
-                fora.append(i)
+            ficha = json.loads((destino / "match" / f"{i}.json").read_text())
         except (OSError, json.JSONDecodeError):
-            pass
+            continue
+        if ficha.get("estado") != "Jogo Terminado":
+            continue
+        if datas is None:
+            datas = _datas_da_agenda(destino)
+        if ficha_de_outro_dia(ficha.get("data"), datas.get(i), hoje or cli._agora().date()):
+            continue
+        fora.append(i)
     return fora
+
+
+def _datas_da_agenda(destino: pathlib.Path) -> dict[int, str]:
+    try:
+        return {j["id"]: j.get("data") for j in json.loads((destino / "agenda.json").read_text())["jogos"]
+                if j.get("id")}
+    except (OSError, json.JSONDecodeError, KeyError, TypeError):
+        return {}
 
 
 def _concluidos(destino: pathlib.Path, ids) -> set[int]:
