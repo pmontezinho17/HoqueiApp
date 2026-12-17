@@ -15,6 +15,21 @@
  * que nós próprios publicamos e, se for preciso, bate à porta da API da GitHub.
  */
 
+/**
+ * Quem dizemos que somos quando olhamos para o que nós próprios publicámos.
+ *
+ * O contacto é o site e não o repositório, desde 10/12/2026: pela Decisão 8 (fase 4) o
+ * repositório fecha-se, e um repositório privado responde 404 a quem visite o endereço —
+ * ver `scraper/src/hoquei/agente.py`.
+ *
+ * **O prefixo `hoqueiAPP` é o que o contador de produção reconhece** (`NOSSO`, em
+ * `web/functions/_middleware.js`) para não contar os nossos próprios agentes como visitas.
+ * Até 10/12/2026 a leitura da agenda ia como `hoquei-relogio`, que não casa com esse
+ * prefixo. Os pedidos à API da GitHub, mais abaixo, continuam com o nome curto: não passam
+ * pelo nosso site nem pela fonte, e ali o `User-Agent` só existe porque a GitHub o exige.
+ */
+const UA = 'hoqueiAPP-relogio (+https://hoquei.pages.dev)';
+
 /** minutos antes da hora marcada a partir dos quais vale a pena já estar acordado */
 const ANTES = 45;
 /** minutos depois da hora marcada em que ainda se acredita que o jogo possa estar a decorrer */
@@ -101,7 +116,7 @@ export function idadeDosDados(meta, agora) {
 
 async function nosso(url) {
 	const r = await fetch(`${url}?t=${Date.now()}`, {
-		headers: { 'user-agent': 'hoquei-relogio (github.com/pmontezinho17/HoqueiApp)' },
+		headers: { 'user-agent': UA },
 	});
 	if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
 	return r;
@@ -177,7 +192,7 @@ export async function vigiarProducao(env, buscar = fetch, lancar = disparar) {
 	let estado = 0;
 	try {
 		const r = await buscar(`${env.SONDA}?novo=0`, {
-			headers: { 'user-agent': 'hoqueiAPP-relogio (github.com/pmontezinho17/HoqueiApp)' },
+			headers: { 'user-agent': UA },
 			// nunca da cache: uma sonda servida da borda não diz nada sobre o estado de agora
 			cf: { cacheTtl: 0, cacheEverything: false },
 		});

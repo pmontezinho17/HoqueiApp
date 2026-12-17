@@ -28,6 +28,8 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
+from . import agente
+
 #: Quem pede à APL. Uma origem nova é um processo novo a pedir — e a regra do projecto manda
 #: contar o custo antes de o acrescentar. O observador recusa o que não estiver aqui.
 #:
@@ -52,7 +54,7 @@ def origem_da_fonte(origem: str, tenant: str | None) -> str:
         return f"{origem}_fpp"
     return origem
 
-UA = "hoqueiAPP-registo/1.0 (+https://github.com/pmontezinho17/HoqueiApp)"
+UA = agente.ua("hoqueiAPP-registo/1.0")
 
 
 def carga(por_tipo: dict | None, falhados: int, origem: str, quando: datetime,

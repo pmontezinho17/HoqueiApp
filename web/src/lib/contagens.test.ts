@@ -97,7 +97,7 @@ describe('os nossos próprios agentes não contam', () => {
 		);
 
 	it('o observador, o script de observação e a sonda ficam de fora', () => {
-		expect(nosso('hoqueiAPP-observador/1.0 (+https://github.com/pmontezinho17/HoqueiApp)')).toBe(null);
+		expect(nosso('hoqueiAPP-observador/1.0 (+https://hoquei.pages.dev)')).toBe(null);
 		expect(nosso('hoqueiAPP-research/0.1')).toBe(null);
 		expect(nosso('hoqueiAPP-ci')).toBe(null);
 		expect(nosso('hoqueiAPP/0.1')).toBe(null);
