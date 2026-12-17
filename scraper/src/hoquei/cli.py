@@ -20,8 +20,8 @@ from .fonte import UA, Fonte
 from .merito import escalonar, merito_do_jogo, vale_merito
 from .em_pista import em_pista, resumo_ao_vivo
 from . import prejogo
-from .modelos import (Calendario, Competicao, Equipa, Jogo, em_curso, para_dicionario,
-                      por_comecar)
+from .modelos import (Calendario, Competicao, Equipa, Jogo, em_curso, ficha_de_outro_dia,
+                      para_dicionario, por_comecar)
 from .parsers.calendario import calendario
 from .parsers.participacao import marcas_da_grelha, nao_atletas, participacao
 from .parsers.classificacao import classificacao
@@ -71,7 +71,7 @@ def so_das_categorias(provas: list, categorias: list[str] | None) -> list:
 
 def _tudo(fonte: Fonte, id_temp: int, com_classificacao: bool = False,
           quer_tabela=None, categorias: list[str] | None = None,
-          provas: list | None = None, do_disco=None):
+          provas: list | None = None, do_disco=None, corrigir=None):
     """Percorre as competições da época e devolve (competicao, calendario, classificacao).
 
     `quer_tabela(prova, calendario)` decide, prova a prova, se vale a pena gastar o pedido da
@@ -91,6 +91,11 @@ def _tudo(fonte: Fonte, id_temp: int, com_classificacao: bool = False,
     * `do_disco(prova)` — o calendário que publicámos dessa prova, em vez de o pedir; `None` quer
       dizer "pede-se". A agenda da fonte diz, num pedido, que provas mudaram nos próximos dias, e
       só essas se lêem. Uma prova sem ficheiro em disco pede-se sempre: em dúvida, pede-se.
+
+    `corrigir(calendario)` mexe no calendário **antes** de `quer_tabela` o ver — desde 17/12/2026,
+    para o resultado de uma ficha de outro dia não contar (ver `_sem_resultado_de_outro_dia`).
+    Depois de `quer_tabela` era tarde: um 0–0 velho contra o `None` publicado parecia um
+    resultado novo, e a tabela pedia-se em todas as rondas enquanto a ficha não mudasse.
     """
     tenant = getattr(fonte, "tenant", "aplisboa")
     if provas is None:
@@ -104,6 +109,8 @@ def _tudo(fonte: Fonte, id_temp: int, com_classificacao: bool = False,
         if cal is None:
             html = fonte.seccao("calendario", id_comp=prova.id, id_temp=id_temp, grupo="").html
             cal = calendario(html, prova.id, id_temp)
+        if corrigir is not None:
+            corrigir(cal)
         tabela = None
         if com_classificacao and (quer_tabela is None or quer_tabela(prova, cal)):
             tabela = classificacao(
@@ -732,12 +739,25 @@ def comando_aovivo(args) -> int:
     so = {int(x) for x in (getattr(args, "so_jogos", None) or "").split(",") if x.strip()}
     escolhido = (lambda j: j.get("id") in so) if so else (lambda j: True)
 
-    def guardada(id_jogo: int) -> dict | None:
-        """A ficha que publicámos deste jogo, ou `None` se ainda não há, ou não se lê."""
+    def guardada(id_jogo: int, data_do_jogo: str | None = None) -> dict | None:
+        """A ficha que publicámos deste jogo, ou `None` se ainda não há, ou não se lê.
+
+        **Uma ficha de outro dia conta como "sem começar"** (17/12/2026, ver
+        `ficha_de_outro_dia`). A 11/12 o 10121 tinha guardada a ficha de 01/12, "Jogo Terminado"
+        0–0, e o `_vale_a_ficha` nunca o pedia: o jogo das 21:00 ficou sem directo. Como "sem
+        começar", e não como `None`, para seguir a cadência de um jogo por começar — de 5 em 5 min
+        antes da hora, em todas as voltas nos 15 min a seguir — e não a de um jogo a decorrer:
+        a APL pode continuar a servir a ficha velha a noite inteira, e um adiado custava ~360
+        fichas em vez de ~65."""
         try:
-            return json.loads((destino / "match" / f"{id_jogo}.json").read_text())
+            g = json.loads((destino / "match" / f"{id_jogo}.json").read_text())
         except (OSError, json.JSONDecodeError):
             return None
+        if (g.get("estado") == "Jogo Terminado"
+                and data_do_jogo and ficha_de_outro_dia(g.get("data"), data_do_jogo, agora.date())):
+            # sem a convocatória velha, senão o `_convocatoria_completa` dava-a por lida
+            return {**g, "estado": SEM_COMECAR, "situacao": SEM_COMECAR, "equipas": []}
+        return g
 
     def na_janela(j: dict) -> datetime | None:
         """A hora marcada, se o jogo está na janela ao vivo; `None` se não está.
@@ -804,7 +824,7 @@ def comando_aovivo(args) -> int:
         # Um jogo que a ficha ainda dá por começar, três horas depois da hora marcada, é um jogo
         # adiado: o ciclo deixou de o pedir quando a janela fechou, e a recolha não o retoma.
         # O resultado, se o houver, vem do calendário na ronda completa, não desta ficha.
-        g = guardada(j["id"])
+        g = guardada(j["id"], j["data"])
         if g is not None and g.get("estado") == SEM_COMECAR:
             return False
         # sem resultado, ou ainda com a marca de "a decorrer" acesa muito depois do fim
@@ -820,7 +840,7 @@ def comando_aovivo(args) -> int:
         inicio_jogo = na_janela(j)
         if inicio_jogo is None:
             continue
-        g = guardada(j["id"])
+        g = guardada(j["id"], j["data"])
         if args.todos or _vale_a_ficha(g, inicio_jogo, agora, args.ronda):
             acorda.append(j)
         elif g is None or g.get("estado") != "Jogo Terminado":
@@ -867,6 +887,23 @@ def comando_aovivo(args) -> int:
                     resumo = f"erro={type(e).__name__}"
                 print(f"grelha #{j['id']} {fx.estado or fx.periodo or '?'} "
                       f"{fx.relogio or '-'} {resumo}", file=sys.stderr)
+            alvo = destino / "match" / f"{j['id']}.json"
+            antigo = json.loads(alvo.read_text()) if alvo.exists() else {}
+            if (fx.estado == "Jogo Terminado" and not em_curso(antigo.get("situacao"))
+                    and ficha_de_outro_dia(fx.data, j["data"], agora.date())):
+                # A APL ainda serve a ficha de quando o jogo estava marcado (o 10121 a
+                # 11/12/2026: 01/12, "Jogo Terminado" 0–0). Não é deste jogo: nada se escreve,
+                # e ele fica aberto até a mesa abrir a ficha nova, com a data de hoje.
+                #
+                # Só "terminado", e só se não o vimos a decorrer. Não sabemos — não há nenhuma
+                # versão intermédia guardada do 9817 nem do 10121 — se a APL muda a data da
+                # ficha quando a mesa a abre ou só no fim. Se só no fim, um jogo que seguimos a
+                # decorrer acabava com a data velha, e recusar esse "terminado" deixava-o aberto
+                # e pedido em todas as voltas até a janela fechar.
+                por_fechar += 1
+                print(f"  {j['hora'][:5]} #{j['id']} a ficha ainda é a de {fx.data} "
+                      f"({fx.estado or 'sem estado'}) — fica por disputar", file=sys.stderr)
+                continue
             if fx.estado != "Jogo Terminado":
                 por_fechar += 1
             if fx.golos_casa is None:
@@ -881,8 +918,6 @@ def comando_aovivo(args) -> int:
             # O `gc` que a agenda já tenha **fica**: vem da página de calendário, e um jogo cuja
             # mesa nunca abriu a ficha pode ter lá o resultado que a ficha não tem.
             comecou = not por_comecar(fx.situacao or fx.estado)
-            alvo = destino / "match" / f"{j['id']}.json"
-            antigo = json.loads(alvo.read_text()) if alvo.exists() else {}
             if (registo := getattr(args, "registo_intervalos", None)):
                 # a medição do intervalo por escalão (14/12/2026): a mesma ficha, 0 pedidos
                 intervalos.registar(pathlib.Path(registo), j, antigo.get("periodo"), fx.periodo,
@@ -1124,6 +1159,39 @@ def _contexto_da_ficha(entrada: dict, antigo: dict, destino: pathlib.Path) -> di
     return contexto
 
 
+def _sem_resultado_de_outro_dia(cal: Calendario, destino: pathlib.Path, hoje: date) -> list[int]:
+    """Tira ao calendário o resultado que vem de uma ficha de outro dia (ver `ficha_de_outro_dia`).
+
+    O calendário da APL dá o resultado da ficha que tem, e no 10121 a 11/12/2026 era a ficha
+    velha de quando o jogo estivera marcado: 0–0 com "Jogo Terminado". Sem resultado, o jogo
+    volta a ser um jogo por disputar em tudo o que sai do calendário — a agenda, o `comp/<id>.json`,
+    a nossa tabela calculada — e a ronda **não pede a ficha** (`jogo.disputado` é falso), por
+    isso isto custa zero pedidos.
+
+    Só quando o resultado do calendário **é** o da ficha guardada. Se for outro, o jogo já se
+    jogou e a APL actualizou o calendário antes de nós termos a ficha nova: o resultado fica, e a
+    ronda pede a ficha porque o resultado conhecido mudou. Devolve os ids tirados, para o registo.
+    """
+    tirados = []
+    for i, jogo in enumerate(cal.jogos):
+        if jogo.id is None or not jogo.disputado:
+            continue
+        try:
+            guardada = json.loads((destino / "match" / f"{jogo.id}.json").read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not ficha_de_outro_dia(guardada.get("data"), jogo.data, hoje):
+            continue
+        if (guardada.get("golos_casa"), guardada.get("golos_fora")) != (jogo.golos_casa, jogo.golos_fora):
+            continue
+        cal.jogos[i] = replace(jogo, golos_casa=None, golos_fora=None)
+        tirados.append(jogo.id)
+        print(f"      jogo {jogo.id}: a ficha é de {guardada.get('data')} e o jogo é a "
+              f"{jogo.data.isoformat()} — o {jogo.golos_casa}-{jogo.golos_fora} não conta, "
+              "fica por disputar", file=sys.stderr)
+    return tirados
+
+
 def _actualizar_calendario(destino: pathlib.Path, jogo: dict, gc: int, gf: int,
                            ao_vivo: bool) -> None:
     """O resultado também vive no ficheiro da competição, que é o que alimenta a tabela.
@@ -1332,7 +1400,9 @@ def comando_publicar(args) -> int:
                                         quer_tabela=_quer_tabela,
                                         categorias=getattr(args, "categorias", None),
                                         provas=provas_conhecidas,
-                                        do_disco=_do_disco if calendarios is not None else None):
+                                        do_disco=_do_disco if calendarios is not None else None,
+                                        corrigir=lambda cal: _sem_resultado_de_outro_dia(
+                                            cal, destino, hoje)):
             # emblemas: guardamos o id da fonte e reescrevemos o campo para a nossa origem,
             # o que também resolve a inconsistência de URLs absolutos vs relativos
             for eq in cal.equipas:

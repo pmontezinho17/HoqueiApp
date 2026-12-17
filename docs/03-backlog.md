@@ -4174,6 +4174,27 @@ acima). A proposta era um Web Push do Worker para a consola instalada no telemó
 observador a vigiar o sinal de vida do contentor em vez da idade dos dados — dos 7 alertas de 14 a
 16/12, só 2 eram paragens a sério. Resposta: *"deixa as notificações para outra altura"*.
 
+## Uma ficha de outro dia não é o resultado do jogo (17/12/2026)
+
+A 11/12/2026 o 10121 (CRIAR-T GD–SC TORRES, sub-13, 21:00) tinha na APL a ficha de quando
+estivera marcado, **01/12 às 11:00, "Jogo Terminado" 0–0** — um jogo adiado cuja ficha ficou. O
+calendário da APL dava o mesmo 0–0. Três efeitos: a agenda mostrou 0–0 antes do apito, o ciclo ao
+vivo nunca o pediu (julgava-o terminado) e o planeador do modo automático deixou-o fora do plano.
+O 3–2 verdadeiro só entrou na ronda das 23:30.
+
+**Medido a 17/12** nas 67 versões diárias da agenda de 01/10 a 13/12: dois casos, o 9817 (ficha de
+08/11, jogo a 18/11) e o 10121. Os dois com a ficha **anterior** ao jogo, 0–0, e o jogo por vir;
+nenhum resultado verdadeiro com o calendário mudado depois do jogo. Daí a regra, em
+`modelos.ficha_de_outro_dia`: **ficha anterior ao dia do jogo, e o jogo hoje ou mais tarde** — passado
+o dia, uma ficha que a APL não actualize volta a contar, em vez de esconder um resultado para
+sempre. Aplica-se em três sítios, todos a zero pedidos:
+
+| onde | o quê |
+|---|---|
+| a ronda (`_sem_resultado_de_outro_dia`) | o calendário perde o resultado **antes** de a decisão da tabela o ver, e só se for o da ficha guardada — um resultado diferente é o jogo já jogado, e a ficha nova pede-se |
+| o ciclo ao vivo | a ficha guardada conta como "sem começar" (a cadência de um jogo por começar, não a de um a decorrer); uma ficha terminada de outro dia que a APL ainda sirva não se escreve, e o jogo fica aberto — **excepto** se o vimos a decorrer: não sabemos se a APL muda a data quando a mesa abre a ficha ou só no fim |
+| o planeador (`contentor._terminados`) | só conta como terminado o jogo cuja ficha é do dia dele |
+
 ## Próximo incremento (revisto a 05/10/2026)
 
 A lista que estava aqui — publicar no Cloudflare, ecrã de equipa, quadro de marcadores,
