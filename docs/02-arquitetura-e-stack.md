@@ -631,6 +631,22 @@ o Worker receber o fim do `exec` e não deixou linha nenhuma no histórico. Desd
 | corrida perdida | quando a seguinte arranca e a anterior ainda diz "a correr", fica no histórico como "sem registo do fim", com o último aviso dela |
 | "ver o estado" | o resumo do "PRODUÇÃO · Contentor — troca e emergência" mostra tudo isto em tabelas (`scripts/estado_do_contentor.py`) |
 
+**O fim do `exec` perde-se quase sempre, e a corrida passa a fechar-se pelo aviso final (18/12/2026).**
+Na noite de 17/12, das 5 corridas do ao vivo — 2 em produção, 3 no DEV —, **4 ficaram "sem registo do
+fim"**: o contentor correu, escreveu e mandou avisos de 30 em 30 s até ao fim, mas a promessa do `exec`
+no Worker nunca resolveu, e com ela perderam-se os pedidos, os tipos e o início do bloco, que só iam na
+última linha do `stdout`. Não começou com o A1 de 16/12: a corrida das 21:17 dessa noite, antes dele,
+já se tinha perdido assim — o A1 só a tornou visível. A documentação da Cloudflare, lida a 18/12, diz
+que um Durable Object pode reiniciar por actualização do runtime ou por decisão de onde o alojar, que o
+`waitUntil` e o `monitor()` só o seguram 15 min, e que uma promessa em memória não sobrevive ao
+reinício; cada aviso volta a acordá-lo, por isso o resto continua a funcionar. Por isso:
+
+| onde | o que muda |
+|---|---|
+| o aviso final (`contentor.aovivo`) | leva a medida inteira, com os pedidos, os tipos e a memória |
+| o Worker (`fimPeloAviso`) | fecha a corrida com ele, como se o `exec` tivesse acabado — `fechada_por: "aviso final"` —, e o fim do `exec`, se ainda chegar, encontra-a fechada e não a repete |
+| o Worker (`reinicioDoObjecto`) | cada instância do objecto tem um `arranque`; um aviso que chega a outra conta um reinício, e o histórico diz quantos houve e quando foi o primeiro. É a medição que falta para saber a causa |
+
 **E um limite conhecido: os emblemas novos.** Um clube que apareça pela primeira vez traz o
 emblema para o arquivo do balde, mas os emblemas são ficheiros do site, e o site só os leva quando
 o Pages é publicado a partir do git — que já não os tem. Até à fase 3 servir os emblemas do balde,

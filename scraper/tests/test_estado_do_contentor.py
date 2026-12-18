@@ -32,3 +32,13 @@ def test_as_leituras_de_cada_corrida_aparecem():
          "sem_boletim": [10114]}]})
     assert "a agenda da fonte bate com a nossa (0 calendários)" in md
     assert "agenda lida; 5 fichas depois dos jogos; sem boletim: 10114" in md
+
+
+def test_diz_quando_a_corrida_fechou_pelo_aviso_final_e_o_objecto_reiniciou():
+    """18/12/2026: na noite de 17/12, 4 das 5 corridas do ao vivo perderam o fim do `exec`."""
+    md = estado.markdown({"estado": "acabou", "historico": [
+        {"tarefa": "aovivo", "estado": "acabou", "fechada_por": "aviso final", "reinicios": 2,
+         "reinicio": "2026-12-17T20:41:00Z", "pedidos": 246}]})
+    assert "acabou, pelo aviso final, objecto reiniciou 2× (o 1.º às 2026-12-17T20:41:00Z)" in md
+    md = estado.markdown({"estado": "acabou", "historico": [{"tarefa": "ronda", "estado": "acabou"}]})
+    assert "| acabou |" in md

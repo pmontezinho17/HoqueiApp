@@ -1,4 +1,4 @@
-import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida } from './src/regras.js';
+import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -221,6 +221,53 @@ await t('os dois ficheiros do wrangler dizem cada um o seu OBJECTO, e o de produ
   assert.match(prod, /^name = "ok4sticks-raspador"$/m);
   assert.match(prod, /^container = "raspador-producao"$/m);
   assert.doesNotMatch(prod, /^name = "raspador"$/m);
+});
+
+await t('18/12: o aviso final fecha a corrida, com os pedidos, quando o fim do exec não chega', () => {
+  const ultimo = { estado: 'a correr', tarefa: 'aovivo', inicio: '2026-12-17T19:15:00.000Z', objecto: 'a1' };
+  const aviso = { codigo: 0, voltas: 360, fim: 'todos os jogos escolhidos terminaram', pedidos: 246,
+    por_tipo: { ficha: 243, clasificacion: 3 }, fichas_depois_dos_jogos: 3,
+    inicio_do_bloco: { leitura: 'a agenda da fonte bate com a nossa' } };
+  const r = fimPeloAviso(ultimo, aviso, '2026-12-17T22:15:00.519Z');
+  assert.equal(r.estado, 'acabou');
+  assert.equal(r.fechada_por, 'aviso final');
+  const h = resumoDaCorrida('aovivo', r);
+  assert.equal(h.pedidos, 246);
+  assert.deepEqual(h.por_tipo, { ficha: 243, clasificacion: 3 });
+  assert.equal(h.fichas_depois_dos_jogos, 3);
+  assert.equal(h.inicio_do_bloco.leitura, 'a agenda da fonte bate com a nossa');
+  assert.equal(h.motivo, 'todos os jogos escolhidos terminaram');
+  assert.equal(h.fechada_por, 'aviso final');
+  // uma corrida que acabou mal continua a dizer que falhou
+  const mal = fimPeloAviso(ultimo, { ...aviso, codigo: 1, erro: 'E', onde: 'x.py:1' }, '2026-12-17T22:15:00Z');
+  assert.equal(mal.estado, 'falhou');
+  assert.equal(resumoDaCorrida('aovivo', mal).erro, 'E');
+});
+
+await t('18/12: o aviso final não fecha duas vezes, nem uma corrida que já acabou, nem com um aviso de volta', () => {
+  const ultimo = { estado: 'a correr', tarefa: 'aovivo', inicio: '2026-12-17T19:15:00.000Z' };
+  assert.equal(fimPeloAviso({ ...ultimo, estado: 'acabou' }, { fim: 'x', codigo: 0 }, '2026-12-17T20:00:00Z'), null);
+  assert.equal(fimPeloAviso(ultimo, { volta: 3, codigo: 0 }, '2026-12-17T20:00:00Z'), null);
+  // um aviso de antes do início é da corrida anterior
+  assert.equal(fimPeloAviso(ultimo, { fim: 'x', codigo: 0 }, '2026-12-17T19:00:00Z'), null);
+  assert.equal(fimPeloAviso(undefined, { fim: 'x', codigo: 0 }, '2026-12-17T20:00:00Z'), null);
+});
+
+await t('18/12: um aviso que chega a outra instância do objecto conta um reinício', () => {
+  const ultimo = { estado: 'a correr', tarefa: 'aovivo', inicio: 'i', objecto: 'a1' };
+  assert.equal(reinicioDoObjecto(ultimo, 'a1', 't1'), null);
+  const um = reinicioDoObjecto(ultimo, 'b2', 't1');
+  assert.deepEqual([um.objecto, um.reinicios, um.reinicio], ['b2', 1, 't1']);
+  const dois = reinicioDoObjecto(um, 'c3', 't2');
+  // conta-os todos, e guarda a hora do primeiro
+  assert.deepEqual([dois.reinicios, dois.reinicio], [2, 't1']);
+  // uma corrida lançada antes de 18/12 não tem `objecto`, e não se inventa um reinício
+  assert.equal(reinicioDoObjecto({ estado: 'a correr', inicio: 'i' }, 'b2', 't1'), null);
+  assert.equal(reinicioDoObjecto({ ...ultimo, estado: 'acabou' }, 'b2', 't1'), null);
+  // e os reinícios vão para o histórico, venha o fim de onde vier
+  const r = fimPeloAviso(dois, { fim: 'x', codigo: 0 }, 't9');
+  assert.equal(resumoDaCorrida('aovivo', r).reinicios, 2);
+  assert.equal(corridaPerdida(dois, { em: 't9', volta: 4 }).reinicios, 2);
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }

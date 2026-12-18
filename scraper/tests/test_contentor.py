@@ -162,6 +162,36 @@ class TestOAoVivoNoContentor:
         # de 30 em 30 s, como o ciclo de produção
         assert rel.t == 60
 
+    def test_o_aviso_final_leva_os_pedidos(self, tmp_path):
+        """Na noite de 17/12/2026, 4 das 5 corridas do ao vivo chegaram ao histórico do Worker sem
+        pedidos nem tipos: o objecto não recebeu o fim do `exec`, e esses números só iam na última
+        linha do `stdout`. O aviso final é o que chega sempre, e passa a levá-los."""
+        balde, rel, avisos = self._balde(), Relogio(), []
+        contados = {"pedidos": 12, "por_tipo": {"ficha": 11, "clasificacion": 1}, "memoria_pico_mib": 70.1}
+        contentor.aovivo(balde, tmp_path, [7], relogio=rel, dormir=rel.dormir, avisar=avisos.append,
+                         correr=_volta_ao_vivo([("1ª Parte", 1, ""), ("Jogo Terminado", 0, "")]),
+                         numeros=lambda: contados)
+        final = avisos[-1]
+        assert final["fim"] == "todos os jogos escolhidos terminaram"
+        assert final["pedidos"] == 12
+        assert final["por_tipo"] == {"ficha": 11, "clasificacion": 1}
+        # e só o final: os avisos de cada volta continuam pequenos
+        assert all("pedidos" not in a for a in avisos[:-1])
+
+    def test_o_main_conta_os_pedidos_no_aviso_final(self, tmp_path, monkeypatch):
+        """O `main()` passa ao ciclo a mesma contagem que escreve na linha de medida."""
+        vistos = {}
+
+        def aovivo(balde, raiz, ids, **kw):
+            vistos["numeros"] = kw["numeros"]()
+            return {"codigo": 0, "fim": "x"}
+        monkeypatch.setattr(contentor, "aovivo", aovivo)
+        monkeypatch.setattr(contentor.r2, "_balde_do_ambiente", lambda: None)
+        assert contentor.main(["aovivo", "--raiz", str(tmp_path), "--jogos", "7"]) == 0
+        assert vistos["numeros"]["pedidos"] == 0
+        assert vistos["numeros"]["por_tipo"] == {}
+        assert vistos["numeros"]["memoria_pico_mib"] > 0
+
     def test_em_producao_segue_todos_os_jogos_do_dia_a_um_pedido_por_segundo(self, tmp_path):
         """A fase 2 em produção (12/12/2026): sem `--so-jogos`, como o `aovivo.sh`, para um jogo
         remarcado para hoje depois da ronda da noite não ficar por seguir."""
