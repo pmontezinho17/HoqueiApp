@@ -20,6 +20,27 @@ def pytest_collection_modifyitems(config, items):
 AMOSTRAS = pathlib.Path(__file__).resolve().parent.parent.parent / "data-samples" / "paginas"
 
 
+@pytest.fixture(autouse=True)
+def _emblemas_sem_rede(monkeypatch):
+    """**Os emblemas dos testes são um quadrado fixo, e não um pedido à APL.**
+
+    O `publicar` descarrega os emblemas em falta por `cli._buscar_emblema`, que espera 1 s antes
+    de cada um (o compasso da fonte) e vai à APL. Os testes da ronda faziam esses pedidos de
+    verdade, a cada corrida do CI — dezenas de emblemas, com um segundo de espera cada. Visto a
+    18/12/2026, ao procurar porque é que o trabalho `scraper` do CI do `dev` passara a demorar
+    13 min. Aqui o emblema vem logo, sem rede e sem espera.
+    """
+    import io
+
+    from PIL import Image
+
+    from hoquei import cli
+
+    b = io.BytesIO()
+    Image.new("RGBA", (4, 4), (0, 0, 0, 255)).save(b, format="PNG")
+    monkeypatch.setattr(cli, "_buscar_emblema", lambda url, intervalo=1.0: b.getvalue())
+
+
 def _ler(nome: str) -> str:
     # as páginas ?seccion= vêm em UTF-8 (só o partido.asp é que é cp1252)
     return (AMOSTRAS / nome).read_bytes().decode("utf-8")

@@ -242,6 +242,8 @@ export function resumoDaCorrida(nome, r) {
     ...(m.falhas && { falhas: m.falhas }),
     ...(erro && { erro: String(erro).slice(0, ERRO_MAX) }),
     ...(m.onde && { onde: m.onde }),
+    ...(r?.fechada_por && { fechada_por: r.fechada_por }),
+    ...(r?.reinicios && { reinicios: r.reinicios, reinicio: r.reinicio }),
   };
 }
 
@@ -267,9 +269,47 @@ export function corridaPerdida(ultimo, progresso) {
     codigo: p?.codigo ?? null, pedidos: null, por_tipo: null, memoria_pico_mib: null,
     ...(p?.volta !== undefined && { voltas: p.volta }),
     ...(p?.fim && { motivo: p.fim }),
+    ...(ultimo.reinicios && { reinicios: ultimo.reinicios, reinicio: ultimo.reinicio }),
     erro: p?.erro ? String(p.erro).slice(0, ERRO_MAX)
       : 'o objecto não recebeu o fim do exec; ver os erros e o medicoes/erros.jsonl do arquivo',
   };
+}
+
+/**
+ * **A corrida fecha-se pelo aviso final, se ele chegar primeiro** (18/12/2026).
+ *
+ * Na noite de 17/12, 4 das 5 corridas do ao vivo — as 2 de produção e 2 das 3 do DEV — ficaram como "sem
+ * registo do fim", sem pedidos, sem tipos e sem o início do bloco: a promessa do `exec` nunca
+ * resolveu, enquanto o contentor continuava a mandar avisos de 30 em 30 s. A documentação da
+ * Cloudflare, lida nesse dia, diz que um Durable Object pode reiniciar por actualização do runtime
+ * ou decisão de onde o alojar, que o `waitUntil` e o `monitor()` só o seguram 15 min, e que uma
+ * promessa em memória não sobrevive ao reinício; os avisos continuam a chegar porque cada um
+ * acorda o objecto de novo. Não se apurou qual das causas foi — por isso o `/estado` passa a
+ * contar os reinícios (`reinicios`).
+ *
+ * O aviso final já trazia o fim; desde 18/12 traz também os pedidos (`contentor.aovivo`). Com ele,
+ * a corrida fecha-se como se o `exec` tivesse acabado, e o fim do `exec`, se ainda vier, já a
+ * encontra fechada e não a repete. `null` quando não há o que fechar.
+ */
+export function fimPeloAviso(ultimo, p, em) {
+  if (ultimo?.estado !== 'a correr' || p?.fim === undefined || !(em > (ultimo.inicio ?? ''))) return null;
+  const codigo = typeof p.codigo === 'number' ? p.codigo : null;
+  const erro = codigo === 0 ? undefined : Object.assign(new Error(`saiu com ${codigo}`), { exitCode: codigo });
+  return {
+    ...fimDaCorrida(ultimo.inicio, em, erro), medida: { [ultimo.tarefa]: p }, fechada_por: 'aviso final',
+    ...(ultimo.reinicios && { reinicios: ultimo.reinicios, reinicio: ultimo.reinicio }),
+  };
+}
+
+/**
+ * **Quantas vezes o objecto reiniciou a meio da corrida**, e quando foi a primeira (18/12/2026).
+ * Cada instância do objecto tem um `arranque` seu; a corrida guarda o da instância que a lançou, e
+ * um aviso que chega a outra instância quer dizer que houve um reinício pelo meio. Devolve o
+ * `ultimo` novo, ou `null` se nada mudou.
+ */
+export function reinicioDoObjecto(ultimo, arranque, em) {
+  if (ultimo?.estado !== 'a correr' || !ultimo.objecto || ultimo.objecto === arranque) return null;
+  return { ...ultimo, objecto: arranque, reinicios: (ultimo.reinicios ?? 0) + 1, reinicio: ultimo.reinicio ?? em };
 }
 
 /** quantas falhas de volta o `/estado` guarda: um dia de jogos com problemas cabe lá */

@@ -290,7 +290,7 @@ def _terminados(destino: pathlib.Path, ids: list[int]) -> list[int]:
 def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=None,
            relogio=time.monotonic, dormir=time.sleep, agora_lisboa=None,
            horas_max: float = HORAS_MAX, rondas: bool = False, fazer_ronda=None,
-           intervalo: float = INTERVALO_PILOTO, todos: bool = False) -> dict:
+           intervalo: float = INTERVALO_PILOTO, todos: bool = False, numeros=None) -> dict:
     """**O ciclo ao vivo do site de testes, só dos jogos escolhidos** — o piloto de 05/12/2026.
 
     O mesmo que o `scripts/aovivo.sh` de produção faz, sem git nem publicação do Pages: de 30 em
@@ -428,8 +428,13 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
         # o Worker copia `erro` e `onde` para o histórico (`resumoDaCorrida`), e o rasto está no
         # `medicoes/erros.jsonl` do arquivo
         medida.update(erro=ultima_falha["erro"], onde=ultima_falha["onde"], erro_na_volta=ultima_falha["volta"])
-    # o aviso final: é por ele que o despertador sabe que a corrida acabou, mesmo que o objecto
-    # tenha sido despejado e ninguém tenha recebido o fim do `exec`
+    # **O aviso final leva a medida inteira, com os pedidos** (18/12/2026). É por ele que o Worker
+    # sabe que a corrida acabou, mesmo que o objecto tenha reiniciado e ninguém tenha recebido o
+    # fim do `exec` — e na noite de 17/12 isso foi a regra, e não a excepção: 4 das 5 corridas do
+    # ao vivo ficaram no histórico sem pedidos nem tipos, porque esses números só iam na última
+    # linha do `stdout`. `numeros` é o `main()` a contar as `Fonte`.
+    if numeros:
+        medida.update(numeros())
     avisar(medida)
     return medida
 
@@ -445,6 +450,15 @@ def _avisar_o_worker(estado: dict) -> None:
                    headers={"Authorization": f"Bearer {chave}"})
     except httpx.HTTPError:
         pass                                    # o progresso é um aviso; a volta seguinte repete
+
+
+def _numeros(contagem: dict) -> dict:
+    """Os pedidos à fonte e a memória da tarefa até agora: na linha de medida, e no aviso final do
+    ao vivo (ver `aovivo`)."""
+    pico = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    # somados: no ciclo ao vivo há uma `Fonte` por volta
+    return {"pedidos": contagem["pedidos"], "por_tipo": dict(contagem["por_tipo"]),
+            "memoria_pico_mib": round(pico / 2**20 if sys.platform == "darwin" else pico / 2**10, 1)}
 
 
 def main(argv=None) -> int:
@@ -495,7 +509,8 @@ def main(argv=None) -> int:
         else:
             ids = [int(x) for x in a.jogos.split(",") if x.strip()]
             medida = (aovivo(r2._balde_do_ambiente(), raiz, ids, avisar=_avisar_o_worker,
-                              rondas=a.rondas, intervalo=a.intervalo, todos=a.todos) if ids
+                              rondas=a.rondas, intervalo=a.intervalo, todos=a.todos,
+                              numeros=lambda: _numeros(contagem)) if ids
                       else {"codigo": 2, "erro": "sem jogos escolhidos"})
     except Exception as e:                      # rede, credenciais, R2: a linha de medida diz o quê
         falha = _a_falha(e, tarefa=a.tarefa)
@@ -503,11 +518,7 @@ def main(argv=None) -> int:
         medida = {"codigo": 1, "erro": falha["erro"], "onde": falha["onde"]}
     finally:
         cli.Fonte.__exit__ = sair  # type: ignore[method-assign]
-    medida["pedidos"] = contagem["pedidos"]
-    # somados: no ciclo ao vivo há uma `Fonte` por volta
-    medida["por_tipo"] = dict(contagem["por_tipo"])
-    pico = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    medida["memoria_pico_mib"] = round(pico / 2**20 if sys.platform == "darwin" else pico / 2**10, 1)
+    medida.update(_numeros(contagem))
     medida["origem_ronda"] = os.environ.get("ORIGEM_RONDA")
     # a última linha é a medida, que o Worker lê (`medidaDoEnsaio`, em `worker/raspador`)
     print(json.dumps({a.tarefa: medida}, ensure_ascii=False))
