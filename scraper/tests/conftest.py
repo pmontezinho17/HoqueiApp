@@ -36,6 +36,28 @@ def _sem_rede(monkeypatch):
     monkeypatch.setattr(httpx.HTTPTransport, "handle_request", recusar)
 
 
+@pytest.fixture(autouse=True)
+def _emblemas_sem_rede(monkeypatch):
+    """**Os emblemas dos testes são um quadrado fixo, e não um pedido que falha.**
+
+    O `publicar` descarrega os emblemas em falta por `cli._buscar_emblema`, que espera 1 s antes
+    de cada um (o compasso da fonte) e vai à APL. Antes de 17/12/2026 os testes da ronda faziam
+    esses pedidos de verdade, a cada corrida do CI; com o `_sem_rede` passaram a falhar — mas só
+    depois do segundo de espera, emblema a emblema, ronda a ronda. Medido a 18/12: o trabalho
+    `scraper` do CI passou de 1–2 min para **13 min** a partir do PR #342, e no portátil a suite
+    ficou mais de 10 min parada no `test_ronda`. Aqui o emblema vem logo, sem rede e sem espera.
+    """
+    import io
+
+    from PIL import Image
+
+    from hoquei import cli
+
+    b = io.BytesIO()
+    Image.new("RGBA", (4, 4), (0, 0, 0, 255)).save(b, format="PNG")
+    monkeypatch.setattr(cli, "_buscar_emblema", lambda url, intervalo=1.0: b.getvalue())
+
+
 def _ler(nome: str) -> str:
     # as páginas ?seccion= vêm em UTF-8 (só o partido.asp é que é cp1252)
     return (AMOSTRAS / nome).read_bytes().decode("utf-8")
