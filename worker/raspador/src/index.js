@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import {
-  ERROS_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDoExec,
+  ERROS_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimPeloAviso, reinicioDoObjecto, fimDoExec,
   juntarTerminados, planoDaRonda, planoValido, resumoDaCorrida,
 } from './regras.js';
 
@@ -12,6 +12,12 @@ import {
  * **Na jurisdição da UE.** Medido a 04/12/2026: a instância arrancou em Milão.
  */
 export class Raspador extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    // cada instância do objecto tem o seu; ver `reinicioDoObjecto`
+    this.arranque = crypto.randomUUID().slice(0, 8);
+  }
+
   async lancar(nome, opcoes = {}) {
     const tarefa = TAREFAS[nome];
     const c = this.ctx.container;
@@ -19,7 +25,7 @@ export class Raspador extends DurableObject {
     const perdida = corridaPerdida(await this.ctx.storage.get('ultimo'), await this.ctx.storage.get('progresso'));
     if (perdida) await this.historiar(perdida);
     const inicio = new Date().toISOString();
-    await this.ctx.storage.put('ultimo', { estado: 'a correr', tarefa: nome, inicio });
+    await this.ctx.storage.put('ultimo', { estado: 'a correr', tarefa: nome, inicio, objecto: this.arranque });
     // O contentor arranca a dormir, e a tarefa corre lá dentro por `exec`: é a única forma de a
     // sua linha de medida voltar até aqui (ver `medidaDoEnsaio`). O `sleep` é um tecto — sai
     // sozinho se tudo o resto falhar. Vai dentro de um `sh -c` porque a documentação não diz se o
@@ -54,8 +60,12 @@ export class Raspador extends DurableObject {
       r = { ...fimDoExec(inicio, new Date().toISOString(), { exitCode: null, stdout: '', stderr: '' }),
         erro: String(e?.message ?? e) };
     }
-    await this.ctx.storage.put('ultimo', { ...r, tarefa: nome });
-    await this.historiar(resumoDaCorrida(nome, r));
+    // o aviso final pode já a ter fechado (`fimPeloAviso`): aí não se repete a linha do histórico
+    const agora = await this.ctx.storage.get('ultimo');
+    if (agora?.inicio !== inicio || agora.estado === 'a correr') {
+      await this.ctx.storage.put('ultimo', { ...r, tarefa: nome });
+      await this.historiar(resumoDaCorrida(nome, r));
+    }
     // acabada a tarefa, não há razão para pagar mais um segundo de contentor
     await c.destroy().catch(() => undefined);
     // **No modo automático, a ronda deixa o plano dos jogos a seguir.** Uma ronda que falhou não
@@ -124,6 +134,19 @@ export class Raspador extends DurableObject {
     const antes = (await this.ctx.storage.get('progresso')) ?? {};
     const em = new Date().toISOString();
     await this.ctx.storage.put('progresso', { ...p, terminados: juntarTerminados(antes.terminados, p.terminados), em });
+    let ultimo = await this.ctx.storage.get('ultimo');
+    const reiniciado = reinicioDoObjecto(ultimo, this.arranque, em);
+    if (reiniciado) await this.ctx.storage.put('ultimo', (ultimo = reiniciado));
+    // o aviso final pode ser o único fim que chega, se o objecto reiniciar (16/12 e 17/12/2026)
+    if (p?.fim !== undefined) {
+      const r = fimPeloAviso(ultimo, p, em);
+      if (r) {
+        await this.ctx.storage.put('ultimo', { ...r, tarefa: ultimo.tarefa });
+        await this.historiar(resumoDaCorrida(ultimo.tarefa, r));
+        // o processo sai a seguir ao aviso; o despertador pára o contentor e decide o que vem
+        await this.ctx.storage.setAlarm(Date.now() + 5000);
+      }
+    }
     // cada volta que falhou fica na lista, mesmo que a corrida continue e acabe bem
     const erro = erroDaVolta(p, em);
     if (erro) {
@@ -144,19 +167,20 @@ export class Raspador extends DurableObject {
       return;
     }
     const plano = await this.ctx.storage.get('plano');
-    if (!plano) return;
     const prog = (await this.ctx.storage.get('progresso')) ?? {};
     if (c.running) {
-      // Se o objecto tiver sido despejado a meio, ninguém recebeu o fim do `exec` e o contentor
-      // ficou a dormir no `sleep`: o aviso final da tarefa diz que ela acabou, e pára-se aqui.
+      // Se o objecto tiver reiniciado a meio, ninguém recebeu o fim do `exec` e o contentor ficou
+      // a dormir no `sleep`: o aviso final da tarefa diz que ela acabou, e pára-se aqui — com ou
+      // sem plano, porque desde 18/12 é o aviso final que marca este despertador para daqui a 5 s.
       const corrida = (await this.ctx.storage.get('ultimo')) ?? {};
       if (prog.fim && prog.em > (corrida.inicio ?? '')) {
         await c.destroy().catch(() => undefined);
       } else {
-        await this.ctx.storage.setAlarm(Date.now() + PULSO_MS);
+        if (plano) await this.ctx.storage.setAlarm(Date.now() + PULSO_MS);
         return;
       }
     }
+    if (!plano) return;
     const d = decidir(plano.jogos, prog.terminados, Date.now());
     // **Dez minutos entre duas corridas, no mínimo.** Um contentor que saia logo — sem arquivo no
     // balde, um erro no arranque, um jogo adiado que a ronda já não segue — seria relançado de 5

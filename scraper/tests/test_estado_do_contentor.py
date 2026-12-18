@@ -22,3 +22,13 @@ def test_o_erro_de_cada_corrida_e_cada_volta_que_falhou_aparecem():
 
 def test_sem_erros_di_lo():
     assert "Nenhuma volta falhou" in estado.markdown({"estado": "acabou", "historico": []})
+
+
+def test_diz_quando_a_corrida_fechou_pelo_aviso_final_e_o_objecto_reiniciou():
+    """18/12/2026: na noite de 17/12, 4 das 5 corridas do ao vivo perderam o fim do `exec`."""
+    md = estado.markdown({"estado": "acabou", "historico": [
+        {"tarefa": "aovivo", "estado": "acabou", "fechada_por": "aviso final", "reinicios": 2,
+         "reinicio": "2026-12-17T20:41:00Z", "pedidos": 246}]})
+    assert "acabou, pelo aviso final, objecto reiniciou 2× (o 1.º às 2026-12-17T20:41:00Z)" in md
+    md = estado.markdown({"estado": "acabou", "historico": [{"tarefa": "ronda", "estado": "acabou"}]})
+    assert "| acabou |" in md

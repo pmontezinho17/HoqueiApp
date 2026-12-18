@@ -15,6 +15,18 @@ def _c(v) -> str:
     return "—" if v in (None, "", [], {}) else str(v).replace("|", "\\|").replace("\n", " ")
 
 
+def _estado(x: dict) -> str:
+    """O estado, e como se soube dele (18/12/2026): pelo aviso final quando o fim do `exec` não
+    chegou, e quantas vezes o objecto do Worker reiniciou a meio — ver `fimPeloAviso` em
+    `worker/raspador/src/regras.js`."""
+    partes = [str(x.get("estado") or "—")]
+    if x.get("fechada_por"):
+        partes.append(f"pelo {x['fechada_por']}")
+    if x.get("reinicios"):
+        partes.append(f"objecto reiniciou {x['reinicios']}× (o 1.º às {x.get('reinicio') or '?'})")
+    return ", ".join(partes)
+
+
 def markdown(e: dict) -> str:
     linhas = ["### Contentor de produção", "",
               f"**{_c(e.get('estado'))}** · tarefa {_c(e.get('tarefa'))} · desde {_c(e.get('inicio'))} · "
@@ -30,7 +42,7 @@ def markdown(e: dict) -> str:
             if erro and x.get("onde"):
                 erro = f"{erro} ({x['onde']})"
             linhas.append(f"| {_c(x.get('tarefa'))} | {_c(x.get('inicio'))} | {_c(x.get('fim'))} | "
-                          f"{_c(x.get('estado'))} | {_c(x.get('codigo'))} | {_c(x.get('pedidos'))} | "
+                          f"{_c(_estado(x))} | {_c(x.get('codigo'))} | {_c(x.get('pedidos'))} | "
                           f"{_c(x.get('motivo'))} | {_c(erro)} |")
         linhas.append("")
     erros = e.get("erros") or []
