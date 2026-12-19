@@ -1,7 +1,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import {
   ERROS_MAX, ERRO_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, VIGIA_MS, ambiente, autorizado, corridaMorta, corridaParada, corridaPerdida, decidir, fimPeloAviso, reinicioDoObjecto, erroDaVolta, fimDoExec, vigiar,
-  juntarTerminados, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida,
+  faltaPlano, juntarTerminados, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida,
 } from './regras.js';
 
 /**
@@ -87,13 +87,7 @@ export class Raspador extends DurableObject {
     }
     // acabada a tarefa, não há razão para pagar mais um segundo de contentor
     await c.destroy().catch(() => undefined);
-    // **No modo automático, a ronda deixa o plano dos jogos a seguir.** Uma ronda que falhou não
-    // deixa nenhum, e fica o que havia; uma lista vazia é um dia sem jogos, e vale.
-    if (nome === 'ronda' && (await this.ctx.storage.get('automatico'))) {
-      const plano = planoDaRonda(r.medida);
-      if (plano?.length) await this.planear(plano);
-      else if (plano) await this.ctx.storage.delete('plano');
-    }
+    if (nome === 'ronda') await this.aplicarPlanoDaRonda(r.medida);
     // e o ao vivo deixa um plano novo quando a agenda do início do bloco mudou hoje
     if (nome === 'aovivo') await this.trocarPlano(planoDaCorrida('aovivo', r.medida));
     // e o despertador decide já o que vem a seguir, em vez de esperar pelo pulso
@@ -150,6 +144,38 @@ export class Raspador extends DurableObject {
   }
 
   /**
+   * **No modo automático, a ronda deixa o plano dos jogos a seguir.** Uma lista vazia é um dia sem
+   * jogos, e vale. Desde 19/12 uma ronda que falhou também deixa um, tirado da agenda que já estava
+   * no arquivo (`contentor._plano_mesmo_sem_ronda`), e chega pelo aviso final ou pelo fim do
+   * `exec` — o que vier primeiro; o segundo é igual e não muda nada.
+   */
+  async aplicarPlanoDaRonda(medida) {
+    if (!(await this.ctx.storage.get('automatico'))) return;
+    const plano = planoDaRonda(medida);
+    if (!plano) return;
+    await this.ctx.storage.put('plano_visto', new Date().toISOString());
+    const antes = await this.ctx.storage.get('plano');
+    if (plano.length && JSON.stringify(antes?.jogos) === JSON.stringify(plano) && !antes?.acabou) return;
+    if (plano.length) await this.planear(plano);
+    else await this.ctx.storage.delete('plano');
+  }
+
+  /**
+   * A ronda das 07:00, só se a da noite não deixou plano (`faltaPlano`). Fica nos erros do
+   * `/estado`, porque quer dizer que a noite falhou.
+   */
+  async manha() {
+    if (!(await this.ctx.storage.get('automatico'))) return { estado: 'desligado' };
+    // antes de 19/12 não se guardava o `plano_visto`; a hora do plano em vigor serve na primeira manhã
+    const visto = (await this.ctx.storage.get('plano_visto')) ?? (await this.ctx.storage.get('plano'))?.criado;
+    if (!faltaPlano(visto, Date.now())) return { estado: 'há plano', visto };
+    const erros = (await this.ctx.storage.get('erros')) ?? [];
+    await this.ctx.storage.put('erros', [...erros, { em: new Date().toISOString(), onde: 'Worker: ronda das 07:00',
+      erro: `a ronda da noite não deixou plano (o último é de ${visto ?? 'nunca'}); corre-se outra vez agora` }].slice(-ERROS_MAX));
+    return this.noite();
+  }
+
+  /**
    * O plano novo que o ao vivo trouxe (ver `planoDaCorrida`). Sem mexer no progresso nem no
    * despertador, ao contrário do `planear`: a corrida ainda pode estar a acabar, e o pulso segue.
    * Chega pelo aviso final e pelo fim do `exec` — o que vier primeiro; o segundo é igual.
@@ -171,7 +197,8 @@ export class Raspador extends DurableObject {
     if (reiniciado) await this.ctx.storage.put('ultimo', (ultimo = reiniciado));
     // o aviso final pode ser o único fim que chega, se o objecto reiniciar (16/12 e 17/12/2026)
     if (p?.fim !== undefined) {
-      await this.trocarPlano(planoDaCorrida('aovivo', { aovivo: p }));
+      if (ultimo?.tarefa === 'ronda') await this.aplicarPlanoDaRonda({ ronda: p });
+      else await this.trocarPlano(planoDaCorrida('aovivo', { aovivo: p }));
       const r = fimPeloAviso(ultimo, p, em);
       if (r) {
         await this.ctx.storage.put('ultimo', { ...r, tarefa: ultimo.tarefa });
@@ -237,7 +264,9 @@ export class Raspador extends DurableObject {
       // a dormir no `sleep`: o aviso final da tarefa diz que ela acabou, e pára-se aqui — com ou
       // sem plano, porque desde 18/12 é o aviso final que marca este despertador para daqui a 5 s.
       const corrida = (await this.ctx.storage.get('ultimo')) ?? {};
-      if (prog.fim && prog.em > (corrida.inicio ?? '')) {
+      // fechada pelo aviso final, mas com o contentor de pé: o fim do `exec` não chegou e não vai
+      // chegar, e o `progresso` pode já ter sido limpo pelo plano novo da ronda
+      if ((prog.fim && prog.em > (corrida.inicio ?? '')) || corrida.estado !== 'a correr') {
         await c.destroy().catch(() => undefined);
       } else {
         const v = vigiar(corrida, prog, await this.ctx.storage.get('pulso'), Date.now());
@@ -316,6 +345,9 @@ async function tentar(fn, vezes = 120) {
   }
 }
 
+/** o `cron` da manhã: 07:00 UTC, 07:00 em Lisboa no Inverno e 08:00 no Verão (ver `manha`) */
+const MANHA = '0 7 * * *';
+
 export default {
   async fetch(pedido, env) {
     if (!(await autorizado(pedido.headers.get('Authorization'), env.CHAVE))) {
@@ -363,8 +395,9 @@ export default {
    * O `cron` das 23:30 UTC, a mesma hora do fecho de produção (`RONDAS` do `worker/relogio`). Só
    * faz alguma coisa com o modo automático ligado; desligado, não custa um pedido.
    */
-  async scheduled(_evento, env, ctx) {
-    ctx.waitUntil(oRaspador(env).noite());
+  async scheduled(evento, env, ctx) {
+    const r = oRaspador(env);
+    ctx.waitUntil(evento.cron === MANHA ? r.manha() : r.noite());
   },
 };
 

@@ -283,6 +283,22 @@ def _agenda_lida_ha(raiz: pathlib.Path) -> float | None:
     return (datetime.now(timezone.utc) - t).total_seconds()
 
 
+def _plano_mesmo_sem_ronda(medida: dict, raiz: pathlib.Path) -> None:
+    """**Uma ronda que falha deixa o plano na mesma, tirado da agenda que já estava no arquivo**
+    (19/12/2026). Até aqui uma ronda da noite que falhasse — a APL em baixo, uma excepção como a de
+    13/12 — não deixava plano nenhum, o despertador ficava com o de ontem, e **o dia seguinte
+    inteiro passava sem ao vivo**, sem aviso. A agenda em disco tem os jogos de amanhã desde a
+    ronda anterior (acertou em 691 de 692, medido de 01/10 a 06/12): 0 pedidos. Sem arquivo
+    aberto não há agenda, e aí não se inventa nada."""
+    if "plano" in medida:
+        return
+    destino = raiz / PREFIXO
+    if not (destino / "agenda.json").exists():
+        return
+    medida["plano"] = plano_da_agenda(destino, cli._agora())
+    medida["plano_de"] = "a agenda que já estava no arquivo — a ronda não acabou bem"
+
+
 #: quanto à frente olha o plano que a ronda deixa ao Worker: o resto de hoje e amanhã inteiro
 PLANO_HORAS = 36
 
@@ -767,7 +783,9 @@ def main(argv=None) -> int:
     cli.Fonte._obter = obter_e_mexer  # type: ignore[method-assign]
     _mexeu()
     parar = threading.Event()
-    if a.tarefa == "aovivo":
+    # a ronda também: a da noite é a que deixa o plano de amanhã, e um objecto despejado a meio
+    # perdia-o (19/12/2026)
+    if a.tarefa in ("aovivo", "ronda"):
         threading.Thread(target=_pulsar, args=(parar,), kwargs={"enviar": _pulso_ao_worker},
                          daemon=True, name="pulso").start()
     try:
@@ -799,6 +817,12 @@ def main(argv=None) -> int:
         cli.Fonte._obter = obter  # type: ignore[method-assign]
     medida.update(_numeros(contagem))
     medida["origem_ronda"] = os.environ.get("ORIGEM_RONDA")
+    if a.tarefa == "ronda":
+        _plano_mesmo_sem_ronda(medida, raiz)
+        # o plano vai também pelo aviso final, e não só pela última linha do `exec`: se o objecto
+        # reiniciar durante a ronda, o fim do `exec` não chega a ninguém, e amanhã ficava sem
+        # ao vivo. O Worker aplica o que chegar primeiro; o segundo é igual.
+        _avisar_o_worker({**medida, "fim": "ronda"})
     # a última linha é a medida, que o Worker lê (`medidaDoEnsaio`, em `worker/raspador`)
     print(json.dumps({a.tarefa: medida}, ensure_ascii=False))
     return medida["codigo"]
