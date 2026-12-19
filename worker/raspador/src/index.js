@@ -213,15 +213,35 @@ export class Raspador extends DurableObject {
     else await this.ctx.storage.put('plano', { ...plano, acabou: new Date().toISOString() });
   }
 
+  /**
+   * **O pulso do contentor, de 30 em 30 s, faça ele o que fizer** (19/12/2026).
+   *
+   * Um Durable Object sem pedidos é despejado ao fim de 70 a 140 s, e o `waitUntil` e o `monitor()`
+   * que o seguram no arranque só valem 15 min (documentação lida a 18/12). Numa corrida de horas,
+   * quem o mantinha vivo eram os avisos de cada volta — e a ronda depois dos jogos, que corre dentro
+   * do ciclo e leva 2 a 3 min sem avisar ninguém, deixava-o sem pedidos. Medido a 19/12: as 6
+   * corridas do ao vivo de sábado, 19/12, morreram **todas ao minuto exacto** em que a ronda depois dos
+   * jogos arrancava (o fim de um jogo + 40 min): o objecto foi despejado, o contentor parou com ele,
+   * e não houve fim do `exec`, aviso final nem linha no `erros.jsonl`. Até ao relançamento, 12 a 21
+   * min depois, ninguém seguia os jogos que ainda decorriam.
+   *
+   * O pulso vem de um fio à parte no contentor (`contentor._pulsar`), e por isso chega mesmo a meio
+   * da ronda. Só guarda a hora: o `/estado` diz quando foi o último sinal de vida.
+   */
+  async pulso() {
+    await this.ctx.storage.put('pulso', new Date().toISOString());
+  }
+
   async ultimo() {
-    const [ultimo, plano, progresso, alarme, automatico, historico, erros] = await Promise.all([
+    const [ultimo, plano, progresso, alarme, automatico, historico, erros, pulso] = await Promise.all([
       this.ctx.storage.get('ultimo'), this.ctx.storage.get('plano'),
       this.ctx.storage.get('progresso'), this.ctx.storage.getAlarm(),
       this.ctx.storage.get('automatico'), this.ctx.storage.get('historico'), this.ctx.storage.get('erros'),
+      this.ctx.storage.get('pulso'),
     ]);
     return { ...(ultimo ?? { estado: 'nunca correu' }), automatico: !!automatico,
       ...(plano && { plano, progresso, acorda: alarme && new Date(alarme).toISOString() }),
-      historico: historico ?? [], erros: erros ?? [] };
+      ...(pulso && { pulso }), historico: historico ?? [], erros: erros ?? [] };
   }
 }
 
@@ -253,6 +273,10 @@ export default {
         return Response.json({ erro: 'corpo: {"ligado": true} ou {"ligado": false}' }, { status: 400 });
       }
       return Response.json(await raspador.automatico(corpo.ligado));
+    }
+    if (post && pathname === '/pulso') {
+      await raspador.pulso();
+      return new Response(null, { status: 204 });
     }
     if (post && pathname === '/progresso') {
       await raspador.progresso(await pedido.json());

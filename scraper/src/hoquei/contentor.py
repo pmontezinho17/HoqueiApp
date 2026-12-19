@@ -35,6 +35,7 @@ import pathlib
 import resource
 import sys
 import tarfile
+import threading
 import time
 import traceback
 from collections import Counter
@@ -636,6 +637,34 @@ def _avisar_o_worker(estado: dict) -> None:
         pass                                    # o progresso é um aviso; a volta seguinte repete
 
 
+#: de quanto em quanto tempo o contentor dá sinal de vida ao Worker, enquanto o ciclo ao vivo corre
+PULSO_S = 30
+
+
+def _pulso_ao_worker() -> None:
+    base, chave = os.environ.get("WORKER"), os.environ.get("CHAVE")
+    if not (base and chave):
+        return
+    try:
+        httpx.post(f"{base}/pulso", timeout=10, headers={"Authorization": f"Bearer {chave}"})
+    except httpx.HTTPError:
+        pass                                    # o seguinte vem daqui a 30 s
+
+
+def _pulsar(parar: threading.Event, *, enviar=_pulso_ao_worker, cada: float = PULSO_S) -> None:
+    """**Um sinal de vida ao Worker de 30 em 30 s, num fio à parte** (19/12/2026).
+
+    O objecto do Worker é despejado ao fim de 70 a 140 s sem pedidos, e o contentor pára com ele.
+    Os avisos de cada volta bastavam enquanto as voltas eram curtas; a ronda depois dos jogos leva
+    2 a 3 min dentro do ciclo e não avisa ninguém. Medido a 19/12: as 6 corridas do ao vivo de sábado,
+    19/12, morreram todas no minuto em que essa ronda arrancava — ver `pulso` no
+    `worker/raspador/src/index.js`. Num fio à parte, o pulso chega a meio de qualquer passo longo.
+    Não é um pedido à APL: vai ao nosso Worker, e não passa pela `Fonte`.
+    """
+    while not parar.wait(cada):
+        enviar()
+
+
 def _numeros(contagem: dict) -> dict:
     """Os pedidos à fonte e a memória da tarefa até agora: na linha de medida, e no aviso final do
     ao vivo (ver `aovivo`)."""
@@ -682,6 +711,10 @@ def main(argv=None) -> int:
         contagem["por_tipo"].update(self.por_tipo)
         return sair(self, *exc)
     cli.Fonte.__exit__ = contar  # type: ignore[method-assign]
+    parar = threading.Event()
+    if a.tarefa == "aovivo":
+        threading.Thread(target=_pulsar, args=(parar,), kwargs={"enviar": _pulso_ao_worker},
+                         daemon=True, name="pulso").start()
     try:
         if a.tarefa == "semear":
             medida = semear(r2._balde_do_ambiente(), raiz, por_cima=a.por_cima)
@@ -702,6 +735,7 @@ def main(argv=None) -> int:
         _registar_falha(raiz, falha)
         medida = {"codigo": 1, "erro": falha["erro"], "onde": falha["onde"]}
     finally:
+        parar.set()
         cli.Fonte.__exit__ = sair  # type: ignore[method-assign]
     medida.update(_numeros(contagem))
     medida["origem_ronda"] = os.environ.get("ORIGEM_RONDA")

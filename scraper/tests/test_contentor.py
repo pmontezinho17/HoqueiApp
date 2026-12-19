@@ -634,3 +634,59 @@ class TestAMedicaoDosIntervalos:
         r = contentor.medir_intervalos(balde, tmp_path / "fora")
         assert r["codigo"] == 0 and r["por_escalao"]["SUB-15"]["mediana_min"] == 12.0
         assert balde.ordem == []                       # não escreveu nada no balde
+
+
+class TestOPulso:
+    """19/12/2026: as 6 corridas do ao vivo de sábado morreram no minuto em que a ronda depois dos
+    jogos arrancava — 2 a 3 min sem nenhum pedido ao Worker, e o objecto despejado."""
+
+    def test_da_sinal_de_vida_ate_mandarem_parar(self):
+        import threading
+        parar, sinais = threading.Event(), []
+
+        def enviar():
+            sinais.append(1)
+            if len(sinais) == 3:
+                parar.set()
+        contentor._pulsar(parar, enviar=enviar, cada=0.001)
+        assert len(sinais) == 3
+
+    def test_o_ao_vivo_pulsa_a_meio_de_um_passo_longo(self, tmp_path, monkeypatch):
+        """Um passo de "2 min" (aqui 0,2 s) sem avisos ainda leva pulsos ao Worker."""
+        import time as t
+        sinais = []
+        monkeypatch.setattr(contentor, "PULSO_S", 0.02)
+        monkeypatch.setattr(contentor, "_pulso_ao_worker", lambda: sinais.append(t.monotonic()))
+        orig = contentor._pulsar
+        monkeypatch.setattr(contentor, "_pulsar",
+                            lambda parar, *, enviar: orig(parar, enviar=enviar, cada=0.02))
+
+        def aovivo(balde, raiz, ids, **kw):
+            t.sleep(0.2)                       # a ronda depois dos jogos, sem avisar ninguém
+            return {"codigo": 0, "fim": "x"}
+        monkeypatch.setattr(contentor, "aovivo", aovivo)
+        monkeypatch.setattr(contentor.r2, "_balde_do_ambiente", lambda: None)
+        assert contentor.main(["aovivo", "--raiz", str(tmp_path), "--jogos", "7"]) == 0
+        assert len(sinais) >= 3
+        # e pára com a tarefa
+        n = len(sinais)
+        t.sleep(0.1)
+        assert len(sinais) == n
+
+    def test_a_ronda_nao_pulsa(self, tmp_path, monkeypatch):
+        """A ronda corre logo no arranque, com o objecto seguro pelo `waitUntil` dos 15 min."""
+        sinais = []
+        monkeypatch.setattr(contentor, "_pulso_ao_worker", lambda: sinais.append(1))
+        monkeypatch.setattr(contentor, "ronda", lambda *a, **k: {"codigo": 0})
+        monkeypatch.setattr(contentor.r2, "_balde_do_ambiente", lambda: None)
+        assert contentor.main(["ronda", "--raiz", str(tmp_path)]) == 0
+        assert sinais == []
+
+    def test_o_worker_tem_a_porta_do_pulso(self):
+        """O contentor e o Worker publicam-se juntos, mas são dois ficheiros: um pulso para uma
+        porta que não existe dava 404 em silêncio, e o objecto voltava a ser despejado."""
+        import inspect
+        import pathlib
+        worker = (pathlib.Path(__file__).parents[2] / "worker/raspador/src/index.js").read_text()
+        assert "pathname === '/pulso'" in worker
+        assert "/pulso" in inspect.getsource(contentor._pulso_ao_worker)
