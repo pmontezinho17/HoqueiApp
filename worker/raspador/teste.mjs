@@ -1,4 +1,4 @@
-import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida } from './src/regras.js';
+import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida, vigiar, corridaParada, VIGIA_MS } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -268,6 +268,44 @@ await t('18/12: um aviso que chega a outra instância do objecto conta um reiní
   const r = fimPeloAviso(dois, { fim: 'x', codigo: 0 }, 't9');
   assert.equal(resumoDaCorrida('aovivo', r).reinicios, 2);
   assert.equal(corridaPerdida(dois, { em: 't9', volta: 4 }).reinicios, 2);
+});
+
+await t('o vigia: a corrida de 19/12 que morreu às 10:54 era relançada até às 10:57, e não às 11:15', () => {
+  const ultimo = { estado: 'a correr', tarefa: 'aovivo', inicio: '2026-12-19T08:45:00.000Z' };
+  const prog = { em: '2026-12-19T10:54:10.000Z', volta: 260 };
+  const pulso = (h, parado_s = 3) => ({ em: `2026-12-19T${h}.000Z`, parado_s });
+  const as = (h) => Date.parse(`2026-12-19T${h}Z`);
+  // com o pulso a chegar, a ronda depois dos jogos não é morte — pede de segundo a segundo
+  assert.equal(vigiar(ultimo, prog, pulso('10:56:40'), as('10:57:00')), null);
+  // contentor parado: nem aviso nem pulso há mais de 150 s
+  const v = vigiar(ultimo, prog, pulso('10:54:20'), as('10:57:00'));
+  assert.match(v.motivo, /sem sinal de vida há 160 s/);
+  assert.equal(v.ultimo_sinal, '2026-12-19T10:54:20.000Z');
+  // o contentor responde mas o ciclo encravou: o pulso de um fio à parte não o disfarça
+  assert.match(vigiar(ultimo, prog, pulso('10:59:50', 320), as('11:00:00')).motivo, /parado há 320 s/);
+  assert.equal(vigiar(ultimo, prog, pulso('10:59:50', 290), as('11:00:00')), null);
+  assert.ok(VIGIA_MS <= 60 * 1000);
+});
+
+await t('o vigia não julga o arranque, as outras tarefas, nem sinais de uma corrida anterior', () => {
+  const ultimo = { estado: 'a correr', tarefa: 'aovivo', inicio: '2026-12-19T11:15:00.000Z' };
+  const antigo = { em: '2026-12-19T10:54:10.000Z', parado_s: 1 };
+  // nos primeiros 5 min não se julga, mesmo sem sinal nenhum
+  assert.equal(vigiar(ultimo, null, null, Date.parse('2026-12-19T11:19:00Z')), null);
+  // depois disso, os sinais da corrida anterior não contam como vida desta
+  assert.match(vigiar(ultimo, antigo, antigo, Date.parse('2026-12-19T11:21:00Z')).motivo, /sem sinal/);
+  assert.equal(vigiar({ ...ultimo, tarefa: 'ronda' }, null, null, Date.parse('2026-12-19T12:00:00Z')), null);
+  assert.equal(vigiar({ ...ultimo, estado: 'acabou' }, null, null, Date.parse('2026-12-19T12:00:00Z')), null);
+});
+
+await t('a corrida parada pelo vigia fica no histórico com o motivo, e não volta a ser contada como perdida', () => {
+  const ultimo = { estado: 'a correr', tarefa: 'aovivo', inicio: 'i' };
+  const l = corridaParada(ultimo, { em: 'p', volta: 7 }, { motivo: 'sem sinal de vida há 160 s', ultimo_sinal: 's' },
+    Date.parse('2026-12-19T10:57:00Z'));
+  assert.deepEqual([l.estado, l.fechada_por, l.erro, l.voltas, l.fim],
+    ['parada pelo vigia', 'vigia', 'sem sinal de vida há 160 s', 7, '2026-12-19T10:57:00.000Z']);
+  assert.equal(corridaPerdida({ ...l, tarefa: 'aovivo' }, null), null);
+  assert.equal(resumoDaCorrida('aovivo', l).estado, 'parada pelo vigia');
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }
