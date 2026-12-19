@@ -802,7 +802,7 @@ class TestSoOsJogosEscolhidos:
         feitas = self._fonte(monkeypatch)
         _agenda(tmp_path)
         assert cli.comando_aovivo(_args(tmp_path, so_jogos=f"1,{ID}", intervalo=2.0)) == 0
-        assert feitas == [{"intervalo": 2.0}]
+        assert feitas == [{"intervalo": 2.0, "tentativas": 1, "timeout": 10.0}]
         assert json.loads((tmp_path / "agenda.json").read_text())["jogos"][0]["ao_vivo"] is True
 
     def test_sem_lista_segue_todos_ao_compasso_de_sempre(self, tmp_path, monkeypatch):
@@ -810,7 +810,7 @@ class TestSoOsJogosEscolhidos:
         feitas = self._fonte(monkeypatch)
         _agenda(tmp_path)
         assert cli.comando_aovivo(_args(tmp_path)) == 0
-        assert feitas == [{"intervalo": 1.0}]
+        assert feitas == [{"intervalo": 1.0, "tentativas": 1, "timeout": 10.0}]
 
 
 # ── O pré-jogo de 5 em 5 minutos (06/12/2026) ────────────────────────────────────────────────
@@ -1023,3 +1023,78 @@ class TestORegistoDoIntervalo:
         monkeypatch.setattr(cli, "ficha", lambda _h, _i: _ficha(None, "Intervalo", None, "Intervalo", 2, 1))
         assert cli.comando_aovivo(_args(tmp_path)) == 0
         assert not (tmp_path / "medicoes").exists()
+
+
+# ─── uma ficha que falha não leva a volta com ela (19/12/2026) ──────────────────────────────
+
+def _dois_jogos(tmp_path: pathlib.Path) -> pathlib.Path:
+    _agenda(tmp_path)
+    agenda = json.loads((tmp_path / "agenda.json").read_text())
+    primeiro = {**agenda["jogos"][0], "id": 1, "casa": "C", "fora": "D"}
+    agenda["jogos"].insert(0, primeiro)
+    (tmp_path / "agenda.json").write_text(json.dumps(agenda))
+    return tmp_path
+
+
+def _fonte_que_falha_no(id_mau: int, causa: Exception):
+    class Falha(_FonteFalsa):
+        def jogo(self, id_jogo):
+            self.pedidos += 1
+            if id_jogo == id_mau:
+                raise RuntimeError(f"falhou: jogo {id_jogo}") from causa
+            return types.SimpleNamespace(html="")
+    return Falha
+
+
+def _linhas(capsys) -> dict:
+    return dict(l.split("=", 1) for l in capsys.readouterr().out.splitlines() if "=" in l)
+
+
+def test_uma_ficha_que_falha_nao_impede_os_outros_jogos(tmp_path, monkeypatch, capsys):
+    """Até 19/12 a primeira ficha que falhasse rebentava o comando: o segundo jogo ficava sem
+    resultado e a agenda não se escrevia. Uma página que não existe é só dessa página."""
+    import httpx
+    _dois_jogos(tmp_path)
+    nao_ha = httpx.HTTPStatusError("HTTP 404", request=httpx.Request("GET", "x"),
+                                   response=httpx.Response(404))
+    monkeypatch.setattr(cli, "Fonte", _fonte_que_falha_no(1, nao_ha))
+    monkeypatch.setattr(cli, "ficha", lambda _h, _i: _ficha(None, "2ª Parte", "7:42", "2ª Parte (7:42)", 2, 1))
+    assert cli.comando_aovivo(_args(tmp_path)) == 0
+    linhas = _linhas(capsys)
+    jogos = {j["id"]: j for j in json.loads((tmp_path / "agenda.json").read_text())["jogos"]}
+    assert (jogos[ID]["gc"], jogos[ID]["gf"]) == (2, 1)
+    assert linhas["por_ler"] == "1"
+    # o que não se leu continua aberto: o ciclo não se desliga por causa dele
+    assert int(linhas["a_decorrer"]) == 2
+
+
+def test_com_a_apl_em_baixo_nao_se_pede_o_resto_da_volta(tmp_path, monkeypatch, capsys):
+    import httpx
+    _dois_jogos(tmp_path)
+    fontes = []
+    Falha = _fonte_que_falha_no(1, httpx.ConnectTimeout("tempo esgotado"))
+
+    class Espia(Falha):
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            fontes.append(self)
+    monkeypatch.setattr(cli, "Fonte", Espia)
+    monkeypatch.setattr(cli, "ficha", lambda _h, _i: _ficha(None, "2ª Parte", "7:42", "2ª Parte (7:42)", 2, 1))
+    assert cli.comando_aovivo(_args(tmp_path)) == 0
+    assert fontes[0].pedidos == 1
+    linhas = _linhas(capsys)
+    assert linhas["por_ler"] == f"1,{ID}" and int(linhas["a_decorrer"]) == 2
+
+
+def test_o_resultado_que_ficou_para_tras_na_agenda_corrige_se_com_a_ficha_igual(tmp_path, monkeypatch):
+    """Uma volta que rebentou depois de escrever o ficheiro do jogo e antes da agenda deixava a
+    lista — e a tabela calculada — com o resultado velho, e a volta seguinte, com a ficha igual,
+    nunca o corrigia."""
+    fx = _ficha(None, "2ª Parte", "7:42", "2ª Parte (7:42)", 2, 1)
+    _correr(tmp_path, fx, monkeypatch)
+    # a agenda volta ao que estava antes do golo, como se a volta tivesse rebentado
+    agenda = json.loads((tmp_path / "agenda.json").read_text())
+    agenda["jogos"][0].update(gc=1, gf=1)
+    (tmp_path / "agenda.json").write_text(json.dumps(agenda))
+    j = _correr(tmp_path, fx, monkeypatch)
+    assert (j["gc"], j["gf"]) == (2, 1)

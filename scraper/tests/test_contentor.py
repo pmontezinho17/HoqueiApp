@@ -723,3 +723,9 @@ class TestOPulso:
         assert contentor.main(["aovivo", "--raiz", str(tmp_path), "--jogos", "7"]) == 1
         assert vistos[0] > 0
         assert avisos[-1]["fim"] == "erro" and "o R2 recusou" in avisos[-1]["erro"]
+
+
+def test_as_fichas_por_ler_chegam_ao_aviso_da_volta():
+    l = contentor._linhas_do_aovivo("a_decorrer=2\npor_ler=1,9999\npor_vir=0\nproximo=\n")
+    assert l["por_ler"] == [1, 9999] and l["a_decorrer"] == 2
+    assert contentor._linhas_do_aovivo("a_decorrer=0\n")["por_ler"] == []

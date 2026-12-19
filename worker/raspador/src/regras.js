@@ -399,7 +399,13 @@ export const ERROS_MAX = 30;
 
 /** Um aviso de volta que falhou, como fica na lista `erros` do `/estado`. */
 export function erroDaVolta(p, em) {
-  if (!p?.erro || p.fim !== undefined) return null;   // o aviso final repete o último erro
+  if (p?.fim !== undefined) return null;               // o aviso final repete o último erro
+  if (!p?.erro && Array.isArray(p?.por_ler) && p.por_ler.length) {
+    // a volta correu, mas houve fichas que não vieram (19/12/2026): ficam para a volta seguinte
+    return { em, volta: p.volta ?? null, erro: `fichas por ler nesta volta: ${p.por_ler.slice(0, 20).join(', ')}`,
+      onde: 'cli aovivo', falhas_seguidas: null };
+  }
+  if (!p?.erro) return null;
   return { em, volta: p.volta ?? null, erro: String(p.erro).slice(0, ERRO_MAX), onde: p.onde ?? null,
     falhas_seguidas: p.falhas_seguidas ?? null };
 }

@@ -672,6 +672,7 @@ num `lite` de 256 MiB. Por isso a correcção não aposta numa das duas:
 | aviso final | também quando o ciclo rebenta com uma excepção | a corrida não fica "a correr" |
 | fim tardio | o fim de um `exec` antigo já não escreve por cima da corrida nova nem destrói o contentor dela | o vigia relança, e o fim da corrida velha pode chegar depois |
 | corrida morta | o `/estado` e o despertador fecham uma corrida "a correr" que já não tem contentor (`corridaMorta`) | a 19/12 uma corrida morta havia 3 h bloqueou a publicação da reparação; há sete guardas que lêem esse estado |
+| uma ficha não leva a volta | no `cli aovivo`, uma ficha que falha fica para a volta seguinte e os outros jogos seguem; com a APL em baixo (rede, 429, 5xx) o resto da volta não se pede; 1 tentativa e 10 s por ficha em vez de 3 e 30 s; e uma ficha igual com a agenda atrasada corrige a agenda e o calendário | até 19/12 a primeira ficha que falhasse rebentava o comando: os jogos seguintes ficavam parados, e o resultado de um jogo já escrito ficava novo na ficha e velho na lista e na tabela calculada até à noite. No `scripts/aovivo.sh` das Actions, a saída sem `a_decorrer=` dava o dia por acabado |
 
 No `dev` a ronda depois dos jogos já não existe (A6), mas há outros passos longos dentro do ciclo: o
 início do bloco, quando a agenda mudou e pede uma ronda (A3), e a tabela depois do último jogo de uma
