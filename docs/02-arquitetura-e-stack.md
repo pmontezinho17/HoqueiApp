@@ -353,6 +353,18 @@ reinício; cada aviso volta a acordá-lo, por isso o resto continua a funcionar.
 | o Worker (`fimPeloAviso`) | fecha a corrida com ele, como se o `exec` tivesse acabado — `fechada_por: "aviso final"` —, e o fim do `exec`, se ainda chegar, encontra-a fechada e não a repete |
 | o Worker (`reinicioDoObjecto`) | cada instância do objecto tem um `arranque`; um aviso que chega a outra conta um reinício, e o histórico diz quantos houve e quando foi o primeiro. É a medição que falta para saber a causa |
 
+**A causa, medida a 19/12/2026: o objecto ficava sem pedidos durante a ronda depois dos jogos.** O
+aviso final e o contador de reinícios não apanharam nada em sábado, e foi isso que mostrou o
+caminho: as 6 corridas do ao vivo desse dia morreram **todas ao minuto exacto** em que a ronda depois
+dos jogos arrancava — o fim de um jogo mais 40 min (10:54, 12:11, 14:48, 17:23, 19:28 e 20:30, contra
+a última escrita de cada jogo no arquivo). Essa ronda corre dentro do ciclo e leva 2 a 3 min sem
+avisar o Worker; um Durable Object sem pedidos é despejado ao fim de 70 a 140 s, e o `waitUntil` e o
+`monitor()` do arranque já tinham expirado aos 15 min. O contentor parou (0 instâncias vivas, medido
+no `wrangler containers list`), sem fim do `exec`, sem aviso final e sem linha no `erros.jsonl` — e
+até o despertador relançar, 12 a 21 min depois, ninguém seguia os jogos que ainda decorriam. Desde
+19/12 o contentor manda **um pulso de 30 em 30 s num fio à parte** (`contentor._pulsar` → `POST
+/pulso`), que chega a meio de qualquer passo longo, e o `/estado` diz a hora do último.
+
 **E um limite conhecido: os emblemas novos.** Um clube que apareça pela primeira vez traz o
 emblema para o arquivo do balde, mas os emblemas são ficheiros do site, e o site só os leva quando
 o Pages é publicado a partir do git — que já não os tem. Até à fase 3 servir os emblemas do balde,
