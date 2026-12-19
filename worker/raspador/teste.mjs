@@ -1,4 +1,4 @@
-import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida, vigiar, corridaParada, corridaMorta, VIGIA_MS } from './src/regras.js';
+import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida, vigiar, corridaParada, corridaMorta, VIGIA_MS, faltaPlano } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -319,6 +319,21 @@ await t('uma corrida "a correr" sem contentor fecha-se logo — a de 19/12 bloqu
   assert.equal(corridaMorta({ ...ultimo, estado: 'acabou' }, prog, false, Date.parse('2026-12-19T22:47:24Z')), null);
   // e depois de fechada, o próximo arranque não a conta outra vez como perdida
   assert.equal(corridaPerdida({ ...l, tarefa: 'aovivo' }, prog), null);
+});
+
+await t('às 07:00 a ronda só se repete se a da noite não deixou plano', () => {
+  const as = (d) => Date.parse(d);
+  // a ronda das 23:30 entregou plano (mesmo vazio): às 07:00 não se pede nada
+  assert.equal(faltaPlano('2026-12-19T23:36:00.000Z', as('2026-12-20T07:00:00Z')), false);
+  // a da noite falhou e o último plano é de ontem à noite: corre-se
+  assert.equal(faltaPlano('2026-12-18T23:36:00.000Z', as('2026-12-20T07:00:00Z')), true);
+  assert.equal(faltaPlano(undefined, as('2026-12-20T07:00:00Z')), true);
+});
+
+await t('a ronda avisa o Worker, para o plano chegar mesmo sem o fim do exec', () => {
+  const a = TAREFAS.ronda.ambiente({ OBJECTO: 'producao', R2_CONTA: 'c', R2_CHAVE_ID: 'i', R2_CHAVE_SEGREDO: 's', CHAVE_RONDAS: 'k', CHAVE: 'w' });
+  assert.equal(a.CHAVE, 'w');
+  assert.match(a.WORKER, /^https:\/\//);
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }
