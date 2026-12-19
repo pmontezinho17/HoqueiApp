@@ -672,6 +672,7 @@ num `lite` de 256 MiB. Por isso a correcção não aposta numa das duas:
 | aviso final | também quando o ciclo rebenta com uma excepção | a corrida não fica "a correr" |
 | fim tardio | o fim de um `exec` antigo já não escreve por cima da corrida nova nem destrói o contentor dela | o vigia relança, e o fim da corrida velha pode chegar depois |
 | corrida morta | o `/estado` e o despertador fecham uma corrida "a correr" que já não tem contentor (`corridaMorta`) | a 19/12 uma corrida morta havia 3 h bloqueou a publicação da reparação; há sete guardas que lêem esse estado |
+| R2 igual ao arquivo | no arranque de cada corrida do ao vivo e no fim de cada ronda, o que falta ou difere no R2 envia-se (`reconciliar`, por md5, sem apagar nada); e o ao vivo volta a tentar na volta seguinte o que não conseguiu enviar | até 19/12 um envio que falhasse nunca mais se repetia — a volta seguinte já via o ficheiro no retrato —, e o site ficava com uma tabela velha ou um jogo "a decorrer" até à próxima jornada. 0 pedidos à APL; ~3 listagens ao R2 |
 
 No `dev` a ronda depois dos jogos já não existe (A6), mas há outros passos longos dentro do ciclo: o
 início do bloco, quando a agenda mudou e pede uma ronda (A3), e a tabela depois do último jogo de uma
