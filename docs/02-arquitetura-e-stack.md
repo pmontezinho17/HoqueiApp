@@ -647,6 +647,38 @@ reinício; cada aviso volta a acordá-lo, por isso o resto continua a funcionar.
 | o Worker (`fimPeloAviso`) | fecha a corrida com ele, como se o `exec` tivesse acabado — `fechada_por: "aviso final"` —, e o fim do `exec`, se ainda chegar, encontra-a fechada e não a repete |
 | o Worker (`reinicioDoObjecto`) | cada instância do objecto tem um `arranque`; um aviso que chega a outra conta um reinício, e o histórico diz quantos houve e quando foi o primeiro. É a medição que falta para saber a causa |
 
+**O que se mediu a 19/12/2026, e o que muda.** O aviso final e o contador de reinícios não apanharam
+nada no sábado, e foi isso que mostrou o caminho: as 6 corridas do ao vivo desse dia morreram **todas
+ao minuto exacto** em que a ronda depois dos jogos arrancava — o fim de um jogo mais 40 min (10:54,
+12:11, 14:48, 17:23, 19:28 e 20:30, contra a última escrita de cada jogo no arquivo). Essa ronda corre
+dentro do ciclo e passa 2 a 3 min sem avisar o Worker. O contentor desapareceu (0 instâncias vivas no
+`wrangler containers list`), sem fim do `exec`, sem aviso final e sem linha no `erros.jsonl`, e o
+despertador de 10 em 10 min só o relançou 12 a 21 min depois: **13 dos 19 jogos do dia** tiveram esse
+buraco, a meio ou no apito inicial. Nenhuma corrida do ao vivo em produção acabou bem desde 13/12.
+
+A causa mais provável está na documentação da Cloudflare, lida nesse dia: cada instância do objecto
+tem o seu tempo de inactividade, uma instância nova "starts without one", e "without a timeout,
+Cloudflare stops the container shortly after the Durable Object becomes inactive". Um objecto sem
+pedidos durante a ronda era despejado e levava o contentor. **Não está provado** — a falta de memória
+na mesma ronda explica as mesmas horas, embora o ciclo do DEV meça 70 MiB e uma ronda sozinha 64 MiB
+num `lite` de 256 MiB. Por isso a correcção não aposta numa das duas:
+
+| | o quê | o que cobre |
+|---|---|---|
+| pulso | o contentor manda `POST /pulso` de 30 em 30 s, num fio à parte, com há quantos segundos o ciclo não pede nada à fonte nem acaba uma volta (`parado_s`) | o objecto nunca fica sem pedidos |
+| construtor | uma instância nova, com o contentor de pé, repõe o tempo de inactividade e o `monitor()` | reinícios por publicação ou actualização do runtime |
+| vigia | o despertador acorda **de minuto a minuto** enquanto o ao vivo corre (`vigiar`, em `regras.js`): sem aviso nem pulso há 150 s, ou com `parado_s` acima de 300, pára o contentor, deixa a linha "parada pelo vigia" com o motivo e relança-o logo | **qualquer** morte ou encravamento, seja qual for a causa: o buraco passa de 12–21 min a 3–4 |
+| despertador | um `alarm()` que lança erro guarda-o na lista `erros` e volta a marcar-se | a Cloudflare desiste de um alarme ao fim de 6 erros, e o dia de jogos acabava ali |
+| aviso final | também quando o ciclo rebenta com uma excepção | a corrida não fica "a correr" |
+| fim tardio | o fim de um `exec` antigo já não escreve por cima da corrida nova nem destrói o contentor dela | o vigia relança, e o fim da corrida velha pode chegar depois |
+| corrida morta | o `/estado` e o despertador fecham uma corrida "a correr" que já não tem contentor (`corridaMorta`) | a 19/12 uma corrida morta havia 3 h bloqueou a publicação da reparação; há sete guardas que lêem esse estado |
+
+No `dev` a ronda depois dos jogos já não existe (A6), mas há outros passos longos dentro do ciclo: o
+início do bloco, quando a agenda mudou e pede uma ronda (A3), e a tabela depois do último jogo de uma
+prova, que é um `publicar` a partir do disco — 4 a 16 s no portátil, dezenas de segundos num `lite`
+(A5). As 2 corridas do DEV que se perderam a 17/12 não se mediram ao minuto, e por isso não se afirma
+que foram estes passos; o pulso cobre-os de qualquer maneira.
+
 **E um limite conhecido: os emblemas novos.** Um clube que apareça pela primeira vez traz o
 emblema para o arquivo do balde, mas os emblemas são ficheiros do site, e o site só os leva quando
 o Pages é publicado a partir do git — que já não os tem. Até à fase 3 servir os emblemas do balde,
