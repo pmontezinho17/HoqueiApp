@@ -729,3 +729,50 @@ def test_as_fichas_por_ler_chegam_ao_aviso_da_volta():
     l = contentor._linhas_do_aovivo("a_decorrer=2\npor_ler=1,9999\npor_vir=0\nproximo=\n")
     assert l["por_ler"] == [1, 9999] and l["a_decorrer"] == 2
     assert contentor._linhas_do_aovivo("a_decorrer=0\n")["por_ler"] == []
+
+
+class TestOPlanoNuncaSePerde:
+    """19/12/2026: uma ronda da noite que falhasse não deixava plano, e o dia seguinte passava
+    sem ao vivo."""
+
+    def _agenda(self, raiz, jogos):
+        import json
+        d = raiz / contentor.PREFIXO
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "agenda.json").write_text(json.dumps({"jogos": jogos}))
+
+    def test_a_ronda_que_falha_deixa_o_plano_da_agenda_em_disco(self, tmp_path, monkeypatch):
+        from datetime import datetime
+        self._agenda(tmp_path, [{"id": 7, "data": "2026-12-20", "hora": "10:00"}])
+        monkeypatch.setattr(contentor.cli, "_agora", lambda: datetime(2026, 12, 19, 23, 30, tzinfo=contentor.cli.LISBOA))
+        medida = {"codigo": 2, "erro": "a ronda falhou — nada foi escrito no balde"}
+        contentor._plano_mesmo_sem_ronda(medida, tmp_path)
+        assert [j["id"] for j in medida["plano"]] == [7]
+        assert "não acabou bem" in medida["plano_de"]
+
+    def test_sem_arquivo_aberto_nao_se_inventa_plano(self, tmp_path):
+        medida = {"codigo": 3, "erro": "o balde não tem o arquivo"}
+        contentor._plano_mesmo_sem_ronda(medida, tmp_path)
+        assert "plano" not in medida
+
+    def test_o_plano_da_ronda_que_correu_bem_nao_se_troca(self, tmp_path):
+        self._agenda(tmp_path, [{"id": 7, "data": "2026-12-20", "hora": "10:00"}])
+        medida = {"codigo": 0, "plano": []}
+        contentor._plano_mesmo_sem_ronda(medida, tmp_path)
+        assert medida == {"codigo": 0, "plano": []}
+
+    def test_a_ronda_que_rebenta_manda_o_plano_pelo_aviso_final(self, tmp_path, monkeypatch):
+        from datetime import datetime
+        self._agenda(tmp_path, [{"id": 7, "data": "2026-12-20", "hora": "10:00"}])
+        monkeypatch.setattr(contentor.cli, "_agora", lambda: datetime(2026, 12, 19, 23, 30, tzinfo=contentor.cli.LISBOA))
+        avisos = []
+        monkeypatch.setattr(contentor, "_avisar_o_worker", avisos.append)
+        monkeypatch.setattr(contentor, "_pulso_ao_worker", lambda: None)
+        monkeypatch.setattr(contentor.r2, "_balde_do_ambiente", lambda: None)
+
+        def ronda(*a, **k):
+            raise RuntimeError("a APL não respondeu")
+        monkeypatch.setattr(contentor, "ronda", ronda)
+        assert contentor.main(["ronda", "--raiz", str(tmp_path)]) == 1
+        assert avisos[-1]["fim"] == "ronda"
+        assert [j["id"] for j in avisos[-1]["plano"]] == [7]
