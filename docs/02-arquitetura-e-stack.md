@@ -377,6 +377,7 @@ num `lite` de 256 MiB. Por isso a correcção não aposta numa das duas:
 | despertador | um `alarm()` que lança erro guarda-o na lista `erros` e volta a marcar-se | a Cloudflare desiste de um alarme ao fim de 6 erros, e o dia de jogos acabava ali |
 | aviso final | também quando o ciclo rebenta com uma excepção | a corrida não fica "a correr" |
 | fim tardio | o fim de um `exec` antigo já não escreve por cima da corrida nova nem destrói o contentor dela | o vigia relança, e o fim da corrida velha pode chegar depois |
+| corrida morta | o `/estado` e o despertador fecham uma corrida "a correr" que já não tem contentor (`corridaMorta`) | a 19/12 uma corrida morta havia 3 h bloqueou a publicação da reparação; há sete guardas que lêem esse estado |
 
 **E um limite conhecido: os emblemas novos.** Um clube que apareça pela primeira vez traz o
 emblema para o arquivo do balde, mas os emblemas são ficheiros do site, e o site só os leva quando
