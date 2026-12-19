@@ -114,7 +114,8 @@ export const TAREFAS = {
     internet: true, tecto: 1800, inactividade: 20 * 60 * 1000,
     // `noite`: a das 23:30 do modo automático, com os boletins e o Mérito a rever
     comando: ({ noite } = {}) => ['.venv/bin/python', '-m', 'hoquei.contentor', 'ronda', ...(noite ? ['--noite'] : [])],
-    ambiente: DA_FONTE,
+    // desde 19/12 a ronda também avisa o Worker: o pulso, e o plano no aviso final
+    ambiente: (env) => ({ ...DA_FONTE(env), WORKER: ambiente(env).ENDERECO, CHAVE: env.CHAVE }),
   },
   aovivo: {
     internet: true, tecto: 6 * 3600, inactividade: 6 * 3600 * 1000,
@@ -262,6 +263,18 @@ export const PLANO_MAX = 150;
  * `null` quando a ronda não deixou plano nenhum (falhou, ou é uma versão antiga do contentor) —
  * aí fica o que havia. Uma lista vazia quer dizer "amanhã não há jogos", e vale.
  */
+/**
+ * **A ronda das 07:00 só corre se a da noite não deixou plano** (19/12/2026). `visto` é a hora em
+ * que uma ronda entregou o último plano — mesmo vazio, que é um dia sem jogos e vale. Até 19/12 uma
+ * ronda da noite falhada deixava o plano de ontem, e o dia seguinte inteiro ficava sem ao vivo.
+ * Custo: nenhum pedido nos dias em que a noite correu bem; nos outros, o de uma ronda da noite
+ * (1 a ~80, medido de 15 a 18/12).
+ */
+export const PLANO_FRESCO_MS = 12 * 60 * MIN;
+export function faltaPlano(visto, agora) {
+  return !visto || !(agora - Date.parse(visto) < PLANO_FRESCO_MS);
+}
+
 export function planoDaRonda(medida) {
   return planoDaCorrida('ronda', medida);
 }

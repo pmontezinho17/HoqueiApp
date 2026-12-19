@@ -15,7 +15,7 @@ compatibility_date = "2026-10-04"
 # A ronda das 23:30, a mesma hora do fecho de produção. Só lança alguma coisa com o modo automático
 # ligado (`POST /automatico`) — e é ligá-lo que faz a troca, no dia em que o dono der a ordem.
 [triggers]
-crons = ["30 23 * * *"]
+crons = ["30 23 * * *", "0 7 * * *"]
 
 [vars]
 OBJECTO = "producao"
