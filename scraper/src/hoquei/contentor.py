@@ -440,9 +440,20 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
     return medida
 
 
+#: quando o ciclo trabalhou pela última vez — um pedido à fonte ou uma volta avisada. O pulso
+#: leva a idade disto ao Worker, que assim distingue um processo encravado de um passo longo:
+#: a ronda depois dos jogos pede de segundo a segundo, um processo encravado não pede nada.
+_ATIVIDADE = {"em": time.monotonic()}
+
+
+def _mexeu() -> None:
+    _ATIVIDADE["em"] = time.monotonic()
+
+
 def _avisar_o_worker(estado: dict) -> None:
     """O progresso de cada volta, para o `/estado` do Worker. Uma corrida de horas não pode
     depender de o Worker ficar à espera da saída do `exec` até ao fim."""
+    _mexeu()
     base, chave = os.environ.get("WORKER"), os.environ.get("CHAVE")
     if not (base and chave):
         return
@@ -462,7 +473,8 @@ def _pulso_ao_worker() -> None:
     if not (base and chave):
         return
     try:
-        httpx.post(f"{base}/pulso", timeout=10, headers={"Authorization": f"Bearer {chave}"})
+        httpx.post(f"{base}/pulso", timeout=10, headers={"Authorization": f"Bearer {chave}"},
+                   json={"parado_s": round(time.monotonic() - _ATIVIDADE["em"])})
     except httpx.HTTPError:
         pass                                    # o seguinte vem daqui a 30 s
 
@@ -526,6 +538,15 @@ def main(argv=None) -> int:
         contagem["por_tipo"].update(self.por_tipo)
         return sair(self, *exc)
     cli.Fonte.__exit__ = contar  # type: ignore[method-assign]
+    obter = cli.Fonte._obter
+
+    def obter_e_mexer(self, *args, **kwargs):
+        try:
+            return obter(self, *args, **kwargs)
+        finally:
+            _mexeu()
+    cli.Fonte._obter = obter_e_mexer  # type: ignore[method-assign]
+    _mexeu()
     parar = threading.Event()
     if a.tarefa == "aovivo":
         threading.Thread(target=_pulsar, args=(parar,), kwargs={"enviar": _pulso_ao_worker},
@@ -549,9 +570,14 @@ def main(argv=None) -> int:
         falha = _a_falha(e, tarefa=a.tarefa)
         _registar_falha(raiz, falha)
         medida = {"codigo": 1, "erro": falha["erro"], "onde": falha["onde"]}
+        if a.tarefa == "aovivo":
+            # o aviso final também quando o ciclo rebenta: se o objecto tiver reiniciado, o fim
+            # do `exec` não chega a ninguém, e sem isto a corrida ficava "a correr" (19/12/2026)
+            _avisar_o_worker({**medida, "fim": "erro", **_numeros(contagem)})
     finally:
         parar.set()
         cli.Fonte.__exit__ = sair  # type: ignore[method-assign]
+        cli.Fonte._obter = obter  # type: ignore[method-assign]
     medida.update(_numeros(contagem))
     medida["origem_ronda"] = os.environ.get("ORIGEM_RONDA")
     # a última linha é a medida, que o Worker lê (`medidaDoEnsaio`, em `worker/raspador`)

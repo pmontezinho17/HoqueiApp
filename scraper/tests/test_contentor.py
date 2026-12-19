@@ -541,3 +541,36 @@ class TestOPulso:
         worker = (pathlib.Path(__file__).parents[2] / "worker/raspador/src/index.js").read_text()
         assert "pathname === '/pulso'" in worker
         assert "/pulso" in inspect.getsource(contentor._pulso_ao_worker)
+
+    def test_o_pulso_diz_ha_quanto_tempo_o_ciclo_nao_trabalha(self, monkeypatch):
+        """É o que deixa o vigia do Worker distinguir a ronda depois dos jogos, que pede de
+        segundo a segundo, de um processo encravado que só o fio do pulso mantém a falar."""
+        enviados = []
+        monkeypatch.setenv("WORKER", "https://w")
+        monkeypatch.setenv("CHAVE", "k")
+        monkeypatch.setattr(contentor.httpx, "post", lambda url, **kw: enviados.append((url, kw["json"])))
+        monkeypatch.setitem(contentor._ATIVIDADE, "em", contentor.time.monotonic() - 42)
+        contentor._pulso_ao_worker()
+        assert enviados[0][0] == "https://w/pulso"
+        assert enviados[0][1]["parado_s"] in (42, 43)
+        contentor._avisar_o_worker({"volta": 1})          # uma volta avisada é trabalho
+        contentor._pulso_ao_worker()
+        assert enviados[-1][1]["parado_s"] == 0
+
+    def test_cada_pedido_a_fonte_conta_como_trabalho_e_a_excepcao_avisa_o_fim(self, tmp_path, monkeypatch):
+        avisos = []
+        monkeypatch.setattr(contentor, "_avisar_o_worker", avisos.append)
+        monkeypatch.setattr(contentor, "_pulso_ao_worker", lambda: None)
+        monkeypatch.setattr(contentor.r2, "_balde_do_ambiente", lambda: None)
+        vistos = []
+
+        def aovivo(balde, raiz, ids, **kw):
+            monkeypatch.setitem(contentor._ATIVIDADE, "em", 0.0)
+            contentor.cli.Fonte._obter(object(), "x")  # o original foi trocado por um que conta
+            vistos.append(contentor._ATIVIDADE["em"])
+            raise RuntimeError("o R2 recusou")
+        monkeypatch.setattr(contentor.cli.Fonte, "_obter", lambda self, *a, **k: b"")
+        monkeypatch.setattr(contentor, "aovivo", aovivo)
+        assert contentor.main(["aovivo", "--raiz", str(tmp_path), "--jogos", "7"]) == 1
+        assert vistos[0] > 0
+        assert avisos[-1]["fim"] == "erro" and "o R2 recusou" in avisos[-1]["erro"]

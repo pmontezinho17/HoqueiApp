@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import {
-  ERROS_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimPeloAviso, reinicioDoObjecto, fimDoExec,
+  ERROS_MAX, ERRO_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, VIGIA_MS, ambiente, autorizado, corridaParada, corridaPerdida, decidir, erroDaVolta, fimPeloAviso, reinicioDoObjecto, fimDoExec, vigiar,
   juntarTerminados, planoDaRonda, planoValido, resumoDaCorrida,
 } from './regras.js';
 
@@ -16,6 +16,21 @@ export class Raspador extends DurableObject {
     super(ctx, env);
     // cada instância do objecto tem o seu; ver `reinicioDoObjecto`
     this.arranque = crypto.randomUUID().slice(0, 8);
+    // **Uma instância nova não herda o tempo de inactividade nem o `monitor()` da anterior**
+    // (documentação lida a 19/12/2026: um objecto que reinicia "starts without one", e "Without a
+    // timeout, Cloudflare stops the container shortly after the Durable Object becomes inactive").
+    // Até 19/12 o construtor não fazia nada, e um reinício ou despejo a meio de um passo sem
+    // avisos deixava o contentor sem protecção — é a explicação mais provável para as 6 corridas
+    // de sábado que morreram ao minuto em que a ronda depois dos jogos arrancava.
+    ctx.blockConcurrencyWhile(async () => {
+      const c = ctx.container;
+      if (!c?.running) return;
+      const ultimo = await ctx.storage.get('ultimo');
+      await c.setInactivityTimeout((TAREFAS[ultimo?.tarefa] ?? TAREFAS.aovivo).inactividade);
+      ctx.waitUntil(c.monitor().catch(() => undefined));
+      // e o vigia continua, mesmo que o despertador se tenha perdido com a instância antiga
+      if (!(await ctx.storage.getAlarm())) await ctx.storage.setAlarm(Date.now() + VIGIA_MS);
+    });
   }
 
   async lancar(nome, opcoes = {}) {
@@ -60,9 +75,13 @@ export class Raspador extends DurableObject {
       r = { ...fimDoExec(inicio, new Date().toISOString(), { exitCode: null, stdout: '', stderr: '' }),
         erro: String(e?.message ?? e) };
     }
-    // o aviso final pode já a ter fechado (`fimPeloAviso`): aí não se repete a linha do histórico
+    // o aviso final ou o vigia podem já a ter fechado: aí não se repete a linha do histórico. E o
+    // fim de um `exec` antigo que chegue tarde não toca na corrida que o vigia lançou entretanto —
+    // até 19/12 a condição era `inicio !== inicio || …`, que fazia exactamente isso, e destruía o
+    // contentor da corrida nova
     const agora = await this.ctx.storage.get('ultimo');
-    if (agora?.inicio !== inicio || agora.estado === 'a correr') {
+    if (agora?.inicio !== inicio) return;
+    if (agora.estado === 'a correr') {
       await this.ctx.storage.put('ultimo', { ...r, tarefa: nome });
       await this.historiar(resumoDaCorrida(nome, r));
     }
@@ -160,7 +179,28 @@ export class Raspador extends DurableObject {
    * a GitHub, que decide quando o contentor trabalha. Acorda de 10 em 10 min enquanto o
    * contentor corre, e 30 min antes do próximo jogo quando não corre.
    */
+  /**
+   * **O despertador nunca morre enquanto houver plano** (19/12/2026). Um `alarm()` que lança
+   * erro só se repete 6 vezes, e depois "the alarm [does] not be re-run in the future until the
+   * next time you call `setAlarm`" (documentação lida a 19/12) — o dia de jogos acabava ali, em
+   * silêncio. O erro fica na lista `erros` do `/estado`, com o sítio e a hora.
+   */
   async alarm() {
+    try {
+      await this.despertar();
+    } catch (e) {
+      const erros = (await this.ctx.storage.get('erros')) ?? [];
+      await this.ctx.storage.put('erros', [...erros, { em: new Date().toISOString(), onde: 'Worker: alarm()',
+        erro: String(e?.stack ?? e?.message ?? e).slice(0, ERRO_MAX) }].slice(-ERROS_MAX));
+    } finally {
+      const plano = await this.ctx.storage.get('plano');
+      if (plano && !plano.acabou && !(await this.ctx.storage.getAlarm())) {
+        await this.ctx.storage.setAlarm(Date.now() + VIGIA_MS);
+      }
+    }
+  }
+
+  async despertar() {
     const c = this.ctx.container;
     if (!c.running && (await this.ctx.storage.get('noite_pendente'))) {
       await this.noite();
@@ -176,7 +216,18 @@ export class Raspador extends DurableObject {
       if (prog.fim && prog.em > (corrida.inicio ?? '')) {
         await c.destroy().catch(() => undefined);
       } else {
-        if (plano) await this.ctx.storage.setAlarm(Date.now() + PULSO_MS);
+        const v = vigiar(corrida, prog, await this.ctx.storage.get('pulso'), Date.now());
+        if (v) {
+          // parado ou mudo: pára-se, fica a linha com o motivo, e relança-se já — sem a pausa de
+          // 10 min, que é para corridas que acabaram, não para as que se perderam
+          const linha = corridaParada(corrida, prog, v, Date.now());
+          await this.ctx.storage.put('ultimo', { ...linha, tarefa: corrida.tarefa });
+          await this.historiar(linha);
+          await c.destroy().catch(() => undefined);
+          await this.ctx.storage.setAlarm(Date.now() + 5000);
+          return;
+        }
+        if (plano) await this.ctx.storage.setAlarm(Date.now() + (corrida.tarefa === 'aovivo' ? VIGIA_MS : PULSO_MS));
         return;
       }
     }
@@ -187,7 +238,8 @@ export class Raspador extends DurableObject {
     // em 5 s pelo aviso do fim, a noite inteira. Ninguém pede nada à fonte nesse ciclo, mas cada
     // arranque é uma instância.
     const ultimo = (await this.ctx.storage.get('ultimo')) ?? {};
-    const pausa = ultimo.tarefa === 'aovivo' && ultimo.fim ? Date.parse(ultimo.fim) + PULSO_MS : 0;
+    const pausa = ultimo.tarefa === 'aovivo' && ultimo.fim && ultimo.fechada_por !== 'vigia'
+      ? Date.parse(ultimo.fim) + PULSO_MS : 0;
     if (d.lancar && Date.now() < pausa) {
       await this.ctx.storage.setAlarm(pausa);
       return;
@@ -214,8 +266,9 @@ export class Raspador extends DurableObject {
    * O pulso vem de um fio à parte no contentor (`contentor._pulsar`), e por isso chega mesmo a meio
    * da ronda. Só guarda a hora: o `/estado` diz quando foi o último sinal de vida.
    */
-  async pulso() {
-    await this.ctx.storage.put('pulso', new Date().toISOString());
+  async pulso(corpo) {
+    const parado_s = Number.isFinite(corpo?.parado_s) ? corpo.parado_s : null;
+    await this.ctx.storage.put('pulso', { em: new Date().toISOString(), parado_s });
   }
 
   async ultimo() {
@@ -261,7 +314,7 @@ export default {
       return Response.json(await raspador.automatico(corpo.ligado));
     }
     if (post && pathname === '/pulso') {
-      await raspador.pulso();
+      await raspador.pulso(await pedido.json().catch(() => null));
       return new Response(null, { status: 204 });
     }
     if (post && pathname === '/progresso') {
