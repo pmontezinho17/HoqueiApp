@@ -139,6 +139,53 @@ export const DEPOIS_MS = 3 * 60 * MIN;
 export const PULSO_MS = 10 * MIN;
 
 /**
+ * **O vigia do ao vivo: de minuto a minuto, e não de 10 em 10** (19/12/2026).
+ *
+ * No sábado, 19/12, as 6 corridas do ao vivo morreram sem fim e o despertador, de 10 em 10 min,
+ * só as relançou 12 a 21 min depois: 13 dos 19 jogos do dia tiveram esse buraco, a meio ou no
+ * apito inicial. O despertador de 10 min via só se o contentor estava de pé; um processo parado
+ * dentro de um contentor de pé passava por vivo até ao `tecto` de 6 h.
+ */
+export const VIGIA_MS = MIN;
+/** sem aviso nem pulso há mais do que isto, o contentor está morto ou mudo (o pulso é de 30 s) */
+export const SEM_SINAL_MS = 150 * 1000;
+/**
+ * o pulso diz há quanto tempo o processo não pede nada à fonte nem acaba uma volta; uma volta são
+ * 30 s e a ronda depois dos jogos pede de segundo a segundo, por isso 5 min parado é encravado
+ */
+export const PARADO_S = 300;
+/** o arranque (abrir o arquivo do R2 e a primeira volta) não se julga */
+export const ARRANQUE_MS = 5 * MIN;
+
+/**
+ * **Se o ao vivo deixou de trabalhar, e porquê** — `null` quando está bem ou não é para julgar.
+ * Os sinais só contam se forem desta corrida. Função pura: a decisão testa-se com a linha do
+ * tempo de 19/12 sem contentor nenhum.
+ */
+export function vigiar(ultimo, progresso, pulso, agora) {
+  if (ultimo?.estado !== 'a correr' || ultimo.tarefa !== 'aovivo') return null;
+  const inicio = Date.parse(ultimo.inicio ?? '');
+  if (!(agora - inicio > ARRANQUE_MS)) return null;
+  const desta = (x) => (x?.em && x.em > ultimo.inicio ? Date.parse(x.em) : null);
+  const sinal = Math.max(inicio, desta(progresso) ?? 0, desta(pulso) ?? 0);
+  if (agora - sinal > SEM_SINAL_MS) {
+    return { motivo: `sem sinal de vida há ${Math.round((agora - sinal) / 1000)} s`,
+      ultimo_sinal: new Date(sinal).toISOString() };
+  }
+  if (desta(pulso) && pulso.parado_s > PARADO_S) {
+    return { motivo: `o contentor responde mas o ciclo está parado há ${pulso.parado_s} s`,
+      ultimo_sinal: new Date(sinal).toISOString() };
+  }
+  return null;
+}
+
+/** A linha do histórico de uma corrida que o vigia parou: a mesma de uma perdida, com o motivo. */
+export function corridaParada(ultimo, progresso, v, agora) {
+  return { ...corridaPerdida(ultimo, progresso), fim: new Date(agora).toISOString(),
+    estado: 'parada pelo vigia', fechada_por: 'vigia', erro: v.motivo, ultimo_sinal: v.ultimo_sinal };
+}
+
+/**
  * O plano do piloto ao vivo: os jogos escolhidos, cada um com a hora de início.
  * Recusa-se o que não for isso, em vez de se adivinhar.
  */
