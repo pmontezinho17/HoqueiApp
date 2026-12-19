@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import {
-  ERROS_MAX, ERRO_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, VIGIA_MS, ambiente, autorizado, corridaParada, corridaPerdida, decidir, fimPeloAviso, reinicioDoObjecto, erroDaVolta, fimDoExec, vigiar,
+  ERROS_MAX, ERRO_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, VIGIA_MS, ambiente, autorizado, corridaMorta, corridaParada, corridaPerdida, decidir, fimPeloAviso, reinicioDoObjecto, erroDaVolta, fimDoExec, vigiar,
   juntarTerminados, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida,
 } from './regras.js';
 
@@ -214,7 +214,17 @@ export class Raspador extends DurableObject {
     }
   }
 
+  /** Fecha a corrida que ficou "a correr" sem contentor (`corridaMorta`). */
+  async fecharSeMorta() {
+    const ultimo = await this.ctx.storage.get('ultimo');
+    const linha = corridaMorta(ultimo, await this.ctx.storage.get('progresso'), this.ctx.container.running, Date.now());
+    if (!linha) return;
+    await this.ctx.storage.put('ultimo', { ...linha, tarefa: ultimo.tarefa });
+    await this.historiar(linha);
+  }
+
   async despertar() {
+    await this.fecharSeMorta();
     const c = this.ctx.container;
     if (!c.running && (await this.ctx.storage.get('noite_pendente'))) {
       await this.noite();
@@ -286,6 +296,7 @@ export class Raspador extends DurableObject {
   }
 
   async ultimo() {
+    await this.fecharSeMorta();
     const [ultimo, plano, progresso, alarme, automatico, historico, erros, pulso] = await Promise.all([
       this.ctx.storage.get('ultimo'), this.ctx.storage.get('plano'),
       this.ctx.storage.get('progresso'), this.ctx.storage.getAlarm(),

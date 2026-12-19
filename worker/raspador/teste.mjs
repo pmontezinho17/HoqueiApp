@@ -1,4 +1,4 @@
-import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida, vigiar, corridaParada, VIGIA_MS } from './src/regras.js';
+import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida, vigiar, corridaParada, corridaMorta, VIGIA_MS } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -306,6 +306,19 @@ await t('a corrida parada pelo vigia fica no histórico com o motivo, e não vol
     ['parada pelo vigia', 'vigia', 'sem sinal de vida há 160 s', 7, '2026-12-19T10:57:00.000Z']);
   assert.equal(corridaPerdida({ ...l, tarefa: 'aovivo' }, null), null);
   assert.equal(resumoDaCorrida('aovivo', l).estado, 'parada pelo vigia');
+});
+
+await t('uma corrida "a correr" sem contentor fecha-se logo — a de 19/12 bloqueou a publicação da reparação', () => {
+  const ultimo = { estado: 'a correr', tarefa: 'aovivo', inicio: '2026-12-19T19:45:00.000Z' };
+  const prog = { em: '2026-12-19T20:30:34.000Z', volta: 89 };
+  const l = corridaMorta(ultimo, prog, false, Date.parse('2026-12-19T22:47:24Z'));
+  assert.deepEqual([l.estado, l.fechada_por, l.voltas, l.fim], ['sem registo do fim', 'sem contentor', 89, '2026-12-19T20:30:34.000Z']);
+  // com o contentor de pé, ou ainda no arranque, não se toca
+  assert.equal(corridaMorta(ultimo, prog, true, Date.parse('2026-12-19T22:47:24Z')), null);
+  assert.equal(corridaMorta(ultimo, null, false, Date.parse('2026-12-19T19:46:00Z')), null);
+  assert.equal(corridaMorta({ ...ultimo, estado: 'acabou' }, prog, false, Date.parse('2026-12-19T22:47:24Z')), null);
+  // e depois de fechada, o próximo arranque não a conta outra vez como perdida
+  assert.equal(corridaPerdida({ ...l, tarefa: 'aovivo' }, prog), null);
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }

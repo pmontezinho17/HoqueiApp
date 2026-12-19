@@ -180,6 +180,25 @@ export function vigiar(ultimo, progresso, pulso, agora) {
   return null;
 }
 
+/** o arranque do contentor não tem promessa; antes disto, `running` a falso ainda pode ser o arranque */
+export const ARRANCAR_MS = 2 * MIN;
+
+/**
+ * **Uma corrida "a correr" sem contentor é uma corrida morta, e fecha-se logo** (19/12/2026).
+ * Devolve a linha do histórico, ou `null` se não há nada a fechar.
+ *
+ * Na noite de 19/12 a corrida das 19:45 morreu às 20:30 e ficou "a correr" no `/estado` três horas
+ * depois, sem contentor nenhum. Às 22:47 o "PRODUÇÃO · Publicar o contentor" leu isso e recusou
+ * publicar a reparação — e há mais seis guardas, nos workflows e no `producao_a_pedir.py`, que
+ * procuram o mesmo texto. Só se fechava quando alguém lançava outra tarefa. Corrigir aqui corrige
+ * as sete de uma vez: o `/estado` deixa de mentir.
+ */
+export function corridaMorta(ultimo, progresso, contentorVivo, agora) {
+  if (ultimo?.estado !== 'a correr' || contentorVivo) return null;
+  if (!(agora - Date.parse(ultimo.inicio ?? '') > ARRANCAR_MS)) return null;
+  return { ...corridaPerdida(ultimo, progresso), fechada_por: 'sem contentor' };
+}
+
 /** A linha do histórico de uma corrida que o vigia parou: a mesma de uma perdida, com o motivo. */
 export function corridaParada(ultimo, progresso, v, agora) {
   return { ...corridaPerdida(ultimo, progresso), fim: new Date(agora).toISOString(),
