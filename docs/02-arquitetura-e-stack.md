@@ -897,6 +897,17 @@ no balde são os do Python byte a byte, e o `/estado` diz o mesmo. Não há esbu
 projecto: um gancho de módulos do Node troca o `cloudflare:workers` por uma classe vazia. O teste
 morde: um descodificador em UTF-8 faz falhar 8 casos, e esquecer a lista do objecto faz falhar 7.
 
+**E os doze casos tinham um buraco, que se viu nessa mesma noite.** Nenhum tinha decimais, e 36 dos
+57 calendários publicados a 20/12/2026 têm-nos — o `racio` da classificação, `2.75` ou `0.0`. O
+`pyjson` só sabia escrever inteiros: com o #390 no `dev`, a volta do objecto rebentava em cada jogo
+dessas provas ao reescrever o calendário, e os quatro jogos de 21 e 22/12 eram todos de provas assim.
+Visto a ler os ficheiros verdadeiros para o 2b.3, antes de haver jogos. A correcção guarda o texto
+de cada decimal como o Python o escreveu (`lerJson`, `NumeroPy`): converter não chegava, porque o
+JavaScript lê `0.0` como `0` e escreve `1e-07` como `1e-7`. Os casos passam a ter decimais nos
+quatro feitios, e **os 68 ficheiros verdadeiros desse dia** (65 calendários, a agenda, o meta e as
+competições), lidos e reescritos, saem iguais byte a byte. A lição é a do anti-oco: casos feitos à
+mão provam o que se lembrou de pôr neles; os ficheiros verdadeiros provam o resto.
+
 **O que a vigia de fora vê é o mesmo de antes:** enquanto há jogos, o `/estado` diz "a correr" com
 `modo: voltas`, e o fim do bloco fica no histórico com as voltas, as falhadas, as que encontraram
 outra a correr, os arranques a frio e os pedidos. Cada volta que falha fica nos `erros`, numa frase e
