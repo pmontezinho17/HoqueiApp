@@ -60,6 +60,36 @@ def abrir(arquivo: bytes, raiz: pathlib.Path) -> None:
         t.extractall(raiz, filter="data")
 
 
+def trazer_do_objecto(balde, raiz: pathlib.Path, ambiente=None) -> list[str]:
+    """**O que as voltas do objecto escreveram, trazido do balde para a árvore antes de trabalhar**
+    (20/12/2026, passo 2b.2 da Decisão 9 em `docs/02-arquitetura-e-stack.md`).
+
+    No DEV, as voltas correm no objecto e escrevem só no balde: o arquivo (`estado/v1.tar.gz`) fica
+    com as fichas de antes dos jogos. Uma tarefa que abrisse só o arquivo trabalhava sobre elas, e o
+    `reconciliar` — que manda para o balde tudo o que lá estiver diferente — **punha os resultados
+    para trás**. Por isso o objecto diz quais escreveu (`DO_OBJECTO`, relativas ao `PREFIXO`), e elas
+    vêm do balde por cima do arquivo: para essas chaves, o balde é a verdade.
+
+    Custo: zero pedidos à APL; um GET ao R2 por ficheiro, ~30 num dia cheio. Um GET que falhe faz
+    falhar a tarefa, de propósito — trabalhar sem ele era voltar a escrever o que estava errado.
+    Devolve as chaves trazidas; o objecto só as tira da lista quando o arquivo as leva.
+    """
+    lista = (ambiente if ambiente is not None else os.environ).get("DO_OBJECTO", "")
+    levados = []
+    for k in sorted({k for k in lista.split(",") if k}):
+        destino = (raiz / PREFIXO / k).resolve()
+        # só debaixo do prefixo: uma chave com `..` ou absoluta não sai da árvore
+        if not destino.is_relative_to((raiz / PREFIXO).resolve()):
+            continue
+        corpo = balde.obter(f"{PREFIXO}/{k}")
+        if corpo is None:
+            continue
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_bytes(corpo)
+        levados.append(k)
+    return levados
+
+
 def fechar(raiz: pathlib.Path) -> bytes:
     """O arquivo com o `v1` e os `emblemas`, como o botão do site de testes o faz, e as `medicoes`,
     que são nossas e não vão para o balde público (ver `hoquei.intervalos`)."""
@@ -91,6 +121,7 @@ def ronda(balde: r2.Balde, raiz: pathlib.Path, publicar=None, prejogo=None, *,
         # ~560 pedidos, e o arquivo a guardar seria o de uma árvore incompleta.
         return {"codigo": 3, "erro": f"o balde não tem {ESTADO} — corre primeiro o botão do site de testes"}
     abrir(arquivo, raiz)
+    levados = trazer_do_objecto(balde, raiz)
     agora = (agora or cli._agora)()
     extra, leitura = [], None
     if noite:
@@ -105,6 +136,9 @@ def ronda(balde: r2.Balde, raiz: pathlib.Path, publicar=None, prejogo=None, *,
     if medida["codigo"] in (0, 1):
         medida["plano"] = plano_da_agenda(raiz / PREFIXO, agora)
         medida["reconciliado"] = reconciliar(balde, raiz)
+    if levados:
+        # `no_arquivo`: o arquivo guardado já os tem, e o objecto pode tirá-los da lista dele
+        medida["do_objecto"] = {"levados": levados, "no_arquivo": medida["codigo"] in (0, 1)}
     return medida
 
 
@@ -546,6 +580,7 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
         avisar(medida)
         return medida
     abrir(arquivo, raiz)
+    trazer_do_objecto(balde, raiz)
     destino = raiz / PREFIXO
     so = ",".join(str(i) for i in jogos)
     t0, volta, enviados, vazias = relogio(), 0, 0, 0

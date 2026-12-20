@@ -1,8 +1,13 @@
 import { DurableObject } from 'cloudflare:workers';
+// a volta e a ida à APL de dentro do objecto (passo 2b.2 da Decisão 9): o mesmo código que o teste
+// de paridade compara com o Python, byte a byte (`worker/ficha/teste-volta.mjs`)
+import { terminadosDe, volta as voltaJs } from '../../ficha/src/volta.js';
+import { UA, pedirFicha } from '../../ficha/src/fonte.js';
 import {
   ERROS_MAX, ERRO_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, VIGIA_MS, ambiente, autorizado, corridaMorta, corridaParada, corridaPerdida, decidir, fimPeloAviso, reinicioDoObjecto, erroDaVolta, fimDoExec, vigiar,
   faltaPlano, juntarTerminados, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida,
   ENSAIO_AVARIAS, REGISTO_MAX, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio,
+  OBSERVADOR, PREFIXO_DADOS, juntarAoObjecto, medidaDoObjecto, registoDoObjecto, resultadoDoObjecto, tirarDoObjecto,
   VOLTA_BLOCO_TECTO_S, VOLTA_TECTO_S, blocoDeVoltas, depoisDeOcupada, despertadorPerdido, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta,
 } from './regras.js';
 
@@ -50,7 +55,7 @@ export class Raspador extends DurableObject {
       await this.ctx.storage.put('ensaio_pendente', true);
       return { estado: 'adiado', motivo: 'o ao vivo está a correr em voltas; o ensaio corre no fim do bloco' };
     }
-    if (c.running) return { estado: 'a correr', ...(await this.ctx.storage.get('ultimo')) };
+    if (c.running || (nome === 'ronda' && !primeiraDoBloco(antes))) return { estado: 'a correr', ...antes };
     const perdida = corridaPerdida(await this.ctx.storage.get('ultimo'), await this.ctx.storage.get('progresso'));
     if (perdida) await this.historiar(perdida);
     const inicio = new Date().toISOString();
@@ -70,6 +75,11 @@ export class Raspador extends DurableObject {
     this.ctx.waitUntil(c.monitor().catch(() => undefined));
     // no ensaio de avarias (só no DEV), o contentor fala com a instância dele e leva a configuração
     const env = ambienteDaTarefa(tarefa, this.env, await this.ctx.storage.get('ensaio'));
+    // **os ficheiros que as voltas do objecto escreveram, e que o arquivo ainda não tem**: a tarefa
+    // vai buscá-los ao balde antes de trabalhar (`contentor.trazer_do_objecto`), senão o `reconciliar`
+    // dela punha por cima, no balde, as fichas de antes dos jogos (ver `juntarAoObjecto`)
+    const doObjecto = (await this.ctx.storage.get('do_objecto')) ?? [];
+    if (doObjecto.length) env.DO_OBJECTO = doObjecto.join(',');
     this.ctx.waitUntil(this.correr(nome, tarefa, opcoes, inicio, env));
     return { estado: 'começou', tarefa: nome, inicio };
   }
@@ -135,7 +145,9 @@ export class Raspador extends DurableObject {
   /** A ronda das 23:30, lançada pelo `cron` do Worker. Com o contentor ocupado, fica para depois. */
   async noite() {
     if (!(await this.ctx.storage.get('automatico'))) return { estado: 'desligado' };
-    if (this.ctx.container.running) {
+    // **um bloco de voltas aberto também é ocupado**, mesmo sem contentor: as do objecto não o têm
+    // (20/12/2026), e uma ronda lançada a meio apagava o registo do bloco
+    if (this.ctx.container.running || !primeiraDoBloco(await this.ctx.storage.get('ultimo'))) {
       // um jogo das 22:00 ainda pode estar a ser seguido: a ronda corre quando ele acabar
       await this.ctx.storage.put('noite_pendente', true);
       return { estado: 'pendente' };
@@ -166,6 +178,12 @@ export class Raspador extends DurableObject {
    * `exec` — o que vier primeiro; o segundo é igual e não muda nada.
    */
   async aplicarPlanoDaRonda(medida) {
+    // o que a ronda levou para o arquivo deixa de ser só do objecto — e só isso: o que uma volta
+    // escreveu entretanto fica na lista para a tarefa seguinte
+    const levados = medida?.ronda?.do_objecto?.no_arquivo ? medida.ronda.do_objecto.levados : null;
+    if (Array.isArray(levados) && levados.length) {
+      await this.ctx.storage.put('do_objecto', tirarDoObjecto(await this.ctx.storage.get('do_objecto'), levados));
+    }
     if (!(await this.ctx.storage.get('automatico'))) return;
     const plano = planoDaRonda(medida);
     if (!plano) return;
@@ -371,6 +389,7 @@ export class Raspador extends DurableObject {
         await this.historiar(linha);
       }
       if (c.running) await c.destroy().catch(() => undefined);
+      await this.contarNaConsola({}, 0, true);
       if (await s.get('noite_pendente')) { await this.noite(); return; }
       if (await s.get('ensaio_pendente')) {
         await s.delete('ensaio_pendente');
@@ -386,7 +405,101 @@ export class Raspador extends DurableObject {
     // uma volta desta mesma instância ainda a correr (mais de 30 s): espera-se por ela
     const emCurso = await s.get('volta_em_curso');
     if (emCurso?.objecto === this.arranque) return;
+    // **no DEV, a volta corre aqui dentro, sem contentor** (20/12/2026, passo 2b.2) — menos durante
+    // um ensaio de avarias, que as injecta no Python do contentor, e por isso continua a ensaiar lá
+    if (ambiente(this.env).voltaNoObjecto && this.env.BALDE && !(await s.get('ensaio'))) {
+      await this.voltaNoObjecto(p.jogos);
+      return;
+    }
     await this.volta(p.jogos, primeiraDoBloco(ultimo));
+  }
+
+  /**
+   * **Uma volta feita pelo objecto**: as fichas pedidas à APL daqui, os ficheiros lidos e escritos no
+   * balde pela ligação `BALDE`, e a mesma medida que a volta do contentor deixava — o resto do Worker
+   * (o bloco, o `/estado`, os erros, o despertador) não distingue uma da outra.
+   *
+   * **Custo para a APL: o mesmo que a volta do contentor**, uma ficha por jogo a decorrer em cada
+   * volta de 30 s — 15 jogos à mesma hora são 15 pedidos, com o espaçamento do ambiente (2 s no DEV).
+   * Não acrescenta nenhum; tira o contentor de seis horas de pé para isso.
+   *
+   * O que fica de fora até ao passo 2b.3: o fecho de cada prova (tabelas, marcadores, boletim) e a
+   * ronda do início do bloco. Até lá faz-se na ronda da noite, que é do contentor.
+   */
+  async voltaNoObjecto(jogos) {
+    const s = this.ctx.storage, c = this.ctx.container;
+    const a = ambiente(this.env);
+    const inicio = new Date().toISOString();
+    await s.put('volta_em_curso', { inicio, objecto: this.arranque, jogos, no_objecto: true });
+    // o contentor das voltas antigas, se ficou de pé: não se paga por ele
+    if (c.running) await c.destroy().catch(() => undefined);
+    const n = ((await s.get('voltas_do_objecto')) ?? 0) + 1;
+    await s.put('voltas_do_objecto', n);
+    const t0 = Date.now();
+    const chave = (k) => `${PREFIXO_DADOS}/${k}`;
+    const ler = async (k) => {
+      const o = await this.env.BALDE.get(chave(k));
+      return o ? o.text() : null;
+    };
+    // um pedido de cada vez, com o espaçamento do ambiente entre o fim de um e o início do seguinte
+    let depois = 0;
+    const pedir = async (id) => {
+      const falta = depois + a.intervalo * 1000 - Date.now();
+      if (depois && falta > 0) await new Promise((ok) => setTimeout(ok, falta));
+      try {
+        return await pedirFicha(id);
+      } finally {
+        depois = Date.now();
+      }
+    };
+    let medida;
+    try {
+      const r = await voltaJs({ ler, pedir, agora: Date.now(),
+        opcoes: { ronda: n, so: a.todos ? null : jogos, todos: a.todos } });
+      const porEnviar = [];
+      const enviados = [];
+      for (const [k, texto] of Object.entries(r.escritos)) {
+        try {
+          await this.env.BALDE.put(chave(k), texto, { httpMetadata: { contentType: 'application/json; charset=utf-8' } });
+          enviados.push(k);
+        } catch {
+          porEnviar.push(k);
+        }
+      }
+      if (enviados.length) await s.put('do_objecto', juntarAoObjecto(await s.get('do_objecto'), enviados));
+      const lerAgora = async (k) => (k in r.escritos ? r.escritos[k] : ler(k));
+      const terminados = await terminadosDe(jogos, lerAgora, Date.now());
+      medida = medidaDoObjecto({ volta: n, r, terminados, porEnviar, segundos: (Date.now() - t0) / 1000 });
+      await this.contarNaConsola(r.porTipo, r.falhados, false);
+    } catch (e) {
+      medida = medidaDoObjecto({ volta: n, segundos: (Date.now() - t0) / 1000,
+        erro: { erro: String(e?.message ?? e), onde: 'Worker: volta no objecto' } });
+    }
+    await s.delete('volta_em_curso');
+    const res = resultadoDoObjecto(medida);
+    await s.put('ultimo', blocoDeVoltas((await s.get('ultimo')) ?? {}, res, Date.now(), this.arranque));
+    if (res.progresso) await this.progresso({ ...res.progresso, no_objecto: true });
+    if (res.erro) await this.anotarErro({ volta: n, ...res.erro });
+  }
+
+  /**
+   * Os pedidos das voltas do objecto, na consola, como os do contentor (`registo.registar`): de
+   * 10 em 10 min, e no fim do bloco. Uma contagem perdida não pára uma volta — fica no `/estado`.
+   */
+  async contarNaConsola(porTipo, falhados, forcar) {
+    const s = this.ctx.storage;
+    const a = ambiente(this.env);
+    const { acumulado, carga } = registoDoObjecto(await s.get('registo_objecto'), porTipo, falhados, Date.now(), a.ORIGEM_RONDA, forcar);
+    await s.put('registo_objecto', acumulado);
+    if (!carga || !this.env.CHAVE_RONDAS) return;
+    try {
+      const r = await fetch(`${OBSERVADOR}/ronda`, { method: 'POST', body: JSON.stringify(carga),
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${this.env.CHAVE_RONDAS}`, 'User-Agent': UA },
+        signal: AbortSignal.timeout(5000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    } catch (e) {
+      await this.anotarErro({ onde: 'Worker: consola', erro: `a contagem dos pedidos das voltas não chegou à consola: ${e?.message ?? e}` });
+    }
   }
 
   /** Uma volta: o contentor de pé (ou um novo), o `exec`, e o que ela deixou no `/estado`. */
@@ -408,6 +521,10 @@ export class Raspador extends DurableObject {
       this.ctx.waitUntil(c.monitor().catch(() => undefined));
     }
     const env = ambienteDaTarefa(tarefa, this.env, await s.get('ensaio'));
+    // a volta do contentor também abre o arquivo a frio (num ensaio de avarias, depois de voltas no
+    // objecto): leva a mesma lista que as outras tarefas (ver `lancar`)
+    const doObjecto = (await s.get('do_objecto')) ?? [];
+    if (doObjecto.length) env.DO_OBJECTO = doObjecto.join(',');
     const automatico = !!(await s.get('automatico'));
     let fim;
     try {

@@ -857,6 +857,46 @@ trás. Por isso o 2b.2 traz a regra: **o objecto guarda a lista do que escreveu 
 arquivo, e qualquer tarefa do contentor começa por ir buscar esses ficheiros ao R2**; só então
 trabalha e guarda o arquivo, e a lista esvazia.
 
+**2b.2 (20/12/2026, à noite).** No DEV, a volta corre dentro do objecto (`voltaNoObjecto` no
+`worker/raspador/src/index.js`), com o `AMBIENTES.dev.voltaNoObjecto` e a ligação `BALDE` ao balde
+do site de testes — **que só o `wrangler.toml` do DEV tem**. Produção constrói o mesmo `index.js`, mas
+sem o balde ligado não tem onde escrever: o código vai lá dentro adormecido, e é isso que deixa a
+segunda-feira levar o `dev` sem levar a mudança. O que mudou, peça a peça:
+
+- **A ida à APL** é o `worker/ficha/src/fonte.js`: o mesmo `User-Agent` do raspador, 10 s de espera e
+  sem repetir (a volta seguinte é a repetição), as mesmas respostas a contar como "a APL está mal", e
+  um descodificador de Windows-1252 escrito à mão, porque a documentação dos Workers não promete o
+  `TextDecoder` além do UTF-8. Entre duas fichas, o espaçamento do ambiente (2 s no DEV).
+- **O custo para a APL é o mesmo da volta do contentor**: uma ficha por jogo a decorrer em cada volta
+  de 30 s. Não se acrescenta pedido nenhum; tira-se o contentor de seis horas de pé para isto.
+- **A mesma medida.** A volta do objecto deixa a medida que a do contentor deixava
+  (`medidaDoObjecto`), e o resto do Worker — o bloco, o `/estado`, os erros, o despertador — não
+  distingue uma da outra. Com uma melhoria pedida pelas duas "fichas por ler" desta tarde (14:45 e
+  15:01), que só diziam o número do jogo: **cada ficha que fica por ler leva o motivo** ("tempo
+  esgotado aos 10 s", "HTTP 503").
+- **Os pedidos contam na consola** como os do contentor, de 10 em 10 min e no fim do bloco, e não a
+  cada volta: uma linha por volta eram ~2 900 envios por dia ao observador.
+- **A lista do objecto** (`do_objecto` no armazenamento dele): cada tarefa do contentor recebe-a em
+  `DO_OBJECTO` e começa por trazer esses ficheiros do balde (`contentor.trazer_do_objecto`); quando a
+  ronda guarda um arquivo que os leva, saem da lista — só esses, e não o que uma volta tenha escrito
+  entretanto. O teste que o prova é o de uma ronda com a ficha a 0–0 no arquivo e 5–2 no balde: sem
+  o `trazer`, o 0–0 voltava ao balde.
+- **Um bloco de voltas aberto conta como ocupado**, com ou sem contentor: a ronda das 23:30 espera
+  pelo fim dele, como esperava pelo contentor.
+- **O ensaio de avarias continua no contentor**: as avarias são injectadas no Python, e durante um
+  ensaio o objecto devolve as voltas ao contentor.
+
+O que **ainda não** faz, e fica para o 2b.3: o fecho de cada prova (a tabela da fonte, a nossa, os
+marcadores, o boletim) e a ronda do início do bloco. Até lá, no DEV, isso chega com a ronda da
+noite. A medida já diz que provas fecharam em cada volta (`provas_a_fechar`), que é por onde o 2b.3
+vai começar.
+
+**Como se sabe que funciona.** O `worker/raspador/teste-objecto.mjs` corre o `Raspador` verdadeiro, com
+um balde, um armazenamento e uma APL de mentira, sobre os doze casos do 2b.1: os ficheiros que ficam
+no balde são os do Python byte a byte, e o `/estado` diz o mesmo. Não há esbuild nem miniflare no
+projecto: um gancho de módulos do Node troca o `cloudflare:workers` por uma classe vazia. O teste
+morde: um descodificador em UTF-8 faz falhar 8 casos, e esquecer a lista do objecto faz falhar 7.
+
 **O que a vigia de fora vê é o mesmo de antes:** enquanto há jogos, o `/estado` diz "a correr" com
 `modo: voltas`, e o fim do bloco fica no histórico com as voltas, as falhadas, as que encontraram
 outra a correr, os arranques a frio e os pedidos. Cada volta que falha fica nos `erros`, numa frase e

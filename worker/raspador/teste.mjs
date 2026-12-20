@@ -1,5 +1,6 @@
 import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida, vigiar, corridaParada, corridaMorta, VIGIA_MS, faltaPlano,
   CORRIDA_CURTA_MS, ENSAIO_AVARIAS, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio,
+  juntarAoObjecto, medidaDoObjecto, registoDoObjecto, resultadoDoObjecto, tirarDoObjecto, REGISTO_OBJECTO_MS,
   FICHAS_MS, VOLTA_MS, VOLTA_OCUPADA, OCUPADA_REPETE_MS, depoisDeOcupada, despertadorPerdido, blocoDeVoltas, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta } from './src/regras.js';
 import assert from 'node:assert/strict';
 
@@ -559,6 +560,77 @@ await t('o ensaio aceita a avaria do despertador perdido, e reconhece o rasto de
   const v = veredictoDoEnsaio({ config: c, registo: [], historico: [],
     erros: [{ em: '2026-12-20T11:36:40Z', erro: 'o despertador estava perdido com um plano em curso: marcado outra vez' }] });
   assert.equal(v.avarias[0].rasto, true);
+});
+
+
+console.log('\na volta dentro do objecto (passo 2b.2)');
+
+await t('só o DEV corre a volta no objecto; produção nem tem o balde ligado', async () => {
+  assert.equal(AMBIENTES.dev.voltaNoObjecto, true);
+  assert.equal(AMBIENTES.producao.voltaNoObjecto, false);
+  const fs = await import('node:fs');
+  assert.match(fs.readFileSync(new URL('./wrangler.toml', import.meta.url), 'utf8'), /\[\[r2_buckets\]\]\s*\nbinding = "BALDE"\s*\nbucket_name = "ok4sticks-dados-testes"/);
+  assert.doesNotMatch(fs.readFileSync(new URL('./wrangler.producao.toml', import.meta.url), 'utf8'), /r2_buckets|BALDE/);
+});
+
+const voltaJs = (extra = {}) => ({
+  escritos: { 'match/10377.json': '{}', 'meta.json': '{}' }, pedidos: 2, falhados: 1,
+  porTipo: { ficha: 2 }, provasTocadas: [37], motivos: { 10379: 'tempo esgotado aos 10 s' },
+  linhas: { a_decorrer: '2', por_ler: '10379', lidos: '10377', por_vir: '0', proximo: '' }, ...extra,
+});
+
+await t('a medida da volta do objecto passa pelo mesmo caminho que a do contentor', () => {
+  const m = medidaDoObjecto({ volta: 7, r: voltaJs(), terminados: [10377], segundos: 3.14159 });
+  assert.equal(m.codigo, 0);
+  assert.deepEqual(m.lidos, [10377]);
+  assert.deepEqual(m.por_ler, [10379]);
+  assert.equal(m.mudaram, 2);
+  assert.equal(m.segundos, 3.1);
+  const r = resultadoDoObjecto(m);
+  assert.equal(r.erro, null);
+  assert.deepEqual(r.progresso.terminados, [10377]);
+  assert.deepEqual(r.progresso.provas_a_fechar, [37]);
+  // as contas do bloco vêem os pedidos dela como viam os do contentor
+  const b = blocoDeVoltas({}, r, Date.parse('2026-12-20T21:00:00Z'), 'x');
+  assert.equal(b.pedidos, 2);
+  assert.deepEqual(b.por_tipo, { ficha: 2 });
+});
+
+await t('uma ficha que ficou por ler leva o motivo até ao /estado', () => {
+  const r = resultadoDoObjecto(medidaDoObjecto({ volta: 7, r: voltaJs(), segundos: 1 }));
+  const e = erroDaVolta(r.progresso, '2026-12-20T21:00:00Z');
+  assert.match(e.erro, /fichas por ler nesta volta: 10379 \(tempo esgotado aos 10 s\)/);
+  // a do contentor, sem motivos, continua a dizer só o número
+  assert.match(erroDaVolta({ volta: 1, por_ler: [5] }, 'x').erro, /fichas por ler nesta volta: 5$/);
+});
+
+await t('uma volta do objecto que rebenta fica como falhada, com o sítio', () => {
+  const m = medidaDoObjecto({ volta: 8, segundos: 0.2, erro: { erro: 'R2 indisponível', onde: 'Worker: volta no objecto' } });
+  const r = resultadoDoObjecto(m);
+  assert.deepEqual(r.erro, { erro: 'R2 indisponível', onde: 'Worker: volta no objecto' });
+  assert.equal(blocoDeVoltas({}, r, 0, 'x').falhadas, 1);
+});
+
+await t('a lista do objecto: junta sem repetir, e só sai o que a ronda levou', () => {
+  const l = juntarAoObjecto(['match/1.json'], ['meta.json', 'match/1.json']);
+  assert.deepEqual(l, ['match/1.json', 'meta.json']);
+  // uma volta escreveu o match/2 enquanto a ronda corria: fica para a próxima tarefa
+  assert.deepEqual(tirarDoObjecto([...l, 'match/2.json'], l), ['match/2.json']);
+  assert.deepEqual(tirarDoObjecto(undefined, ['x']), []);
+});
+
+await t('os pedidos vão à consola de 10 em 10 min, e no fim do bloco', () => {
+  const t0 = Date.parse('2026-12-20T20:00:00Z');
+  let r = registoDoObjecto(undefined, { ficha: 3 }, 0, t0, 'testes');
+  assert.equal(r.carga, null);
+  r = registoDoObjecto(r.acumulado, { ficha: 2 }, 1, t0 + 60000, 'testes');
+  assert.equal(r.carga, null);
+  r = registoDoObjecto(r.acumulado, { ficha: 1 }, 0, t0 + REGISTO_OBJECTO_MS, 'testes');
+  assert.deepEqual(r.carga, { origem: 'testes', quando: '2026-12-20T20:10:00+00:00', por_tipo: { ficha: 6 }, falhados: 1, corrida: null });
+  // nada pedido: nada se manda, nem no fim do bloco (uma linha de zeros era uma ronda que não houve)
+  assert.equal(registoDoObjecto(r.acumulado, {}, 0, t0 + 2 * REGISTO_OBJECTO_MS, 'testes', true).carga, null);
+  r = registoDoObjecto(undefined, { ficha: 1 }, 0, t0, 'testes', true);
+  assert.deepEqual(r.carga.por_tipo, { ficha: 1 });
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }

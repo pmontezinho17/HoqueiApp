@@ -1,0 +1,139 @@
+// **A volta do objecto, de ponta a ponta, contra a de Python** (20/12/2026, passo 2b.2 da Decisão 9
+// no `docs/02`). O `teste-volta.mjs` do `worker/ficha` prova que a função `volta` escreve o mesmo que
+// o `cli aovivo`; isto prova que o **objecto** a usa bem: que lê do balde, pede à APL pelo `fetch`,
+// descodifica o Windows-1252, escreve no balde o que mudou, guarda a lista do que escreveu, e deixa no
+// `/estado` a mesma medida. Corre o `Raspador` verdadeiro do `src/index.js`, com um balde, um
+// armazenamento e uma APL de mentira, sobre os casos de `data-samples/voltas-esperadas/`.
+//
+// O `cloudflare:workers` não existe fora da Cloudflare: um gancho de módulos do Node troca-o por uma
+// classe vazia. Não há esbuild nem miniflare neste projecto, e não fazem falta para isto.
+//
+//     cd worker/ficha && npm ci && cd ../raspador && node teste-objecto.mjs
+import { registerHooks } from 'node:module';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import assert from 'node:assert/strict';
+
+registerHooks({
+  resolve(especificador, contexto, seguinte) {
+    if (especificador === 'cloudflare:workers') {
+      return { shortCircuit: true,
+        url: 'data:text/javascript,export class DurableObject { constructor(ctx, env) { this.ctx = ctx; this.env = env; } }' };
+    }
+    return seguinte(especificador, contexto);
+  },
+});
+const { Raspador } = await import('./src/index.js');
+const { PREFIXO_DADOS } = await import('./src/regras.js');
+
+const raiz = new URL('../../', import.meta.url).pathname;
+const pasta = join(raiz, 'data-samples/voltas-esperadas');
+const UNICODE_PARA_CP1252 = new Map(Array.from({ length: 32 }, (_, i) => 0x80 + i)
+  .map((b) => [new TextDecoder('windows-1252').decode(new Uint8Array([b])).codePointAt(0), b]));
+
+/** a página como a APL a manda: os bytes em Windows-1252, com as trocas do caso */
+function bytesDaPagina(p) {
+  let html = new TextDecoder('windows-1252').decode(readFileSync(join(raiz, 'data-samples/paginas', p.amostra)));
+  for (const [antes, depois] of p.trocas || []) html = html.replaceAll(antes, depois);
+  return Uint8Array.from(html, (ch) => {
+    const c = ch.codePointAt(0);
+    return c < 0x80 || (c >= 0xa0 && c < 0x100) ? c : UNICODE_PARA_CP1252.get(c) ?? 0x3f;
+  });
+}
+
+function objecto(caso, objectoEnv) {
+  const guardado = new Map();
+  const balde = new Map(Object.entries(caso.antes).map(([k, v]) => [`${PREFIXO_DADOS}/${k}`, v]));
+  const postos = {};
+  const ctx = {
+    storage: {
+      get: async (k) => structuredClone(guardado.get(k)),
+      put: async (k, v) => void guardado.set(k, structuredClone(v)),
+      delete: async (k) => void guardado.delete(k),
+      getAlarm: async () => null, setAlarm: async () => undefined,
+    },
+    container: { running: false, destroy: async () => undefined },
+    blockConcurrencyWhile: (fn) => fn(),
+    waitUntil: () => undefined,
+  };
+  const env = {
+    OBJECTO: objectoEnv,
+    BALDE: {
+      get: async (k) => (balde.has(k) ? { text: async () => balde.get(k) } : null),
+      put: async (k, v, o) => {
+        assert.equal(o?.httpMetadata?.contentType, 'application/json; charset=utf-8', `o tipo de ${k}`);
+        balde.set(k, v);
+        postos[k.slice(PREFIXO_DADOS.length + 1)] = v;
+      },
+    },
+  };
+  return { r: new Raspador(ctx, env), guardado, postos };
+}
+
+const pedidos = [];
+globalThis.fetch = async (url, init) => {
+  const id = /partido\.asp\?id=(\d+)$/.exec(String(url))?.[1];
+  assert.ok(id, `só se pede a ficha: ${url}`);
+  assert.match(init.headers['User-Agent'], /^hoqueiAPP\/0\.1 \(\+https:\/\/hoquei\.pages\.dev\)$/);
+  pedidos.push(Number(id));
+  const p = globalThis.casoActual.paginas[id];
+  if (!p) return new Response('', { status: 404 });
+  if (p.falha === 'rede') throw new TypeError('fetch failed');
+  if (p.falha !== undefined) return new Response('', { status: Number(p.falha) });
+  return new Response(bytesDaPagina(p));
+};
+// o espaçamento entre pedidos é a sério no objecto; aqui não se espera por ele
+globalThis.setTimeout = (fn) => { fn(); return 0; };
+const agoraVerdadeiro = Date.now;
+
+const casos = readdirSync(pasta).filter((f) => f.endsWith('.json')).sort();
+let falhas = 0;
+console.log(`a volta do objecto, de ponta a ponta, contra a de Python (${casos.length} casos)`);
+for (const f of casos) {
+  const c = JSON.parse(readFileSync(join(pasta, f), 'utf8'));
+  globalThis.casoActual = c;
+  pedidos.length = 0;
+  Date.now = () => Date.parse(c.agora);
+  const erros = [];
+  try {
+    // sem `so_jogos`, o caso correu sobre os jogos todos da agenda, sem o `--todos` (que lê mesmo os
+    // que não estão na janela): é o DEV com a lista inteira do plano
+    const { r, guardado, postos } = objecto(c, 'dev');
+    guardado.set('voltas_do_objecto', c.opcoes.ronda - 1);
+    const jogos = c.opcoes.so_jogos ?? JSON.parse(c.antes['agenda.json']).jogos.map((j) => j.id);
+    await r.voltaNoObjecto(jogos);
+    // só conta o que mudou: reescrever o calendário com o mesmo texto não é diferença
+    const mudados = Object.fromEntries(Object.entries(postos).filter(([k, v]) => c.antes[k] !== v));
+    for (const k of new Set([...Object.keys(mudados), ...Object.keys(c.depois)])) {
+      if (!(k in mudados)) erros.push(`${k}: o Python escreveu, o objecto não`);
+      else if (!(k in c.depois)) erros.push(`${k}: o objecto escreveu, o Python não`);
+      else if (mudados[k] !== c.depois[k]) erros.push(`${k}: texto diferente`);
+    }
+    const lista = guardado.get('do_objecto') ?? [];
+    for (const k of Object.keys(postos)) if (!lista.includes(k)) erros.push(`${k} escrito e fora da lista do objecto`);
+    const p = guardado.get('progresso');
+    const num = (s) => String(s ?? '').split(',').filter(Boolean).map(Number);
+    if (!p) erros.push('não ficou progresso no /estado');
+    else {
+      if (JSON.stringify(p.lidos) !== JSON.stringify(num(c.linhas.lidos))) erros.push(`lidos ${p.lidos} ≠ ${c.linhas.lidos}`);
+      if (JSON.stringify(p.por_ler) !== JSON.stringify(num(c.linhas.por_ler))) erros.push(`por_ler ${p.por_ler} ≠ ${c.linhas.por_ler}`);
+      if (p.a_decorrer !== Number(c.linhas.a_decorrer)) erros.push(`a_decorrer ${p.a_decorrer} ≠ ${c.linhas.a_decorrer}`);
+      if (p.volta !== c.opcoes.ronda) erros.push(`volta ${p.volta} ≠ ${c.opcoes.ronda}`);
+      for (const i of p.por_ler) if (!p.motivos?.[i]) erros.push(`a ficha ${i} ficou por ler sem motivo`);
+    }
+    const bloco = guardado.get('ultimo');
+    if (bloco?.modo !== 'voltas' || bloco.pedidos !== pedidos.length) {
+      erros.push(`o bloco conta ${bloco?.pedidos} pedidos, e a APL recebeu ${pedidos.length}`);
+    }
+  } catch (e) {
+    erros.push(`rebentou: ${e?.stack ?? e}`);
+  }
+  if (erros.length) {
+    falhas++;
+    console.log(`  DIFERENTE ${f} — ${c.descricao}`);
+    for (const e of erros) console.log(`       ${e}`);
+  } else console.log(`  igual  ${f}`);
+}
+Date.now = agoraVerdadeiro;
+if (falhas) { console.log(`\n${falhas} caso(s) diferente(s)`); process.exit(1); }
+console.log('\ntudo igual');

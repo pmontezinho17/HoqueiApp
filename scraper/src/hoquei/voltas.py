@@ -33,7 +33,7 @@ import time
 from . import brutas, cli, leituras, r2
 from .contentor import (ESTADO, PREFIXO, REGISTO_INTERVALOS, _a_falha, _concluidos, _enviar_o_que_mudou,
                         _linhas_do_aovivo, _registar_falha, _terminados, abrir, fechar, inicio_do_bloco,
-                        reconciliar)
+                        reconciliar, trazer_do_objecto)
 
 #: o estado que passa de uma volta para a seguinte, dentro do arquivo (com as `medicoes`, que não
 #: são públicas)
@@ -105,6 +105,7 @@ def volta(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, rondas: b
         if arquivo is None:
             return {"codigo": 3, "erro": f"o balde não tem {ESTADO} — corre primeiro a ronda", "onde": "volta: arranque"}
         abrir(arquivo, raiz)
+        trazer_do_objecto(balde, raiz)
         medida["a_frio"] = {"reconciliado": reconciliar(balde, raiz)}
     e = _ler_estado(raiz)
     n = e["volta"] + 1

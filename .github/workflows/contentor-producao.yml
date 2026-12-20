@@ -19,7 +19,7 @@ on:
   push:
     branches: [main]
     paths: ['contentor/**', 'scraper/src/**', 'scraper/pyproject.toml', 'scraper/uv.lock',
-            'worker/raspador/**', '.github/workflows/contentor-producao.yml']
+            'worker/raspador/**', 'worker/ficha/**', '.github/workflows/contentor-producao.yml']
   workflow_dispatch:
 
 concurrency:
@@ -62,9 +62,15 @@ jobs:
         with:
           node-version: '22'
 
+      # o mesmo `index.js` do DEV, com a volta do `worker/ficha` lá dentro — adormecida em produção,
+      # que não tem o balde ligado (`wrangler.producao.toml`), mas tem de construir
+      - name: As dependências da volta em JavaScript
+        working-directory: worker/ficha
+        run: npm ci --no-audit --no-fund
+
       - name: Testes do Worker do contentor
         working-directory: worker/raspador
-        run: node teste.mjs
+        run: node teste.mjs && node teste-objecto.mjs
 
       # **O ficheiro de produção passa a ser o `wrangler.toml` desta corrida**, e não um `--config`:
       # o `wrangler-action` envia os segredos com o `wrangler.toml` da pasta, sem o `--config` do

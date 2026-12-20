@@ -104,6 +104,38 @@ class TestARondaNoContentor:
         assert m["codigo"] == 2
         assert balde.ordem == []
 
+    def test_uma_ronda_depois_das_voltas_do_objecto_nao_poe_resultados_para_tras(self, tmp_path, monkeypatch):
+        """Passo 2b.2 (20/12/2026): no DEV as voltas correm no objecto e escrevem só no balde. O
+        arquivo fica com a ficha de antes do jogo, e o `reconciliar` da ronda mandava-a para o balde
+        por cima do 5–2 — o resultado andava para trás no site de testes até à volta seguinte, ou para
+        sempre, se o jogo já tivesse acabado."""
+        antes, depois = '{"golos": [0, 0]}', '{"golos": [5, 2]}'
+        balde = BaldeFalso({contentor.ESTADO: _estado({f"{P}/match/7.json": antes, f"{P}/meta.json": "{}"}),
+                            f"{P}/match/7.json": depois.encode(), f"{P}/meta.json": b"{}"})
+        monkeypatch.setenv("DO_OBJECTO", "match/7.json")
+        m = contentor.ronda(balde, tmp_path, publicar=lambda a: 0, prejogo=lambda a: 0)
+        assert m["codigo"] == 0, m
+        assert balde.objectos[f"{P}/match/7.json"] == depois.encode()
+        assert f"{P}/match/7.json" not in balde.ordem
+        # e o arquivo novo já o leva: o objecto pode tirá-lo da lista
+        with tarfile.open(fileobj=io.BytesIO(balde.objectos[contentor.ESTADO]), mode="r:gz") as t:
+            assert t.extractfile(f"{P}/match/7.json").read() == depois.encode()
+        assert m["do_objecto"] == {"levados": ["match/7.json"], "no_arquivo": True}
+
+    def test_uma_ronda_que_falha_nao_tira_nada_da_lista_do_objecto(self, tmp_path, monkeypatch):
+        balde = BaldeFalso({contentor.ESTADO: _estado({f"{P}/meta.json": "{}"}), f"{P}/match/7.json": b"{}"})
+        monkeypatch.setenv("DO_OBJECTO", "match/7.json")
+        m = contentor.ronda(balde, tmp_path, publicar=lambda a: 2, prejogo=lambda a: 0)
+        assert m["do_objecto"] == {"levados": ["match/7.json"], "no_arquivo": False}
+        assert balde.ordem == []
+
+    def test_a_lista_do_objecto_nao_sai_do_prefixo(self, tmp_path):
+        balde = BaldeFalso({f"{P}/../../fora.json": b"x", f"{P}/match/7.json": b"{}", "/etc/x": b"x"})
+        levados = contentor.trazer_do_objecto(balde, tmp_path, {"DO_OBJECTO": "../../fora.json,match/7.json,/etc/x,,match/9.json"})
+        assert levados == ["match/7.json"]
+        assert not (tmp_path / "v1" / "fora.json").exists()
+        assert contentor.trazer_do_objecto(balde, tmp_path, {}) == []
+
     def test_o_arquivo_nao_escreve_fora_da_raiz(self, tmp_path):
         raiz = tmp_path / "raiz"
         raiz.mkdir()
