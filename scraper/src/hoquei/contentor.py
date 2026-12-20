@@ -43,7 +43,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import httpx
 
-from . import cli, intervalos, leituras, r2
+from . import avarias, cli, intervalos, leituras, r2
 from .agenda_da_fonte import comparar, confiavel
 from .merito import vale_merito
 from .modelos import ficha_de_outro_dia
@@ -394,12 +394,12 @@ def _registar_falha(raiz: pathlib.Path, falha: dict) -> None:
 
 def _linhas_do_aovivo(saida: str) -> dict:
     """As três linhas que o `cli aovivo` escreve para quem o corre em ciclo."""
-    fora = {"a_decorrer": 0, "por_vir": 0, "proximo": "", "por_ler": []}
+    fora = {"a_decorrer": 0, "por_vir": 0, "proximo": "", "por_ler": [], "lidos": []}
     for l in saida.splitlines():
         k, _, v = l.partition("=")
         if k in ("a_decorrer", "por_vir"):
             fora[k] = int(v or 0)
-        elif k == "por_ler":
+        elif k in ("por_ler", "lidos"):
             # as fichas que esta volta não conseguiu ler (19/12/2026): ficam para a seguinte, e o
             # `/estado` mostra-as nos erros
             fora[k] = [int(x) for x in v.split(",") if x.strip().isdigit()]
@@ -627,8 +627,10 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
             dormir(max(0.0, VOLTA_S - (relogio() - v0)))
             continue
         seguidas = 0
+        # `por_enviar`: o que o R2 recusou nesta volta e se tenta na seguinte (20/12/2026) — até
+        # aqui só se sabia no fim da corrida, e o `/estado` não o mostrava
         avisar({"volta": volta, "codigo": codigo, **linhas, "mudaram": len(mudaram),
-                "terminados": terminados})
+                "terminados": terminados, "por_enviar": sorted(por_reenviar)[:20]})
         if ficha_por_fazer():
             # nada de sair com o boletim por ir buscar; as voltas seguintes não pedem nada
             # à fonte por jogos terminados, e por isso esperar custa só tempo de contentor
@@ -759,6 +761,22 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
     raiz = pathlib.Path(a.raiz)
     raiz.mkdir(parents=True, exist_ok=True)
+    # **O ensaio de avarias** (20/12/2026, ver `avarias.py`): o mesmo ciclo, com a APL simulada e o
+    # balde noutro prefixo. Antes de contar os pedidos, para a contagem apanhar a fonte simulada.
+    balde_do_ensaio = None
+    if (config := avarias.config_do_ambiente()) is not None:
+        if a.tarefa != "aovivo" or os.environ.get("ORIGEM_RONDA") == "producao":
+            print(json.dumps({a.tarefa: {"codigo": 2, "erro": "o ensaio de avarias só corre no ao vivo do DEV"}}, ensure_ascii=False))
+            return 2
+        try:
+            balde_do_ensaio = avarias.preparar(cli, r2._balde_do_ambiente(), config, estado=ESTADO,
+                                               prefixo=PREFIXO, abrir=abrir, fechar=fechar)
+        except Exception as e:                  # sem arquivo de partida, sem jogos: diz-se porquê
+            falha = _a_falha(e, tarefa="ensaio de avarias")
+            medida = {"codigo": 1, "erro": falha["erro"], "onde": falha["onde"], "fim": "erro"}
+            _avisar_o_worker(medida)
+            print(json.dumps({a.tarefa: medida}, ensure_ascii=False))
+            return 1
     # Os pedidos contam-se nas `Fonte` que a tarefa abrir, à saída de cada uma; os emblemas ficam
     # fora, como ficam da `Fonte` (ver `cli._buscar_emblema`), e a consola conta-os à parte.
     #
@@ -803,7 +821,7 @@ def main(argv=None) -> int:
             medida = ronda(r2._balde_do_ambiente(), raiz, noite=a.noite)
         else:
             ids = [int(x) for x in a.jogos.split(",") if x.strip()]
-            medida = (aovivo(r2._balde_do_ambiente(), raiz, ids, avisar=_avisar_o_worker,
+            medida = (aovivo(balde_do_ensaio or r2._balde_do_ambiente(), raiz, ids, avisar=_avisar_o_worker,
                               rondas=a.rondas, intervalo=a.intervalo, todos=a.todos,
                               numeros=lambda: _numeros(contagem)) if ids
                       else {"codigo": 2, "erro": "sem jogos escolhidos"})

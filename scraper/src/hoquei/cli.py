@@ -1110,6 +1110,9 @@ def comando_aovivo(args) -> int:
     # minutos, e desligar aí era desligar a meio do jogo.
     print(f"a_decorrer={por_fechar}")
     print(f"por_ler={','.join(str(i) for i in por_ler)}")
+    # os que esta volta leu e tratou (20/12/2026): com o `por_ler`, o `/estado` diz jogo a jogo
+    # quem foi actualizado em cada volta — e o ensaio de avarias mede por aqui o buraco de cada um
+    print(f"lidos={','.join(str(j['id']) for j in acorda if j['id'] not in por_ler)}")
     print(f"por_vir={por_vir}")
     print(f"proximo={_proxima_hora(seguidos, hoje, agora) or ''}")
     print(f"{len(acorda)} jogos sondados, {mudou} com novidade, "
