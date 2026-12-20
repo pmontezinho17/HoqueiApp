@@ -765,6 +765,51 @@ verdadeiro da agenda e fizeram **até 4 pedidos reais à APL**, um por teste —
 respondeu, porque o teste chegou ao passo seguinte —, antes de falharem por outra razão. Desde
 17/12 o `conftest.py` recusa qualquer pedido HTTP fora de um `MockTransport`.
 
+## Decisão 9 — O ao vivo em voltas curtas, e um só recolhedor (20/12/2026, a construir no DEV)
+
+**O que o dono pediu**, com as palavras dele: *"de 30 em 30 segundos vou acordando e vou ao saco
+apanhar uma peça. se essa peça já for igual a uma que eu já coloquei no meu tabuleiro descarto. caso
+contrário, substituo apenas essa peça, e volto a dormir"*. E antes disso, no mesmo dia: um só
+componente fala com a APL, com a configuração do que pede, quando e quantas vezes, e entrega aos
+ambientes — o DEV deixa de duplicar os pedidos.
+
+**Porque é que o ciclo longo acabou.** O ensaio de avarias de 20/12/2026 reiniciou o objecto do
+Worker a meio do ciclo ao vivo: o processo de horas morreu, o contentor ficou de pé e calado, e os
+três jogos ficaram **307 s** sem se actualizar. Um Durable Object reinicia quando a Cloudflare quer
+(publicações, mudança de máquina), no plano pago como no grátis; um processo de 5 h preso a ele vai
+morrer a meio. Cada correcção desde 16/12 — o pulso, o vigia, o aviso final, a corrida morta — tapou
+um sintoma disto, e o ensaio mostrou o seguinte.
+
+**O desenho:**
+
+| | |
+|---|---|
+| quem acorda | o despertador do Durable Object, de 30 em 30 s enquanto há jogos no plano |
+| o que faz | uma volta: uma ficha por jogo a decorrer, em fila, ao ritmo do ambiente; troca só os ficheiros que mudaram; sai |
+| onde vive o estado | no R2 (o arquivo e os ficheiros), e o da corrente de voltas em `medicoes/voltas.json` dentro do arquivo |
+| um reinício do objecto | perde no máximo a volta em curso: o despertador seguinte já estava marcado **antes** de ela correr |
+| uma volta que encrava | o `timeout` do sistema mata-a aos 150 s (600 s na primeira do bloco, que pode trazer a agenda da fonte) |
+| duas voltas ao mesmo tempo | não: um trinco do sistema na árvore; a segunda sai logo, sem pedir nada (`voltas.OCUPADO`) |
+| quantos objectos | **um por fonte**: um para a APL, e um para a FPP quando os séniores entrarem. Não um por jogo: a regra de 1 pedido/s é da fonte, e não de quem pede; quinze objectos a acordar no mesmo segundo eram quinze pedidos de uma vez, e os golos não chegavam mais cedo |
+| mais de ~25 jogos ao mesmo tempo | a volta estica para lá dos 30 s; nada parte. Jogos ao intervalo e por começar lêem-se menos vezes; na FPP há a página de jogos em directo (`data-samples/paginas/fpp-direto-*`), que diz numa leitura que fichas mudaram |
+
+**Primeira etapa, só no DEV (20/12/2026):** a volta é o mesmo `cli aovivo` de Python, chamado por
+`exec` num contentor que fica de pé entre voltas a dormir — o custo à APL é o mesmo do ciclo longo,
+uma ficha por jogo a decorrer. Produção fica no ciclo longo (`AMBIENTES.producao.voltas: false`) até
+as voltas passarem o ensaio de avarias, com o reinício do objecto incluído. A segunda etapa leva a
+leitura da ficha para JavaScript, dentro do próprio objecto e sem contentor no ao vivo, com um teste
+que exige o mesmo resultado do leitor de Python em todas as fichas gravadas; e a terceira faz deste
+objecto o recolhedor dos dois ambientes.
+
+**O que a vigia de fora vê é o mesmo de antes:** enquanto há jogos, o `/estado` diz "a correr" com
+`modo: voltas`, e o fim do bloco fica no histórico com as voltas, as falhadas, as que encontraram
+outra a correr, os arranques a frio e os pedidos. Cada volta que falha fica nos `erros`, numa frase e
+com o sítio: o `timeout`, o processo morto, o `exec` recusado, o contentor que já não estava de pé a
+meio do bloco, e o reinício do objecto.
+
+**A publicação a meio de um bloco** não interrompe as voltas: o ensaio do "DEV · Publicar o
+contentor" fica para o fim do bloco, e o passo diz que ficou adiado.
+
 ## Contrato de dados (v1)
 
 Ficheiros estáticos, versionados por caminho para nunca quebrar clientes antigos:

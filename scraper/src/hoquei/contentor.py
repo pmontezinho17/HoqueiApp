@@ -744,7 +744,7 @@ def _numeros(contagem: dict) -> dict:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="hoquei.contentor", description=__doc__.splitlines()[0])
-    p.add_argument("tarefa", choices=["ronda", "aovivo", "semear", "trazer", "intervalos"])
+    p.add_argument("tarefa", choices=["ronda", "aovivo", "volta", "semear", "trazer", "intervalos"])
     p.add_argument("--raiz", default="/tmp/static")
     p.add_argument("--jogos", default="", help="no `aovivo`: os ids a seguir, separados por vírgulas")
     p.add_argument("--noite", action="store_true",
@@ -765,7 +765,7 @@ def main(argv=None) -> int:
     # balde noutro prefixo. Antes de contar os pedidos, para a contagem apanhar a fonte simulada.
     balde_do_ensaio = None
     if (config := avarias.config_do_ambiente()) is not None:
-        if a.tarefa != "aovivo" or os.environ.get("ORIGEM_RONDA") == "producao":
+        if a.tarefa not in ("aovivo", "volta") or os.environ.get("ORIGEM_RONDA") == "producao":
             print(json.dumps({a.tarefa: {"codigo": 2, "erro": "o ensaio de avarias só corre no ao vivo do DEV"}}, ensure_ascii=False))
             return 2
         try:
@@ -819,6 +819,19 @@ def main(argv=None) -> int:
             medida = medir_intervalos(r2._balde_do_ambiente(), raiz)
         elif a.tarefa == "ronda":
             medida = ronda(r2._balde_do_ambiente(), raiz, noite=a.noite)
+        elif a.tarefa == "volta":
+            # **uma volta só, e sai** (20/12/2026, ver `voltas.py`): o despertador do Worker lança a
+            # seguinte. Sem pulso nem avisos: o Worker espera pelo fim do `exec` e lê a última linha.
+            from . import voltas
+            ids = [int(x) for x in a.jogos.split(",") if x.strip()]
+            with voltas.trinco(raiz) as minha:
+                if not ids:
+                    medida = {"codigo": 2, "erro": "sem jogos escolhidos"}
+                elif not minha:
+                    medida = {"codigo": voltas.OCUPADO, "fim": "outra volta ainda está a correr"}
+                else:
+                    medida = voltas.volta(balde_do_ensaio or r2._balde_do_ambiente(), raiz, ids,
+                                          rondas=a.rondas, intervalo=a.intervalo, todos=a.todos)
         else:
             ids = [int(x) for x in a.jogos.split(",") if x.strip()]
             medida = (aovivo(balde_do_ensaio or r2._balde_do_ambiente(), raiz, ids, avisar=_avisar_o_worker,

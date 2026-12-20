@@ -64,10 +64,14 @@ export const AMBIENTES = {
   dev: {
     R2_BALDE: 'ok4sticks-dados-testes', ORIGEM_RONDA: 'testes', intervalo: 2, todos: false,
     ENDERECO: 'https://ok4sticks-raspador-dev.torneiopa.workers.dev',
+    // **o ao vivo em voltas curtas** (20/12/2026, ver `TAREFAS.volta`): só no DEV até passar o
+    // ensaio de avarias; produção continua no ciclo longo
+    voltas: true,
   },
   producao: {
     R2_BALDE: 'ok4sticks-dados', ORIGEM_RONDA: 'producao', intervalo: 1, todos: true,
     ENDERECO: 'https://ok4sticks-raspador.torneiopa.workers.dev',
+    voltas: false,
   },
 };
 
@@ -128,6 +132,24 @@ export const TAREFAS = {
         '--intervalo', String(a.intervalo), ...(a.todos ? ['--todos'] : []), ...(rondas ? ['--rondas'] : [])];
     },
     // o contentor avisa o Worker do progresso de cada volta, com a mesma chave que o lança
+    ambiente: (env) => ({ ...DA_FONTE(env), WORKER: ambiente(env).ENDERECO, CHAVE: env.CHAVE }),
+  },
+  /**
+   * **Uma volta do ao vivo, e sai** (20/12/2026, Decisão 9 no `docs/02`). O despertador lança uma
+   * de 30 em 30 s, por `exec`, num contentor que fica de pé entre elas a dormir. O mesmo custo à APL
+   * do ciclo longo: é o mesmo `cli aovivo`, uma ficha por jogo a decorrer.
+   *
+   * O `timeout` do sistema é o tecto da volta, e mata-a mesmo que o objecto já não exista para
+   * esperar por ela — que é precisamente o caso que o ensaio de avarias apanhou.
+   */
+  volta: {
+    internet: true, tecto: 6 * 3600, inactividade: 6 * 3600 * 1000,
+    comando: ({ jogos, rondas, tecto_s }, env) => {
+      const a = ambiente(env);
+      return ['/usr/bin/timeout', '-k', '10', String(tecto_s), '.venv/bin/python', '-m', 'hoquei.contentor', 'volta',
+        '--jogos', jogos.join(','), '--intervalo', String(a.intervalo),
+        ...(a.todos ? ['--todos'] : []), ...(rondas ? ['--rondas'] : [])];
+    },
     ambiente: (env) => ({ ...DA_FONTE(env), WORKER: ambiente(env).ENDERECO, CHAVE: env.CHAVE }),
   },
 };
@@ -550,10 +572,11 @@ export function veredictoDoEnsaio({ config, registo, historico, erros }) {
     ficha_lenta: (x) => /fichas por ler/.test(x.erro ?? ''),
     apl_em_baixo: (x) => /fichas por ler/.test(x.erro ?? ''),
     r2_falha: (x) => /ficheiros por enviar ao R2/.test(x.erro ?? ''),
-    morrer: (x) => x.tarefa === 'aovivo' && x.estado !== 'acabou',
-    destruir: (x) => x.tarefa === 'aovivo' && x.estado !== 'acabou',
-    reiniciar: (x) => (x.reinicios ?? 0) > 0,
-    encravar: (x) => x.fechada_por === 'vigia' && /parado/.test(x.erro ?? ''),
+    // nas voltas (20/12/2026) o rasto é o erro da volta que a avaria apanhou
+    morrer: (x) => (x.tarefa === 'aovivo' && x.estado !== 'acabou') || /saiu com 137/.test(x.erro ?? ''),
+    destruir: (x) => (x.tarefa === 'aovivo' && x.estado !== 'acabou') || /saiu com 137|não correu|contentor novo/.test(x.erro ?? ''),
+    reiniciar: (x) => (x.reinicios ?? 0) > 0 || /reiniciou/.test(x.erro ?? ''),
+    encravar: (x) => (x.fechada_por === 'vigia' && /parado/.test(x.erro ?? '')) || /passou dos/.test(x.erro ?? ''),
   };
   const avarias = config.avarias.map((av) => {
     const [de, ate] = janela(av);
@@ -575,4 +598,98 @@ export function veredictoDoEnsaio({ config, registo, historico, erros }) {
     parado_max_s: parados.length ? Math.max(...parados) : null,
     pedidos_a_apl: apl.length,
   };
+}
+
+// ─── o ao vivo em voltas curtas (20/12/2026) ──────────────────────────────────────────────────
+
+/** o compasso: uma volta de 30 em 30 s, como o `aovivo.sh` e o ciclo longo */
+export const VOLTA_MS = 30 * 1000;
+/** o tecto de uma volta normal: 15 jogos a 2 s, o envio e as fichas depois dos jogos cabem com folga */
+export const VOLTA_TECTO_S = 150;
+/** o da primeira volta de um bloco, que pode trazer a agenda da fonte e a ronda de uma prova */
+export const VOLTA_BLOCO_TECTO_S = 600;
+/** sem jogos a decorrer, mas com fichas por pedir à espera do boletim: estas são de 10 em 10 min */
+export const FICHAS_MS = 5 * MIN;
+/** o código com que uma volta sai quando outra ainda tem a árvore (`voltas.OCUPADO`) */
+export const VOLTA_OCUPADA = 75;
+
+/**
+ * **O que o despertador faz a seguir**, no modo de voltas. Função pura.
+ *
+ * `jogos`: os ids a ler nesta volta, ou `null` se não há volta a fazer. `proxima`: quando acorda
+ * outra vez, ou `null` quando o plano acabou.
+ */
+export function proximaVolta(plano, progresso, agora) {
+  const d = decidir(plano.jogos, progresso?.terminados, agora);
+  if (d.lancar) return { jogos: d.lancar, proxima: agora + VOLTA_MS };
+  // os jogos acabaram mas falta o boletim de algum: uma volta de 5 em 5 min, que só pede a ficha
+  // desse (as voltas não pedem nada por jogos terminados)
+  if (progresso?.fichas_por_fazer) return { jogos: plano.jogos.map((j) => j.id), proxima: agora + FICHAS_MS };
+  return { jogos: null, proxima: d.acordar };
+}
+
+/** Uma volta é a primeira de um bloco se a corrente de voltas não está aberta (ver `blocoDeVoltas`). */
+export function primeiraDoBloco(ultimo) {
+  return !(ultimo?.modo === 'voltas' && ultimo.estado === 'a correr');
+}
+
+/**
+ * **O que uma volta deixou**, a partir do fim do `exec`: o progresso para o `/estado`, e o erro, se
+ * houve, com o sítio e uma frase que se perceba sem abrir o código. Função pura.
+ */
+export function resultadoDaVolta({ exitCode, stdout, stderr, erro }, tecto_s) {
+  const m = medidaDoEnsaio(stdout)?.volta ?? null;
+  const fimDoStderr = ultimaLinha(stderr);
+  if (exitCode === VOLTA_OCUPADA) return { ocupada: true, medida: m, progresso: null, erro: null };
+  let falha = null;
+  if (exitCode === null || exitCode === undefined) {
+    falha = { erro: `o exec da volta não correu: ${erro ?? 'sem resposta do contentor'}`, onde: 'Worker: exec da volta' };
+  } else if (exitCode === 124) {
+    falha = { erro: `a volta passou dos ${tecto_s} s e foi parada`, onde: 'contentor: volta' };
+  } else if (exitCode === 137) {
+    falha = { erro: 'a volta saiu com 137: morta (kill -9, memória, ou o contentor destruído)', onde: 'contentor: volta' };
+  } else if (exitCode !== 0) {
+    falha = { erro: m?.erro ?? `a volta saiu com ${exitCode}${fimDoStderr ? `: ${fimDoStderr}` : ''}`,
+      onde: m?.onde ?? 'contentor: volta' };
+  }
+  const progresso = m && m.volta !== undefined ? {
+    volta: m.volta, codigo: m.codigo, a_decorrer: m.a_decorrer, por_vir: m.por_vir, proximo: m.proximo,
+    lidos: m.lidos ?? [], por_ler: m.por_ler ?? [], por_enviar: m.por_enviar ?? [], mudaram: m.mudaram,
+    terminados: m.terminados ?? [], fichas_por_fazer: !!m.fichas_por_fazer, segundos: m.segundos,
+    ...(m.a_frio && { a_frio: m.a_frio }),
+    ...(m.inicio_do_bloco && { inicio_do_bloco: m.inicio_do_bloco }),
+    ...(m.fichas_depois_dos_jogos && { fichas_depois_dos_jogos: m.fichas_depois_dos_jogos }),
+  } : null;
+  return { ocupada: false, medida: m, progresso, plano: Array.isArray(m?.plano) ? m.plano : undefined,
+    erro: falha && { ...falha, erro: String(falha.erro).slice(0, ERRO_MAX) } };
+}
+
+/**
+ * **A corrente de voltas de um bloco, como uma corrida no `/estado`** (20/12/2026). Enquanto há
+ * jogos, o `ultimo` diz "a correr" — a vigia de fora e quem lê o `/estado` vêem o mesmo de sempre —,
+ * e no fim do bloco fica uma linha no histórico com as contas dele.
+ */
+export function blocoDeVoltas(ultimo, r, agora, arranque) {
+  const iso = new Date(agora).toISOString();
+  const b = primeiraDoBloco(ultimo)
+    ? { estado: 'a correr', tarefa: 'aovivo', modo: 'voltas', inicio: iso, objecto: arranque,
+      voltas: 0, falhadas: 0, ocupadas: 0, a_frio: 0, pedidos: 0, por_tipo: {}, maior_volta_s: 0 }
+    : { ...ultimo };
+  if (r.ocupada) return { ...b, ocupadas: b.ocupadas + 1, ultima_volta: iso };
+  const m = r.medida ?? {};
+  const por_tipo = { ...b.por_tipo };
+  for (const [k, v] of Object.entries(m.por_tipo ?? {})) por_tipo[k] = (por_tipo[k] ?? 0) + v;
+  return { ...b, voltas: b.voltas + 1, falhadas: b.falhadas + (r.erro ? 1 : 0), a_frio: b.a_frio + (m.a_frio ? 1 : 0),
+    pedidos: b.pedidos + (m.pedidos ?? 0), por_tipo, maior_volta_s: Math.max(b.maior_volta_s, m.segundos ?? 0),
+    ultima_volta: iso };
+}
+
+/** A linha do histórico quando o bloco acaba. */
+export function fimDoBloco(b, agora) {
+  const fim = new Date(agora).toISOString();
+  return { tarefa: 'aovivo', modo: 'voltas', inicio: b.inicio, fim, estado: 'acabou', codigo: 0,
+    voltas: b.voltas, falhadas: b.falhadas, ocupadas: b.ocupadas, a_frio: b.a_frio, pedidos: b.pedidos,
+    por_tipo: b.por_tipo, maior_volta_s: b.maior_volta_s,
+    ...(b.reinicios && { reinicios: b.reinicios, reinicio: b.reinicio }),
+    segundos: Math.round((agora - Date.parse(b.inicio)) / 100) / 10 };
 }

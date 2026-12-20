@@ -1,5 +1,6 @@
 import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida, vigiar, corridaParada, corridaMorta, VIGIA_MS, faltaPlano,
-  CORRIDA_CURTA_MS, ENSAIO_AVARIAS, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio } from './src/regras.js';
+  CORRIDA_CURTA_MS, ENSAIO_AVARIAS, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio,
+  FICHAS_MS, VOLTA_MS, VOLTA_OCUPADA, blocoDeVoltas, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -434,6 +435,100 @@ await t('os pulsos entram no registo, e o maior parado fora do encravamento fica
   assert.deepEqual(linhaDoRegisto('t', { parado_s: 12 }), { em: 't', parado_s: 12 });
   const registo = [...voltasDe([...normais, 400, 430, 460, 490, 520, 550, 580, 610]), linhaDoRegisto(seg(100), { parado_s: 41 })];
   assert.equal(veredictoDoEnsaio({ config: ENS, registo, historico: [morte], erros: [] }).parado_max_s, 41);
+});
+
+// ─── as voltas curtas (20/12/2026) ───
+const AGORA = Date.parse('2026-12-20T11:00:00Z');
+const PLANO = { jogos: [{ id: 7, inicio: '2026-12-20T11:00:00Z' }, { id: 8, inicio: '2026-12-20T15:00:00Z' }] };
+
+await t('voltas: com um jogo a decorrer, uma volta agora e a seguinte daqui a 30 s', () => {
+  const p = proximaVolta(PLANO, {}, AGORA);
+  assert.deepEqual(p.jogos, [7, 8]);
+  assert.equal(p.proxima, AGORA + VOLTA_MS);
+});
+
+await t('voltas: sem jogos a decorrer, nenhuma volta, e o despertador 30 min antes do próximo', () => {
+  const p = proximaVolta(PLANO, { terminados: [7] }, AGORA + 3600 * 1000);
+  assert.equal(p.jogos, null);
+  assert.equal(p.proxima, Date.parse('2026-12-20T14:30:00Z'));
+  assert.equal(proximaVolta({ jogos: [PLANO.jogos[0]] }, { terminados: [7] }, AGORA).proxima, null);
+});
+
+await t('voltas: os jogos acabaram mas falta um boletim — uma volta de 5 em 5 min, e não de 30 em 30 s', () => {
+  const p = proximaVolta({ jogos: [PLANO.jogos[0]] }, { terminados: [7], fichas_por_fazer: true }, AGORA);
+  assert.deepEqual(p.jogos, [7]);
+  assert.equal(p.proxima, AGORA + FICHAS_MS);
+});
+
+await t('voltas: o comando leva o timeout do sistema, e só o DEV está em voltas', () => {
+  const env = { OBJECTO: 'dev' };
+  const cmd = TAREFAS.volta.comando({ jogos: [7, 8], rondas: true, tecto_s: 150 }, env);
+  assert.deepEqual(cmd.slice(0, 4), ['/usr/bin/timeout', '-k', '10', '150']);
+  assert.ok(cmd.includes('volta') && cmd.includes('--rondas') && !cmd.includes('--todos'));
+  assert.equal(cmd[cmd.indexOf('--jogos') + 1], '7,8');
+  assert.equal(AMBIENTES.dev.voltas, true);
+  assert.equal(AMBIENTES.producao.voltas, false, 'produção só passa às voltas depois do ensaio de avarias');
+});
+
+const saida = (m) => `ruído\n${JSON.stringify({ volta: m })}\n`;
+await t('voltas: uma volta que correu deixa o progresso com o que leu, e nenhum erro', () => {
+  const r = resultadoDaVolta({ exitCode: 0, stdout: saida({ codigo: 0, volta: 4, lidos: [7], por_ler: [], terminados: [],
+    pedidos: 2, por_tipo: { ficha: 2 }, segundos: 6.1 }), stderr: '' }, 150);
+  assert.equal(r.erro, null);
+  assert.equal(r.progresso.volta, 4);
+  assert.deepEqual(r.progresso.lidos, [7]);
+  assert.equal(r.progresso.fim, undefined, 'sem `fim`: não fecha corrida nenhuma');
+});
+
+await t('voltas: cada forma de falhar diz o que foi e onde, numa frase', () => {
+  const tempo = resultadoDaVolta({ exitCode: 124, stdout: '', stderr: '' }, 150);
+  assert.match(tempo.erro.erro, /passou dos 150 s/);
+  const morta = resultadoDaVolta({ exitCode: 137, stdout: '', stderr: '' }, 150);
+  assert.match(morta.erro.erro, /saiu com 137/);
+  const exec = resultadoDaVolta({ exitCode: null, stdout: '', stderr: '', erro: 'Container is not running' }, 150);
+  assert.match(exec.erro.erro, /não correu: Container is not running/);
+  assert.equal(exec.erro.onde, 'Worker: exec da volta');
+  const py = resultadoDaVolta({ exitCode: 1, stdout: saida({ codigo: 1, erro: 'RuntimeError: R2 recusou', onde: 'r2.py:40' }), stderr: '' }, 150);
+  assert.equal(py.erro.erro, 'RuntimeError: R2 recusou');
+  assert.equal(py.erro.onde, 'r2.py:40');
+});
+
+await t('voltas: uma volta que encontra outra a correr não é um erro', () => {
+  const r = resultadoDaVolta({ exitCode: VOLTA_OCUPADA, stdout: saida({ codigo: 75 }), stderr: '' }, 150);
+  assert.equal(r.ocupada, true);
+  assert.equal(r.erro, null);
+});
+
+await t('voltas: o bloco aparece "a correr" no /estado e acaba com as contas no histórico', () => {
+  assert.equal(primeiraDoBloco(undefined), true);
+  assert.equal(primeiraDoBloco({ tarefa: 'aovivo', estado: 'a correr' }), true, 'o ciclo longo não é um bloco de voltas');
+  const ok = resultadoDaVolta({ exitCode: 0, stdout: saida({ codigo: 0, volta: 1, a_frio: {}, pedidos: 3, por_tipo: { ficha: 3 }, segundos: 9 }), stderr: '' }, 600);
+  let b = blocoDeVoltas(undefined, ok, AGORA, 'abc');
+  assert.equal(b.estado, 'a correr');
+  assert.equal(b.modo, 'voltas');
+  assert.equal(b.objecto, 'abc');
+  assert.equal(primeiraDoBloco(b), false);
+  b = blocoDeVoltas(b, resultadoDaVolta({ exitCode: 124, stdout: '', stderr: '' }, 150), AGORA + 30000, 'abc');
+  b = blocoDeVoltas(b, { ocupada: true }, AGORA + 60000, 'abc');
+  const linha = fimDoBloco(b, AGORA + 90000);
+  assert.deepEqual([linha.voltas, linha.falhadas, linha.ocupadas, linha.a_frio, linha.pedidos], [2, 1, 1, 1, 3]);
+  assert.equal(linha.estado, 'acabou');
+  assert.equal(linha.segundos, 90);
+});
+
+await t('voltas: o veredicto do ensaio reconhece o rasto das avarias nas voltas', () => {
+  const cfg = { t0: seg(0), jogos: [], avarias: [
+    { nome: 'F5', tipo: 'morrer', de_min: 1, ate_min: 2, limite_s: 180 },
+    { nome: 'F7', tipo: 'reiniciar', de_min: 1, ate_min: 2, limite_s: 75 },
+    { nome: 'F8', tipo: 'encravar', de_min: 1, ate_min: 2, limite_s: 200 },
+  ] };
+  const erros = [
+    { em: seg(70), erro: 'a volta saiu com 137: morta (kill -9, memória, ou o contentor destruído)' },
+    { em: seg(80), erro: 'o objecto do Worker reiniciou a meio do bloco (1.º reinício); a volta seguinte correu na instância nova' },
+    { em: seg(90), erro: 'a volta passou dos 150 s e foi parada' },
+  ];
+  const v = veredictoDoEnsaio({ config: cfg, registo: [], historico: [], erros });
+  assert.deepEqual(v.avarias.map((a) => a.rasto), [true, true, true]);
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }

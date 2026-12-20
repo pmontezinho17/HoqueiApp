@@ -107,7 +107,7 @@ def test_o_balde_do_ensaio_fica_no_seu_prefixo_e_recusa_quando_mandado():
     b.por(f"{P}/match/11.json", b"{}", "application/json")
     agora["t"] = T0 + timedelta(minutes=17)
     b.por(f"{P}/match/12.json", b"{}", "application/json")
-    assert set(real.objectos) == {f"ensaio-avarias/{P}/match/11.json", f"ensaio-avarias/{P}/match/12.json"}
+    assert set(real.objectos) == {f"{avarias.prefixo_do_ensaio(_config())}{P}/match/11.json", f"{avarias.prefixo_do_ensaio(_config())}{P}/match/12.json"}
     assert set(b.etiquetas(P)) == {f"{P}/match/11.json", f"{P}/match/12.json"}
 
 
@@ -128,7 +128,7 @@ def test_a_semente_parte_do_arquivo_do_dev_sem_lhe_tocar():
     r = avarias.semear(real, b, _config(), estado=contentor.ESTADO, prefixo=P,
                        abrir=contentor.abrir, fechar=contentor.fechar)
     assert r == "semeado com 2 jogos"
-    assert real.objectos[contentor.ESTADO] == original and real.ordem == [f"ensaio-avarias/{contentor.ESTADO}"]
+    assert real.objectos[contentor.ESTADO] == original and real.ordem == [f"{avarias.prefixo_do_ensaio(_config())}{contentor.ESTADO}"]
     with tarfile.open(fileobj=io.BytesIO(b.obter(contentor.ESTADO)), mode="r:gz") as t:
         nomes = t.getnames()
         agenda = json.loads(t.extractfile(f"{P}/agenda.json").read())["jogos"]
@@ -186,6 +186,17 @@ def test_o_ciclo_verdadeiro_segue_os_jogos_simulados(tmp_path, monkeypatch):
     voltas = [a for a in avisos if "lidos" in a]
     assert voltas and all(sorted(v["lidos"]) == [11, 12] for v in voltas), voltas
     assert all(v["por_enviar"] == [] for v in voltas)
-    assert f"ensaio-avarias/{P}/match/11.json" in real.objectos
+    assert f"{avarias.prefixo_do_ensaio(_config())}{P}/match/11.json" in real.objectos
     assert not any(k.startswith("v1/") for k in real.objectos)
     assert m["fim"] == "o tecto da corrida"
+
+
+def test_cada_ensaio_tem_o_seu_prefixo_e_nao_herda_as_marcas_do_anterior():
+    """20/12/2026: o segundo ensaio do dia partia do arquivo do primeiro, com os jogos acabados, e
+    as marcas `feitas/` impediam o processo morto e o encravamento de acontecer outra vez."""
+    real = BaldeFalso()
+    a = avarias.BaldeDoEnsaio(real, _config())
+    b = avarias.BaldeDoEnsaio(real, {**_config(), "t0": (T0 + timedelta(hours=2)).isoformat()})
+    a.por("feitas/F5", b"x", "text/plain")
+    assert b.obter("feitas/F5") is None
+    assert avarias.prefixo_do_ensaio(_config()) == "ensaio-avarias/2026-12-20T2100/"

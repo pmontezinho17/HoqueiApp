@@ -195,28 +195,36 @@ def fonte_simulada(config: dict, balde, *, agora=lambda: datetime.now(timezone.u
 
 # ─── o balde ──────────────────────────────────────────────────────────────────────────────────
 
+def prefixo_do_ensaio(config: dict) -> str:
+    """**Cada ensaio no seu prefixo** (20/12/2026): o segundo ensaio do dia encontrava o arquivo do
+    primeiro ("já semeado", com os jogos acabados) e as marcas `feitas/` das avarias de uma vez, e
+    o processo morto e o encravamento nunca aconteciam."""
+    return f"{PREFIXO_BALDE}{str(config['t0'])[:16].replace(':', '')}/"
+
+
 class BaldeDoEnsaio:
-    """O balde do DEV com tudo debaixo de `ensaio-avarias/`, e o R2 a recusar quando a
+    """O balde do DEV com tudo debaixo do prefixo deste ensaio, e o R2 a recusar quando a
     configuração o manda (`r2_falha`, para as chaves que acabam em `chave`)."""
 
     def __init__(self, balde, config: dict, *, agora=lambda: datetime.now(timezone.utc)):
         self._b, self._config, self._agora = balde, config, agora
+        self._p = prefixo_do_ensaio(config)
 
     def por(self, chave: str, corpo: bytes, tipo: str) -> None:
         for a in activas(self._config, self._agora(), "r2_falha"):
             if chave.endswith(a.get("chave", "")):
                 raise RuntimeError(f"PUT {chave}: 500 simulado pelo ensaio ({a['nome']})")
-        self._b.por(PREFIXO_BALDE + chave, corpo, tipo)
+        self._b.por(self._p + chave, corpo, tipo)
 
     def obter(self, chave: str) -> bytes | None:
-        return self._b.obter(PREFIXO_BALDE + chave)
+        return self._b.obter(self._p + chave)
 
     def apagar(self, chave: str) -> None:
-        self._b.apagar(PREFIXO_BALDE + chave)
+        self._b.apagar(self._p + chave)
 
     def etiquetas(self, prefixo: str) -> dict[str, str]:
-        n = len(PREFIXO_BALDE)
-        return {k[n:]: v for k, v in self._b.etiquetas(PREFIXO_BALDE + prefixo).items()}
+        n = len(self._p)
+        return {k[n:]: v for k, v in self._b.etiquetas(self._p + prefixo).items()}
 
 
 def semear(balde_real, balde_ensaio: BaldeDoEnsaio, config: dict, *, estado: str, prefixo: str,

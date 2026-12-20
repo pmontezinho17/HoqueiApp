@@ -100,6 +100,14 @@ jobs:
           done
           echo "lançado: $r"
           case "$r" in *'"estado"'*) ;; *) echo "::error::o Worker não respondeu ao fim de 2 min"; exit 1 ;; esac
+          # no DEV, com o ao vivo em voltas curtas a meio de um bloco (20/12/2026), o ensaio fica para
+          # o fim do bloco: o contentor é das voltas. O Worker publicou-se; o ensaio vê-se no `/estado`
+          # mais tarde, no histórico.
+          case "$r" in *'"adiado"'*)
+            echo "::warning::ensaio adiado para o fim do bloco de jogos: $r"
+            echo "ensaio adiado para o fim do bloco de jogos: \`$r\`" >> "$GITHUB_STEP_SUMMARY"
+            exit 0 ;;
+          esac
           for i in $(seq 1 60); do
             sleep 10
             e=$(curl -sS --max-time 30 -H "$auth" "$ENDERECO/estado" || true)
