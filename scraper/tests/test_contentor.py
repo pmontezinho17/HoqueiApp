@@ -23,6 +23,10 @@ class BaldeFalso:
         self.ordem.append(f"-{chave}")
         self.objectos.pop(chave, None)
 
+    def etiquetas(self, prefixo):
+        import hashlib
+        return {k: hashlib.md5(v).hexdigest() for k, v in self.objectos.items() if k.startswith(prefixo)}
+
 
 def _estado(ficheiros):
     b = io.BytesIO()
@@ -59,7 +63,9 @@ class TestARondaNoContentor:
     def test_guarda_o_arquivo_antes_dos_ficheiros_e_envia_so_o_que_mudou(self, tmp_path):
         balde = BaldeFalso({contentor.ESTADO: _estado({
             f"{P}/agenda.json": '{"velho": 1}', f"{P}/meta.json": "{}", f"{P}/velho.json": "{}",
-            "emblemas/1.webp": "img"})})
+            "emblemas/1.webp": "img"}),
+            # o balde já tem o que o arquivo tem: a reconciliação não envia nada
+            f"{P}/agenda.json": b'{"velho": 1}', f"{P}/meta.json": b"{}", f"{P}/velho.json": b"{}"})
         m = contentor.ronda(balde, tmp_path, publicar=_ronda_que_muda, prejogo=lambda a: 0)
         assert m["codigo"] == 0, m
         # o arquivo primeiro: se o envio falhar, o botão seguinte repara o balde a partir dele
@@ -724,6 +730,55 @@ class TestOPulso:
         assert vistos[0] > 0
         assert avisos[-1]["fim"] == "erro" and "o R2 recusou" in avisos[-1]["erro"]
 
+
+class TestOR2IgualAoArquivo:
+    """19/12/2026: um ficheiro cujo envio falhasse nunca mais se reenviava — a volta seguinte já o
+    via no retrato do início. Uma tabela velha ou um jogo "a decorrer" para sempre no site."""
+
+    def test_a_reconciliacao_envia_o_que_falta_ou_difere_e_nao_apaga_nada(self, tmp_path):
+        d = tmp_path / P
+        d.mkdir(parents=True)
+        (d / "comp").mkdir()
+        (d / "comp/1.json").write_text('{"tabela": "nova"}')
+        (d / "match").mkdir()
+        (d / "match/2.json").write_text('{"igual": 1}')
+        balde = BaldeFalso({f"{P}/comp/1.json": b'{"tabela": "velha"}', f"{P}/match/2.json": b'{"igual": 1}',
+                            f"{P}/so_no_r2.json": b"{}"})
+        r = contentor.reconciliar(balde, tmp_path)
+        assert r["reenviados"] == 1 and r["falhados"] == 0
+        assert balde.objectos[f"{P}/comp/1.json"] == b'{"tabela": "nova"}'
+        assert f"{P}/so_no_r2.json" in balde.objectos
+
+    def test_uma_listagem_que_falha_nao_para_a_tarefa(self, tmp_path):
+        class SemLista(BaldeFalso):
+            def etiquetas(self, prefixo):
+                raise RuntimeError("listar: 503")
+        assert "503" in contentor.reconciliar(SemLista(), tmp_path)["erro"]
+
+    def test_o_ao_vivo_reenvia_na_volta_seguinte_o_que_falhou(self, tmp_path, monkeypatch):
+        balde = BaldeFalso({contentor.ESTADO: _estado({f"{P}/agenda.json": "{}"}), f"{P}/agenda.json": b"{}"})
+        falhar = {"vezes": 1}
+        por = balde.por
+
+        def por_que_falha(chave, corpo, tipo):
+            if chave.endswith("match/7.json") and falhar["vezes"]:
+                falhar["vezes"] -= 1
+                raise RuntimeError("PUT: 500")
+            por(chave, corpo, tipo)
+        balde.por = por_que_falha
+        voltas = {"n": 0}
+
+        def correr(argv):
+            destino = __import__("pathlib").Path(argv[argv.index("--destino") + 1])
+            voltas["n"] += 1
+            if voltas["n"] == 1:           # só a primeira volta muda o jogo
+                (destino / "match").mkdir(exist_ok=True)
+                (destino / "match/7.json").write_text('{"resultado": "2-1"}')
+            return 0
+        m = contentor.aovivo(balde, tmp_path, [7], correr=correr, dormir=lambda s: None,
+                             relogio=iter(range(0, 10**6, 40)).__next__, horas_max=0.05)
+        assert balde.objectos[f"{P}/match/7.json"] == b'{"resultado": "2-1"}'
+        assert m["por_enviar"] == []
 
 class TestOPlanoNuncaSePerde:
     """19/12/2026: uma ronda da noite que falhasse não deixava plano, e o dia seguinte passava
