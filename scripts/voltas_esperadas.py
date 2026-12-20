@@ -102,8 +102,16 @@ def _comp(id_, jogos, nome="CAMP. REG. SENIORES - SERIE A"):
                        "data": j["data"], "hora": j["hora"] + ":00", "casa": j["casa"], "fora": j["fora"],
                        "golos_casa": j["gc"], "golos_fora": j["gf"], "recinto": j["recinto"],
                        "ao_vivo": bool(j.get("ao_vivo"))} for n, j in enumerate(jogos)],
-            # a fonte publica tabela nesta prova: a volta não calcula a nossa (ver o docstring)
-            "classificacao": [{"grupo": "A", "linhas": []}]}
+            # a fonte publica tabela nesta prova: a volta não calcula a nossa (ver o docstring). **Com
+            # decimais, como as verdadeiras** (20/12/2026): o `racio` vem como `2.75` e como `0.0`, e
+            # 36 dos 57 calendários publicados nesse dia tinham-nos. Os casos não os tinham, e a volta
+            # em JavaScript passou a paridade a rebentar em todos esses calendários — só se viu a ler
+            # os ficheiros verdadeiros, já com o #390 no `dev`.
+            "classificacao": [{"grupo": "A", "linhas": [
+                {"posicao": 1, "equipa": jogos[0]["casa"], "jogos": 5, "pontos": 15, "racio": 2.75},
+                {"posicao": 2, "equipa": jogos[0]["fora"], "jogos": 5, "pontos": 0, "racio": 0.0},
+                {"posicao": 3, "equipa": "CD TERCEIRO", "jogos": 4, "pontos": 4, "racio": 0.33},
+                {"posicao": 4, "equipa": "CD QUARTO", "jogos": 4, "pontos": 1, "racio": 1e-07}]}]}
 
 
 META = {"generated_at": "2026-09-19T17:00:00+00:00", "tenant": "aplisboa", "temporada_id": 5,

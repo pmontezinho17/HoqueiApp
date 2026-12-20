@@ -46,8 +46,40 @@ export const POR_OMISSAO = { antes: 25, janela: 3, cadaAtraso: 10, atrasoMax: 8 
  * o `JSON.stringify` também faz. **Números só inteiros**: nestes ficheiros não há outros, e um `1.0`
  * do Python não se distingue de um `1` em JavaScript.
  */
+/**
+ * **Um número como o Python o escreveu** (`2.75`, `0.0`, `1e-07`), guardado em texto para sair igual.
+ *
+ * 20/12/2026: 36 dos 57 calendários publicados tinham o `racio` da classificação em decimal, e o
+ * `pyjson` só sabia escrever inteiros — a volta rebentava em cada jogo dessas provas ao reescrever o
+ * calendário, e o jogo ficava sem directo. Converter não chega: o `JSON.parse` lê `0.0` como `0`, e
+ * o Python escreve `0.0`; e `1e-07` em JavaScript é `1e-7`. Por isso guarda-se o texto que lá estava
+ * (`lerJson`), e só de números com ponto ou expoente — os inteiros, que são os golos e os ids,
+ * continuam números para as contas.
+ */
+export class NumeroPy {
+  constructor(texto) { this.texto = texto; }
+  valueOf() { return Number(this.texto); }
+}
+
+/** Se este motor dá o texto de cada número ao `JSON.parse` (a proposta "JSON.parse source text"). */
+const COM_TEXTO = (() => {
+  let ok = false;
+  JSON.parse('1', (k, v, c) => { ok = typeof c?.source === 'string'; return v; });
+  return ok;
+})();
+
+/** O `JSON.parse` que guarda os decimais como o Python os escreveu (ver `NumeroPy`). */
+export function lerJson(texto) {
+  if (!COM_TEXTO) {
+    // sem isto não se escreve o mesmo que o Python; é melhor falhar alto do que mudar os ficheiros
+    throw new Error('este motor de JavaScript não dá o texto dos números ao JSON.parse');
+  }
+  return JSON.parse(texto, (k, v, c) => (typeof v === 'number' && /[.eE]/.test(c.source) ? new NumeroPy(c.source) : v));
+}
+
 export function pyjson(v, indent = null, nivel = 0) {
   if (v === null || v === undefined) return 'null';
+  if (v instanceof NumeroPy) return v.texto;
   if (typeof v === 'boolean') return v ? 'true' : 'false';
   if (typeof v === 'number') {
     if (!Number.isInteger(v)) throw new Error(`pyjson: número não inteiro ${v}`);
@@ -215,7 +247,7 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
   const hoje = lx.dia;
   const escritos = {};
   const actual = async (c) => (c in escritos ? escritos[c] : ler(c));
-  const agenda = JSON.parse(await ler('agenda.json')).jogos;
+  const agenda = lerJson(await ler('agenda.json')).jogos;
   const so = new Set(o.so || []);
   const escolhido = so.size ? (j) => so.has(j.id) : () => true;
 
@@ -225,7 +257,7 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
     try {
       const t = await actual(`match/${id}.json`);
       if (t === null) return null;
-      g = JSON.parse(t);
+      g = lerJson(t);
     } catch {
       return null;
     }
@@ -282,7 +314,7 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
   const comp = async (id) => {
     if (!comps.has(id)) {
       const t = await actual(`comp/${id}.json`);
-      comps.set(id, t === null ? null : JSON.parse(t));
+      comps.set(id, t === null ? null : lerJson(t));
     }
     return comps.get(id);
   };
@@ -321,7 +353,7 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
       const fx = ficha(pagina, j.id);
       const alvo = `match/${j.id}.json`;
       const antigoTexto = await actual(alvo);
-      const antigo = antigoTexto === null ? {} : JSON.parse(antigoTexto);
+      const antigo = antigoTexto === null ? {} : lerJson(antigoTexto);
       if (fx.estado === TERMINADO && !emCurso(antigo.situacao) && fichaDeOutroDia(fx.data, j.data, hoje)) {
         // a APL ainda serve a ficha de quando o jogo estava marcado: não é deste jogo
         porFechar += 1;
@@ -378,7 +410,7 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
 
   if (mudou) {
     escritos['agenda.json'] = pyjson({ jogos: agenda });
-    const meta = JSON.parse(await actual('meta.json'));
+    const meta = lerJson(await actual('meta.json'));
     meta.generated_at = `${new Date(agora).toISOString().slice(0, 19)}+00:00`;
     meta.ao_vivo = true;
     meta.pedidos_fonte = resultado.pedidos;
@@ -416,14 +448,14 @@ export async function terminadosDe(ids, ler, agora) {
     try {
       const t = await ler(`match/${i}.json`);
       if (t === null) continue;
-      f = JSON.parse(t);
+      f = lerJson(t);
     } catch {
       continue;
     }
     if (f.estado !== TERMINADO) continue;
     if (datas === null) {
       try {
-        datas = new Map(JSON.parse(await ler('agenda.json')).jogos.map((j) => [j.id, j.data]));
+        datas = new Map(lerJson(await ler('agenda.json')).jogos.map((j) => [j.id, j.data]));
       } catch {
         datas = new Map();
       }
