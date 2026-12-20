@@ -3,7 +3,7 @@ import {
   ERROS_MAX, ERRO_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, VIGIA_MS, ambiente, autorizado, corridaMorta, corridaParada, corridaPerdida, decidir, fimPeloAviso, reinicioDoObjecto, erroDaVolta, fimDoExec, vigiar,
   faltaPlano, juntarTerminados, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida,
   ENSAIO_AVARIAS, REGISTO_MAX, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio,
-  VOLTA_BLOCO_TECTO_S, VOLTA_TECTO_S, blocoDeVoltas, despertadorPerdido, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta,
+  VOLTA_BLOCO_TECTO_S, VOLTA_TECTO_S, blocoDeVoltas, depoisDeOcupada, despertadorPerdido, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta,
 } from './regras.js';
 
 /**
@@ -426,6 +426,10 @@ export class Raspador extends DurableObject {
     if (r.progresso) await this.progresso(r.progresso);
     if (r.erro) await this.anotarErro({ volta: r.medida?.volta ?? null, ...r.erro });
     if (r.plano) await this.trocarPlano(r.plano);
+    if (r.ocupada) {
+      const novo = depoisDeOcupada(await s.getAlarm(), Date.now());
+      if (novo) await s.setAlarm(novo);
+    }
   }
 
   /** O `cron` de minuto a minuto do DEV: o despertador não se perde (`despertadorPerdido`). */

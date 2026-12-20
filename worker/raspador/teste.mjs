@@ -1,6 +1,6 @@
 import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida, vigiar, corridaParada, corridaMorta, VIGIA_MS, faltaPlano,
   CORRIDA_CURTA_MS, ENSAIO_AVARIAS, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio,
-  FICHAS_MS, VOLTA_MS, VOLTA_OCUPADA, despertadorPerdido, blocoDeVoltas, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta } from './src/regras.js';
+  FICHAS_MS, VOLTA_MS, VOLTA_OCUPADA, OCUPADA_REPETE_MS, depoisDeOcupada, despertadorPerdido, blocoDeVoltas, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -497,6 +497,15 @@ await t('voltas: uma volta que encontra outra a correr não é um erro', () => {
   const r = resultadoDaVolta({ exitCode: VOLTA_OCUPADA, stdout: saida({ codigo: 75 }), stderr: '' }, 150);
   assert.equal(r.ocupada, true);
   assert.equal(r.erro, null);
+});
+
+await t('voltas: a que encontrou outra a correr repete daqui a 5 s, e não espera o compasso inteiro', () => {
+  // o alarme normal (30 s) chega tarde: a volta perdida com o objecto velho já custou um compasso
+  assert.equal(depoisDeOcupada(AGORA + VOLTA_MS, AGORA), AGORA + OCUPADA_REPETE_MS);
+  assert.equal(depoisDeOcupada(null, AGORA), AGORA + OCUPADA_REPETE_MS);
+  // um alarme que já vem mais cedo fica como está
+  assert.equal(depoisDeOcupada(AGORA + 2000, AGORA), null);
+  assert.ok(OCUPADA_REPETE_MS < VOLTA_MS);
 });
 
 await t('voltas: o bloco aparece "a correr" no /estado e acaba com as contas no histórico', () => {
