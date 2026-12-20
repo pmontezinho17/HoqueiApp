@@ -1,7 +1,7 @@
 import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida, vigiar, corridaParada, corridaMorta, VIGIA_MS, faltaPlano,
   CORRIDA_CURTA_MS, ENSAIO_AVARIAS, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio,
   juntarAoObjecto, medidaDoObjecto, registoDoObjecto, resultadoDoObjecto, tirarDoObjecto, REGISTO_OBJECTO_MS,
-  FICHAS_MS, VOLTA_MS, VOLTA_OCUPADA, OCUPADA_REPETE_MS, depoisDeOcupada, despertadorPerdido, blocoDeVoltas, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta } from './src/regras.js';
+  despertarDepoisDe, FICHAS_MS, VOLTA_MS, VOLTA_OCUPADA, OCUPADA_REPETE_MS, depoisDeOcupada, despertadorPerdido, blocoDeVoltas, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -631,6 +631,17 @@ await t('os pedidos vão à consola de 10 em 10 min, e no fim do bloco', () => {
   assert.equal(registoDoObjecto(r.acumulado, {}, 0, t0 + 2 * REGISTO_OBJECTO_MS, 'testes', true).carga, null);
   r = registoDoObjecto(undefined, { ficha: 1 }, 0, t0, 'testes', true);
   assert.deepEqual(r.carga.por_tipo, { ficha: 1 });
+});
+
+await t('o fim de um ensaio com um plano aberto marca o despertador (21:31 de 20/12/2026)', () => {
+  const plano = { jogos: [{ id: 1, inicio: '2026-12-20T20:00:00Z' }] };
+  assert.equal(despertarDepoisDe('ensaio', { plano }), true, 'foi o caso: o objecto ficou sem despertador');
+  assert.equal(despertarDepoisDe('ronda', { plano }), true);
+  assert.equal(despertarDepoisDe('ensaio', { noitePendente: true }), true);
+  assert.equal(despertarDepoisDe('aovivo', {}), true, 'como sempre foi');
+  // sem nada por fazer, não se acorda por acordar
+  assert.equal(despertarDepoisDe('ensaio', {}), false);
+  assert.equal(despertarDepoisDe('ensaio', { plano: { ...plano, acabou: '2026-12-20T21:31:00Z' } }), false);
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }

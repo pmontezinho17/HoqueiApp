@@ -806,3 +806,19 @@ export function registoDoObjecto(acumulado, porTipo, falhados, agora, origem, fo
     carga: { origem, quando: `${new Date(agora).toISOString().slice(0, 19)}+00:00`, por_tipo,
       falhados: junto.falhados, corrida: null } };
 }
+
+/**
+ * **Se o despertador se marca outra vez no fim de uma tarefa do contentor.** Função pura.
+ *
+ * Até 20/12/2026 só se marcava no fim do ao vivo, ou com a ronda da noite à espera. Nessa noite, às
+ * 21:31, o bloco de voltas do DEV acabou, correu o ensaio que a publicação das 20:55 tinha deixado
+ * para depois, e no fim dele o objecto ficou **sem despertador e com um plano aberto**. Quem o acordou
+ * foi o `cron` de minuto a minuto (`despertadorPerdido`), um minuto depois — e esse `cron` só existe
+ * no DEV. Em produção, o objecto ficava a dormir até às 07:00 ou às 23:30.
+ *
+ * A regra passa a ser: acorda-se sempre que há alguma coisa por fazer — um plano por acabar ou a ronda
+ * da noite à espera — seja qual for a tarefa que acabou. Sem nada por fazer, não se acorda por acordar.
+ */
+export function despertarDepoisDe(nome, { plano, noitePendente } = {}) {
+  return nome === 'aovivo' || !!noitePendente || !!(plano && !plano.acabou);
+}
