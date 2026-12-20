@@ -321,6 +321,13 @@ await t('uma corrida "a correr" sem contentor fecha-se logo — a de 19/12 bloqu
   assert.equal(corridaPerdida({ ...l, tarefa: 'aovivo' }, prog), null);
 });
 
+await t('as fichas que uma volta não leu ficam nos erros do /estado', () => {
+  const e = erroDaVolta({ volta: 12, por_ler: [10558, 10559] }, 't');
+  assert.equal(e.erro, 'fichas por ler nesta volta: 10558, 10559');
+  assert.equal(erroDaVolta({ volta: 12, por_ler: [] }, 't'), null);
+  assert.equal(erroDaVolta({ volta: 12, por_ler: [1], fim: 'x' }, 't'), null);
+});
+
 await t('às 07:00 a ronda só se repete se a da noite não deixou plano', () => {
   const as = (d) => Date.parse(d);
   // a ronda das 23:30 entregou plano (mesmo vazio): às 07:00 não se pede nada

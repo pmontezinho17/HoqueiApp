@@ -394,11 +394,15 @@ def _registar_falha(raiz: pathlib.Path, falha: dict) -> None:
 
 def _linhas_do_aovivo(saida: str) -> dict:
     """As três linhas que o `cli aovivo` escreve para quem o corre em ciclo."""
-    fora = {"a_decorrer": 0, "por_vir": 0, "proximo": ""}
+    fora = {"a_decorrer": 0, "por_vir": 0, "proximo": "", "por_ler": []}
     for l in saida.splitlines():
         k, _, v = l.partition("=")
         if k in ("a_decorrer", "por_vir"):
             fora[k] = int(v or 0)
+        elif k == "por_ler":
+            # as fichas que esta volta não conseguiu ler (19/12/2026): ficam para a seguinte, e o
+            # `/estado` mostra-as nos erros
+            fora[k] = [int(x) for x in v.split(",") if x.strip().isdigit()]
         elif k == "proximo":
             fora[k] = v.strip()
     return fora

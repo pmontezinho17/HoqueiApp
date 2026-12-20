@@ -731,6 +731,13 @@ class TestOPulso:
         assert avisos[-1]["fim"] == "erro" and "o R2 recusou" in avisos[-1]["erro"]
 
 
+def test_as_fichas_por_ler_chegam_ao_aviso_da_volta():
+    l = contentor._linhas_do_aovivo("a_decorrer=2\npor_ler=1,9999\npor_vir=0\nproximo=\n")
+    assert l["por_ler"] == [1, 9999] and l["a_decorrer"] == 2
+    assert contentor._linhas_do_aovivo("a_decorrer=0\n")["por_ler"] == []
+
+
+
 class TestOR2IgualAoArquivo:
     """19/12/2026: um ficheiro cujo envio falhasse nunca mais se reenviava — a volta seguinte já o
     via no retrato do início. Uma tabela velha ou um jogo "a decorrer" para sempre no site."""

@@ -64,7 +64,8 @@ class Fonte:
     #: Vive no objecto e não num global porque cada comando abre a sua `Fonte` e o que
     #: interessa é o custo daquela ronda.
 
-    def __init__(self, tenant: str, intervalo: float = 1.0, tentativas: int = 3):
+    def __init__(self, tenant: str, intervalo: float = 1.0, tentativas: int = 3,
+                 timeout: float = 30.0):
         self.tenant = tenant
         self.intervalo = intervalo
         self.tentativas = tentativas
@@ -76,7 +77,7 @@ class Fonte:
         self._cliente = httpx.Client(
             base_url=BASE.format(tenant=tenant),
             headers={"User-Agent": UA},
-            timeout=30.0,
+            timeout=timeout,
             follow_redirects=True,
         )
 
@@ -154,6 +155,16 @@ class Fonte:
         """Ficha de jogo. Usar sempre partido.asp — o partido2.asp é um alias que só
         existe nalguns tenants (404 na FPP)."""
         return self._obter("partido.asp", {"id": id_jogo}, tipo="ficha")
+
+
+def a_fonte_esta_mal(erro: BaseException) -> bool:
+    """A falha é da fonte inteira (rede, tempo esgotado, 429, 5xx) e não só desta página? Com a
+    fonte mal, pedir as páginas seguintes da mesma volta é só acrescentar carga a um servidor que
+    já não responde."""
+    causa = erro.__cause__ or erro
+    if isinstance(causa, httpx.TransportError):
+        return True
+    return isinstance(causa, httpx.HTTPStatusError) and causa.response.status_code in REPETIR
 
 
 def descodificar(caminho: str, bruto: bytes) -> str:
