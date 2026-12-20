@@ -815,6 +815,48 @@ são pouco — nenhuma a decorrer com relógio, nenhuma ao intervalo —, e por 
 brutas das voltas (`brutas/` no R2): o mesmo teste corre sobre elas com
 `node teste.mjs PASTA_HTML PASTA_JSON`.
 
+**A volta dentro do objecto (passo 2b, decidido a 20/12/2026).** O dono perguntou porque é que o
+contentor tinha de estar ligado durante os jogos, e a resposta é que deixa de ter: o objecto passa
+a fazer a volta ele próprio. **O objecto só pede fichas à APL** — uma por jogo a decorrer, como
+hoje — e com o que cada ficha traz escreve os três ficheiros que a app lê para esse jogo: a ficha
+(`match/<id>.json`), a lista do dia (`agenda.json`) e a linha do calendário da prova
+(`comp/<id>.json`), mais o `meta.json`. A agenda e o calendário custam zero pedidos; vão no mesmo
+passo porque são ecrãs diferentes da app, e escrever só a ficha deixava a lista do dia com o
+resultado velho. **O fecho de cada jogo fica no contentor** — a tabela da fonte depois do último
+jogo da prova, a nossa tabela calculada, os marcadores e o boletim —, que o objecto liga uns minutos
+quando um jogo acaba. Foi a opção do dono ("apenas o essencial") contra a de passar a volta toda
+para JavaScript: ~300 linhas em vez de ~1000, ao preço de o contentor arrancar no fim de cada jogo.
+
+Por partes, cada uma no DEV antes da seguinte:
+
+| | |
+|---|---|
+| 2b.1 | as regras da volta em JavaScript, sem rede nem R2: `worker/ficha/src/volta.js` |
+| 2b.2 | a volta no objecto do DEV, a escrever no R2, sem contentor nos directos |
+| 2b.3 | o fecho de cada jogo, no contentor, ligado pelo objecto |
+| depois | o ensaio de avarias e um dia inteiro igual à produção; só então se fala em produção |
+
+**2b.1 (20/12/2026).** A volta em JavaScript é a tradução do `comando_aovivo`, pela mesma ordem e
+com os mesmos contadores, e **escreve o mesmo que a de Python, byte a byte** — o objecto decide se
+troca um ficheiro comparando o texto, e uma vírgula a mais era uma escrita a cada 30 s em cada jogo.
+O `scripts/voltas_esperadas.py` corre o `cli aovivo` verdadeiro com uma fonte falsa, que responde
+com as fichas de `data-samples/paginas/` (às vezes com o estado trocado, para fazer de um jogo
+terminado um a decorrer ou ao intervalo), e grava doze casos em `data-samples/voltas-esperadas/`:
+a primeira ficha, nada mudou, um golo, o intervalo, o apito final, a APL em baixo, uma ficha que dá
+404, a ficha de outro dia, a cadência antes do apito, o jogo atrasado, o Mérito que fica e o
+`--so-jogos` do DEV. O `worker/ficha/teste-volta.mjs` exige os mesmos ficheiros e as mesmas linhas, e
+o `scraper/tests/test_voltas_esperadas.py` exige que os casos sejam o que o Python dá hoje. Nenhum
+caso fecha uma prova, de propósito: aí o Python pede a tabela, e isso é do contentor. Verificado que
+o teste morde: tirar a regra do Mérito, mudar a cadência para 5 em 5 min, mudar um separador do
+JSON ou um contador do `a_decorrer` faz falhar entre 1 e 7 dos 12 casos.
+
+**Quem é a verdade, com dois escritores.** Hoje é o arquivo (`estado/v1.tar.gz`): o contentor parte
+dele e reenvia para o R2 tudo o que lá estiver diferente. Com o objecto a escrever directamente no
+R2, uma ronda que partisse do arquivo punha por cima as fichas velhas — os resultados andavam para
+trás. Por isso o 2b.2 traz a regra: **o objecto guarda a lista do que escreveu desde o último
+arquivo, e qualquer tarefa do contentor começa por ir buscar esses ficheiros ao R2**; só então
+trabalha e guarda o arquivo, e a lista esvazia.
+
 **O que a vigia de fora vê é o mesmo de antes:** enquanto há jogos, o `/estado` diz "a correr" com
 `modo: voltas`, e o fim do bloco fica no histórico com as voltas, as falhadas, as que encontraram
 outra a correr, os arranques a frio e os pedidos. Cada volta que falha fica nos `erros`, numa frase e
