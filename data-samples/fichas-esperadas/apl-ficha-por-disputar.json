@@ -1,0 +1,42 @@
+{
+ "id": 0,
+ "competicao": "TORNEIO ABERTURA APL SUB-19",
+ "casa": "",
+ "fora": "",
+ "golos_casa": 0,
+ "golos_fora": 0,
+ "estado": "Jogo sem começar",
+ "data": "2026-09-19",
+ "hora": "15:30:00",
+ "recinto": "PAV.S.ALENQUER E BENFICA",
+ "arbitros": [
+  "RODRIGO REIS",
+  "MIGUEL SOARES"
+ ],
+ "faltas": [
+  0,
+  0
+ ],
+ "situacao": "Jogo sem começar",
+ "periodo": null,
+ "relogio": null,
+ "equipas": [],
+ "cronologia": [
+  {
+   "ordem": 0,
+   "tipo": "por_iniciar",
+   "relogio": "20:00",
+   "parte": null,
+   "minuto": null,
+   "equipa": null,
+   "jogador": null,
+   "assistencia": null,
+   "variante": null,
+   "numero": null,
+   "golos_casa": null,
+   "golos_fora": null,
+   "texto": "Jogo não iniciado"
+  }
+ ],
+ "boletim": null
+}
