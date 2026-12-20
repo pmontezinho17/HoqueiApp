@@ -830,8 +830,11 @@ def main(argv=None) -> int:
                 elif not minha:
                     medida = {"codigo": voltas.OCUPADO, "fim": "outra volta ainda está a correr"}
                 else:
+                    # as fichas brutas só no DEV, e não no ensaio de avarias, que as simula
                     medida = voltas.volta(balde_do_ensaio or r2._balde_do_ambiente(), raiz, ids,
-                                          rondas=a.rondas, intervalo=a.intervalo, todos=a.todos)
+                                          rondas=a.rondas, intervalo=a.intervalo, todos=a.todos,
+                                          guardar_brutas=(balde_do_ensaio is None
+                                                          and os.environ.get("ORIGEM_RONDA") == "testes"))
         else:
             ids = [int(x) for x in a.jogos.split(",") if x.strip()]
             medida = (aovivo(balde_do_ensaio or r2._balde_do_ambiente(), raiz, ids, avisar=_avisar_o_worker,

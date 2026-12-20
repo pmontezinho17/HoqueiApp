@@ -144,7 +144,8 @@ class TestOTrinco:
         monkeypatch.setattr(voltas, "volta", lambda b, r, ids, **k: visto.update(b=b, ids=ids, **k) or {"codigo": 0})
         assert contentor.main(["volta", "--raiz", str(tmp_path), "--jogos", "7,8", "--intervalo", "1",
                                "--todos", "--rondas"]) == 0
-        assert visto == {"b": "balde", "ids": [7, 8], "rondas": True, "intervalo": 1.0, "todos": True}
+        assert visto == {"b": "balde", "ids": [7, 8], "rondas": True, "intervalo": 1.0, "todos": True,
+                         "guardar_brutas": False}
 
 
 def test_a_falha_de_uma_volta_fica_na_linha_de_medida(tmp_path, monkeypatch, capsys):
@@ -157,3 +158,42 @@ def test_a_falha_de_uma_volta_fica_na_linha_de_medida(tmp_path, monkeypatch, cap
     m = json.loads(capsys.readouterr().out.strip().splitlines()[-1])["volta"]
     assert "o R2 não respondeu" in m["erro"] and m["onde"]
     assert pathlib.Path(tmp_path / voltas.TRINCO).exists()
+
+
+class TestAsFichasBrutas:
+    """As fichas que a volta já pede, guardadas para o leitor em JavaScript se comparar com elas."""
+
+    def test_guarda_a_primeira_uma_de_3_em_3_min_e_a_do_fim(self, tmp_path):
+        from hoquei import brutas
+        t = 1_000_000.0
+        assert brutas.guardar(tmp_path, 7, "<p>1-0 1ª Parte 20:00</p>", t)
+        assert not brutas.guardar(tmp_path, 7, "<p>1-0 1ª Parte 20:00</p>", t + 400), "igual: não"
+        assert not brutas.guardar(tmp_path, 7, "<p>1-0 1ª Parte 19:30</p>", t + 30), "há menos de 3 min"
+        assert brutas.guardar(tmp_path, 7, "<p>1-0 1ª Parte 17:00</p>", t + brutas.CADA_S)
+        assert brutas.guardar(tmp_path, 7, "<p>2-0 Jogo Terminado</p>", t + brutas.CADA_S + 5), "o fim, sempre"
+        assert len(list((tmp_path / brutas.PASTA).rglob("*.html.gz"))) == 3
+
+    def test_a_volta_guarda_as_fichas_que_pede_sem_pedir_mais_nada(self, tmp_path, monkeypatch):
+        import gzip
+
+        from hoquei import cli
+
+        class Resposta:
+            html = "<html>ficha 7 1ª Parte</html>"
+        pedidas = []
+        monkeypatch.setattr(cli.Fonte, "jogo", lambda self, i: pedidas.append(i) or Resposta())
+
+        def correr(argv):
+            cli.Fonte.jogo(object(), 7)          # o `cli aovivo` pede a ficha uma vez
+            print("a_decorrer=1\npor_vir=0\nproximo=")
+            return 0
+        balde = _balde()
+        m = voltas.volta(balde, tmp_path, [7], correr=correr, agora=Tempo(), guardar_brutas=True)
+        assert pedidas == [7] and m["brutas"] == 1
+        [chave] = [k for k in balde.objectos if k.startswith("brutas/")]
+        assert chave.startswith("brutas/aplisboa/partido/7/")
+        assert gzip.decompress(balde.objectos[chave]).decode() == Resposta.html
+        assert not list((tmp_path / "brutas").rglob("*.gz")), "enviada, sai do disco"
+        # e a `Fonte` fica como estava
+        voltas.volta(balde, tmp_path, [7], correr=correr, agora=Tempo())
+        assert pedidas == [7, 7]

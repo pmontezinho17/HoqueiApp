@@ -3,7 +3,7 @@ import {
   ERROS_MAX, ERRO_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, VIGIA_MS, ambiente, autorizado, corridaMorta, corridaParada, corridaPerdida, decidir, fimPeloAviso, reinicioDoObjecto, erroDaVolta, fimDoExec, vigiar,
   faltaPlano, juntarTerminados, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida,
   ENSAIO_AVARIAS, REGISTO_MAX, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio,
-  VOLTA_BLOCO_TECTO_S, VOLTA_TECTO_S, blocoDeVoltas, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta,
+  VOLTA_BLOCO_TECTO_S, VOLTA_TECTO_S, blocoDeVoltas, despertadorPerdido, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta,
 } from './regras.js';
 
 /**
@@ -259,6 +259,10 @@ export class Raspador extends DurableObject {
       const plano = await this.ctx.storage.get('plano');
       if (plano && !plano.acabou && !(await this.ctx.storage.getAlarm())) {
         await this.ctx.storage.setAlarm(Date.now() + VIGIA_MS);
+        // nas voltas, o despertador marca-se sempre antes da volta: faltar aqui é ter-se perdido
+        if (ambiente(this.env).voltas) {
+          await this.anotarErro({ onde: 'Worker: alarm()', erro: 'o despertador perdeu-se a meio do bloco: marcado outra vez para daqui a 1 min' });
+        }
       }
     }
   }
@@ -424,6 +428,16 @@ export class Raspador extends DurableObject {
     if (r.plano) await this.trocarPlano(r.plano);
   }
 
+  /** O `cron` de minuto a minuto do DEV: o despertador não se perde (`despertadorPerdido`). */
+  async vigiarDespertador() {
+    const s = this.ctx.storage;
+    const motivo = despertadorPerdido(await s.get('plano'), await s.getAlarm(), await s.get('volta_em_curso'), Date.now());
+    if (!motivo) return { estado: 'bem' };
+    await s.setAlarm(Date.now() + 1000);
+    await this.anotarErro({ onde: 'Worker: vigia do despertador', erro: motivo });
+    return { estado: 'acordado', motivo };
+  }
+
   async anotarErro(e) {
     const erros = (await this.ctx.storage.get('erros')) ?? [];
     await this.ctx.storage.put('erros', [...erros, { em: new Date().toISOString(), ...e }].slice(-ERROS_MAX));
@@ -481,6 +495,11 @@ export class Raspador extends DurableObject {
       await this.ctx.container.destroy().catch(() => undefined);
       return { feito: tipo, em: new Date().toISOString() };
     }
+    if (tipo === 'perder_alarme') {
+      // como um despertador que a plataforma deixou cair: só o `cron` o pode trazer de volta
+      await this.ctx.storage.deleteAlarm();
+      return { feito: tipo, em: new Date().toISOString() };
+    }
     if (tipo === 'reiniciar') {
       // o `abort` rebenta este pedido também: quem pediu recebe um erro, e isso é o sucesso
       this.ctx.abort('ensaio de avarias: reinício pedido');
@@ -522,6 +541,8 @@ async function tentar(fn, vezes = 120) {
 
 /** o `cron` da manhã: 07:00 UTC, 07:00 em Lisboa no Inverno e 08:00 no Verão (ver `manha`) */
 const MANHA = '0 7 * * *';
+/** o `cron` das 23:30 UTC: a ronda da noite */
+const NOITE = '30 23 * * *';
 
 export default {
   async fetch(pedido, env) {
@@ -575,7 +596,14 @@ export default {
    */
   async scheduled(evento, env, ctx) {
     const r = oRaspador(env);
-    ctx.waitUntil(evento.cron === MANHA ? r.manha() : r.noite());
+    if (evento.cron === MANHA) ctx.waitUntil(r.manha());
+    else if (evento.cron === NOITE) ctx.waitUntil(r.noite());
+    else {
+      // o de minuto a minuto, só no DEV (`wrangler.toml`): o despertador das voltas, e o do ensaio
+      // de avarias, que é outra instância
+      ctx.waitUntil(r.vigiarDespertador());
+      ctx.waitUntil(env.RASPADOR.get(env.RASPADOR.jurisdiction('eu').idFromName(ENSAIO_AVARIAS)).vigiarDespertador());
+    }
   },
 };
 
