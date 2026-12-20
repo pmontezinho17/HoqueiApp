@@ -3,6 +3,7 @@ import {
   ERROS_MAX, ERRO_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, VIGIA_MS, ambiente, autorizado, corridaMorta, corridaParada, corridaPerdida, decidir, fimPeloAviso, reinicioDoObjecto, erroDaVolta, fimDoExec, vigiar,
   faltaPlano, juntarTerminados, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida,
   ENSAIO_AVARIAS, REGISTO_MAX, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio,
+  VOLTA_BLOCO_TECTO_S, VOLTA_TECTO_S, blocoDeVoltas, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta,
 } from './regras.js';
 
 /**
@@ -41,6 +42,14 @@ export class Raspador extends DurableObject {
   async lancar(nome, opcoes = {}) {
     const tarefa = TAREFAS[nome];
     const c = this.ctx.container;
+    // **o ensaio de uma publicação não interrompe as voltas** (20/12/2026): o contentor delas está de
+    // pé o bloco inteiro. Corre no fim do bloco, e a publicação diz que ficou para depois.
+    // O mesmo na publicação que traz as voltas, com o ciclo longo ainda a correr.
+    const antes = await this.ctx.storage.get('ultimo');
+    if (nome === 'ensaio' && ambiente(this.env).voltas && antes?.tarefa === 'aovivo' && antes.estado === 'a correr') {
+      await this.ctx.storage.put('ensaio_pendente', true);
+      return { estado: 'adiado', motivo: 'o ao vivo está a correr em voltas; o ensaio corre no fim do bloco' };
+    }
     if (c.running) return { estado: 'a correr', ...(await this.ctx.storage.get('ultimo')) };
     const perdida = corridaPerdida(await this.ctx.storage.get('ultimo'), await this.ctx.storage.get('progresso'));
     if (perdida) await this.historiar(perdida);
@@ -201,7 +210,12 @@ export class Raspador extends DurableObject {
     await this.ctx.storage.put('progresso', { ...p, terminados: juntarTerminados(antes.terminados, p.terminados), em });
     let ultimo = await this.ctx.storage.get('ultimo');
     const reiniciado = reinicioDoObjecto(ultimo, this.arranque, em);
-    if (reiniciado) await this.ctx.storage.put('ultimo', (ultimo = reiniciado));
+    if (reiniciado) {
+      await this.ctx.storage.put('ultimo', (ultimo = reiniciado));
+      if (ultimo.modo === 'voltas') {
+        await this.anotarErro({ onde: 'Worker: objecto', erro: `o objecto do Worker reiniciou a meio do bloco (${ultimo.reinicios}.º reinício); a volta seguinte correu na instância nova` });
+      }
+    }
     // o aviso final pode ser o único fim que chega, se o objecto reiniciar (16/12 e 17/12/2026)
     if (p?.fim !== undefined) {
       if (ultimo?.tarefa === 'ronda') await this.aplicarPlanoDaRonda({ ronda: p });
@@ -252,6 +266,8 @@ export class Raspador extends DurableObject {
   /** Fecha a corrida que ficou "a correr" sem contentor (`corridaMorta`). */
   async fecharSeMorta() {
     const ultimo = await this.ctx.storage.get('ultimo');
+    // nas voltas, um contentor parado entre duas voltas é normal: a seguinte arranca outro
+    if (ultimo?.modo === 'voltas') return;
     const linha = corridaMorta(ultimo, await this.ctx.storage.get('progresso'), this.ctx.container.running, Date.now());
     if (!linha) return;
     await this.ctx.storage.put('ultimo', { ...linha, tarefa: ultimo.tarefa });
@@ -259,6 +275,7 @@ export class Raspador extends DurableObject {
   }
 
   async despertar() {
+    if (ambiente(this.env).voltas) return this.despertarVoltas();
     await this.fecharSeMorta();
     const c = this.ctx.container;
     if (!c.running && (await this.ctx.storage.get('noite_pendente'))) {
@@ -308,6 +325,108 @@ export class Raspador extends DurableObject {
     }
     if (d.acordar) await this.ctx.storage.setAlarm(d.acordar);
     else await this.ctx.storage.put('plano', { ...plano, acabou: new Date().toISOString() });
+  }
+
+  /**
+   * **O despertador no modo de voltas curtas** (20/12/2026, Decisão 9 no `docs/02`).
+   *
+   * Uma volta de 30 em 30 s enquanto há jogos a decorrer: o próximo despertador marca-se **antes**
+   * de a volta correr, para um reinício do objecto a meio dela não parar a corrente — a instância
+   * nova acorda à hora marcada e lança a seguinte. Sem vigia nem pulso: uma volta que encrave morre
+   * no `timeout` dela, e uma que morra perde-se sozinha.
+   */
+  async despertarVoltas() {
+    const s = this.ctx.storage, c = this.ctx.container;
+    const ultimo = (await s.get('ultimo')) ?? {};
+    // a ronda da noite (ou uma à mão), ou o ensaio de uma publicação, têm o contentor: não se lhes
+    // toca — o ensaio corre sem internet, e uma volta lá dentro falhava
+    if ((ultimo.tarefa === 'ronda' || ultimo.tarefa === 'ensaio') && ultimo.estado === 'a correr' && c.running) {
+      await s.setAlarm(Date.now() + VIGIA_MS);
+      return;
+    }
+    // **A passagem do ciclo longo para as voltas**, na publicação que a traz: o processo de horas
+    // ainda pode estar a correr no contentor, e duas leituras da mesma árvore eram o dobro dos
+    // pedidos à APL. Pára-se, e fica no histórico porquê.
+    if (ultimo.tarefa === 'aovivo' && ultimo.modo !== 'voltas' && ultimo.estado === 'a correr') {
+      if (c.running) await c.destroy().catch(() => undefined);
+      const linha = { ...corridaPerdida(ultimo, await s.get('progresso')), fim: new Date().toISOString(),
+        estado: 'trocada pelas voltas', fechada_por: 'voltas', erro: 'o ciclo longo parou para dar lugar às voltas curtas' };
+      await s.put('ultimo', linha);
+      await this.historiar(linha);
+      await s.setAlarm(Date.now() + 5000);
+      return;
+    }
+    const plano = await s.get('plano');
+    const prog = (await s.get('progresso')) ?? {};
+    const p = plano ? proximaVolta(plano, prog, Date.now()) : { jogos: null, proxima: null };
+    if (!p.jogos) {
+      // o bloco acabou: fica no histórico, e o contentor não fica a dormir até ao próximo
+      if (ultimo.modo === 'voltas' && ultimo.estado === 'a correr') {
+        const linha = fimDoBloco(ultimo, Date.now());
+        await s.put('ultimo', linha);
+        await this.historiar(linha);
+      }
+      if (c.running) await c.destroy().catch(() => undefined);
+      if (await s.get('noite_pendente')) { await this.noite(); return; }
+      if (await s.get('ensaio_pendente')) {
+        await s.delete('ensaio_pendente');
+        await this.lancar('ensaio');
+        return;
+      }
+      if (!plano) return;
+      if (p.proxima) await s.setAlarm(p.proxima);
+      else await s.put('plano', { ...plano, acabou: new Date().toISOString() });
+      return;
+    }
+    await s.setAlarm(p.proxima);
+    // uma volta desta mesma instância ainda a correr (mais de 30 s): espera-se por ela
+    const emCurso = await s.get('volta_em_curso');
+    if (emCurso?.objecto === this.arranque) return;
+    await this.volta(p.jogos, primeiraDoBloco(ultimo));
+  }
+
+  /** Uma volta: o contentor de pé (ou um novo), o `exec`, e o que ela deixou no `/estado`. */
+  async volta(jogos, primeira) {
+    const s = this.ctx.storage, c = this.ctx.container;
+    const tarefa = TAREFAS.volta;
+    const tecto_s = primeira ? VOLTA_BLOCO_TECTO_S : VOLTA_TECTO_S;
+    const inicio = new Date().toISOString();
+    await s.put('volta_em_curso', { inicio, objecto: this.arranque, jogos });
+    const ultimo = (await s.get('ultimo')) ?? {};
+    if (!c.running) {
+      if (!primeiraDoBloco(ultimo)) {
+        // a meio do bloco o contentor não devia ter parado: fica escrito, e arranca outro
+        await this.anotarErro({ onde: 'Worker: volta', erro: 'o contentor não estava a correr a meio do bloco: arrancou um contentor novo (a primeira volta abre o arquivo do R2)' });
+      }
+      c.start({ image: c.images.base, instance: 'lite', enableInternet: tarefa.internet,
+        entrypoint: ['/bin/sh', '-c', `sleep ${tarefa.tecto}`] });
+      await c.setInactivityTimeout(tarefa.inactividade);
+      this.ctx.waitUntil(c.monitor().catch(() => undefined));
+    }
+    const env = ambienteDaTarefa(tarefa, this.env, await s.get('ensaio'));
+    const automatico = !!(await s.get('automatico'));
+    let fim;
+    try {
+      const proc = await tentar(() => c.exec(tarefa.comando({ jogos, rondas: automatico, tecto_s }, this.env),
+        { cwd: '/app/scraper', stdout: 'pipe', stderr: 'pipe', env }));
+      const o = await proc.output();
+      const texto = (b) => new TextDecoder().decode(b);
+      fim = { exitCode: o.exitCode, stdout: texto(o.stdout), stderr: texto(o.stderr) };
+    } catch (e) {
+      fim = { exitCode: null, stdout: '', stderr: '', erro: String(e?.message ?? e) };
+    }
+    await s.delete('volta_em_curso');
+    const r = resultadoDaVolta(fim, tecto_s);
+    // o bloco primeiro: o `progresso` vê nele um reinício do objecto (`reinicioDoObjecto`)
+    await s.put('ultimo', blocoDeVoltas((await s.get('ultimo')) ?? {}, r, Date.now(), this.arranque));
+    if (r.progresso) await this.progresso(r.progresso);
+    if (r.erro) await this.anotarErro({ volta: r.medida?.volta ?? null, ...r.erro });
+    if (r.plano) await this.trocarPlano(r.plano);
+  }
+
+  async anotarErro(e) {
+    const erros = (await this.ctx.storage.get('erros')) ?? [];
+    await this.ctx.storage.put('erros', [...erros, { em: new Date().toISOString(), ...e }].slice(-ERROS_MAX));
   }
 
   /**
@@ -381,13 +500,14 @@ export class Raspador extends DurableObject {
 
   async ultimo() {
     await this.fecharSeMorta();
-    const [ultimo, plano, progresso, alarme, automatico, historico, erros, pulso] = await Promise.all([
+    const [ultimo, plano, progresso, alarme, automatico, historico, erros, pulso, emCurso] = await Promise.all([
       this.ctx.storage.get('ultimo'), this.ctx.storage.get('plano'),
       this.ctx.storage.get('progresso'), this.ctx.storage.getAlarm(),
       this.ctx.storage.get('automatico'), this.ctx.storage.get('historico'), this.ctx.storage.get('erros'),
-      this.ctx.storage.get('pulso'),
+      this.ctx.storage.get('pulso'), this.ctx.storage.get('volta_em_curso'),
     ]);
     return { ...(ultimo ?? { estado: 'nunca correu' }), automatico: !!automatico,
+      ...(emCurso && { volta_em_curso: emCurso }), contentor_vivo: !!this.ctx.container?.running,
       ...(plano && { plano, progresso, acorda: alarme && new Date(alarme).toISOString() }),
       ...(pulso && { pulso }), historico: historico ?? [], erros: erros ?? [] };
   }

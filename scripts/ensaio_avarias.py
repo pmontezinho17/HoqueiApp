@@ -28,10 +28,14 @@ objecto do DEV, por isso **pode correr com o DEV a seguir jogos**.
 | 9–10 | F2 a ficha do 2.º jogo não responde (10 s) | a volta salta o resto e repete 30 s depois | 150 s |
 | 12–14 | F3 a APL em baixo | as voltas seguem sem pedir; recupera à primeira | 195 s |
 | 16–17 | F4 o R2 recusa a ficha do 3.º jogo | reenviada na volta seguinte | 135 s, só ele |
-| 19 | F5 o processo morre (kill -9) | o Worker relança sem a pausa de 10 min | 180 s |
-| 24 | F6 o contentor é destruído | relançado pelo fim do `exec` ou pelo vigia | 300 s |
-| 29 | F7 o objecto do Worker reinicia | o contentor segue, sem buraco | 75 s |
-| 32 | F8 o ciclo encrava 7 min | o vigia pára-o aos 5 min parado e relança | 480 s |
+| 19 | F5 o processo morre (kill -9) | a volta seguinte corre 30 s depois | 120 s |
+| 22 | F6 o contentor é destruído | a volta seguinte arranca outro e abre o arquivo | 180 s |
+| 26 | F8 uma volta encrava 7 min | o `timeout` dela mata-a aos 150 s | 240 s |
+| 32 | F7 o objecto do Worker reinicia | a instância nova lança a volta seguinte | 105 s |
+
+**Desde 20/12/2026 (tarde) o DEV segue os jogos em voltas curtas** (Decisão 9 no `docs/02`), e os
+limites são os delas. O F8 passou para antes do F7: no primeiro ensaio caiu dentro do buraco que o
+F7 deixou e não chegou a ser testado.
 
 Fora das avarias, nenhum jogo pode ficar mais de 75 s sem ser lido e enviado (a volta é de 30 s).
 E cada avaria tem de deixar rasto no `/estado` — um erro com o sítio, ou uma linha no histórico.
@@ -64,10 +68,10 @@ AVARIAS = [
     {"nome": "F2", "tipo": "ficha_lenta", "de_min": 9, "ate_min": 10, "limite_s": 150, "jogo": 1, "todos": True},
     {"nome": "F3", "tipo": "apl_em_baixo", "de_min": 12, "ate_min": 14, "limite_s": 195},
     {"nome": "F4", "tipo": "r2_falha", "de_min": 16, "ate_min": 17, "limite_s": 135, "jogo": 2},
-    {"nome": "F5", "tipo": "morrer", "de_min": 19, "limite_s": 180},
-    {"nome": "F6", "tipo": "destruir", "de_min": 24, "limite_s": 300},
-    {"nome": "F7", "tipo": "reiniciar", "de_min": 29, "limite_s": 75},
-    {"nome": "F8", "tipo": "encravar", "de_min": 32, "segundos": 420, "limite_s": 480},
+    {"nome": "F5", "tipo": "morrer", "de_min": 19, "limite_s": 120},
+    {"nome": "F6", "tipo": "destruir", "de_min": 22, "limite_s": 180},
+    {"nome": "F8", "tipo": "encravar", "de_min": 26, "segundos": 420, "limite_s": 240},
+    {"nome": "F7", "tipo": "reiniciar", "de_min": 32, "limite_s": 105},
 ]
 DA_PLATAFORMA = {"destruir", "reiniciar"}
 
