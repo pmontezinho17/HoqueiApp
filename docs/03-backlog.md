@@ -4195,6 +4195,64 @@ sempre. Aplica-se em três sítios, todos a zero pedidos:
 | o ciclo ao vivo | a ficha guardada conta como "sem começar" (a cadência de um jogo por começar, não a de um a decorrer); uma ficha terminada de outro dia que a APL ainda sirva não se escreve, e o jogo fica aberto — **excepto** se o vimos a decorrer: não sabemos se a APL muda a data quando a mesa abre a ficha ou só no fim |
 | o planeador (`contentor._terminados`) | só conta como terminado o jogo cuja ficha é do dia dele |
 
+## O ao vivo à prova de bala — feito e por fazer (escrito a 20/12/2026)
+
+**Porque é que esta secção existe.** De 16 a 20/12/2026 decidiu-se e mudou-se tanto no ciclo ao vivo
+que o que faltava passou a viver só na conversa — e o dono, a 20/12: *"esta a chegar aquela altura em
+que foi decidido e alterado tanta coisa, que me esqueço do que colocámos em backlog"*. O **desenho**
+está na Decisão 9 do [02-arquitetura-e-stack.md](02-arquitetura-e-stack.md); aqui fica **o que falta,
+por ordem**, e quem decide o quê.
+
+O pedido que manda nisto é o de 19/12: o ao vivo tem de ser *"BULLET-PROOF"* — nenhum jogo a meio sem
+actualizações, nenhum jogo que não aparece a começar, nenhuma classificação mal calculada. E a regra
+que o acompanha: **nenhuma mudança ao ciclo ao vivo vai a produção sem o ensaio de avarias passar no
+DEV e um dia inteiro do DEV igual a produção**.
+
+### O caminho da recolha (Decisão 9)
+
+| | O quê | Estado a 20/12 |
+|---|---|---|
+| 1, 2a, 3 | um objecto por fonte, voltas curtas de 30 s no DEV, ensaio de avarias | ✅ feitos; **o ensaio 3 passou** |
+| 2b.1 | a volta em JavaScript, igual à de Python byte a byte | ✅ #387 |
+| 2b.2 | a volta dentro do objecto do DEV, sem contentor de pé nos jogos | **#390** — testa-se a 21/12 (2 jogos) |
+| — | o despertador que ficava por marcar depois de um ensaio (21:31 de 20/12) | **#391** |
+| 2b.3 | o fecho de cada prova no contentor, chamado pelo objecto quando um jogo acaba | por fazer; o #390 já diz que provas fecharam |
+| — | o leitor da ficha em JavaScript sobre as fichas brutas que o DEV guarda (`brutas/` no balde de testes) | por verificar |
+| — | o ensaio de avarias com as voltas no objecto, e um dia inteiro do DEV igual a produção | os primeiros dias cheios são **9 e 10/01/2027** (27 e 32 jogos) |
+| — | **produção passa para as voltas** | **decisão do dono**, só depois da linha anterior |
+| depois | **um só recolhedor**: uma peça fala com a APL, com a configuração dentro, e entrega aos dois ambientes; e o objecto da FPP | pedido do dono a 20/12; o DEV nunca duplica pedidos à APL |
+
+**O modo automático do DEV fica ligado** desde 20/12, por decisão do dono, para testar o #390 com
+jogos. O preço é a APL receber em duplicado os jogos que o DEV segue — até ao recolhedor único, é a
+única coisa nesta tabela que custa pedidos a mais. A proposta é desligá-lo quando o dia igual a
+produção estiver medido; quem decide é o dono.
+
+### O que o dia 20/12 mostrou, e ficou resolvido ou registado
+
+- O contentor do DEV morreu no tecto das 6 h (16:38, saída 137, ~47 s sem voltas). **Deixa de
+  importar com o #390**: nas voltas do objecto o contentor não está de pé.
+- Duas "fichas por ler" no DEV (14:45 e 15:01), recuperadas na volta seguinte, **sem motivo
+  registado**. O #390 passa a guardar o motivo de cada uma.
+- Em produção, o ciclo longo pára ~3,5 min em cada ronda depois dos jogos e 10 min a cada 5 h de
+  bloco — é o que as voltas curtas vêm resolver, e a comparação do dia mede-o.
+
+### A entrega para produção
+
+O `dev` estava **273 commits à frente** do `main` a 20/12, e a entrega de 21/12 estava à espera do
+ensaio de avarias (passou) e do dia igual a produção (por medir). **Se ela sai, e com o quê, é
+decisão do dono.** O código das voltas no objecto vai nela adormecido: o `wrangler.producao.toml`
+não liga o balde.
+
+### Fora do ao vivo, para não se perder
+
+- **O grupo "Já, a seguir" da auditoria de 29/11** (secção acima): F4, F1, U1, F7, T13.
+- **PRs parados**: #316 (o repositório fecha-se), #192 (catálogo de componentes), #178 (a previsão
+  do pré-jogo, em rascunho) e quatro do dependabot.
+- **As ideias de melhor custo-valor**: I1, alertas de mudança de hora ou pavilhão, que não custa um
+  pedido à APL; I5, Web Push, que muda a política de privacidade.
+- **[00-onde-retomar.md](00-onde-retomar.md) está parado em 13/10/2026** e diz coisas que já não são
+  verdade. Reescrevê-lo quando o ao vivo assentar.
+
 ## Próximo incremento (revisto a 05/10/2026)
 
 A lista que estava aqui — publicar no Cloudflare, ecrã de equipa, quadro de marcadores,
@@ -4216,7 +4274,7 @@ O que falta, por ordem de valor e não de esforço:
 **A ordem importa mais do que a lista.** O 1 muda o que vale a pena fazer a seguir; tudo o
 resto é adivinhar o que as pessoas vão precisar.
 
-**À frente de tudo isto está o grupo "Já, a seguir" da auditoria de 29/11** (secção acima).
+**À frente de tudo isto está o ao vivo à prova de bala** (secção acima, de 20/12/2026), e depois o grupo "Já, a seguir" da auditoria de 29/11 (secção acima).
 O R1 que se lê a seguir fechou-se nesse dia, como T3.
 
 **À frente de tudo isto estão o R4 e o R1**, do review externo de 16/10 — uma promessa de
