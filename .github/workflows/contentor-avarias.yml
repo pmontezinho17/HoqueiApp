@@ -1,0 +1,44 @@
+name: DEV · Ensaio de avarias
+
+# O ensaio de avarias do ao vivo (20/12/2026): três jogos simulados, oito avarias marcadas — uma
+# ficha que não vem, a APL lenta e em baixo, o R2 a recusar, o processo morto, o contentor
+# destruído, o objecto do Worker reiniciado, o ciclo encravado — e o veredicto: nenhum jogo mais
+# tempo sem actualização do que o permitido, e cada avaria com rasto no /estado. A tabela inteira
+# está no `scripts/ensaio_avarias.py`.
+#
+# **Zero pedidos à APL**, e ~50 min de um segundo contentor. Corre numa instância à parte do
+# objecto do DEV, por isso pode correr com o DEV a seguir jogos.
+#
+# **Corre-se antes de cada entrega que toque no ciclo ao vivo** (decisão do dono a 19/12/2026): a
+# do dia 21/12 esperou por ele. Só no DEV: em produção o caminho do ensaio não existe.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ensaio-avarias
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ensaio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: O ensaio
+        working-directory: scraper
+        env:
+          CHAVE_CONTENTOR: ${{ secrets.CHAVE_CONTENTOR }}
+        run: uv run python ../scripts/ensaio_avarias.py --saida ../relatorio.json --registo ../ensaio.log
+      - name: O relatório fica guardado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ensaio-avarias
+          path: |
+            relatorio.json
+            ensaio.log

@@ -181,6 +181,24 @@ export function vigiar(ultimo, progresso, pulso, agora) {
   return null;
 }
 
+/**
+ * **Uma corrida que trabalhou e acabou relança-se já; só a que saiu logo espera** (20/12/2026).
+ * Devolve o instante antes do qual não se relança, ou 0.
+ *
+ * A pausa de 10 min existe para um contentor que sai ao arrancar — sem arquivo, um erro no
+ * arranque — não ser relançado de 5 em 5 s a noite inteira. Até 20/12 apanhava toda a corrida do
+ * ao vivo que acabasse, e por isso um processo morto, uma corrida que desistia depois de 10 voltas
+ * a falhar, ou o tecto das 5 h deixavam os jogos que ainda decorriam 10 min sem ninguém. Visto a
+ * ler o código para o ensaio de avarias, antes de acontecer num jogo.
+ */
+export const CORRIDA_CURTA_MS = 3 * MIN;
+export function pausaAntesDeRelancar(ultimo) {
+  if (ultimo?.tarefa !== 'aovivo' || !ultimo.fim || ultimo.fechada_por === 'vigia') return 0;
+  const durou = Date.parse(ultimo.fim) - Date.parse(ultimo.inicio ?? '');
+  if (durou >= CORRIDA_CURTA_MS) return 0;
+  return Date.parse(ultimo.fim) + PULSO_MS;
+}
+
 /** o arranque do contentor não tem promessa; antes disto, `running` a falso ainda pode ser o arranque */
 export const ARRANCAR_MS = 2 * MIN;
 
@@ -413,12 +431,148 @@ export const ERROS_MAX = 30;
 /** Um aviso de volta que falhou, como fica na lista `erros` do `/estado`. */
 export function erroDaVolta(p, em) {
   if (p?.fim !== undefined) return null;               // o aviso final repete o último erro
-  if (!p?.erro && Array.isArray(p?.por_ler) && p.por_ler.length) {
-    // a volta correu, mas houve fichas que não vieram (19/12/2026): ficam para a volta seguinte
-    return { em, volta: p.volta ?? null, erro: `fichas por ler nesta volta: ${p.por_ler.slice(0, 20).join(', ')}`,
-      onde: 'cli aovivo', falhas_seguidas: null };
+  const porLer = Array.isArray(p?.por_ler) ? p.por_ler : [];
+  const porEnviar = Array.isArray(p?.por_enviar) ? p.por_enviar : [];
+  if (!p?.erro && (porLer.length || porEnviar.length)) {
+    // a volta correu, mas houve fichas que não vieram (19/12/2026), ou ficheiros que o R2 recusou
+    // (20/12/2026): uns e outros ficam para a volta seguinte, e aqui fica dito quais
+    const partes = [
+      porLer.length && `fichas por ler nesta volta: ${porLer.slice(0, 20).join(', ')}`,
+      porEnviar.length && `ficheiros por enviar ao R2: ${porEnviar.slice(0, 5).join(', ')}${porEnviar.length > 5 ? ` e mais ${porEnviar.length - 5}` : ''}`,
+    ].filter(Boolean);
+    return { em, volta: p.volta ?? null, erro: partes.join('; '),
+      onde: porLer.length ? 'cli aovivo' : 'contentor: envio ao R2', falhas_seguidas: null };
   }
   if (!p?.erro) return null;
   return { em, volta: p.volta ?? null, erro: String(p.erro).slice(0, ERRO_MAX), onde: p.onde ?? null,
     falhas_seguidas: p.falhas_seguidas ?? null };
+}
+
+// ─── o ensaio de avarias (20/12/2026) ─────────────────────────────────────────────────────────
+
+/**
+ * **O ensaio de avarias corre numa segunda instância do objecto do DEV, com este nome.** Tem o seu
+ * despertador, o seu vigia e o seu contentor, e por isso corre ao lado dos jogos que o DEV esteja
+ * a seguir, sem lhes tocar. O que muda está no contentor (`scraper/src/hoquei/avarias.py`): a APL
+ * é simulada, e o balde tem outro prefixo. Em produção, o caminho não existe.
+ */
+export const ENSAIO_AVARIAS = 'ensaio-avarias';
+/** quantas linhas o registo do ensaio guarda: uma hora de voltas e pulsos cabe com folga */
+export const REGISTO_MAX = 2000;
+const TIPOS_DE_AVARIA = new Set(['ficha_erro', 'ficha_lenta', 'apl_em_baixo', 'r2_falha', 'morrer', 'encravar',
+  'destruir', 'reiniciar']);
+
+/** O ambiente da tarefa; no ensaio, com o endereço da instância dele e a configuração. */
+export function ambienteDaTarefa(tarefa, env, ensaio) {
+  const base = tarefa.ambiente(env);
+  if (!ensaio) return base;
+  const a = ambiente(env);
+  if (a.nome === 'producao') throw new Error('o ensaio de avarias não corre em produção');
+  return { ...base, WORKER: `${a.ENDERECO}/${ENSAIO_AVARIAS}`, ENSAIO_AVARIAS: JSON.stringify(ensaio) };
+}
+
+/** A configuração de um ensaio, ou um erro a dizer o que está mal. */
+export function ensaioValido(corpo) {
+  const t0 = Date.parse(corpo?.t0);
+  if (Number.isNaN(t0)) throw new Error('t0: a hora de início do ensaio');
+  const jogos = planoValido({ jogos: corpo?.jogos }).map((j, i) => {
+    const d = Number(corpo.jogos[i].duracao_min ?? 30);
+    if (!(d >= 4 && d <= 120)) throw new Error(`duracao_min do ${j.id}: de 4 a 120`);
+    return { ...j, duracao_min: d };
+  });
+  const avarias = (corpo?.avarias ?? []).map((a) => {
+    if (!TIPOS_DE_AVARIA.has(a?.tipo) || typeof a?.nome !== 'string' || !Number.isFinite(a?.de_min)
+        || !Number.isFinite(a?.limite_s)) {
+      throw new Error(`avaria inválida (tipo, nome, de_min e limite_s): ${JSON.stringify(a)}`);
+    }
+    return { ...a, ate_min: a.ate_min ?? a.de_min + 1 };
+  });
+  return { t0: new Date(t0).toISOString(), jogos, avarias };
+}
+
+/** Uma linha do registo do ensaio: o que cada volta leu e o que cada pulso disse. */
+export function linhaDoRegisto(em, p) {
+  if (p && 'parado_s' in p && !('volta' in p)) return { em, parado_s: p.parado_s };
+  return { em, volta: p?.volta ?? null, lidos: p?.lidos ?? [], por_ler: p?.por_ler ?? [],
+    por_enviar: p?.por_enviar ?? [], ...(p?.erro && { erro: String(p.erro).slice(0, 200) }),
+    ...(p?.fim !== undefined && { fim: p.fim }), ...(p?.terminados && { terminados: p.terminados }) };
+}
+
+/** o buraco que uma volta normal deixa: 30 s de compasso, mais a volta, mais folga */
+export const BURACO_NORMAL_S = 75;
+
+/**
+ * **O veredicto do ensaio**, a partir do registo. Função pura: decide-se aqui, testa-se em Node.
+ *
+ * Para cada jogo, o buraco é o tempo entre duas voltas que o leram e o enviaram — do apito inicial
+ * à primeira, e da última ao "terminado". Um buraco passa se for de até `BURACO_NORMAL_S`, ou até
+ * ao `limite_s` de uma avaria cuja janela ele toque e que diga respeito ao jogo. E cada avaria tem
+ * de ter deixado rasto no `/estado`, com o sítio e a hora: uma avaria que só se vê no buraco é uma
+ * avaria que ninguém consegue explicar depois.
+ */
+export function veredictoDoEnsaio({ config, registo, historico, erros }) {
+  const t0 = Date.parse(config.t0);
+  const janela = (a) => [t0 + a.de_min * MIN, t0 + (a.ate_min ?? a.de_min + 1) * MIN];
+  const voltas = (registo ?? []).filter((r) => r.volta !== undefined && r.volta !== null && r.fim === undefined);
+  const jogos = config.jogos.map((j) => {
+    const inicio = Date.parse(j.inicio), fim = inicio + j.duracao_min * MIN;
+    const chave = `match/${j.id}.json`;
+    const lido = voltas.filter((r) => r.lidos?.includes(j.id) && !r.por_enviar?.some((k) => k.endsWith(chave)))
+      .map((r) => Date.parse(r.em)).sort((a, b) => a - b);
+    const depois = lido.filter((t) => t > inicio);
+    const terminado = depois.find((t) => t >= fim);
+    const pontos = [inicio, ...depois.filter((t) => t < fim), ...(terminado ? [terminado] : [])];
+    let pior = { s: 0, de: null, ate: null, permitido_s: BURACO_NORMAL_S, culpa: null };
+    let ok = !!terminado;
+    for (let i = 1; i < pontos.length; i++) {
+      const [a, b] = [pontos[i - 1], pontos[i]];
+      const s = Math.round((b - a) / 1000);
+      let permitido = BURACO_NORMAL_S, culpa = null;
+      for (const av of config.avarias) {
+        const [de, ate] = janela(av);
+        // `todos`: a avaria é de um jogo, mas leva os outros com ela — uma ficha lenta é a APL a
+        // não responder, e a volta salta o resto (`fonte.a_fonte_esta_mal`)
+        if (av.jogo !== undefined && !av.todos && Number(av.jogo) !== j.id) continue;
+        if (a < ate && b > de && av.limite_s > permitido) { permitido = av.limite_s; culpa = av.nome; }
+      }
+      if (s > permitido) ok = false;
+      if (s - permitido > pior.s - pior.permitido_s) {
+        pior = { s, de: new Date(a).toISOString(), ate: new Date(b).toISOString(), permitido_s: permitido, culpa };
+      }
+    }
+    return { id: j.id, ok, terminado: !!terminado, voltas_que_o_leram: depois.length, pior_buraco: pior };
+  });
+  const rasto = (de, ate, f) => [...(erros ?? []).map((e) => ({ ...e, _t: Date.parse(e.em) })),
+    ...(historico ?? []).map((h) => ({ ...h, _t: Date.parse(h.fim ?? h.inicio) }))]
+    .filter((x) => x._t >= de && x._t <= ate && f(x));
+  const ESPERADO = {
+    ficha_erro: (x) => /fichas por ler/.test(x.erro ?? ''),
+    ficha_lenta: (x) => /fichas por ler/.test(x.erro ?? ''),
+    apl_em_baixo: (x) => /fichas por ler/.test(x.erro ?? ''),
+    r2_falha: (x) => /ficheiros por enviar ao R2/.test(x.erro ?? ''),
+    morrer: (x) => x.tarefa === 'aovivo' && x.estado !== 'acabou',
+    destruir: (x) => x.tarefa === 'aovivo' && x.estado !== 'acabou',
+    reiniciar: (x) => (x.reinicios ?? 0) > 0,
+    encravar: (x) => x.fechada_por === 'vigia' && /parado/.test(x.erro ?? ''),
+  };
+  const avarias = config.avarias.map((av) => {
+    const [de, ate] = janela(av);
+    // o rasto de um reinício só se escreve quando a corrida acaba: procura-se até ao fim do ensaio
+    const ateRasto = av.tipo === 'reiniciar' ? Infinity : ate + 10 * MIN;
+    const achado = rasto(de - 30 * 1000, ateRasto, ESPERADO[av.tipo] ?? (() => false));
+    return { nome: av.nome, tipo: av.tipo, rasto: achado.length > 0,
+      exemplo: achado[0] ? (achado[0].erro ?? achado[0].estado ?? null) : null };
+  });
+  const parados = (registo ?? []).filter((r) => typeof r.parado_s === 'number' && !config.avarias.some((av) => {
+    const [de] = janela(av);
+    return av.tipo === 'encravar' && Date.parse(r.em) >= de && Date.parse(r.em) <= de + (av.limite_s ?? 0) * 1000;
+  })).map((r) => r.parado_s);
+  const apl = (erros ?? []).filter((e) => /não pede nada à APL/.test(e.erro ?? ''));
+  return {
+    passou: jogos.every((j) => j.ok) && avarias.every((a) => a.rasto) && apl.length === 0,
+    jogos, avarias,
+    // o maior "parado" de um pulso fora do encravamento: diz quanto se pode apertar o `PARADO_S`
+    parado_max_s: parados.length ? Math.max(...parados) : null,
+    pedidos_a_apl: apl.length,
+  };
 }

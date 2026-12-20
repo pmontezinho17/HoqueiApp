@@ -1,4 +1,5 @@
-import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida, vigiar, corridaParada, corridaMorta, VIGIA_MS, faltaPlano } from './src/regras.js';
+import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida, vigiar, corridaParada, corridaMorta, VIGIA_MS, faltaPlano,
+  CORRIDA_CURTA_MS, ENSAIO_AVARIAS, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -341,6 +342,98 @@ await t('a ronda avisa o Worker, para o plano chegar mesmo sem o fim do exec', (
   const a = TAREFAS.ronda.ambiente({ OBJECTO: 'producao', R2_CONTA: 'c', R2_CHAVE_ID: 'i', R2_CHAVE_SEGREDO: 's', CHAVE_RONDAS: 'k', CHAVE: 'w' });
   assert.equal(a.CHAVE, 'w');
   assert.match(a.WORKER, /^https:\/\//);
+});
+
+await t('uma corrida que trabalhou e morreu relança-se já; só a que saiu logo espera 10 min', () => {
+  const i = '2026-12-20T15:00:00.000Z';
+  // o processo morreu 20 min depois de arrancar, com jogos a decorrer: nada de esperar
+  assert.equal(pausaAntesDeRelancar({ tarefa: 'aovivo', inicio: i, fim: '2026-12-20T15:20:00.000Z', estado: 'falhou' }), 0);
+  // o tecto das 5 h, a meio de um jogo: também não
+  assert.equal(pausaAntesDeRelancar({ tarefa: 'aovivo', inicio: i, fim: '2026-12-20T20:00:00.000Z', estado: 'acabou' }), 0);
+  // saiu ao fim de 40 s (sem arquivo, erro no arranque): espera, para não arrancar de 5 em 5 s
+  const curta = { tarefa: 'aovivo', inicio: i, fim: '2026-12-20T15:00:40.000Z', estado: 'falhou' };
+  assert.equal(pausaAntesDeRelancar(curta), Date.parse(curta.fim) + PULSO_MS);
+  assert.equal(pausaAntesDeRelancar({ ...curta, fechada_por: 'vigia' }), 0);
+  assert.equal(pausaAntesDeRelancar({ tarefa: 'ronda', inicio: i, fim: curta.fim }), 0);
+  assert.equal(CORRIDA_CURTA_MS, 3 * 60 * 1000);
+});
+
+await t('os ficheiros que o R2 recusou ficam nos erros, com o sítio', () => {
+  const e = erroDaVolta({ volta: 3, por_ler: [], por_enviar: ['v1/a/match/1.json'] }, 't');
+  assert.equal(e.erro, 'ficheiros por enviar ao R2: v1/a/match/1.json');
+  assert.equal(e.onde, 'contentor: envio ao R2');
+  const ambos = erroDaVolta({ volta: 3, por_ler: [7], por_enviar: ['a', 'b', 'c', 'd', 'e', 'f'] }, 't');
+  assert.equal(ambos.erro, 'fichas por ler nesta volta: 7; ficheiros por enviar ao R2: a, b, c, d, e e mais 1');
+  assert.equal(erroDaVolta({ volta: 3, por_ler: [], por_enviar: [] }, 't'), null);
+});
+
+await t('o ensaio de avarias fala com a sua instância, e não existe em produção', () => {
+  const env = { OBJECTO: 'dev', R2_CONTA: 'c', R2_CHAVE_ID: 'i', R2_CHAVE_SEGREDO: 's', CHAVE_RONDAS: 'k', CHAVE: 'w' };
+  const normal = ambienteDaTarefa(TAREFAS.aovivo, env, undefined);
+  assert.equal(normal.ENSAIO_AVARIAS, undefined);
+  const e = ambienteDaTarefa(TAREFAS.aovivo, env, { t0: 'x' });
+  assert.equal(e.WORKER, `${AMBIENTES.dev.ENDERECO}/${ENSAIO_AVARIAS}`);
+  assert.deepEqual(JSON.parse(e.ENSAIO_AVARIAS), { t0: 'x' });
+  assert.throws(() => ambienteDaTarefa(TAREFAS.aovivo, { ...env, OBJECTO: 'producao' }, { t0: 'x' }), /não corre em produção/);
+});
+
+await t('a configuração do ensaio recusa o que não percebe', () => {
+  const base = { t0: '2026-12-20T21:00:00Z', jogos: [{ id: 1, inicio: '2026-12-20T21:02:00Z', duracao_min: 40 }] };
+  const c = ensaioValido({ ...base, avarias: [{ nome: 'F5', tipo: 'morrer', de_min: 19, limite_s: 150 }] });
+  assert.equal(c.avarias[0].ate_min, 20);
+  assert.equal(c.jogos[0].duracao_min, 40);
+  assert.throws(() => ensaioValido({ ...base, avarias: [{ nome: 'X', tipo: 'apagar_tudo', de_min: 1, limite_s: 1 }] }), /avaria inválida/);
+  assert.throws(() => ensaioValido({ ...base, avarias: [{ nome: 'X', tipo: 'morrer', de_min: 1 }] }), /limite_s/);
+  assert.throws(() => ensaioValido({ t0: 'ontem', jogos: base.jogos }), /t0/);
+});
+
+// um ensaio de um jogo de 10 min, voltas de 30 em 30 s, com o processo morto ao minuto 5
+const ENS = { t0: '2026-12-20T21:00:00.000Z', jogos: [{ id: 7, inicio: '2026-12-20T21:00:00.000Z', duracao_min: 10 }],
+  avarias: [{ nome: 'F5', tipo: 'morrer', de_min: 5, ate_min: 6, limite_s: 150 }] };
+const seg = (s) => new Date(Date.parse(ENS.t0) + s * 1000).toISOString();
+const voltasDe = (segundos) => segundos.map((s, i) => linhaDoRegisto(seg(s), { volta: i + 1, lidos: [7], por_ler: [], por_enviar: [] }));
+const normais = [20, 50, 80, 110, 140, 170, 200, 230, 260, 290];
+const morte = { tarefa: 'aovivo', inicio: seg(-60), fim: seg(300), estado: 'falhou' };
+
+await t('o veredicto: buracos dentro dos limites, e cada avaria com rasto', () => {
+  // morreu aos 300 s, relançado, primeira volta aos 400 s (100 s de buraco, < 150), fim aos 610 s
+  const registo = voltasDe([...normais, 400, 430, 460, 490, 520, 550, 580, 610]);
+  const v = veredictoDoEnsaio({ config: ENS, registo, historico: [morte], erros: [] });
+  assert.equal(v.passou, true, JSON.stringify(v));
+  assert.equal(v.jogos[0].pior_buraco.s, 110);
+  assert.equal(v.jogos[0].pior_buraco.culpa, 'F5');
+});
+
+await t('o veredicto chumba um buraco maior do que o limite, e diz onde', () => {
+  const registo = voltasDe([...normais, 480, 510, 540, 570, 610]);
+  const v = veredictoDoEnsaio({ config: ENS, registo, historico: [morte], erros: [] });
+  assert.equal(v.passou, false);
+  assert.equal(v.jogos[0].pior_buraco.s, 190);
+  assert.equal(v.jogos[0].pior_buraco.de, seg(290));
+});
+
+await t('o veredicto chumba uma avaria sem rasto no /estado, e um jogo que nunca chegou ao fim', () => {
+  const registo = voltasDe([...normais, 400, 430, 460, 490, 520, 550, 580, 610]);
+  const semRasto = veredictoDoEnsaio({ config: ENS, registo, historico: [], erros: [] });
+  assert.equal(semRasto.passou, false);
+  assert.equal(semRasto.avarias[0].rasto, false);
+  const semFim = veredictoDoEnsaio({ config: ENS, registo: voltasDe([...normais, 400, 430, 460]), historico: [morte], erros: [] });
+  assert.equal(semFim.jogos[0].terminado, false);
+  assert.equal(semFim.passou, false);
+});
+
+await t('o veredicto não conta como lida uma volta que não conseguiu enviar o jogo ao R2', () => {
+  const registo = voltasDe([...normais, 400, 430, 460, 490, 520, 550, 580, 610]);
+  registo[3] = linhaDoRegisto(seg(110), { volta: 4, lidos: [7], por_ler: [], por_enviar: ['v1/x/match/7.json'] });
+  registo[4] = linhaDoRegisto(seg(140), { volta: 5, lidos: [7], por_ler: [], por_enviar: ['v1/x/match/7.json'] });
+  const v = veredictoDoEnsaio({ config: ENS, registo, historico: [morte], erros: [] });
+  assert.equal(v.jogos[0].ok, false);                  // 80 → 170: 90 s, sem avaria nenhuma a cobrir
+});
+
+await t('os pulsos entram no registo, e o maior parado fora do encravamento fica no veredicto', () => {
+  assert.deepEqual(linhaDoRegisto('t', { parado_s: 12 }), { em: 't', parado_s: 12 });
+  const registo = [...voltasDe([...normais, 400, 430, 460, 490, 520, 550, 580, 610]), linhaDoRegisto(seg(100), { parado_s: 41 })];
+  assert.equal(veredictoDoEnsaio({ config: ENS, registo, historico: [morte], erros: [] }).parado_max_s, 41);
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }

@@ -2,12 +2,17 @@ import { DurableObject } from 'cloudflare:workers';
 import {
   ERROS_MAX, ERRO_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, VIGIA_MS, ambiente, autorizado, corridaMorta, corridaParada, corridaPerdida, decidir, fimPeloAviso, reinicioDoObjecto, erroDaVolta, fimDoExec, vigiar,
   faltaPlano, juntarTerminados, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida,
+  ENSAIO_AVARIAS, REGISTO_MAX, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio,
 } from './regras.js';
 
 /**
  * Um só objecto, e por isso um só contentor de cada vez: a fonte aguenta um pedido por segundo, e
  * dois raspadores ao mesmo tempo eram o dobro (docs/02, Decisão 7, "Onde corre"). O ensaio, a
  * ronda e o ao vivo partilham-no, e um não arranca enquanto outro corre.
+ *
+ * **A excepção é o ensaio de avarias, só no DEV** (20/12/2026): uma segunda instância, com o nome
+ * `ENSAIO_AVARIAS`, e o seu contentor. Não pede nada à APL — a fonte dele é simulada —, e por isso
+ * não conta para a regra de um raspador de cada vez.
  *
  * **Na jurisdição da UE.** Medido a 04/12/2026: a instância arrancou em Milão.
  */
@@ -54,11 +59,13 @@ export class Raspador extends DurableObject {
     // um `monitor()` pendente é o que a documentação diz que mantém o objecto vivo enquanto o
     // contentor corre (lida a 03/12/2026); rejeita quando o `destroy` o pára, e isso é o fim normal
     this.ctx.waitUntil(c.monitor().catch(() => undefined));
-    this.ctx.waitUntil(this.correr(nome, tarefa, opcoes, inicio));
+    // no ensaio de avarias (só no DEV), o contentor fala com a instância dele e leva a configuração
+    const env = ambienteDaTarefa(tarefa, this.env, await this.ctx.storage.get('ensaio'));
+    this.ctx.waitUntil(this.correr(nome, tarefa, opcoes, inicio, env));
     return { estado: 'começou', tarefa: nome, inicio };
   }
 
-  async correr(nome, tarefa, opcoes, inicio) {
+  async correr(nome, tarefa, opcoes, inicio, env) {
     const c = this.ctx.container;
     let r;
     try {
@@ -66,7 +73,7 @@ export class Raspador extends DurableObject {
       // se espere; tenta-se de segundo a segundo, até 2 min. Uma recusa do `exec` quer dizer que o
       // processo não começou, e por isso repetir não corre a tarefa duas vezes.
       const p = await tentar(() => c.exec(tarefa.comando(opcoes, this.env),
-        { cwd: '/app/scraper', stdout: 'pipe', stderr: 'pipe', env: tarefa.ambiente(this.env) }));
+        { cwd: '/app/scraper', stdout: 'pipe', stderr: 'pipe', env }));
       const o = await p.output();
       const texto = (b) => new TextDecoder().decode(b);
       r = fimDoExec(inicio, new Date().toISOString(),
@@ -207,6 +214,7 @@ export class Raspador extends DurableObject {
         await this.ctx.storage.setAlarm(Date.now() + 5000);
       }
     }
+    await this.registar(em, p);
     // cada volta que falhou fica na lista, mesmo que a corrida continue e acabe bem
     const erro = erroDaVolta(p, em);
     if (erro) {
@@ -290,9 +298,7 @@ export class Raspador extends DurableObject {
     // balde, um erro no arranque, um jogo adiado que a ronda já não segue — seria relançado de 5
     // em 5 s pelo aviso do fim, a noite inteira. Ninguém pede nada à fonte nesse ciclo, mas cada
     // arranque é uma instância.
-    const ultimo = (await this.ctx.storage.get('ultimo')) ?? {};
-    const pausa = ultimo.tarefa === 'aovivo' && ultimo.fim && ultimo.fechada_por !== 'vigia'
-      ? Date.parse(ultimo.fim) + PULSO_MS : 0;
+    const pausa = pausaAntesDeRelancar((await this.ctx.storage.get('ultimo')) ?? {});
     if (d.lancar && Date.now() < pausa) {
       await this.ctx.storage.setAlarm(pausa);
       return;
@@ -321,7 +327,56 @@ export class Raspador extends DurableObject {
    */
   async pulso(corpo) {
     const parado_s = Number.isFinite(corpo?.parado_s) ? corpo.parado_s : null;
-    await this.ctx.storage.put('pulso', { em: new Date().toISOString(), parado_s });
+    const em = new Date().toISOString();
+    await this.ctx.storage.put('pulso', { em, parado_s });
+    await this.registar(em, { parado_s });
+  }
+
+  /** Só no ensaio de avarias: cada volta e cada pulso, para o veredicto medir os buracos. */
+  async registar(em, p) {
+    if (!(await this.ctx.storage.get('ensaio'))) return;
+    const registo = (await this.ctx.storage.get('registo')) ?? [];
+    await this.ctx.storage.put('registo', [...registo, linhaDoRegisto(em, p)].slice(-REGISTO_MAX));
+  }
+
+  /**
+   * **Começa um ensaio de avarias** nesta instância (`ENSAIO_AVARIAS`): apaga o que o anterior
+   * deixou, guarda a configuração e planeia os jogos dele. O resto é o despertador de sempre.
+   */
+  async comecarEnsaio(corpo) {
+    if (this.ctx.container.running) return { erro: 'o contentor do ensaio ainda está a correr: /parar primeiro' };
+    const config = ensaioValido(corpo);
+    await this.ctx.storage.deleteAll();
+    await this.ctx.storage.put('ensaio', config);
+    return { ...(await this.planear(config.jogos)), ensaio: config };
+  }
+
+  /**
+   * **As avarias da plataforma**, pedidas pelo `scripts/ensaio_avarias.py` à hora marcada:
+   * `destruir` pára o contentor sem dizer nada a ninguém, como a Cloudflare a despejá-lo;
+   * `reiniciar` reinicia este objecto, como uma publicação ou uma mudança de máquina a meio.
+   */
+  async avaria(tipo) {
+    if (!(await this.ctx.storage.get('ensaio'))) return { erro: 'não há ensaio a correr' };
+    if (tipo === 'destruir') {
+      await this.ctx.container.destroy().catch(() => undefined);
+      return { feito: tipo, em: new Date().toISOString() };
+    }
+    if (tipo === 'reiniciar') {
+      // o `abort` rebenta este pedido também: quem pediu recebe um erro, e isso é o sucesso
+      this.ctx.abort('ensaio de avarias: reinício pedido');
+    }
+    return { erro: `avaria desconhecida: ${tipo}` };
+  }
+
+  async relatorioDoEnsaio() {
+    const [config, registo, historico, erros, plano, progresso] = await Promise.all([
+      this.ctx.storage.get('ensaio'), this.ctx.storage.get('registo'), this.ctx.storage.get('historico'),
+      this.ctx.storage.get('erros'), this.ctx.storage.get('plano'), this.ctx.storage.get('progresso')]);
+    if (!config) return { erro: 'não há ensaio' };
+    return { acabou: !!plano?.acabou, terminados: progresso?.terminados ?? [],
+      veredicto: veredictoDoEnsaio({ config, registo, historico, erros }), config,
+      historico: historico ?? [], erros: erros ?? [], registo: registo ?? [] };
   }
 
   async ultimo() {
@@ -353,9 +408,12 @@ export default {
     if (!(await autorizado(pedido.headers.get('Authorization'), env.CHAVE))) {
       return new Response('sem chave\n', { status: 401 });
     }
-    const raspador = oRaspador(env);
     const { pathname } = new URL(pedido.url);
     const post = pedido.method === 'POST';
+    if (pathname === `/${ENSAIO_AVARIAS}` || pathname.startsWith(`/${ENSAIO_AVARIAS}/`)) {
+      return doEnsaio(pedido, env, pathname.slice(ENSAIO_AVARIAS.length + 1) || '/', post);
+    }
+    const raspador = oRaspador(env);
     if (post && pathname === '/aovivo') {
       let jogos;
       try { jogos = planoValido(await pedido.json()); }
@@ -405,6 +463,29 @@ export default {
  * o único objecto de cada ambiente, na UE: um contentor de cada vez contra a fonte. O de DEV
  * chama-se `dev` desde 03/12/2026, e o nome não muda — mudá-lo era um objecto novo, sem o estado.
  */
+/**
+ * **As portas do ensaio de avarias** (20/12/2026), todas na instância `ENSAIO_AVARIAS`. Só no DEV:
+ * em produção o caminho responde 404, e o `ambienteDaTarefa` recusa na mesma se lá chegasse.
+ */
+async function doEnsaio(pedido, env, caminho, post) {
+  if (ambiente(env).nome === 'producao') return new Response('nada aqui\n', { status: 404 });
+  const r = env.RASPADOR.get(env.RASPADOR.jurisdiction('eu').idFromName(ENSAIO_AVARIAS));
+  const corpo = post ? await pedido.json().catch(() => null) : null;
+  try {
+    if (post && caminho === '/comecar') return Response.json(await r.comecarEnsaio(corpo));
+    if (post && caminho === '/avaria') return Response.json(await r.avaria(corpo?.tipo));
+    if (post && caminho === '/parar') return Response.json(await r.cancelar());
+    if (post && caminho === '/progresso') { await r.progresso(corpo ?? {}); return new Response(null, { status: 204 }); }
+    if (post && caminho === '/pulso') { await r.pulso(corpo); return new Response(null, { status: 204 }); }
+    if (caminho === '/estado') return Response.json(await r.ultimo());
+    if (caminho === '/relatorio') return Response.json(await r.relatorioDoEnsaio());
+  } catch (e) {
+    // o `reiniciar` acaba sempre aqui: o objecto reiniciou a meio do pedido
+    return Response.json({ erro: String(e?.message ?? e) }, { status: 500 });
+  }
+  return new Response('nada aqui\n', { status: 404 });
+}
+
 function oRaspador(env) {
   return env.RASPADOR.get(env.RASPADOR.jurisdiction('eu').idFromName(ambiente(env).nome));
 }

@@ -675,12 +675,28 @@ num `lite` de 256 MiB. Por isso a correcção não aposta numa das duas:
 | uma ficha não leva a volta | no `cli aovivo`, uma ficha que falha fica para a volta seguinte e os outros jogos seguem; com a APL em baixo (rede, 429, 5xx) o resto da volta não se pede; 1 tentativa e 10 s por ficha em vez de 3 e 30 s; e uma ficha igual com a agenda atrasada corrige a agenda e o calendário | até 19/12 a primeira ficha que falhasse rebentava o comando: os jogos seguintes ficavam parados, e o resultado de um jogo já escrito ficava novo na ficha e velho na lista e na tabela calculada até à noite. No `scripts/aovivo.sh` das Actions, a saída sem `a_decorrer=` dava o dia por acabado |
 | R2 igual ao arquivo | no arranque de cada corrida do ao vivo e no fim de cada ronda, o que falta ou difere no R2 envia-se (`reconciliar`, por md5, sem apagar nada); e o ao vivo volta a tentar na volta seguinte o que não conseguiu enviar | até 19/12 um envio que falhasse nunca mais se repetia — a volta seguinte já via o ficheiro no retrato —, e o site ficava com uma tabela velha ou um jogo "a decorrer" até à próxima jornada. 0 pedidos à APL; ~3 listagens ao R2 |
 | plano de amanhã | uma ronda que falha deixa o plano tirado da agenda que já estava no arquivo (0 pedidos), a ronda manda-o também pelo aviso final e leva o pulso, e às 07:00 UTC o Worker repete a ronda da noite **só** se nenhuma entregou plano nas últimas 12 h (`faltaPlano`) | até 19/12 uma ronda da noite falhada deixava o plano de ontem, e o dia seguinte inteiro ficava sem ao vivo, sem aviso. Custo: 0 pedidos nos dias normais; nos outros, os de uma ronda da noite (1 a ~80) |
+| relançar já | uma corrida do ao vivo que trabalhou e acabou — processo morto, 10 voltas a falhar, o tecto das 5 h — relança-se logo; a pausa de 10 min fica só para a que saiu nos primeiros 3 min (`pausaAntesDeRelancar`) | até 20/12 qualquer fim esperava 10 min, com jogos a decorrer; visto a ler o código para o ensaio de avarias |
+| o que cada volta fez | o `cli aovivo` diz quem leu (`lidos=`), e cada aviso de volta leva também o que o R2 recusou (`por_enviar`), que fica nos `erros` do `/estado` com o sítio | sem isto, um jogo parado e um ficheiro por enviar só se viam a olhar para o site |
 
 No `dev` a ronda depois dos jogos já não existe (A6), mas há outros passos longos dentro do ciclo: o
 início do bloco, quando a agenda mudou e pede uma ronda (A3), e a tabela depois do último jogo de uma
 prova, que é um `publicar` a partir do disco — 4 a 16 s no portátil, dezenas de segundos num `lite`
 (A5). As 2 corridas do DEV que se perderam a 17/12 não se mediram ao minuto, e por isso não se afirma
 que foram estes passos; o pulso cobre-os de qualquer maneira.
+
+**O ensaio de avarias (20/12/2026).** O que está acima diz o que cada peça faz; não prova que o
+conjunto aguenta. Por decisão do dono a 19/12, nenhuma entrega que toque no ciclo ao vivo sai do
+`dev` sem passar o "DEV · Ensaio de avarias" (`scripts/ensaio_avarias.py`, que tem a linha do tempo
+e os limites). É o ciclo verdadeiro — o objecto do Worker, o despertador, o vigia, o contentor, o
+`contentor.aovivo` e o `cli aovivo` — numa segunda instância do objecto do DEV (`ENSAIO_AVARIAS`),
+com três diferenças, todas em `scraper/src/hoquei/avarias.py`: a APL é simulada (zero pedidos, e o
+contentor recusa qualquer pedido ao anfitrião dela), o balde tem o prefixo `ensaio-avarias/`, e há
+oito avarias marcadas ao minuto. O veredicto (`veredictoDoEnsaio`) mede, jogo a jogo, o tempo entre
+duas voltas que o leram e enviaram, e exige que cada avaria tenha deixado rasto no `/estado`.
+
+O que não reproduz, e fica escrito: a APL verdadeira (as fichas simuladas são JSON, e não a página
+da fonte), a memória de um dia inteiro (o ensaio dura ~50 min), e o despejo do objecto pela
+Cloudflare — o `reiniciar` é um `ctx.abort()`, que é o mais parecido que se pode pedir.
 
 **E um limite conhecido: os emblemas novos.** Um clube que apareça pela primeira vez traz o
 emblema para o arquivo do balde, mas os emblemas são ficheiros do site, e o site só os leva quando

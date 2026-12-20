@@ -23,6 +23,10 @@ head_sampling_rate = 1
 
 [[containers]]
 name = "raspador"
+# **Dois de uma vez, no DEV** (20/12/2026): o do objecto do DEV e o do ensaio de avarias, que corre
+# numa instância à parte para não tocar nos jogos que o DEV esteja a seguir. Em produção fica o que
+# estava.
+max_instances = 2
 scheduling_policy = "durable_object"
 
 # A imagem constrói-se a partir da raiz do repositório, com o `Dockerfile` do `contentor/`: é a
