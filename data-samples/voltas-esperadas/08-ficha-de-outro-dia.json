@@ -1,0 +1,28 @@
+{
+ "descricao": "O jogo é hoje e a APL ainda serve a ficha de quando ele estava marcado: nada se escreve.",
+ "agora": "2026-09-26T18:30:00+01:00",
+ "opcoes": {
+  "ronda": 1,
+  "so_jogos": null
+ },
+ "paginas": {
+  "1001": {
+   "amostra": "apl-ficha-seniores-terminado.html"
+  }
+ },
+ "antes": {
+  "agenda.json": "{\"jogos\": [{\"id\": 1001, \"data\": \"2026-09-26\", \"hora\": \"18:00\", \"casa\": \"FSE/AJ SALESIANA\", \"fora\": \"GRF MURCHES\", \"gc\": null, \"gf\": null, \"recinto\": \"PAV. MUNICIPAL\", \"comp\": 50, \"prova\": \"CAMP. REG. SENIORES - SERIE A\", \"cat\": \"SENIORES MASCULINOS\", \"jornada\": \"3ª JORNADA\", \"grupo_id\": \"seniores--camp-reg\", \"grupo_nome\": \"CAMP. REG. SENIORES\", \"serie\": \"A\"}]}",
+  "meta.json": "{\n \"generated_at\": \"2026-09-19T17:00:00+00:00\",\n \"tenant\": \"aplisboa\",\n \"temporada_id\": 5,\n \"pedidos_fonte\": 3,\n \"pedidos_falhados\": 0,\n \"pedidos_por_tipo\": {\n  \"ficha\": 3\n },\n \"pedidos_dia\": {\n  \"dia\": \"2026-09-19\",\n  \"por_tipo\": {\n   \"calendario\": 40,\n   \"ficha\": 12\n  },\n  \"total\": 52\n },\n \"tabelas_incompletas\": []\n}",
+  "competitions.json": "{\"temporada_id\": 5, \"competicoes\": []}",
+  "comp/50.json": "{\n \"competicao\": {\n  \"id\": 50,\n  \"nome\": \"CAMP. REG. SENIORES - SERIE A\",\n  \"categoria\": \"SENIORES MASCULINOS\"\n },\n \"competicao_id\": 50,\n \"temporada_id\": 5,\n \"equipas\": [],\n \"jogos\": [\n  {\n   \"id\": 1001,\n   \"numero\": \"1\",\n   \"grupo\": \"A\",\n   \"jornada\": \"3ª JORNADA\",\n   \"data\": \"2026-09-26\",\n   \"hora\": \"18:00:00\",\n   \"casa\": \"FSE/AJ SALESIANA\",\n   \"fora\": \"GRF MURCHES\",\n   \"golos_casa\": null,\n   \"golos_fora\": null,\n   \"recinto\": \"PAV. MUNICIPAL\",\n   \"ao_vivo\": false\n  }\n ],\n \"classificacao\": [\n  {\n   \"grupo\": \"A\",\n   \"linhas\": []\n  }\n ]\n}"
+ },
+ "codigo": 0,
+ "depois": {},
+ "linhas": {
+  "a_decorrer": "1",
+  "por_ler": "",
+  "lidos": "1001",
+  "por_vir": "0",
+  "proximo": ""
+ }
+}
