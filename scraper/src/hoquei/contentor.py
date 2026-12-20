@@ -90,6 +90,118 @@ def trazer_do_objecto(balde, raiz: pathlib.Path, ambiente=None) -> list[str]:
     return levados
 
 
+#: os ficheiros que o objecto também escreve a cada volta: o fecho não os envia, devolve o que mudou neles
+PARTILHADOS = ("agenda.json", "meta.json")
+
+
+def _partilhado(chave: str) -> bool:
+    """`chave` relativa ao `PREFIXO`."""
+    return chave in PARTILHADOS or (chave.startswith("comp/") and chave.count("/") == 1)
+
+
+def remendos(antes: dict[str, dict], depois: dict[str, dict]) -> dict:
+    """**O que o fecho mudou nos ficheiros partilhados, campo a campo.** Função pura.
+
+    `antes` e `depois`: chave → conteúdo lido, só dos partilhados. Num calendário, os campos de topo
+    que mudaram menos os `jogos`, que são do objecto; na agenda, os campos de cada jogo que mudaram
+    (o Mérito, o boletim); no `meta.json`, só as `tabelas_incompletas`. Um campo que desaparece não
+    se remenda: nenhum passo do fecho apaga campos.
+    """
+    fora: dict = {}
+    for k, d in depois.items():
+        a = antes.get(k) or {}
+        if k == "agenda.json":
+            velhos = {j.get("id"): j for j in a.get("jogos") or []}
+            por_jogo = {}
+            for j in d.get("jogos") or []:
+                v = velhos.get(j.get("id")) or {}
+                mud = {c: x for c, x in j.items() if v.get(c) != x}
+                if mud and j.get("id") is not None:
+                    por_jogo[str(j["id"])] = mud
+            if por_jogo:
+                fora[k] = {"jogos": por_jogo}
+        elif k == "meta.json":
+            if d.get("tabelas_incompletas") != a.get("tabelas_incompletas"):
+                fora[k] = {"tabelas_incompletas": d.get("tabelas_incompletas")}
+        else:
+            mud = {c: x for c, x in d.items() if c != "jogos" and a.get(c) != x}
+            if mud:
+                fora[k] = mud
+    return fora
+
+
+def fecho(balde, raiz: pathlib.Path, provas: list[int], fichas: list[int], *, acabados=(),
+          intervalo: float = 2.0, correr=None) -> dict:
+    """**O fecho dos jogos que acabaram, chamado pelo objecto** (20/12/2026, passo 2b.3 da Decisão 9).
+
+    Com as voltas no objecto, o contentor arranca só quando um jogo acaba: o fecho das provas desses
+    jogos (`cli fechar` — a tabela da fonte depois do último jogo da prova hoje, a nossa e os
+    marcadores) e as fichas à espera do boletim (`cli fichas`, de 10 em 10 min, quatro vezes no
+    máximo, como no ciclo longo). Decisão do dono a 20/12: os marcadores só no fim do jogo, e não a
+    cada golo como no ciclo longo — ficam na ficha, que continua ao vivo.
+
+    **Dois escritores, e nenhum apaga o outro.** Enquanto isto corre, o objecto continua a fazer
+    voltas aos jogos que ainda decorrem, e escreve o calendário da prova, a agenda e o `meta.json`.
+    Por isso estes três não se enviam daqui: devolvem-se os campos que mudaram (`remendos`), e é o
+    objecto que os aplica por cima do que está no balde, entre duas voltas. O resto — os marcadores, o
+    Mérito, as fichas dos jogos acabados — é só deste passo, e vai directo ao balde. **O arquivo não
+    se guarda**: as voltas escrevem durante o fecho, e só a ronda, que corre sozinha, o pode guardar
+    sem ficar para trás. Por isso as chaves enviadas voltam ao objecto, para a lista dele.
+
+    Custo para a APL: no máximo uma tabela por prova (depois do último jogo dela hoje, onde a fonte
+    publica) e uma ficha por jogo acabado de cada vez — o que o ciclo longo já pedia.
+    """
+    correr = correr or cli.main
+    t0 = time.monotonic()
+    arquivo = balde.obter(ESTADO)
+    if arquivo is None:
+        return {"codigo": 3, "erro": f"o balde não tem {ESTADO}", "onde": "fecho: arranque"}
+    abrir(arquivo, raiz)
+    trazer_do_objecto(balde, raiz)
+    destino = raiz / PREFIXO
+
+    def partilhados() -> dict[str, dict]:
+        lidos = {}
+        for k in [*PARTILHADOS, *(f"comp/{c.name}" for c in sorted((destino / "comp").glob("*.json")))]:
+            try:
+                lidos[k] = json.loads((destino / k).read_text())
+            except (OSError, json.JSONDecodeError):
+                continue
+        return lidos
+
+    antes_dos = partilhados()
+    antes = r2.retrato(raiz, PREFIXO)
+    codigo = 0
+    if provas:
+        codigo = correr(["fechar", "--tenant", "aplisboa", "--destino", str(destino),
+                         "--provas", ",".join(str(p) for p in provas), "--intervalo", str(intervalo)])
+    if fichas and codigo == 0:
+        codigo = correr(["fichas", "--tenant", "aplisboa", "--destino", str(destino),
+                         "--ids", ",".join(str(i) for i in fichas), "--intervalo", str(intervalo)])
+    # as tabelas incompletas mudam quando muda uma tabela, e é aqui que elas mudam (ver `cli`)
+    meta_f = destino / "meta.json"
+    if meta_f.exists():
+        from . import tabelas_incompletas
+        meta = json.loads(meta_f.read_text())
+        meta["tabelas_incompletas"] = tabelas_incompletas.no_disco(destino)
+        meta_f.write_text(json.dumps(meta, ensure_ascii=False, indent=1))
+    mudaram = [k[len(PREFIXO) + 1:] for k in r2.a_enviar(r2.retrato(raiz, PREFIXO), antes)]
+    proprios = [k for k in mudaram if not _partilhado(k)]
+    falhados = r2.enviar(balde, raiz, [f"{PREFIXO}/{k}" for k in proprios])
+    falhados_rel = sorted(k[len(PREFIXO) + 1:] for k in falhados)
+    return {
+        "codigo": codigo if codigo else (1 if falhados else 0),
+        **({"erro": f"o cli saiu com {codigo}", "onde": "contentor: fecho"} if codigo else {}),
+        "provas": provas, "fichas": fichas,
+        "enviados": sorted(set(proprios) - set(falhados_rel)), "por_enviar": falhados_rel,
+        "remendos": remendos(antes_dos, partilhados()),
+        # os que já têm o boletim (e o Mérito, onde há) não se pedem mais: os acabados agora também,
+        # que às vezes já o trazem na última ficha da volta
+        "concluidos": sorted(_concluidos(destino, {*fichas, *acabados})),
+        "segundos": round(time.monotonic() - t0, 1),
+    }
+
+
 def fechar(raiz: pathlib.Path) -> bytes:
     """O arquivo com o `v1` e os `emblemas`, como o botão do site de testes o faz, e as `medicoes`,
     que são nossas e não vão para o balde público (ver `hoquei.intervalos`)."""
@@ -779,9 +891,12 @@ def _numeros(contagem: dict) -> dict:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="hoquei.contentor", description=__doc__.splitlines()[0])
-    p.add_argument("tarefa", choices=["ronda", "aovivo", "volta", "semear", "trazer", "intervalos"])
+    p.add_argument("tarefa", choices=["ronda", "aovivo", "volta", "fecho", "semear", "trazer", "intervalos"])
     p.add_argument("--raiz", default="/tmp/static")
     p.add_argument("--jogos", default="", help="no `aovivo`: os ids a seguir, separados por vírgulas")
+    p.add_argument("--provas", default="", help="no `fecho`: as provas a fechar, separadas por vírgulas")
+    p.add_argument("--fichas", default="", help="no `fecho`: os jogos cuja ficha se pede à espera do boletim")
+    p.add_argument("--acabados", default="", help="no `fecho`: os jogos que acabaram agora (só se vê se já têm o boletim)")
     p.add_argument("--noite", action="store_true",
                    help="na `ronda`: a da noite do modo automático, com os boletins e o Mérito a rever")
     p.add_argument("--rondas", action="store_true",
@@ -854,6 +969,10 @@ def main(argv=None) -> int:
             medida = medir_intervalos(r2._balde_do_ambiente(), raiz)
         elif a.tarefa == "ronda":
             medida = ronda(r2._balde_do_ambiente(), raiz, noite=a.noite)
+        elif a.tarefa == "fecho":
+            numeros = lambda t: [int(x) for x in t.split(",") if x.strip()]  # noqa: E731
+            medida = fecho(r2._balde_do_ambiente(), raiz, numeros(a.provas), numeros(a.fichas),
+                           acabados=numeros(a.acabados), intervalo=a.intervalo)
         elif a.tarefa == "volta":
             # **uma volta só, e sai** (20/12/2026, ver `voltas.py`): o despertador do Worker lança a
             # seguinte. Sem pulso nem avisos: o Worker espera pelo fim do `exec` e lê a última linha.
