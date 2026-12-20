@@ -613,6 +613,24 @@ export const VOLTA_BLOCO_TECTO_S = 600;
 export const FICHAS_MS = 5 * MIN;
 /** o código com que uma volta sai quando outra ainda tem a árvore (`voltas.OCUPADO`) */
 export const VOLTA_OCUPADA = 75;
+/** quanto se espera para repetir uma volta que encontrou outra a correr (`depoisDeOcupada`) */
+export const OCUPADA_REPETE_MS = 5 * 1000;
+
+/**
+ * **Uma volta que encontrou outra a correr repete daqui a 5 s, e não daqui a 30** (20/12/2026).
+ * Função pura: devolve o novo alarme, ou `null` se o que lá está já é mais cedo.
+ *
+ * Só acontece depois de o objecto reiniciar a meio de uma volta: o `exec` morre com a instância
+ * velha, mas o processo continua no contentor, com o trinco. A instância nova acorda, encontra o
+ * trinco e, até aqui, esperava o compasso inteiro. Medido no ensaio de avarias das 10:42 (F7, o
+ * reinício pedido às 11:14:09): **110 s** sem o jogo ser lido, com 105 permitidos — uma volta
+ * perdida com a instância, a volta que deu com o trinco, e mais 30 s. Repetir aos 5 s não custa
+ * pedidos à APL: o trinco é a primeira coisa que a volta vê.
+ */
+export function depoisDeOcupada(alarme, agora) {
+  const repete = agora + OCUPADA_REPETE_MS;
+  return alarme !== null && alarme !== undefined && alarme <= repete ? null : repete;
+}
 
 /**
  * **O que o despertador faz a seguir**, no modo de voltas. Função pura.

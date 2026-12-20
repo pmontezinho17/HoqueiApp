@@ -821,6 +821,14 @@ outra a correr, os arranques a frio e os pedidos. Cada volta que falha fica nos 
 com o sítio: o `timeout`, o processo morto, o `exec` recusado, o contentor que já não estava de pé a
 meio do bloco, e o reinício do objecto.
 
+**O reinício do objecto custa uma volta, e não mais.** Quando o objecto reinicia a meio de uma volta,
+o `exec` morre com a instância velha mas o processo continua no contentor, com o trinco; a volta
+seguinte, já na instância nova, pode encontrá-lo e sair com 75. Até 20/12/2026 esperava então o
+compasso inteiro: no ensaio de avarias desse dia o reinício pedido (F7) deixou os jogos **110 s** sem
+leitura, com 105 permitidos. Agora repete aos 5 s (`depoisDeOcupada`), sem pedidos à APL — o trinco é
+a primeira coisa que a volta vê. Uma publicação do Worker a meio de um bloco é o mesmo reinício,
+cerca de 5 min depois do deploy: no mesmo ensaio, a das 11:17 custou **84 s** sem leitura às 11:23.
+
 **O despertador vigiado** (20/12/2026, tarde). Nas voltas é o despertador que faz tudo, e um que se
 perdesse deixava os jogos parados até à ronda das 07:00 ou das 23:30 — visto a ler o código, antes de
 acontecer. O DEV tem um `cron` de minuto a minuto que o marca outra vez se faltar ou estiver mais de
