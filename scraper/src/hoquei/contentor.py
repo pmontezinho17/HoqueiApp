@@ -104,7 +104,32 @@ def ronda(balde: r2.Balde, raiz: pathlib.Path, publicar=None, prejogo=None, *,
         medida["calendarios"] = "todos" if leitura.calendarios is None else len(leitura.calendarios)
     if medida["codigo"] in (0, 1):
         medida["plano"] = plano_da_agenda(raiz / PREFIXO, agora)
+        medida["reconciliado"] = reconciliar(balde, raiz)
     return medida
+
+
+def reconciliar(balde, raiz: pathlib.Path) -> dict:
+    """**O R2 igual ao arquivo: o que falta ou difere lá, envia-se** (19/12/2026).
+
+    Cada escritor envia só o que ele próprio mudou, contra o retrato do início da volta. Um ficheiro
+    cujo envio falhasse — ou que ficasse por enviar porque o contentor morreu entre o arquivo e os
+    ficheiros — já estava no arquivo, e por isso nenhuma volta seguinte o voltava a ver como
+    mudado: um `comp/<id>.json` com a tabela velha, ou um jogo "a decorrer" para sempre no site,
+    até à próxima jornada daquela prova. Foi o ponto 4 da revisão independente de 19/12.
+
+    Corre no arranque de cada corrida do ao vivo e no fim de cada ronda. **0 pedidos à APL**: ~3
+    pedidos de listagem ao R2 (2 732 ficheiros, 1 000 por página) e o md5 do disco (0,35 s medido no
+    portátil). O ETag de um objecto enviado de uma vez é o md5 do conteúdo, e é assim que enviamos.
+    Nunca apaga: um ficheiro que só exista no R2 fica, como em `ronda_na_arvore`.
+    """
+    try:
+        no_r2 = balde.etiquetas(PREFIXO + "/")
+    except Exception as e:                      # a reconciliação é uma rede; nunca pára a tarefa
+        return {"erro": f"não se listou o balde: {e}"[:300]}
+    falta = r2.a_enviar(r2.retrato(raiz, PREFIXO), no_r2)
+    falhados = r2.enviar(balde, raiz, falta) if falta else []
+    return {"reenviados": len(falta) - len(falhados), "falhados": len(falhados),
+            **({"exemplos": falta[:5]} if falta else {})}
 
 
 def ronda_na_arvore(balde: r2.Balde, raiz: pathlib.Path, publicar=None, prejogo=None, *,
@@ -524,6 +549,10 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
     destino = raiz / PREFIXO
     so = ",".join(str(i) for i in jogos)
     t0, volta, enviados, vazias = relogio(), 0, 0, 0
+    # o que uma corrida anterior deixou por enviar (ver `reconciliar`)
+    reconciliado = reconciliar(balde, raiz)
+    # e o que esta não conseguir enviar volta a tentar-se na volta seguinte, em vez de se perder
+    por_reenviar: set[str] = set()
     fim = "o tecto da corrida"
     # os que já vinham terminados de uma corrida anterior: essa tratou deles
     ja = set(_terminados(destino, jogos))
@@ -545,7 +574,7 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
 
     def volta_do_ciclo(volta: int):
         """Uma volta: o `cli aovivo`, o que mudou para o balde, e a ficha depois dos jogos."""
-        nonlocal enviados
+        nonlocal enviados, por_reenviar
         antes = r2.retrato(raiz, PREFIXO)
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
@@ -556,10 +585,14 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
         linhas = _linhas_do_aovivo(buf.getvalue())
         depois = r2.retrato(raiz, PREFIXO)
         mudaram = r2.a_enviar(depois, antes)
+        por_reenviar |= set(mudaram)
         if mudaram:
             balde.por(ESTADO, fechar(raiz), "application/gzip")
-            falhados = r2.enviar(balde, raiz, mudaram)
-            enviados += len(mudaram) - len(falhados)
+        if por_reenviar:
+            tentar = sorted(k for k in por_reenviar if (raiz / k).exists())
+            falhados = r2.enviar(balde, raiz, tentar)
+            enviados += len(tentar) - len(falhados)
+            por_reenviar = set(falhados)
         terminados = _terminados(destino, jogos)
         for i in terminados:
             if i not in ja and i not in fins:
@@ -622,7 +655,8 @@ def aovivo(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, avisar=N
               "terminados": _terminados(destino, jogos),
               "fichas_depois_dos_jogos": sum(tentativas.values()),
               "sem_boletim": sorted(set(fins) - _concluidos(destino, fins)) if rondas else [],
-              "segundos": round(relogio() - t0, 1), "falhas": falhas}
+              "segundos": round(relogio() - t0, 1), "falhas": falhas,
+              "reconciliado": reconciliado, "por_enviar": sorted(por_reenviar)[:20]}
     if bloco:
         medida["inicio_do_bloco"] = {k: v for k, v in bloco.items() if k != "plano"}
         # a agenda mudou hoje: o despertador passa a seguir o plano novo (um jogo que entrou, um
