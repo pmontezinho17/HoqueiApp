@@ -801,6 +801,20 @@ leitura da ficha para JavaScript, dentro do próprio objecto e sem contentor no 
 que exige o mesmo resultado do leitor de Python em todas as fichas gravadas; e a terceira faz deste
 objecto o recolhedor dos dois ambientes.
 
+**O leitor da ficha em JavaScript (segunda etapa, começada a 20/12/2026)** vive em `worker/ficha/`,
+fora do `worker/raspador/` que os publicadores constroem, e ainda não entra em Worker nenhum. É a
+tradução do `parsers/jogo.py` e do `boletim.py`, função a função; não melhora nada, porque dois
+leitores só são seguros se derem o mesmo. O `scripts/fichas_esperadas.py` grava em
+`data-samples/fichas-esperadas/` o que o leitor de Python tira de cada ficha da APL; um teste do
+raspador exige que esses ficheiros sejam o que o Python dá hoje, e o `worker/ficha/teste.mjs` exige
+que o de JavaScript dê exactamente o mesmo, campo a campo. Mudar um dos leitores sem o outro parte o
+CI de um dos lados. A árvore constrói-se com o `parse5`, que segue as regras do HTML5 como o `lexbor`
+por baixo do `selectolax`: a APL fecha mais `</div>` do que abre antes do boletim, e o
+`node-html-parser`, experimentado primeiro, perdia o boletim em 3 das 5 fichas. As 5 fichas gravadas
+são pouco — nenhuma a decorrer com relógio, nenhuma ao intervalo —, e por isso o DEV guarda as fichas
+brutas das voltas (`brutas/` no R2): o mesmo teste corre sobre elas com
+`node teste.mjs PASTA_HTML PASTA_JSON`.
+
 **O que a vigia de fora vê é o mesmo de antes:** enquanto há jogos, o `/estado` diz "a correr" com
 `modo: voltas`, e o fim do bloco fica no histórico com as voltas, as falhadas, as que encontraram
 outra a correr, os arranques a frio e os pedidos. Cada volta que falha fica nos `erros`, numa frase e

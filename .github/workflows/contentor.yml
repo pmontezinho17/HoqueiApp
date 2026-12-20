@@ -12,7 +12,8 @@ name: DEV · Ensaio do contentor
 
 on:
   pull_request:
-    paths: ['contentor/**', 'scraper/**', 'worker/raspador/**', '.github/workflows/contentor.yml']
+    paths: ['contentor/**', 'scraper/**', 'worker/raspador/**', 'worker/ficha/**',
+            'data-samples/fichas-esperadas/**', '.github/workflows/contentor.yml']
   workflow_dispatch:
 
 permissions:
@@ -58,6 +59,10 @@ jobs:
       - name: Testes do Worker do contentor
         working-directory: worker/raspador
         run: node teste.mjs
+      # o leitor da ficha em JavaScript tem de dar o mesmo que o de Python (Decisão 9 no docs/02)
+      - name: O leitor da ficha em JavaScript dá o mesmo que o de Python
+        working-directory: worker/ficha
+        run: npm ci --no-audit --no-fund && node teste.mjs
       - name: O Worker do contentor constrói-se (sem publicar)
         working-directory: worker/raspador
         run: npx --yes wrangler@4.150.0 deploy --dry-run --outdir "$RUNNER_TEMP/raspador"

@@ -1,0 +1,12 @@
+{
+  "name": "ok4sticks-ficha",
+  "private": true,
+  "type": "module",
+  "description": "O leitor da ficha de jogo (partido.asp) em JavaScript, igual ao de Python (scripts/fichas_esperadas.py). Ainda não entra em nenhum Worker publicado: Decisão 9 em docs/02.",
+  "scripts": {
+    "test": "node teste.mjs"
+  },
+  "dependencies": {
+    "parse5": "8.1.1"
+  }
+}
