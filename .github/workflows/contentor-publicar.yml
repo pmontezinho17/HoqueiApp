@@ -19,7 +19,7 @@ name: DEV · Publicar o contentor
 on:
   push:
     branches: [dev]
-    paths: ['contentor/**', 'scraper/**', 'worker/raspador/**', '.github/workflows/contentor-publicar.yml']
+    paths: ['contentor/**', 'scraper/**', 'worker/raspador/**', 'worker/ficha/**', '.github/workflows/contentor-publicar.yml']
   workflow_dispatch:
 
 concurrency:
@@ -48,10 +48,17 @@ jobs:
         with:
           node-version: '22'
 
+      # **O Worker importa a volta do `worker/ficha`** (passo 2b.2, 20/12/2026), e o `wrangler` junta-a
+      # ao `index.js` com o `parse5` de lá: sem estas dependências instaladas, a publicação não constrói
+      - name: As dependências da volta em JavaScript
+        if: env.TEM_CHAVES == 'true'
+        working-directory: worker/ficha
+        run: npm ci --no-audit --no-fund
+
       - name: Testes do Worker do contentor
         if: env.TEM_CHAVES == 'true'
         working-directory: worker/raspador
-        run: node teste.mjs
+        run: node teste.mjs && node teste-objecto.mjs
 
       - name: Publicar o Worker e a imagem
         if: env.TEM_CHAVES == 'true'

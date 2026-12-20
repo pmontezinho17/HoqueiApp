@@ -67,11 +67,15 @@ export const AMBIENTES = {
     // **o ao vivo em voltas curtas** (20/12/2026, ver `TAREFAS.volta`): só no DEV até passar o
     // ensaio de avarias; produção continua no ciclo longo
     voltas: true,
+    // **e a volta dentro do objecto, sem contentor** (20/12/2026, passo 2b.2 da Decisão 9): o objecto
+    // pede as fichas e escreve no balde pela ligação `BALDE`, que só o `wrangler.toml` do DEV tem
+    voltaNoObjecto: true,
   },
   producao: {
     R2_BALDE: 'ok4sticks-dados', ORIGEM_RONDA: 'producao', intervalo: 1, todos: true,
     ENDERECO: 'https://ok4sticks-raspador.torneiopa.workers.dev',
     voltas: false,
+    voltaNoObjecto: false,
   },
 };
 
@@ -82,6 +86,9 @@ export function ambiente(env) {
   return { ...a, nome: env.OBJECTO };
 }
 
+/** A consola: é a ela que se diz quantos pedidos se fizeram à APL (`scraper/src/hoquei/registo.py`). */
+export const OBSERVADOR = 'https://hoquei-observador.torneiopa.workers.dev';
+
 /** O que a ronda e o ao vivo levam: a chave do balde deste ambiente e a da consola. */
 const DA_FONTE = (env) => {
   const a = ambiente(env);
@@ -89,7 +96,7 @@ const DA_FONTE = (env) => {
     ...BASE,
     R2_CONTA: env.R2_CONTA, R2_CHAVE_ID: env.R2_CHAVE_ID, R2_CHAVE_SEGREDO: env.R2_CHAVE_SEGREDO,
     R2_BALDE: a.R2_BALDE,
-    OBSERVADOR: 'https://hoquei-observador.torneiopa.workers.dev',
+    OBSERVADOR,
     CHAVE_RONDAS: env.CHAVE_RONDAS, ORIGEM_RONDA: a.ORIGEM_RONDA,
   };
 };
@@ -459,7 +466,10 @@ export function erroDaVolta(p, em) {
     // a volta correu, mas houve fichas que não vieram (19/12/2026), ou ficheiros que o R2 recusou
     // (20/12/2026): uns e outros ficam para a volta seguinte, e aqui fica dito quais
     const partes = [
-      porLer.length && `fichas por ler nesta volta: ${porLer.slice(0, 20).join(', ')}`,
+      // com o motivo de cada uma, quando a volta o deu (a do objecto, desde 20/12/2026): até aí o
+      // `/estado` dizia "fichas por ler nesta volta: 10272" e o porquê ficava no stderr do contentor
+      porLer.length && `fichas por ler nesta volta: ${porLer.slice(0, 20)
+        .map((i) => (p.motivos?.[i] ? `${i} (${p.motivos[i]})` : i)).join(', ')}`,
       porEnviar.length && `ficheiros por enviar ao R2: ${porEnviar.slice(0, 5).join(', ')}${porEnviar.length > 5 ? ` e mais ${porEnviar.length - 5}` : ''}`,
     ].filter(Boolean);
     return { em, volta: p.volta ?? null, erro: partes.join('; '),
@@ -675,6 +685,7 @@ export function resultadoDaVolta({ exitCode, stdout, stderr, erro }, tecto_s) {
     volta: m.volta, codigo: m.codigo, a_decorrer: m.a_decorrer, por_vir: m.por_vir, proximo: m.proximo,
     lidos: m.lidos ?? [], por_ler: m.por_ler ?? [], por_enviar: m.por_enviar ?? [], mudaram: m.mudaram,
     terminados: m.terminados ?? [], fichas_por_fazer: !!m.fichas_por_fazer, segundos: m.segundos,
+    ...(m.motivos && { motivos: m.motivos }), ...(m.provas_a_fechar?.length && { provas_a_fechar: m.provas_a_fechar }),
     ...(m.a_frio && { a_frio: m.a_frio }),
     ...(m.inicio_do_bloco && { inicio_do_bloco: m.inicio_do_bloco }),
     ...(m.fichas_depois_dos_jogos && { fichas_depois_dos_jogos: m.fichas_depois_dos_jogos }),
@@ -729,4 +740,69 @@ export function despertadorPerdido(plano, alarme, emCurso, agora) {
   if (!alarme) return 'o despertador estava perdido com um plano em curso: marcado outra vez';
   if (agora - alarme > DESPERTADOR_ATRASO_MS) return `o despertador estava ${Math.round((agora - alarme) / 1000)} s atrasado: acordado agora`;
   return null;
+}
+
+// ─── a volta dentro do objecto (passo 2b.2 da Decisão 9, 20/12/2026) ───
+
+/** Onde estão, no balde, os ficheiros que a volta lê e escreve (`contentor.PREFIXO`). */
+export const PREFIXO_DADOS = 'v1/aplisboa/2026-27';
+
+/**
+ * **A volta feita no objecto, com a mesma medida que a do contentor.** O resto do Worker — o bloco
+ * de voltas, o `/estado`, os erros, o despertador — lê a medida que o `hoquei.contentor volta`
+ * escreve, e por isso a volta em JavaScript escreve-a igual: com `pedidos` e `por_tipo` para as
+ * contas do bloco, `por_ler` com o `motivos` de cada ficha, e as provas que fecharam nesta volta
+ * (`provas_a_fechar`), que são do contentor (passo 2b.3). Função pura.
+ */
+export function medidaDoObjecto({ volta, r, terminados = [], porEnviar = [], segundos, erro = null }) {
+  const lista = (v) => String(v ?? '').split(',').filter((x) => /^\d+$/.test(x)).map(Number);
+  const base = { volta, terminados, por_enviar: porEnviar, fichas_por_fazer: false,
+    segundos: Math.round(segundos * 10) / 10, pedidos: r?.pedidos ?? 0, por_tipo: r?.porTipo ?? {} };
+  if (erro) return { ...base, codigo: 1, erro: String(erro.erro).slice(0, ERRO_MAX), onde: erro.onde };
+  const l = r.linhas;
+  return { ...base, codigo: 0, a_decorrer: Number(l.a_decorrer), por_vir: Number(l.por_vir), proximo: l.proximo,
+    lidos: lista(l.lidos), por_ler: lista(l.por_ler), mudaram: Object.keys(r.escritos).length,
+    ...(Object.keys(r.motivos ?? {}).length && { motivos: r.motivos }),
+    ...(r.provasTocadas?.length && { provas_a_fechar: r.provasTocadas }) };
+}
+
+/** O resultado de uma volta do objecto, pelo mesmo caminho que o da do contentor. */
+export function resultadoDoObjecto(medida) {
+  return resultadoDaVolta({ exitCode: medida.codigo, stdout: JSON.stringify({ volta: medida }), stderr: '' }, VOLTA_TECTO_S);
+}
+
+/**
+ * **Os ficheiros que o objecto escreveu e o arquivo ainda não tem.** O contentor parte do arquivo
+ * (`estado/v1.tar.gz`) e reenvia para o balde o que lá estiver diferente: uma ronda depois de um dia
+ * de voltas no objecto punha por cima as fichas velhas, e os resultados andavam para trás. Por isso o
+ * objecto guarda a lista, a ronda vai buscar esses ficheiros ao balde antes de trabalhar
+ * (`contentor.trazer_do_objecto`), e a lista só esvazia do que essa ronda levou. Função pura.
+ */
+export function juntarAoObjecto(lista, chaves) {
+  return [...new Set([...(lista ?? []), ...chaves])].sort();
+}
+export function tirarDoObjecto(lista, levadas) {
+  const fora = new Set(levadas);
+  return (lista ?? []).filter((k) => !fora.has(k));
+}
+
+/**
+ * **Os pedidos da volta, para a consola, de 10 em 10 min.** Uma linha por volta eram ~2 900 envios
+ * por dia ao observador, que contam para os 100 000 pedidos diários da conta Workers — os mesmos que
+ * se esgotaram a 13/10/2026 (`registo.ENVIO_HP_S`). Acumula-se, e manda-se quando passaram 10 min ou
+ * quando o bloco acaba. A forma é a do `registo.carga`. Função pura.
+ */
+export const REGISTO_OBJECTO_MS = 10 * MIN;
+export function registoDoObjecto(acumulado, porTipo, falhados, agora, origem, forcar = false) {
+  const a = acumulado ?? { desde: agora, por_tipo: {}, falhados: 0 };
+  const por_tipo = { ...a.por_tipo };
+  for (const [k, n] of Object.entries(porTipo ?? {})) if (n) por_tipo[k] = (por_tipo[k] ?? 0) + n;
+  const junto = { desde: a.desde, por_tipo, falhados: a.falhados + (falhados ?? 0) };
+  const ha = Object.values(por_tipo).some((n) => n > 0);
+  if (!ha || !(forcar || agora - a.desde >= REGISTO_OBJECTO_MS)) {
+    return { acumulado: ha ? junto : { desde: agora, por_tipo: {}, falhados: 0 }, carga: null };
+  }
+  return { acumulado: { desde: agora, por_tipo: {}, falhados: 0 },
+    carga: { origem, quando: `${new Date(agora).toISOString().slice(0, 19)}+00:00`, por_tipo,
+      falhados: junto.falhados, corrida: null } };
 }

@@ -27,6 +27,14 @@ head_sampling_rate = 1
 name = "raspador"
 scheduling_policy = "durable_object"
 
+# **O balde do site de testes, ligado ao objecto** (20/12/2026, passo 2b.2 da Decisão 9 em
+# `docs/02-arquitetura-e-stack.md`): é por aqui que as voltas do objecto lêem e escrevem as fichas,
+# sem contentor. **Só o DEV o tem.** O `wrangler.producao.toml` não, de propósito: sem esta ligação o
+# objecto de produção não tem onde escrever, mude o que mudar no `AMBIENTES` do `src/regras.js`.
+[[r2_buckets]]
+binding = "BALDE"
+bucket_name = "ok4sticks-dados-testes"
+
 # A imagem constrói-se a partir da raiz do repositório, com o `Dockerfile` do `contentor/`: é a
 # mesma que o "DEV · Ensaio do contentor" mede no CI.
 [containers.images.base]

@@ -65,6 +65,11 @@ jobs:
       - name: O leitor da ficha e a volta em JavaScript dão o mesmo que os de Python
         working-directory: worker/ficha
         run: npm ci --no-audit --no-fund && node teste.mjs && node teste-volta.mjs
+
+      # e o objecto do DEV a usá-la de ponta a ponta: o balde, a APL e o /estado (passo 2b.2)
+      - name: A volta dentro do objecto dá o mesmo que a de Python
+        working-directory: worker/raspador
+        run: node teste-objecto.mjs
       - name: O Worker do contentor constrói-se (sem publicar)
         working-directory: worker/raspador
         run: npx --yes wrangler@4.150.0 deploy --dry-run --outdir "$RUNNER_TEMP/raspador"

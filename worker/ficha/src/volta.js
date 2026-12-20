@@ -206,7 +206,8 @@ function proximaHora(agenda, hoje, hm) {
  * @param {number} p.agora o instante, em ms
  * @param {{ronda?: number, so?: number[]|null, todos?: boolean}} [p.opcoes]
  * @returns {Promise<{escritos: Record<string,string>, linhas: Record<string,string>,
- *   pedidos: number, falhados: number, porTipo: Record<string,number>, provasTocadas: number[]}>}
+ *   pedidos: number, falhados: number, porTipo: Record<string,number>, provasTocadas: number[],
+ *   motivos: Record<string,string>}>}
  */
 export async function volta({ ler, pedir, agora, opcoes = {} }) {
   const o = { ...POR_OMISSAO, ronda: 1, so: null, todos: false, ...opcoes };
@@ -269,7 +270,7 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
   }
   const porVir = agenda.filter((j) => j.data === hoje && j.hora && escolhido(j) && j.hora.slice(0, 5) > lx.hm).length;
   const proximo = proximaHora(agenda.filter(escolhido), hoje, lx.hm) ?? '';
-  const resultado = { escritos, pedidos: 0, falhados: 0, porTipo: {}, provasTocadas: [] };
+  const resultado = { escritos, pedidos: 0, falhados: 0, porTipo: {}, provasTocadas: [], motivos: {} };
 
   if (!acorda.length) {
     return { ...resultado, linhas: { a_decorrer: String(emEspera), por_vir: String(porVir), proximo } };
@@ -290,6 +291,9 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
   let mudou = 0;
   let porFechar = emEspera;
   const porLer = [];
+  // o motivo de cada ficha que fica por ler, numa frase, para o `/estado` (20/12/2026): o Python
+  // escreve-o no stderr, que o contentor deita fora
+  const motivos = {};
 
   for (const [n, j] of acorda.entries()) {
     let pagina;
@@ -301,12 +305,14 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
       resultado.falhados += 1;
       porLer.push(j.id);
       porFechar += 1;
+      motivos[j.id] = String(e?.message ?? e);
       if (e?.fonteMal) {
         // a APL não está a responder: os jogos seguintes ficam para a volta seguinte, sem lhe pedir
         // mais nada nesta
         const resto = acorda.slice(n + 1).map((x) => x.id);
         porLer.push(...resto);
         porFechar += resto.length;
+        for (const i of resto) motivos[i] = 'não se pediu: a APL não respondeu à anterior';
         break;
       }
       continue;
@@ -362,10 +368,11 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
       if (comecou) await calendario();
       if (fx.estado === TERMINADO && antigo.estado !== TERMINADO) tocadas.add(j.comp);
       mudou += 1;
-    } catch {
+    } catch (e) {
       // uma ficha estranha não pára os outros jogos
       porLer.push(j.id);
       porFechar += 1;
+      motivos[j.id] = `não se tratou: ${e?.message ?? e}`;
     }
   }
 
@@ -382,6 +389,7 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
     escritos['meta.json'] = pyjson(meta, 1);
   }
   resultado.provasTocadas = [...tocadas].sort((a, b) => a - b);
+  resultado.motivos = motivos;
   return {
     ...resultado,
     linhas: {
@@ -392,4 +400,36 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
       proximo,
     },
   };
+}
+
+/**
+ * `contentor._terminados`: dos jogos dados, os que a ficha publicada dá por terminados — **e do dia
+ * do jogo** (uma ficha de outro dia não conta, ver `fichaDeOutroDia`). É o que diz ao despertador que
+ * um jogo saiu do bloco. Zero pedidos: lê a árvore.
+ */
+export async function terminadosDe(ids, ler, agora) {
+  const hoje = emLisboa(agora).dia;
+  const fora = [];
+  let datas = null;
+  for (const i of ids) {
+    let f;
+    try {
+      const t = await ler(`match/${i}.json`);
+      if (t === null) continue;
+      f = JSON.parse(t);
+    } catch {
+      continue;
+    }
+    if (f.estado !== TERMINADO) continue;
+    if (datas === null) {
+      try {
+        datas = new Map(JSON.parse(await ler('agenda.json')).jogos.map((j) => [j.id, j.data]));
+      } catch {
+        datas = new Map();
+      }
+    }
+    if (fichaDeOutroDia(f.data, datas.get(i), hoje)) continue;
+    fora.push(i);
+  }
+  return fora;
 }
