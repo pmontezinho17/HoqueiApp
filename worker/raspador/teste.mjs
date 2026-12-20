@@ -1,6 +1,6 @@
 import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida, vigiar, corridaParada, corridaMorta, VIGIA_MS, faltaPlano,
   CORRIDA_CURTA_MS, ENSAIO_AVARIAS, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio,
-  FICHAS_MS, VOLTA_MS, VOLTA_OCUPADA, blocoDeVoltas, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta } from './src/regras.js';
+  FICHAS_MS, VOLTA_MS, VOLTA_OCUPADA, despertadorPerdido, blocoDeVoltas, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta } from './src/regras.js';
 import assert from 'node:assert/strict';
 
 let falhas = 0;
@@ -529,6 +529,27 @@ await t('voltas: o veredicto do ensaio reconhece o rasto das avarias nas voltas'
   ];
   const v = veredictoDoEnsaio({ config: cfg, registo: [], historico: [], erros });
   assert.deepEqual(v.avarias.map((a) => a.rasto), [true, true, true]);
+});
+
+await t('o despertador perdido: com plano e sem despertador, ou atrasado, acorda-se e diz-se porquê', () => {
+  const plano = { jogos: [] };
+  assert.match(despertadorPerdido(plano, null, null, AGORA), /perdido/);
+  assert.match(despertadorPerdido(plano, AGORA - 120000, null, AGORA), /120 s atrasado/);
+  assert.equal(despertadorPerdido(plano, AGORA - 30000, null, AGORA), null, 'meio minuto é o compasso normal');
+  assert.equal(despertadorPerdido(plano, AGORA + 60000, null, AGORA), null);
+  assert.equal(despertadorPerdido({ ...plano, acabou: 'x' }, null, null, AGORA), null, 'um plano acabado não tem despertador');
+  assert.equal(despertadorPerdido(undefined, null, null, AGORA), null);
+  // a primeira volta de um bloco pode levar minutos; enquanto corre, o despertador pode passar da hora
+  assert.equal(despertadorPerdido(plano, AGORA - 300000, { inicio: new Date(AGORA - 310000).toISOString() }, AGORA), null);
+  assert.match(despertadorPerdido(plano, AGORA - 900000, { inicio: new Date(AGORA - 905000).toISOString() }, AGORA), /atrasado/);
+});
+
+await t('o ensaio aceita a avaria do despertador perdido, e reconhece o rasto dela', () => {
+  const c = ensaioValido({ t0: '2026-12-20T11:00:00Z', jogos: [{ id: 1, inicio: '2026-12-20T11:03:00Z', duracao_min: 40 }],
+    avarias: [{ nome: 'F9', tipo: 'perder_alarme', de_min: 36, limite_s: 150 }] });
+  const v = veredictoDoEnsaio({ config: c, registo: [], historico: [],
+    erros: [{ em: '2026-12-20T11:36:40Z', erro: 'o despertador estava perdido com um plano em curso: marcado outra vez' }] });
+  assert.equal(v.avarias[0].rasto, true);
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }

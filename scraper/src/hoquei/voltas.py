@@ -30,7 +30,7 @@ import json
 import pathlib
 import time
 
-from . import cli, leituras, r2
+from . import brutas, cli, leituras, r2
 from .contentor import (ESTADO, PREFIXO, REGISTO_INTERVALOS, _a_falha, _concluidos, _enviar_o_que_mudou,
                         _linhas_do_aovivo, _registar_falha, _terminados, abrir, fechar, inicio_do_bloco,
                         reconciliar)
@@ -88,7 +88,7 @@ def trinco(raiz: pathlib.Path):
 
 def volta(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, rondas: bool = False,
           intervalo: float = 2.0, todos: bool = False, agora=time.time, agora_lisboa=None,
-          ler_agenda=None, fazer_ronda=None) -> dict:
+          ler_agenda=None, fazer_ronda=None, guardar_brutas: bool = False) -> dict:
     """Uma volta: o `cli aovivo`, o que mudou para o balde, e a ficha depois dos jogos.
 
     O mesmo que `contentor.aovivo` faz em cada volta do ciclo, e pela mesma ordem: o arquivo
@@ -122,7 +122,19 @@ def volta(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, rondas: b
 
     antes = r2.retrato(raiz, PREFIXO)
     buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
+    # as fichas que esta volta já pede, guardadas tal como vieram (ver `brutas.py`): 0 pedidos
+    jogo_da_fonte = cli.Fonte.jogo
+    if guardar_brutas:
+        def jogo(fonte, id_jogo):
+            r = jogo_da_fonte(fonte, id_jogo)
+            try:
+                brutas.guardar(raiz, id_jogo, r.html, agora())
+            except Exception:                   # uma amostra nunca atrapalha a volta
+                pass
+            return r
+        cli.Fonte.jogo = jogo
+    with contextlib.redirect_stdout(buf), contextlib.ExitStack() as repor:
+        repor.callback(setattr, cli.Fonte, "jogo", jogo_da_fonte)
         codigo = correr(["aovivo", "--tenant", "aplisboa", "--destino", str(destino),
                          "--ronda", str(n), *([] if todos else ["--so-jogos", ",".join(str(i) for i in jogos)]),
                          "--intervalo", str(intervalo),
@@ -168,6 +180,8 @@ def volta(balde, raiz: pathlib.Path, jogos: list[int], *, correr=None, rondas: b
         enviados += _enviar_o_que_mudou(balde, raiz, antes_f)
     e["por_reenviar"] = sorted(por_reenviar)
     _guardar_estado(raiz, e)
+    if guardar_brutas:
+        medida["brutas"] = brutas.enviar(balde, raiz)
     por_fazer = rondas and leituras.fichas_por_fazer(e["fins"], e["tentativas"], _concluidos(destino, e["fins"]))
     return {**medida, "codigo": codigo, "volta": n, **linhas, "mudaram": len(mudaram), "enviados": enviados,
             "terminados": terminados, "por_enviar": sorted(por_reenviar)[:20],

@@ -10,7 +10,9 @@ compatibility_date = "2026-10-04"
 # A ronda das 23:30 do modo automático (06/12/2026). Corre sempre, e o Worker só lança alguma
 # coisa se o modo estiver ligado (`POST /automatico`); desligado custa zero pedidos à APL.
 [triggers]
-crons = ["30 23 * * *", "0 7 * * *"]
+# E o de minuto a minuto (20/12/2026): vigia o despertador das voltas curtas — ver
+# `despertadorPerdido`. Uma invocação por minuto, nenhum pedido à APL.
+crons = ["30 23 * * *", "0 7 * * *", "* * * * *"]
 
 # Qual dos dois ambientes este Worker é (12/12/2026). O balde, a origem na consola e o ritmo do ao
 # vivo saem daqui, no `AMBIENTES` do `src/regras.js`; o de produção está no `wrangler.producao.toml`.

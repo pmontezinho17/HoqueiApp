@@ -482,7 +482,7 @@ export const ENSAIO_AVARIAS = 'ensaio-avarias';
 /** quantas linhas o registo do ensaio guarda: uma hora de voltas e pulsos cabe com folga */
 export const REGISTO_MAX = 2000;
 const TIPOS_DE_AVARIA = new Set(['ficha_erro', 'ficha_lenta', 'apl_em_baixo', 'r2_falha', 'morrer', 'encravar',
-  'destruir', 'reiniciar']);
+  'destruir', 'reiniciar', 'perder_alarme']);
 
 /** O ambiente da tarefa; no ensaio, com o endereço da instância dele e a configuração. */
 export function ambienteDaTarefa(tarefa, env, ensaio) {
@@ -576,6 +576,7 @@ export function veredictoDoEnsaio({ config, registo, historico, erros }) {
     morrer: (x) => (x.tarefa === 'aovivo' && x.estado !== 'acabou') || /saiu com 137/.test(x.erro ?? ''),
     destruir: (x) => (x.tarefa === 'aovivo' && x.estado !== 'acabou') || /saiu com 137|não correu|contentor novo/.test(x.erro ?? ''),
     reiniciar: (x) => (x.reinicios ?? 0) > 0 || /reiniciou/.test(x.erro ?? ''),
+    perder_alarme: (x) => /despertador/.test(x.erro ?? ''),
     encravar: (x) => (x.fechada_por === 'vigia' && /parado/.test(x.erro ?? '')) || /passou dos/.test(x.erro ?? ''),
   };
   const avarias = config.avarias.map((av) => {
@@ -692,4 +693,22 @@ export function fimDoBloco(b, agora) {
     por_tipo: b.por_tipo, maior_volta_s: b.maior_volta_s,
     ...(b.reinicios && { reinicios: b.reinicios, reinicio: b.reinicio }),
     segundos: Math.round((agora - Date.parse(b.inicio)) / 100) / 10 };
+}
+
+/**
+ * **O despertador perdido** (20/12/2026). Nas voltas é ele que faz tudo: sem ele, nada volta a
+ * marcar a volta seguinte até à ronda das 07:00 ou das 23:30. Visto a ler o código para o ensaio de
+ * avarias, antes de acontecer. O `cron` de minuto a minuto do DEV pergunta isto; o custo é uma
+ * invocação do Worker por minuto, e nenhum pedido à APL.
+ *
+ * Devolve o motivo para o acordar, ou `null` se está bem. Uma volta longa em curso (a primeira de
+ * um bloco pode levar até 10 min) deixa o despertador passar da hora sem estar perdido.
+ */
+export const DESPERTADOR_ATRASO_MS = 90 * 1000;
+export function despertadorPerdido(plano, alarme, emCurso, agora) {
+  if (!plano || plano.acabou) return null;
+  if (emCurso && agora - Date.parse(emCurso.inicio) < (VOLTA_BLOCO_TECTO_S + 60) * 1000) return null;
+  if (!alarme) return 'o despertador estava perdido com um plano em curso: marcado outra vez';
+  if (agora - alarme > DESPERTADOR_ATRASO_MS) return `o despertador estava ${Math.round((agora - alarme) / 1000)} s atrasado: acordado agora`;
+  return null;
 }

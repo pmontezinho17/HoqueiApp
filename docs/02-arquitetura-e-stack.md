@@ -807,6 +807,19 @@ outra a correr, os arranques a frio e os pedidos. Cada volta que falha fica nos 
 com o sítio: o `timeout`, o processo morto, o `exec` recusado, o contentor que já não estava de pé a
 meio do bloco, e o reinício do objecto.
 
+**O despertador vigiado** (20/12/2026, tarde). Nas voltas é o despertador que faz tudo, e um que se
+perdesse deixava os jogos parados até à ronda das 07:00 ou das 23:30 — visto a ler o código, antes de
+acontecer. O DEV tem um `cron` de minuto a minuto que o marca outra vez se faltar ou estiver mais de
+90 s atrasado (`despertadorPerdido`), e o ensaio de avarias tem o F9 para o provar. Custo: uma
+invocação do Worker por minuto, nenhum pedido à APL.
+
+**As fichas brutas** (20/12/2026, tarde). Cada volta do DEV guarda a ficha da APL tal como veio — a
+primeira de cada jogo, uma de 3 em 3 min quando mudou, e a do fim — em
+`brutas/aplisboa/partido/<id>/` no balde de testes, fora do `v1/` que o site serve. **Zero pedidos a
+mais**: é a página que a volta já pediu. É com elas que o leitor em JavaScript da segunda etapa se
+compara com o de Python, em todos os estados de um jogo, e não só nas cinco fichas da APL em
+`data-samples/`. Os nomes que lá estão são os mesmos que já publicamos.
+
 **A publicação a meio de um bloco** não interrompe as voltas: o ensaio do "DEV · Publicar o
 contentor" fica para o fim do bloco, e o passo diz que ficou adiado.
 

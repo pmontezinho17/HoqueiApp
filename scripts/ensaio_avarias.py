@@ -32,6 +32,7 @@ objecto do DEV, por isso **pode correr com o DEV a seguir jogos**.
 | 22 | F6 o contentor é destruído | a volta seguinte arranca outro e abre o arquivo | 180 s |
 | 26 | F8 uma volta encrava 7 min | o `timeout` dela mata-a aos 150 s | 240 s |
 | 32 | F7 o objecto do Worker reinicia | a instância nova lança a volta seguinte | 105 s |
+| 36 | F9 o despertador perde-se | o `cron` de minuto a minuto marca-o outra vez | 150 s |
 
 **Desde 20/12/2026 (tarde) o DEV segue os jogos em voltas curtas** (Decisão 9 no `docs/02`), e os
 limites são os delas. O F8 passou para antes do F7: no primeiro ensaio caiu dentro do buraco que o
@@ -72,8 +73,9 @@ AVARIAS = [
     {"nome": "F6", "tipo": "destruir", "de_min": 22, "limite_s": 180},
     {"nome": "F8", "tipo": "encravar", "de_min": 26, "segundos": 420, "limite_s": 240},
     {"nome": "F7", "tipo": "reiniciar", "de_min": 32, "limite_s": 105},
+    {"nome": "F9", "tipo": "perder_alarme", "de_min": 36, "limite_s": 150},
 ]
-DA_PLATAFORMA = {"destruir", "reiniciar"}
+DA_PLATAFORMA = {"destruir", "reiniciar", "perder_alarme"}
 
 
 def pedir(base: str, chave: str, caminho: str, corpo: dict | None = None) -> tuple[int, dict]:
