@@ -1,5 +1,6 @@
 """A ronda do site de testes no contentor (etapa 2c, 04/12/2026) — sem rede e sem R2."""
 import io
+import pathlib
 import tarfile
 
 import pytest
@@ -864,3 +865,89 @@ class TestOPlanoNuncaSePerde:
         assert contentor.main(["ronda", "--raiz", str(tmp_path)]) == 1
         assert avisos[-1]["fim"] == "ronda"
         assert [j["id"] for j in avisos[-1]["plano"]] == [7]
+
+
+class TestOFechoChamadoPeloObjecto:
+    """Passo 2b.3 (20/12/2026): com as voltas no objecto, o contentor só arranca quando um jogo
+    acaba. O objecto continua a escrever o calendário, a agenda e o meta durante o fecho, e por isso
+    o fecho não os envia — devolve os campos que mudou."""
+
+    def _balde(self, calendario_no_balde=None):
+        comp = {"competicao": {"nome": "X"}, "jogos": [{"id": 1, "golos_casa": 2}], "classificacao": []}
+        arvore = {f"{P}/comp/7.json": json.dumps(comp, ensure_ascii=False, indent=1),
+                  f"{P}/agenda.json": json.dumps({"jogos": [{"id": 1, "comp": 7}, {"id": 2, "comp": 7}]}),
+                  f"{P}/meta.json": json.dumps({"tabelas_incompletas": []}, indent=1),
+                  f"{P}/match/1.json": json.dumps({"id": 1, "estado": "Jogo Terminado"})}
+        objectos = {contentor.ESTADO: _estado(arvore)}
+        # o objecto escreveu entretanto o 2–1 do jogo 2 no calendário: o balde é mais novo do que o arquivo
+        objectos[f"{P}/comp/7.json"] = (calendario_no_balde or json.dumps(
+            {**comp, "jogos": [*comp["jogos"], {"id": 2, "golos_casa": 2, "golos_fora": 1}]}, indent=1)).encode()
+        return BaldeFalso(objectos)
+
+    @staticmethod
+    def _cli(chamadas):
+        def correr(argv):
+            chamadas.append(argv)
+            destino = pathlib.Path(argv[argv.index("--destino") + 1])
+            if argv[0] == "fechar":
+                alvo = destino / "comp" / "7.json"
+                d = json.loads(alvo.read_text())
+                d["classificacao"] = [{"grupo": "A", "linhas": [{"equipa": "A", "racio": 0.0}]}]
+                alvo.write_text(json.dumps(d, ensure_ascii=False, indent=1))
+                (destino / "scorers").mkdir(exist_ok=True)
+                (destino / "scorers" / "7.json").write_text('{"marcadores": []}')
+            if argv[0] == "fichas":
+                (destino / "match" / "1.json").write_text(json.dumps({"id": 1, "boletim": {"x": 1}}))
+                ag = json.loads((destino / "agenda.json").read_text())
+                ag["jogos"][0]["merito"] = {"casa": [1, 0]}
+                (destino / "agenda.json").write_text(json.dumps(ag))
+            return 0
+        return correr
+
+    def test_envia_so_o_que_e_seu_e_devolve_os_campos_do_calendario(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("DO_OBJECTO", "comp/7.json")
+        balde, chamadas = self._balde(), []
+        m = contentor.fecho(balde, tmp_path, [7], [1], correr=self._cli(chamadas))
+        assert m["codigo"] == 0, m
+        assert [c[0] for c in chamadas] == ["fechar", "fichas"]
+        assert m["enviados"] == ["match/1.json", "scorers/7.json"]
+        # o calendário, a agenda e o meta não saem daqui: o 2–1 que o objecto escreveu fica no balde
+        assert f"{P}/comp/7.json" not in balde.ordem and f"{P}/agenda.json" not in balde.ordem
+        assert b'"golos_fora": 1' in balde.objectos[f"{P}/comp/7.json"]
+        # e o arquivo não se guarda: as voltas escreveram durante o fecho
+        assert contentor.ESTADO not in balde.ordem
+        r = m["remendos"]
+        assert r["comp/7.json"] == {"classificacao": [{"grupo": "A", "linhas": [{"equipa": "A", "racio": 0.0}]}]}
+        assert r["agenda.json"] == {"jogos": {"1": {"merito": {"casa": [1, 0]}}}}
+        assert m["concluidos"] == [1]
+
+    def test_partiu_do_calendario_do_balde_e_nao_do_arquivo(self, tmp_path, monkeypatch):
+        """Sem o `trazer_do_objecto`, a nossa tabela contava sem o 2–1 do jogo 2."""
+        monkeypatch.setenv("DO_OBJECTO", "comp/7.json")
+        vistos = []
+
+        def correr(argv):
+            vistos.append(json.loads((pathlib.Path(argv[argv.index("--destino") + 1]) / "comp" / "7.json").read_text()))
+            return 0
+        contentor.fecho(self._balde(), tmp_path, [7], [], correr=correr)
+        assert [j["id"] for j in vistos[0]["jogos"]] == [1, 2]
+
+    def test_o_cli_que_falha_diz_onde(self, tmp_path):
+        m = contentor.fecho(self._balde(), tmp_path, [7], [1], correr=lambda a: 2)
+        assert m["codigo"] == 2 and m["onde"] == "contentor: fecho"
+
+
+class TestRemendos:
+    def test_o_calendario_nunca_remenda_os_jogos(self):
+        antes = {"comp/7.json": {"jogos": [1], "classificacao": [], "x": 1}}
+        depois = {"comp/7.json": {"jogos": [1, 2], "classificacao": [3], "x": 1}}
+        assert contentor.remendos(antes, depois) == {"comp/7.json": {"classificacao": [3]}}
+
+    def test_do_meta_so_as_tabelas_incompletas(self):
+        antes = {"meta.json": {"generated_at": "a", "tabelas_incompletas": []}}
+        depois = {"meta.json": {"generated_at": "b", "tabelas_incompletas": [7]}}
+        assert contentor.remendos(antes, depois) == {"meta.json": {"tabelas_incompletas": [7]}}
+
+    def test_sem_mudancas_nada(self):
+        d = {"agenda.json": {"jogos": [{"id": 1}]}, "meta.json": {"tabelas_incompletas": []}}
+        assert contentor.remendos(d, d) == {}

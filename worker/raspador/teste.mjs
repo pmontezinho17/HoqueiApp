@@ -3,6 +3,10 @@ import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado,
   juntarAoObjecto, medidaDoObjecto, registoDoObjecto, resultadoDoObjecto, tirarDoObjecto, REGISTO_OBJECTO_MS,
   FICHAS_MS, VOLTA_MS, VOLTA_OCUPADA, OCUPADA_REPETE_MS, depoisDeOcupada, despertadorPerdido, blocoDeVoltas, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta } from './src/regras.js';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { aplicarRemendo, juntarRemendos, remendoEmTexto } from './src/remendos.js';
+import { lerJson } from '../ficha/src/pyjson.js';
+import { FECHO_TECTO_S, FICHA_CADA_MS, depoisDoFecho, fechoPorFazer, planoDoFecho } from './src/regras.js';
 
 let falhas = 0;
 const t = async (nome, fn) => {
@@ -631,6 +635,104 @@ await t('os pedidos vão à consola de 10 em 10 min, e no fim do bloco', () => {
   assert.equal(registoDoObjecto(r.acumulado, {}, 0, t0 + 2 * REGISTO_OBJECTO_MS, 'testes', true).carga, null);
   r = registoDoObjecto(undefined, { ficha: 1 }, 0, t0, 'testes', true);
   assert.deepEqual(r.carga.por_tipo, { ficha: 1 });
+});
+
+console.log('\no fecho dos jogos, chamado pelo objecto (passo 2b.3)');
+
+await t('os remendos do Python, aplicados pelo objecto, dão o mesmo ficheiro byte a byte', () => {
+  const casos = JSON.parse(readFileSync(new URL('../../data-samples/remendos-esperados.json', import.meta.url), 'utf8'));
+  assert.equal(casos.length, 3);
+  for (const c of casos) {
+    // o caminho todo: a linha do contentor, o texto guardado no objecto, e a cópia do armazenamento
+    const guardado = structuredClone(remendoEmTexto(lerJson(c.linha).fecho.remendos));
+    const junto = juntarRemendos([guardado]);
+    assert.equal(aplicarRemendo(c.chave, c.antes, junto[c.chave]), c.depois, c.descricao);
+  }
+});
+
+await t('remendos guardados em objecto perdiam os decimais — por isso vão em texto', () => {
+  const r = lerJson('{"comp/7.json": {"classificacao": [{"racio": 0.0}]}}');
+  const copia = structuredClone(r);              // o que o armazenamento do objecto faria
+  assert.notEqual(aplicarRemendo('comp/7.json', '{}', copia['comp/7.json']), '{\n "classificacao": [\n  {\n   "racio": 0.0\n  }\n ]\n}');
+  assert.equal(aplicarRemendo('comp/7.json', '{}', juntarRemendos([structuredClone(remendoEmTexto(r))])['comp/7.json']),
+    '{\n "classificacao": [\n  {\n   "racio": 0.0\n  }\n ]\n}');
+});
+
+await t('dois fechos seguidos: o mais novo ganha, campo a campo e jogo a jogo', () => {
+  const j = juntarRemendos([remendoEmTexto({ 'agenda.json': { jogos: { 1: { merito: 1 } } }, 'meta.json': { tabelas_incompletas: [] } }),
+    remendoEmTexto({ 'agenda.json': { jogos: { 2: { merito: 2 } } }, 'meta.json': { tabelas_incompletas: [7] } })]);
+  assert.deepEqual(j['agenda.json'], { jogos: { 1: { merito: 1 }, 2: { merito: 2 } } });
+  assert.deepEqual(j['meta.json'], { tabelas_incompletas: [7] });
+});
+
+const T0 = Date.parse('2026-12-21T20:00:00Z');
+const comp = (i) => ({ 10099: 468, 10182: 475 })[i];
+const passo = (e, jogos, terminados, agora, automatico = true) =>
+  planoDoFecho(e, { jogos, terminados, compDe: comp, agora, automatico });
+
+await t('um jogo que se viu a decorrer e acabou fecha a prova dele, uma vez', () => {
+  let p = passo(undefined, [10099, 10182], [], T0);
+  assert.equal(p.lancar, null);
+  p = passo(p.estado, [10099, 10182], [10099], T0 + 100 * 60000);
+  assert.deepEqual(p.lancar, { provas: [468], fichas: [], acabados: [10099] });
+  assert.equal(p.porFazer, true, 'com o fecho a correr, o bloco não acaba');
+  // a volta seguinte, com o fecho ainda a correr: nada de novo, e não se lança outro
+  const q = passo(p.estado, [10099, 10182], [10099], T0 + 101 * 60000);
+  assert.equal(q.lancar, null);
+});
+
+await t('um jogo que já vinha terminado do início do bloco não se fecha outra vez', () => {
+  const p = passo(undefined, [10099], [10099], T0);
+  assert.equal(p.lancar, null);
+  assert.deepEqual(p.estado.ja, [10099]);
+});
+
+await t('com um fecho a correr, o jogo que acaba fica pendente para o seguinte', () => {
+  let p = passo(undefined, [10099, 10182], [], T0);
+  p = passo(p.estado, [10099, 10182], [10099], T0 + 60000);
+  p = passo(p.estado, [10099, 10182], [10099, 10182], T0 + 90000);
+  assert.equal(p.lancar, null);
+  assert.deepEqual(p.estado.provas, [475]);
+  const e = depoisDoFecho(p.estado, { concluidos: [] });
+  const q = passo(e, [10099, 10182], [10099, 10182], T0 + 120000);
+  assert.deepEqual(q.lancar, { provas: [475], fichas: [], acabados: [10182] });
+});
+
+await t('a ficha à espera do boletim: de 10 em 10 min, quatro no máximo, e pára quando chega', () => {
+  let p = passo(undefined, [10099], [], T0);
+  p = passo(p.estado, [10099], [10099], T0);
+  let e = depoisDoFecho(p.estado, { concluidos: [] });
+  assert.equal(passo(e, [10099], [10099], T0 + FICHA_CADA_MS - 1000).lancar, null, 'antes dos 10 min, nada');
+  for (let n = 1; n <= 4; n++) {
+    const q = passo(e, [10099], [10099], T0 + n * FICHA_CADA_MS);
+    assert.deepEqual(q.lancar?.fichas, [10099], `a ${n}.ª`);
+    e = depoisDoFecho(q.estado, { concluidos: [] });
+  }
+  assert.equal(passo(e, [10099], [10099], T0 + 9 * FICHA_CADA_MS).lancar, null, 'a 5.ª não se pede');
+  assert.equal(fechoPorFazer(e, true), false);
+  // e o boletim chegou à primeira: pára aí
+  p = passo(undefined, [10099], [], T0);
+  p = passo(p.estado, [10099], [10099], T0);
+  e = depoisDoFecho(p.estado, { concluidos: [10099] });
+  assert.equal(passo(e, [10099], [10099], T0 + FICHA_CADA_MS).lancar, null);
+  assert.equal(fechoPorFazer(e, true), false);
+});
+
+await t('sem o modo automático não se pede ficha nenhuma depois do jogo, como no contentor', () => {
+  let p = passo(undefined, [10099], [], T0, false);
+  p = passo(p.estado, [10099], [10099], T0, false);
+  assert.deepEqual(p.lancar.fichas, []);
+  const e = depoisDoFecho(p.estado, {});
+  assert.equal(passo(e, [10099], [10099], T0 + FICHA_CADA_MS, false).lancar, null);
+  assert.equal(fechoPorFazer(e, false), false);
+});
+
+await t('um fecho que passou do tecto dá-se por perdido, e as provas dele voltam a fechar-se', () => {
+  let p = passo(undefined, [10099], [], T0, false);
+  p = passo(p.estado, [10099], [10099], T0, false);
+  const q = passo(p.estado, [10099], [10099], T0 + (FECHO_TECTO_S + 61) * 1000, false);
+  assert.match(q.perdido, /não acabou em 10 min/);
+  assert.deepEqual(q.lancar.provas, [468]);
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }
