@@ -14,7 +14,8 @@ on:
   pull_request:
     paths: ['contentor/**', 'scraper/**', 'worker/raspador/**', 'worker/ficha/**',
             'data-samples/fichas-esperadas/**', 'data-samples/voltas-esperadas/**',
-            'scripts/fichas_esperadas.py', 'scripts/voltas_esperadas.py', '.github/workflows/contentor.yml']
+            'scripts/fichas_esperadas.py', 'scripts/voltas_esperadas.py',
+            'data-samples/remendos-esperados.json', 'scripts/remendos_esperados.py', '.github/workflows/contentor.yml']
   workflow_dispatch:
 
 permissions:

@@ -897,6 +897,49 @@ no balde são os do Python byte a byte, e o `/estado` diz o mesmo. Não há esbu
 projecto: um gancho de módulos do Node troca o `cloudflare:workers` por uma classe vazia. O teste
 morde: um descodificador em UTF-8 faz falhar 8 casos, e esquecer a lista do objecto faz falhar 7.
 
+**E os doze casos tinham um buraco, que se viu nessa mesma noite.** Nenhum tinha decimais, e 36 dos
+57 calendários publicados a 20/12/2026 têm-nos — o `racio` da classificação, `2.75` ou `0.0`. O
+`pyjson` só sabia escrever inteiros: com o #390 no `dev`, a volta do objecto rebentava em cada jogo
+dessas provas ao reescrever o calendário, e os quatro jogos de 21 e 22/12 eram todos de provas assim.
+Visto a ler os ficheiros verdadeiros para o 2b.3, antes de haver jogos. A correcção guarda o texto
+de cada decimal como o Python o escreveu (`lerJson`, `NumeroPy`): converter não chegava, porque o
+JavaScript lê `0.0` como `0` e escreve `1e-07` como `1e-7`. Os casos passam a ter decimais nos
+quatro feitios, e **os 68 ficheiros verdadeiros desse dia** (65 calendários, a agenda, o meta e as
+competições), lidos e reescritos, saem iguais byte a byte. A lição é a do anti-oco: casos feitos à
+mão provam o que se lembrou de pôr neles; os ficheiros verdadeiros provam o resto.
+
+**2b.3 (20/12/2026, à noite) — o fecho de cada jogo, no contentor, chamado pelo objecto.** Quando
+uma volta vê acabar um jogo que tinha visto a decorrer, o objecto arranca o contentor para o
+`hoquei.contentor fecho`: a tabela da fonte se foi o último jogo da prova hoje, a nossa tabela e os
+marcadores (`cli fechar`, que é o fim do `comando_aovivo` tirado para uma função, `_fechar_provas`);
+e de 10 em 10 min, quatro vezes no máximo, a ficha à espera do boletim (`cli fichas`), só no modo
+automático, como no contentor. As contas de quando — o jogo visto e depois acabado, o que já vinha
+acabado do início do bloco, a cadência do boletim, um fecho de cada vez, o fecho perdido ao fim de
+10 min — são o `planoDoFecho`, função pura. O bloco não acaba enquanto faltar fechar alguma coisa.
+
+**Decisão do dono, nesse dia: os marcadores só no fim do jogo.** No ciclo longo refaziam-se a cada
+volta com golos; agora refazem-se no fecho. Durante o jogo, a ficha e o resultado continuam ao vivo.
+Custo para a APL: o mesmo de antes — uma tabela por prova depois do último jogo dela, onde a fonte
+publica, e as fichas do boletim. Custo de contentor: alguns minutos por jogo acabado, em vez de horas.
+
+**Dois escritores ao mesmo tempo, e nenhum apaga o outro.** Enquanto o fecho corre, as voltas
+continuam e escrevem o calendário da prova, a agenda e o `meta.json`. O fecho **não envia** estes
+três: devolve os campos que mudou neles (`contentor.remendos`: no calendário, tudo menos os `jogos`;
+na agenda, os campos de cada jogo; no meta, só as `tabelas_incompletas`), e é o objecto que os aplica
+ao que está no balde antes da volta seguinte (`worker/raspador/src/remendos.js`). O que é só do fecho
+— marcadores, Mérito, as fichas dos jogos acabados — vai directo ao balde, e as chaves entram na lista
+do objecto. **O fecho não guarda o arquivo**: as voltas escrevem durante ele, e um arquivo guardado
+ali ficava para trás; guarda-o a ronda, que corre sozinha. Os remendos guardam-se **em texto** no
+objecto, porque o armazenamento copia os valores e a cópia de um decimal perdia a forma (`0.0`).
+
+**Como se sabe.** O `scripts/remendos_esperados.py` grava em `data-samples/remendos-esperados.json` o
+ficheiro antes, a linha que o contentor escreve e o ficheiro que o Python escreveria — com decimais
+nos três feitios que partem —, e o `teste.mjs` exige o mesmo texto do objecto, byte a byte. O
+`teste-objecto.mjs` faz o caminho inteiro com o `Raspador` verdadeiro: uma volta vê o jogo acabar,
+o fecho lança-se num contentor de mentira, e a volta seguinte deixa no balde o calendário com o
+resultado da volta e a tabela do fecho por cima. Morde: sem aplicar os remendos, com os remendos
+guardados em objecto, ou com o contentor a enviar os ficheiros partilhados, falha.
+
 **O que a vigia de fora vê é o mesmo de antes:** enquanto há jogos, o `/estado` diz "a correr" com
 `modo: voltas`, e o fim do bloco fica no histórico com as voltas, as falhadas, as que encontraram
 outra a correr, os arranques a frio e os pedidos. Cada volta que falha fica nos `erros`, numa frase e

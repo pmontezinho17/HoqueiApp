@@ -1,0 +1,23 @@
+[
+ {
+  "descricao": "o calendário: a tabela da fonte com decimais, e a marca nova no fim",
+  "chave": "comp/7.json",
+  "antes": "{\n \"competicao\": {\n  \"id\": 7,\n  \"nome\": \"CAMP. REG. SUB-13 - SÉRIE E\"\n },\n \"jogos\": [\n  {\n   \"id\": 1,\n   \"golos_casa\": 2\n  }\n ],\n \"classificacao\": [\n  {\n   \"grupo\": \"A\",\n   \"linhas\": [\n    {\n     \"equipa\": \"CD PAÇO\",\n     \"racio\": 2.75,\n     \"pontos\": 3\n    }\n   ]\n  }\n ]\n}",
+  "linha": "{\"fecho\": {\"remendos\": {\"comp/7.json\": {\"classificacao\": [{\"grupo\": \"A\", \"linhas\": [{\"equipa\": \"CD PAÇO\", \"racio\": 0.0, \"pontos\": 3}, {\"equipa\": \"B\", \"racio\": 1e-07, \"pontos\": 0}]}], \"tabela_depois_do_ultimo\": \"2026-12-21\"}}}}",
+  "depois": "{\n \"competicao\": {\n  \"id\": 7,\n  \"nome\": \"CAMP. REG. SUB-13 - SÉRIE E\"\n },\n \"jogos\": [\n  {\n   \"id\": 1,\n   \"golos_casa\": 2\n  }\n ],\n \"classificacao\": [\n  {\n   \"grupo\": \"A\",\n   \"linhas\": [\n    {\n     \"equipa\": \"CD PAÇO\",\n     \"racio\": 0.0,\n     \"pontos\": 3\n    },\n    {\n     \"equipa\": \"B\",\n     \"racio\": 1e-07,\n     \"pontos\": 0\n    }\n   ]\n  }\n ],\n \"tabela_depois_do_ultimo\": \"2026-12-21\"\n}"
+ },
+ {
+  "descricao": "a agenda: o Mérito de um jogo",
+  "chave": "agenda.json",
+  "antes": "{\"jogos\": [{\"id\": 1, \"comp\": 7, \"golos_casa\": 2}, {\"id\": 2, \"comp\": 7}]}",
+  "linha": "{\"fecho\": {\"remendos\": {\"agenda.json\": {\"jogos\": {\"1\": {\"merito\": {\"casa\": [12, -1], \"fora\": [11, 0]}}}}}}}",
+  "depois": "{\"jogos\": [{\"id\": 1, \"comp\": 7, \"golos_casa\": 2, \"merito\": {\"casa\": [12, -1], \"fora\": [11, 0]}}, {\"id\": 2, \"comp\": 7}]}"
+ },
+ {
+  "descricao": "o meta: só as tabelas incompletas",
+  "chave": "meta.json",
+  "antes": "{\n \"generated_at\": \"2026-12-21T21:00:00+00:00\",\n \"pedidos_fonte\": 3,\n \"tabelas_incompletas\": []\n}",
+  "linha": "{\"fecho\": {\"remendos\": {\"meta.json\": {\"tabelas_incompletas\": [7]}}}}",
+  "depois": "{\n \"generated_at\": \"2026-12-21T21:00:00+00:00\",\n \"pedidos_fonte\": 3,\n \"tabelas_incompletas\": [\n  7\n ]\n}"
+ }
+]

@@ -3,11 +3,13 @@ import { DurableObject } from 'cloudflare:workers';
 // de paridade compara com o Python, byte a byte (`worker/ficha/teste-volta.mjs`)
 import { terminadosDe, volta as voltaJs } from '../../ficha/src/volta.js';
 import { UA, pedirFicha } from '../../ficha/src/fonte.js';
+import { lerJson } from '../../ficha/src/pyjson.js';
+import { aplicarRemendo, juntarRemendos, remendoEmTexto } from './remendos.js';
 import {
   ERROS_MAX, ERRO_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, VIGIA_MS, ambiente, autorizado, corridaMorta, corridaParada, corridaPerdida, decidir, fimPeloAviso, reinicioDoObjecto, erroDaVolta, fimDoExec, vigiar,
   faltaPlano, juntarTerminados, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida,
   ENSAIO_AVARIAS, REGISTO_MAX, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio,
-  OBSERVADOR, PREFIXO_DADOS, juntarAoObjecto, medidaDoObjecto, registoDoObjecto, resultadoDoObjecto, tirarDoObjecto,
+  OBSERVADOR, PREFIXO_DADOS, depoisDoFecho, planoDoFecho, juntarAoObjecto, medidaDoObjecto, registoDoObjecto, resultadoDoObjecto, tirarDoObjecto,
   despertarDepoisDe, VOLTA_BLOCO_TECTO_S, VOLTA_TECTO_S, blocoDeVoltas, depoisDeOcupada, despertadorPerdido, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta,
 } from './regras.js';
 
@@ -389,7 +391,8 @@ export class Raspador extends DurableObject {
         await s.put('ultimo', linha);
         await this.historiar(linha);
       }
-      if (c.running) await c.destroy().catch(() => undefined);
+      if (c.running && !(await s.get('fecho'))?.em_curso) await c.destroy().catch(() => undefined);
+      if (this.env.BALDE) await this.aplicarRemendos();
       await this.contarNaConsola({}, 0, true);
       if (await s.get('noite_pendente')) { await this.noite(); return; }
       if (await s.get('ensaio_pendente')) {
@@ -409,7 +412,7 @@ export class Raspador extends DurableObject {
     // **no DEV, a volta corre aqui dentro, sem contentor** (20/12/2026, passo 2b.2) — menos durante
     // um ensaio de avarias, que as injecta no Python do contentor, e por isso continua a ensaiar lá
     if (ambiente(this.env).voltaNoObjecto && this.env.BALDE && !(await s.get('ensaio'))) {
-      await this.voltaNoObjecto(p.jogos);
+      await this.voltaNoObjecto(p.jogos, primeiraDoBloco(ultimo));
       return;
     }
     await this.volta(p.jogos, primeiraDoBloco(ultimo));
@@ -427,13 +430,18 @@ export class Raspador extends DurableObject {
    * O que fica de fora até ao passo 2b.3: o fecho de cada prova (tabelas, marcadores, boletim) e a
    * ronda do início do bloco. Até lá faz-se na ronda da noite, que é do contentor.
    */
-  async voltaNoObjecto(jogos) {
+  async voltaNoObjecto(jogos, primeira) {
     const s = this.ctx.storage, c = this.ctx.container;
     const a = ambiente(this.env);
     const inicio = new Date().toISOString();
     await s.put('volta_em_curso', { inicio, objecto: this.arranque, jogos, no_objecto: true });
-    // o contentor das voltas antigas, se ficou de pé: não se paga por ele
-    if (c.running) await c.destroy().catch(() => undefined);
+    // as contas do fecho recomeçam em cada bloco (os jogos de outro bloco já se fecharam)
+    if (primeira && !(await s.get('fecho'))?.em_curso) await s.delete('fecho');
+    // o contentor das voltas antigas, se ficou de pé: não se paga por ele — mas o de um fecho a correr
+    // está a trabalhar (2b.3)
+    if (c.running && !(await s.get('fecho'))?.em_curso) await c.destroy().catch(() => undefined);
+    // o que um fecho deixou nos ficheiros partilhados entra antes de a volta os ler
+    await this.aplicarRemendos();
     const n = ((await s.get('voltas_do_objecto')) ?? 0) + 1;
     await s.put('voltas_do_objecto', n);
     const t0 = Date.now();
@@ -470,7 +478,8 @@ export class Raspador extends DurableObject {
       if (enviados.length) await s.put('do_objecto', juntarAoObjecto(await s.get('do_objecto'), enviados));
       const lerAgora = async (k) => (k in r.escritos ? r.escritos[k] : ler(k));
       const terminados = await terminadosDe(jogos, lerAgora, Date.now());
-      medida = medidaDoObjecto({ volta: n, r, terminados, porEnviar, segundos: (Date.now() - t0) / 1000 });
+      const porFazer = await this.planearFecho(jogos, terminados, lerAgora);
+      medida = medidaDoObjecto({ volta: n, r, terminados, porEnviar, segundos: (Date.now() - t0) / 1000, porFazer });
       await this.contarNaConsola(r.porTipo, r.falhados, false);
     } catch (e) {
       medida = medidaDoObjecto({ volta: n, segundos: (Date.now() - t0) / 1000,
@@ -481,6 +490,103 @@ export class Raspador extends DurableObject {
     await s.put('ultimo', blocoDeVoltas((await s.get('ultimo')) ?? {}, res, Date.now(), this.arranque));
     if (res.progresso) await this.progresso({ ...res.progresso, no_objecto: true });
     if (res.erro) await this.anotarErro({ volta: n, ...res.erro });
+  }
+
+  /**
+   * **Os jogos que acabaram nesta volta, e o fecho deles** (passo 2b.3). As contas são do
+   * `planoDoFecho`; aqui só se lê a agenda, se guarda o estado, e se arranca o contentor. Devolve se
+   * ainda falta fechar alguma coisa, para o bloco não acabar antes.
+   */
+  async planearFecho(jogos, terminados, ler) {
+    const s = this.ctx.storage;
+    let comps = new Map();
+    try {
+      comps = new Map(JSON.parse(await ler('agenda.json')).jogos.map((j) => [j.id, j.comp]));
+    } catch {
+      // sem agenda não se sabe a prova: o jogo fecha-se na ronda da noite, e não pára a volta
+    }
+    const automatico = !!(await s.get('automatico'));
+    const p = planoDoFecho(await s.get('fecho'), { jogos, terminados, compDe: (i) => comps.get(i), agora: Date.now(), automatico });
+    await s.put('fecho', p.estado);
+    if (p.perdido) await this.anotarErro({ onde: 'Worker: fecho', erro: p.perdido });
+    if (p.lancar) this.ctx.waitUntil(this.fecho(p.lancar));
+    return p.porFazer;
+  }
+
+  /**
+   * **O fecho no contentor**: arranca, corre o `hoquei.contentor fecho`, e pára. O que ele enviou
+   * entra na lista do objecto; os campos que mudou nos ficheiros partilhados ficam guardados até à
+   * próxima volta (`aplicarRemendos`). Uma falha fica nos `erros`, com o sítio.
+   */
+  async fecho(l) {
+    const s = this.ctx.storage, c = this.ctx.container;
+    const tarefa = TAREFAS.fecho;
+    let medida = null;
+    let erro = null;
+    try {
+      if (!c.running) {
+        c.start({ image: c.images.base, instance: 'lite', enableInternet: tarefa.internet,
+          entrypoint: ['/bin/sh', '-c', `sleep ${tarefa.tecto}`] });
+        await c.setInactivityTimeout(tarefa.inactividade);
+        this.ctx.waitUntil(c.monitor().catch(() => undefined));
+      }
+      const env = tarefa.ambiente(this.env);
+      const doObjecto = (await s.get('do_objecto')) ?? [];
+      if (doObjecto.length) env.DO_OBJECTO = doObjecto.join(',');
+      const proc = await tentar(() => c.exec(tarefa.comando(l, this.env),
+        { cwd: '/app/scraper', stdout: 'pipe', stderr: 'pipe', env }));
+      const o = await proc.output();
+      const texto = (b) => new TextDecoder().decode(b);
+      // a última linha com a medida, lida com o `lerJson`: os remendos trazem os decimais da tabela
+      const linha = texto(o.stdout).trim().split('\n').reverse().find((x) => x.startsWith('{'));
+      medida = linha ? lerJson(linha).fecho ?? null : null;
+      if (o.exitCode !== 0 || !medida) {
+        const fimDoStderr = texto(o.stderr).trim().split('\n').pop();
+        erro = medida?.erro ?? `o fecho saiu com ${o.exitCode}${fimDoStderr ? `: ${fimDoStderr}` : ''}`;
+      }
+    } catch (e) {
+      erro = `o exec do fecho não correu: ${e?.message ?? e}`;
+    }
+    if (medida?.enviados?.length) await s.put('do_objecto', juntarAoObjecto(await s.get('do_objecto'), medida.enviados));
+    if (medida?.remendos && Object.keys(medida.remendos).length) {
+      await s.put('remendos', [...((await s.get('remendos')) ?? []), remendoEmTexto(medida.remendos)]);
+    }
+    await s.put('fecho', depoisDoFecho(await s.get('fecho'), medida));
+    await s.put('ultimo_fecho', { em: new Date().toISOString(), provas: l.provas, fichas: l.fichas,
+      ...(medida && { segundos: medida.segundos, enviados: medida.enviados?.length ?? 0, concluidos: medida.concluidos }),
+      ...(erro && { erro: String(erro).slice(0, ERRO_MAX) }) });
+    if (erro) await this.anotarErro({ onde: medida?.onde ?? 'contentor: fecho', erro: String(erro).slice(0, ERRO_MAX) });
+    await c.destroy().catch(() => undefined);
+    // sem jogos a decorrer, a volta seguinte pode estar a 5 min: os remendos entram já, numa volta que
+    // não pede nada à APL (todos os jogos dela estão acabados)
+    const prog = (await s.get('progresso')) ?? {};
+    if (!prog.a_decorrer) {
+      const alarme = await s.getAlarm();
+      if (!alarme || alarme > Date.now() + 10000) await s.setAlarm(Date.now() + 5000);
+    }
+  }
+
+  /** Os remendos dos fechos, por cima do que está no balde (ver `remendos.js`). */
+  async aplicarRemendos() {
+    const s = this.ctx.storage;
+    const textos = (await s.get('remendos')) ?? [];
+    if (!textos.length) return;
+    const escritos = [];
+    for (const [chave, remendo] of Object.entries(juntarRemendos(textos))) {
+      try {
+        const o = await this.env.BALDE.get(`${PREFIXO_DADOS}/${chave}`);
+        if (!o) continue;
+        const novo = aplicarRemendo(chave, await o.text(), remendo);
+        await this.env.BALDE.put(`${PREFIXO_DADOS}/${chave}`, novo, { httpMetadata: { contentType: 'application/json; charset=utf-8' } });
+        escritos.push(chave);
+      } catch (e) {
+        // fica para a volta seguinte, e diz-se
+        await this.anotarErro({ onde: 'Worker: remendos do fecho', erro: `${chave}: ${e?.message ?? e}` });
+        return;
+      }
+    }
+    await s.delete('remendos');
+    if (escritos.length) await s.put('do_objecto', juntarAoObjecto(await s.get('do_objecto'), escritos));
   }
 
   /**
@@ -641,16 +747,23 @@ export class Raspador extends DurableObject {
 
   async ultimo() {
     await this.fecharSeMorta();
-    const [ultimo, plano, progresso, alarme, automatico, historico, erros, pulso, emCurso] = await Promise.all([
+    const [ultimo, plano, progresso, alarme, automatico, historico, erros, pulso, emCurso, fecho, ultimoFecho] = await Promise.all([
       this.ctx.storage.get('ultimo'), this.ctx.storage.get('plano'),
       this.ctx.storage.get('progresso'), this.ctx.storage.getAlarm(),
       this.ctx.storage.get('automatico'), this.ctx.storage.get('historico'), this.ctx.storage.get('erros'),
       this.ctx.storage.get('pulso'), this.ctx.storage.get('volta_em_curso'),
+      this.ctx.storage.get('fecho'), this.ctx.storage.get('ultimo_fecho'),
     ]);
     return { ...(ultimo ?? { estado: 'nunca correu' }), automatico: !!automatico,
       ...(emCurso && { volta_em_curso: emCurso }), contentor_vivo: !!this.ctx.container?.running,
       ...(plano && { plano, progresso, acorda: alarme && new Date(alarme).toISOString() }),
-      ...(pulso && { pulso }), historico: historico ?? [], erros: erros ?? [] };
+      ...(pulso && { pulso }),
+      // o fecho dos jogos (2b.3): o que está a correr ou pendente, e o último que acabou
+      ...((fecho?.em_curso || fecho?.provas?.length || ultimoFecho) && { fecho: {
+        ...(fecho?.em_curso && { em_curso: { ...fecho.em_curso, inicio: new Date(fecho.em_curso.inicio).toISOString() } }),
+        ...(fecho?.provas?.length && { pendentes: fecho.provas }),
+        ...(ultimoFecho && { ultimo: ultimoFecho }) } }),
+      historico: historico ?? [], erros: erros ?? [] };
   }
 }
 

@@ -41,7 +41,7 @@ function bytesDaPagina(p) {
   });
 }
 
-function objecto(caso, objectoEnv) {
+function objecto(caso, objectoEnv, contentor = { running: false, destroy: async () => undefined }, pendentes = []) {
   const guardado = new Map();
   const balde = new Map(Object.entries(caso.antes).map(([k, v]) => [`${PREFIXO_DADOS}/${k}`, v]));
   const postos = {};
@@ -52,9 +52,9 @@ function objecto(caso, objectoEnv) {
       delete: async (k) => void guardado.delete(k),
       getAlarm: async () => null, setAlarm: async () => undefined,
     },
-    container: { running: false, destroy: async () => undefined },
+    container: contentor,
     blockConcurrencyWhile: (fn) => fn(),
-    waitUntil: () => undefined,
+    waitUntil: (p) => void pendentes.push(p),
   };
   const env = {
     OBJECTO: objectoEnv,
@@ -134,6 +134,59 @@ for (const f of casos) {
     for (const e of erros) console.log(`       ${e}`);
   } else console.log(`  igual  ${f}`);
 }
+
+// **O fecho, de ponta a ponta** (passo 2b.3): a volta vê o 1001 acabar, o objecto lança o fecho
+// (num contentor de mentira, que responde com a linha que o Python escreveria), guarda os remendos, e
+// a volta seguinte aplica-os ao calendário no balde — sem perder o resultado que a volta escreveu.
+{
+  const c = JSON.parse(readFileSync(join(pasta, '05-terminou.json'), 'utf8'));
+  globalThis.casoActual = c;
+  Date.now = () => Date.parse(c.agora);
+  const erros = [];
+  const comandos = [];
+  const linha = JSON.stringify({ fecho: { codigo: 0, provas: [50], fichas: [], enviados: ['scorers/50.json'], por_enviar: [],
+    concluidos: [], segundos: 12.5 } }).replace('"concluidos"',
+    '"remendos": {"comp/50.json": {"classificacao": [{"grupo": "A", "linhas": [{"equipa": "X", "racio": 0.0}]}]}}, "concluidos"');
+  const bytes = (t) => new TextEncoder().encode(t);
+  const contentor = {
+    running: false, images: { base: 'imagem' },
+    start() { this.running = true; }, setInactivityTimeout: async () => undefined, monitor: async () => undefined,
+    exec: async (cmd) => { comandos.push(cmd.join(' ')); return { output: async () => ({ exitCode: 0, stdout: bytes(`aviso\n${linha}\n`), stderr: bytes('') }) }; },
+    destroy: async function () { this.running = false; },
+  };
+  const pendentes = [];
+  const { r, guardado } = objecto(c, 'dev', contentor, pendentes);
+  guardado.set('voltas_do_objecto', c.opcoes.ronda - 1);
+  // a volta anterior viu o 1001 a decorrer
+  guardado.set('fecho', { vistos: [1001, 1002], ja: [], fins: {}, tentativas: {}, concluidos: [], provas: [], acabados: [], em_curso: null });
+  const jogos = JSON.parse(c.antes['agenda.json']).jogos.map((j) => j.id);
+  try {
+    await r.voltaNoObjecto(jogos, false);
+    await Promise.all(pendentes);
+    if (!comandos.length || !/fecho --provas 50 --fichas {2}--acabados 1001/.test(comandos[0])) erros.push(`o fecho não se lançou como devia: ${comandos[0]}`);
+    if ((guardado.get('remendos') ?? []).length !== 1) erros.push('os remendos não ficaram guardados');
+    if (guardado.get('fecho')?.em_curso) erros.push('o fecho ficou em curso depois de acabar');
+    if (guardado.get('ultimo_fecho')?.erro) erros.push(`o fecho deu erro: ${guardado.get('ultimo_fecho').erro}`);
+    if (!(guardado.get('do_objecto') ?? []).includes('scorers/50.json')) erros.push('os marcadores enviados pelo fecho não entraram na lista');
+    if (contentor.running) erros.push('o contentor do fecho ficou de pé');
+    // a volta seguinte aplica-os
+    await r.voltaNoObjecto(jogos, false);
+    const texto = await r.env.BALDE.get(`${PREFIXO_DADOS}/comp/50.json`).then((o) => o.text());
+    if (!texto.includes('"racio": 0.0')) erros.push('o remendo não chegou ao calendário, ou perdeu o decimal');
+    if (texto !== c.depois['comp/50.json'].replace(/"classificacao": \[[\s\S]*?\n \]/, () => '"classificacao": [\n  {\n   "grupo": "A",\n   "linhas": [\n    {\n     "equipa": "X",\n     "racio": 0.0\n    }\n   ]\n  }\n ]')) {
+      erros.push('o calendário não é o da volta com a tabela do fecho por cima');
+    }
+    if ((guardado.get('remendos') ?? []).length) erros.push('os remendos ficaram por aplicar');
+  } catch (e) {
+    erros.push(`rebentou: ${e?.stack ?? e}`);
+  }
+  if (erros.length) {
+    falhas++;
+    console.log('  DIFERENTE o fecho de ponta a ponta');
+    for (const e of erros) console.log(`       ${e}`);
+  } else console.log('  igual  o fecho de ponta a ponta: lançado, remendado, e o resultado da volta fica');
+}
+
 Date.now = agoraVerdadeiro;
 if (falhas) { console.log(`\n${falhas} caso(s) diferente(s)`); process.exit(1); }
 console.log('\ntudo igual');

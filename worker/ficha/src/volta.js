@@ -46,25 +46,9 @@ export const POR_OMISSAO = { antes: 25, janela: 3, cadaAtraso: 10, atrasoMax: 8 
  * o `JSON.stringify` também faz. **Números só inteiros**: nestes ficheiros não há outros, e um `1.0`
  * do Python não se distingue de um `1` em JavaScript.
  */
-export function pyjson(v, indent = null, nivel = 0) {
-  if (v === null || v === undefined) return 'null';
-  if (typeof v === 'boolean') return v ? 'true' : 'false';
-  if (typeof v === 'number') {
-    if (!Number.isInteger(v)) throw new Error(`pyjson: número não inteiro ${v}`);
-    return String(v);
-  }
-  if (typeof v === 'string') return JSON.stringify(v);
-  const fora = indent === null ? '' : `\n${' '.repeat(indent * nivel)}`;
-  const dentro = indent === null ? '' : `\n${' '.repeat(indent * (nivel + 1))}`;
-  const sep = indent === null ? ', ' : ',';
-  if (Array.isArray(v)) {
-    if (!v.length) return '[]';
-    return `[${dentro}${v.map((x) => pyjson(x, indent, nivel + 1)).join(sep + dentro)}${fora}]`;
-  }
-  const chaves = Object.keys(v);
-  if (!chaves.length) return '{}';
-  return `{${dentro}${chaves.map((k) => `${JSON.stringify(k)}: ${pyjson(v[k], indent, nivel + 1)}`).join(sep + dentro)}${fora}}`;
-}
+import { NumeroPy, lerJson, pyjson } from './pyjson.js';
+
+export { NumeroPy, lerJson, pyjson };
 
 // ─── o relógio de Lisboa ───
 
@@ -215,7 +199,7 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
   const hoje = lx.dia;
   const escritos = {};
   const actual = async (c) => (c in escritos ? escritos[c] : ler(c));
-  const agenda = JSON.parse(await ler('agenda.json')).jogos;
+  const agenda = lerJson(await ler('agenda.json')).jogos;
   const so = new Set(o.so || []);
   const escolhido = so.size ? (j) => so.has(j.id) : () => true;
 
@@ -225,7 +209,7 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
     try {
       const t = await actual(`match/${id}.json`);
       if (t === null) return null;
-      g = JSON.parse(t);
+      g = lerJson(t);
     } catch {
       return null;
     }
@@ -282,7 +266,7 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
   const comp = async (id) => {
     if (!comps.has(id)) {
       const t = await actual(`comp/${id}.json`);
-      comps.set(id, t === null ? null : JSON.parse(t));
+      comps.set(id, t === null ? null : lerJson(t));
     }
     return comps.get(id);
   };
@@ -321,7 +305,7 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
       const fx = ficha(pagina, j.id);
       const alvo = `match/${j.id}.json`;
       const antigoTexto = await actual(alvo);
-      const antigo = antigoTexto === null ? {} : JSON.parse(antigoTexto);
+      const antigo = antigoTexto === null ? {} : lerJson(antigoTexto);
       if (fx.estado === TERMINADO && !emCurso(antigo.situacao) && fichaDeOutroDia(fx.data, j.data, hoje)) {
         // a APL ainda serve a ficha de quando o jogo estava marcado: não é deste jogo
         porFechar += 1;
@@ -378,7 +362,7 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
 
   if (mudou) {
     escritos['agenda.json'] = pyjson({ jogos: agenda });
-    const meta = JSON.parse(await actual('meta.json'));
+    const meta = lerJson(await actual('meta.json'));
     meta.generated_at = `${new Date(agora).toISOString().slice(0, 19)}+00:00`;
     meta.ao_vivo = true;
     meta.pedidos_fonte = resultado.pedidos;
@@ -416,14 +400,14 @@ export async function terminadosDe(ids, ler, agora) {
     try {
       const t = await ler(`match/${i}.json`);
       if (t === null) continue;
-      f = JSON.parse(t);
+      f = lerJson(t);
     } catch {
       continue;
     }
     if (f.estado !== TERMINADO) continue;
     if (datas === null) {
       try {
-        datas = new Map(JSON.parse(await ler('agenda.json')).jogos.map((j) => [j.id, j.data]));
+        datas = new Map(lerJson(await ler('agenda.json')).jogos.map((j) => [j.id, j.data]));
       } catch {
         datas = new Map();
       }

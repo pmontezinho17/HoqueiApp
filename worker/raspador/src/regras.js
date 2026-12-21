@@ -149,6 +149,15 @@ export const TAREFAS = {
    * O `timeout` do sistema é o tecto da volta, e mata-a mesmo que o objecto já não exista para
    * esperar por ela — que é precisamente o caso que o ensaio de avarias apanhou.
    */
+  // **o fecho dos jogos que acabaram, quando as voltas são do objecto** (20/12/2026, passo 2b.3):
+  // arranca, faz, e sai. O tecto é largo para um sábado com muitas provas a fechar ao mesmo tempo.
+  fecho: {
+    internet: true, tecto: 15 * 60, inactividade: 15 * 60 * 1000,
+    comando: ({ provas, fichas, acabados }, env) => ['/usr/bin/timeout', '-k', '10', String(FECHO_TECTO_S),
+      '.venv/bin/python', '-m', 'hoquei.contentor', 'fecho', '--provas', provas.join(','), '--fichas', fichas.join(','),
+      '--acabados', acabados.join(','), '--intervalo', String(ambiente(env).intervalo)],
+    ambiente: (env) => ({ ...DA_FONTE(env), WORKER: ambiente(env).ENDERECO, CHAVE: env.CHAVE }),
+  },
   volta: {
     internet: true, tecto: 6 * 3600, inactividade: 6 * 3600 * 1000,
     comando: ({ jogos, rondas, tecto_s }, env) => {
@@ -754,9 +763,11 @@ export const PREFIXO_DADOS = 'v1/aplisboa/2026-27';
  * contas do bloco, `por_ler` com o `motivos` de cada ficha, e as provas que fecharam nesta volta
  * (`provas_a_fechar`), que são do contentor (passo 2b.3). Função pura.
  */
-export function medidaDoObjecto({ volta, r, terminados = [], porEnviar = [], segundos, erro = null }) {
+export function medidaDoObjecto({ volta, r, terminados = [], porEnviar = [], segundos, erro = null, porFazer = false }) {
   const lista = (v) => String(v ?? '').split(',').filter((x) => /^\d+$/.test(x)).map(Number);
-  const base = { volta, terminados, por_enviar: porEnviar, fichas_por_fazer: false,
+  // `fichas_por_fazer`: o fecho de algum jogo ainda não acabou (2b.3) — o bloco não fecha, e o
+  // despertador continua de 5 em 5 min (`proximaVolta`)
+  const base = { volta, terminados, por_enviar: porEnviar, fichas_por_fazer: !!porFazer,
     segundos: Math.round(segundos * 10) / 10, pedidos: r?.pedidos ?? 0, por_tipo: r?.porTipo ?? {} };
   if (erro) return { ...base, codigo: 1, erro: String(erro.erro).slice(0, ERRO_MAX), onde: erro.onde };
   const l = r.linhas;
@@ -821,4 +832,84 @@ export function registoDoObjecto(acumulado, porTipo, falhados, agora, origem, fo
  */
 export function despertarDepoisDe(nome, { plano, noitePendente } = {}) {
   return nome === 'aovivo' || !!noitePendente || !!(plano && !plano.acabou);
+}
+
+// ─── o fecho dos jogos, chamado pelo objecto (passo 2b.3 da Decisão 9, 20/12/2026) ───
+
+/** quanto pode durar um fecho no contentor; passado isto, o objecto dá-o por perdido */
+export const FECHO_TECTO_S = 10 * 60;
+/** `leituras.FICHA_CADA_S` e `leituras.FICHA_TENTATIVAS`: a ficha à espera do boletim */
+export const FICHA_CADA_MS = 10 * MIN;
+export const FICHA_TENTATIVAS = 4;
+
+const juntos = (a, b) => [...new Set([...(a ?? []), ...(b ?? [])])].sort((x, y) => x - y);
+
+/**
+ * **Quando o objecto arranca o contentor para fechar, e com o quê.** Função pura, chamada depois de
+ * cada volta do objecto. É a tradução das contas que o `voltas.volta` fazia no contentor:
+ *
+ * - um jogo que se viu a decorrer e agora está terminado **acabou agora**: a prova dele fecha
+ *   (`cli fechar`), e começa a contar o tempo para a ficha à espera do boletim. Um jogo que já vinha
+ *   terminado do início do bloco não se fecha outra vez — outra corrida tratou dele (`ja`);
+ * - de 10 em 10 min depois do fim, quatro vezes no máximo, a ficha desse jogo, até trazer o boletim
+ *   (`leituras.fichas_devidas`) — só no modo automático, como no contentor;
+ * - **um fecho de cada vez**: com um a correr, o que aparecer fica pendente para o seguinte. Um que
+ *   passe do tecto dá-se por perdido, e diz-se.
+ *
+ * `estado` vive no armazenamento do objecto e recomeça em cada bloco.
+ */
+export function planoDoFecho(estado, { jogos, terminados, compDe, agora, automatico }) {
+  const e = { vistos: [], ja: [], fins: {}, tentativas: {}, concluidos: [], provas: [], acabados: [], em_curso: null,
+    ...(estado ?? {}) };
+  const fins = { ...e.fins };
+  const tentativas = { ...e.tentativas };
+  const acabaram = new Set(terminados);
+  const vistos = new Set(e.vistos);
+  const ja = new Set(e.ja);
+  let provas = [...e.provas];
+  let acabados = [...e.acabados];
+  for (const i of terminados) {
+    if (fins[i] !== undefined || ja.has(i)) continue;
+    if (!vistos.has(i)) { ja.add(i); continue; }
+    fins[i] = agora;
+    acabados = juntos(acabados, [i]);
+    const c = compDe(i);
+    if (c !== undefined && c !== null) provas = juntos(provas, [c]);
+  }
+  for (const i of jogos) if (!acabaram.has(i)) vistos.add(i);
+  let perdido = null;
+  let emCurso = e.em_curso;
+  if (emCurso && agora - emCurso.inicio > (FECHO_TECTO_S + 60) * 1000) {
+    perdido = `o fecho de ${new Date(emCurso.inicio).toISOString()} (provas ${emCurso.provas.join(', ') || '—'}, fichas ${emCurso.fichas.join(', ') || '—'}) não acabou em ${FECHO_TECTO_S / 60} min: dado por perdido, e os jogos dele voltam a fechar-se`;
+    provas = juntos(provas, emCurso.provas);
+    emCurso = null;
+  }
+  const concluidos = new Set(e.concluidos);
+  const devidas = automatico ? Object.keys(fins).map(Number).filter((i) => !concluidos.has(i)
+    && (tentativas[i] ?? 0) < FICHA_TENTATIVAS && agora >= fins[i] + FICHA_CADA_MS * ((tentativas[i] ?? 0) + 1)) : [];
+  let lancar = null;
+  if (!emCurso && (provas.length || devidas.length)) {
+    lancar = { provas, fichas: devidas.sort((a, b) => a - b), acabados };
+    for (const i of devidas) tentativas[i] = (tentativas[i] ?? 0) + 1;
+    emCurso = { inicio: agora, provas, fichas: lancar.fichas };
+    provas = [];
+    acabados = [];
+  }
+  const novo = { vistos: [...vistos].sort((a, b) => a - b), ja: [...ja].sort((a, b) => a - b), fins, tentativas,
+    concluidos: [...concluidos].sort((a, b) => a - b), provas, acabados, em_curso: emCurso };
+  return { estado: novo, lancar, perdido, porFazer: fechoPorFazer(novo, automatico) };
+}
+
+/** Se ainda falta fechar alguma coisa — o bloco não acaba enquanto faltar. Função pura. */
+export function fechoPorFazer(e, automatico) {
+  if (!e) return false;
+  if (e.em_curso || e.provas?.length) return true;
+  const concluidos = new Set(e.concluidos ?? []);
+  return !!automatico && Object.keys(e.fins ?? {}).map(Number)
+    .some((i) => !concluidos.has(i) && (e.tentativas?.[i] ?? 0) < FICHA_TENTATIVAS);
+}
+
+/** O estado depois de um fecho acabar, bem ou mal. Função pura. */
+export function depoisDoFecho(e, medida) {
+  return { ...e, em_curso: null, concluidos: juntos(e?.concluidos, medida?.concluidos) };
 }
