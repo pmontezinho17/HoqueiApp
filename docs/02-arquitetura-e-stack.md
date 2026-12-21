@@ -960,6 +960,13 @@ acontecer. O DEV tem um `cron` de minuto a minuto que o marca outra vez se falta
 90 s atrasado (`despertadorPerdido`), e o ensaio de avarias tem o F9 para o provar. Custo: uma
 invocação do Worker por minuto, nenhum pedido à APL.
 
+**E a rede apanhou um caso a sério na mesma noite.** Às 21:31 de 20/12/2026 o bloco do DEV acabou,
+correu o ensaio que a publicação das 20:55 tinha deixado para depois, e no fim dele o objecto ficou
+sem despertador com o plano ainda aberto: o fim de uma tarefa só marcava o despertador quando a
+tarefa era o ao vivo. O `cron` remarcou-o um minuto depois. **Produção não tem esse `cron`**, e lá o
+objecto dormia até às 07:00. Agora o fim de qualquer tarefa marca-o sempre que há alguma coisa por
+fazer (`despertarDepoisDe`).
+
 **As fichas brutas** (20/12/2026, tarde). Cada volta do DEV guarda a ficha da APL tal como veio — a
 primeira de cada jogo, uma de 3 em 3 min quando mudou, e a do fim — em
 `brutas/aplisboa/partido/<id>/` no balde de testes, fora do `v1/` que o site serve. **Zero pedidos a

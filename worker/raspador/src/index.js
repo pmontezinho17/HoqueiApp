@@ -10,7 +10,7 @@ import {
   faltaPlano, juntarTerminados, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida,
   ENSAIO_AVARIAS, REGISTO_MAX, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio,
   OBSERVADOR, PREFIXO_DADOS, depoisDoFecho, planoDoFecho, juntarAoObjecto, medidaDoObjecto, registoDoObjecto, resultadoDoObjecto, tirarDoObjecto,
-  VOLTA_BLOCO_TECTO_S, VOLTA_TECTO_S, blocoDeVoltas, depoisDeOcupada, despertadorPerdido, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta,
+  despertarDepoisDe, VOLTA_BLOCO_TECTO_S, VOLTA_TECTO_S, blocoDeVoltas, depoisDeOcupada, despertadorPerdido, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta,
 } from './regras.js';
 
 /**
@@ -119,7 +119,8 @@ export class Raspador extends DurableObject {
     // e o ao vivo deixa um plano novo quando a agenda do início do bloco mudou hoje
     if (nome === 'aovivo') await this.trocarPlano(planoDaCorrida('aovivo', r.medida));
     // e o despertador decide já o que vem a seguir, em vez de esperar pelo pulso
-    if (nome === 'aovivo' || (await this.ctx.storage.get('noite_pendente'))) {
+    if (despertarDepoisDe(nome, { plano: await this.ctx.storage.get('plano'),
+      noitePendente: await this.ctx.storage.get('noite_pendente') })) {
       await this.ctx.storage.setAlarm(Date.now() + 5000);
     }
   }
