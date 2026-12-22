@@ -1,4 +1,4 @@
-import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida, vigiar, corridaParada, corridaMorta, VIGIA_MS, faltaPlano,
+import { AMBIENTES, ANTES_MS, ERRO_MAX, PULSO_MS, TAREFAS, ambiente, autorizado, corridaPerdida, decidir, erroDaVolta, fimDaCorrida, fimPeloAviso, reinicioDoObjecto, voltaInterrompida, fimDoExec, juntarTerminados, medidaDoEnsaio, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida, vigiar, corridaParada, corridaMorta, VIGIA_MS, faltaPlano,
   CORRIDA_CURTA_MS, ENSAIO_AVARIAS, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio,
   juntarAoObjecto, medidaDoObjecto, registoDoObjecto, resultadoDoObjecto, tirarDoObjecto, REGISTO_OBJECTO_MS,
   despertarDepoisDe, FICHAS_MS, VOLTA_MS, VOLTA_OCUPADA, OCUPADA_REPETE_MS, depoisDeOcupada, despertadorPerdido, blocoDeVoltas, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta } from './src/regras.js';
@@ -744,6 +744,14 @@ await t('um fecho que passou do tecto dá-se por perdido, e as provas dele volta
   const q = passo(p.estado, [10099], [10099], T0 + (FECHO_TECTO_S + 61) * 1000, false);
   assert.match(q.perdido, /não acabou em 10 min/);
   assert.deepEqual(q.lancar.provas, [468]);
+});
+
+await t('uma instância nova entre duas voltas do objecto não é um reinício; uma volta deixada a meio é (21/12/2026)', () => {
+  assert.equal(voltaInterrompida(undefined, 'b2'), null, 'a volta anterior acabou: a marca foi apagada');
+  assert.equal(voltaInterrompida({ inicio: '2026-12-21T21:00:00Z', objecto: 'b2', no_objecto: true }, 'b2'), null);
+  assert.match(voltaInterrompida({ inicio: '2026-12-21T21:00:00Z', objecto: 'a1', no_objecto: true }, 'b2'), /21:00:00 não acabou/);
+  // a marca de uma volta do contentor é do `reinicioDoObjecto`, como antes
+  assert.equal(voltaInterrompida({ inicio: '2026-12-21T21:00:00Z', objecto: 'a1' }, 'b2'), null);
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }

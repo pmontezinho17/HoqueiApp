@@ -187,6 +187,43 @@ for (const f of casos) {
   } else console.log('  igual  o fecho de ponta a ponta: lançado, remendado, e o resultado da volta fica');
 }
 
+// **Os reinícios que não eram** (21/12/2026): 377 em 382 voltas, porque a Cloudflare descarrega o
+// objecto entre duas voltas. Cada volta corre numa instância nova, como em produção correria; só a
+// volta que outra instância deixou a meio conta.
+{
+  const c = JSON.parse(readFileSync(join(pasta, '02-nada-mudou.json'), 'utf8'));
+  globalThis.casoActual = c;
+  Date.now = () => Date.parse(c.agora);
+  const jogos = JSON.parse(c.antes['agenda.json']).jogos.map((j) => j.id);
+  const erros = [];
+  const { r, guardado } = objecto(c, 'dev');
+  guardado.set('voltas_do_objecto', c.opcoes.ronda - 1);
+  guardado.set('ultimo', { tarefa: 'aovivo', modo: 'voltas', estado: 'a correr', inicio: '2026-12-21T19:30:00Z', objecto: 'primeira' });
+  try {
+    for (const arranque of ['segunda', 'terceira', 'quarta']) {
+      r.arranque = arranque;
+      await r.voltaNoObjecto(jogos, false);
+    }
+    const ditos = (guardado.get('erros') ?? []).filter((x) => /reinici/.test(x.erro));
+    if (ditos.length) erros.push(`três voltas em três instâncias deram ${ditos.length} erro(s) de reinício`);
+    if (guardado.get('ultimo')?.reinicios) erros.push(`contou ${guardado.get('ultimo').reinicios} reinício(s)`);
+    // e a volta que ficou a meio noutra instância conta, uma vez
+    guardado.set('volta_em_curso', { inicio: '2026-12-21T21:00:00.000Z', objecto: 'quarta', jogos, no_objecto: true });
+    r.arranque = 'quinta';
+    await r.voltaNoObjecto(jogos, false);
+    const agora = (guardado.get('erros') ?? []).filter((x) => /não acabou/.test(x.erro));
+    if (agora.length !== 1) erros.push(`a volta deixada a meio deu ${agora.length} erro(s), e devia dar 1`);
+    if (guardado.get('ultimo')?.reinicios !== 1) erros.push(`a volta deixada a meio contou ${guardado.get('ultimo')?.reinicios} reinício(s)`);
+  } catch (e) {
+    erros.push(`rebentou: ${e?.stack ?? e}`);
+  }
+  if (erros.length) {
+    falhas++;
+    console.log('  DIFERENTE os reinícios do objecto');
+    for (const e of erros) console.log(`       ${e}`);
+  } else console.log('  igual  os reinícios do objecto: uma instância nova por volta não é erro; a volta deixada a meio é');
+}
+
 Date.now = agoraVerdadeiro;
 if (falhas) { console.log(`\n${falhas} caso(s) diferente(s)`); process.exit(1); }
 console.log('\ntudo igual');

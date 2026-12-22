@@ -6,7 +6,7 @@ import { UA, pedirFicha } from '../../ficha/src/fonte.js';
 import { lerJson } from '../../ficha/src/pyjson.js';
 import { aplicarRemendo, juntarRemendos, remendoEmTexto } from './remendos.js';
 import {
-  ERROS_MAX, ERRO_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, VIGIA_MS, ambiente, autorizado, corridaMorta, corridaParada, corridaPerdida, decidir, fimPeloAviso, reinicioDoObjecto, erroDaVolta, fimDoExec, vigiar,
+  ERROS_MAX, ERRO_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, VIGIA_MS, ambiente, autorizado, corridaMorta, corridaParada, corridaPerdida, decidir, fimPeloAviso, reinicioDoObjecto, voltaInterrompida, erroDaVolta, fimDoExec, vigiar,
   faltaPlano, juntarTerminados, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida,
   ENSAIO_AVARIAS, REGISTO_MAX, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio,
   OBSERVADOR, PREFIXO_DADOS, depoisDoFecho, planoDoFecho, juntarAoObjecto, medidaDoObjecto, registoDoObjecto, resultadoDoObjecto, tirarDoObjecto,
@@ -230,7 +230,9 @@ export class Raspador extends DurableObject {
     const em = new Date().toISOString();
     await this.ctx.storage.put('progresso', { ...p, terminados: juntarTerminados(antes.terminados, p.terminados), em });
     let ultimo = await this.ctx.storage.get('ultimo');
-    const reiniciado = reinicioDoObjecto(ultimo, this.arranque, em);
+    // as voltas do objecto contam os reinícios elas mesmas (`voltaInterrompida`): uma instância nova
+    // entre duas voltas é o normal
+    const reiniciado = p?.no_objecto ? null : reinicioDoObjecto(ultimo, this.arranque, em);
     if (reiniciado) {
       await this.ctx.storage.put('ultimo', (ultimo = reiniciado));
       if (ultimo.modo === 'voltas') {
@@ -434,6 +436,12 @@ export class Raspador extends DurableObject {
     const s = this.ctx.storage, c = this.ctx.container;
     const a = ambiente(this.env);
     const inicio = new Date().toISOString();
+    const interrompida = voltaInterrompida(await s.get('volta_em_curso'), this.arranque);
+    if (interrompida) {
+      const ultimo = reinicioDoObjecto(await s.get('ultimo'), this.arranque, inicio);
+      if (ultimo) await s.put('ultimo', ultimo);
+      await this.anotarErro({ onde: 'Worker: objecto', erro: interrompida });
+    }
     await s.put('volta_em_curso', { inicio, objecto: this.arranque, jogos, no_objecto: true });
     // as contas do fecho recomeçam em cada bloco (os jogos de outro bloco já se fecharam)
     if (primeira && !(await s.get('fecho'))?.em_curso) await s.delete('fecho');
@@ -553,7 +561,9 @@ export class Raspador extends DurableObject {
     }
     await s.put('fecho', depoisDoFecho(await s.get('fecho'), medida));
     await s.put('ultimo_fecho', { em: new Date().toISOString(), provas: l.provas, fichas: l.fichas,
-      ...(medida && { segundos: medida.segundos, enviados: medida.enviados?.length ?? 0, concluidos: medida.concluidos }),
+      // `Number`: a medida lê-se com o `lerJson` (pelos decimais dos remendos), e um `NumeroPy` guardado
+      // tal e qual saía no `/estado` como {"texto": "3.3"} — visto a 21/12/2026
+      ...(medida && { segundos: Number(medida.segundos), enviados: medida.enviados?.length ?? 0, concluidos: medida.concluidos }),
       ...(erro && { erro: String(erro).slice(0, ERRO_MAX) }) });
     if (erro) await this.anotarErro({ onde: medida?.onde ?? 'contentor: fecho', erro: String(erro).slice(0, ERRO_MAX) });
     await c.destroy().catch(() => undefined);

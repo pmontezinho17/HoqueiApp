@@ -940,6 +940,17 @@ o fecho lança-se num contentor de mentira, e a volta seguinte deixa no balde o 
 resultado da volta e a tabela do fecho por cima. Morde: sem aplicar os remendos, com os remendos
 guardados em objecto, ou com o contentor a enviar os ficheiros partilhados, falha.
 
+**O primeiro dia, 21/12/2026: os dois fechos correram, e os reinícios não eram.** O 10099 acabou
+perto das 21:04 e os marcadores da prova foram escritos às 21:05:08; a ficha com o boletim, às 21:15:19,
+à primeira tentativa. O 10182: 22:47:02 e 22:57:12. Os dados dos dois jogos ficaram iguais aos de
+produção. Mas o `/estado` do DEV contou **377 reinícios em 382 voltas**: a Cloudflare descarrega o
+objecto entre duas voltas, porque fica ~25 s parado à espera do despertador, e o `reinicioDoObjecto`
+— feito para o contentor, que avisava um objecto novo — viu em cada volta uma instância nova. Os 30
+lugares da lista `erros` encheram-se disso e empurraram para fora tudo o que lá estava antes das
+22:33, isto é, um erro verdadeiro dessa noite não se teria visto. Agora, nas voltas do objecto, conta
+só a volta que outra instância deixou a meio (`voltaInterrompida`: a marca `volta_em_curso` ficou),
+e o `teste-objecto.mjs` corre três voltas em três instâncias e exige zero erros.
+
 **O que a vigia de fora vê é o mesmo de antes:** enquanto há jogos, o `/estado` diz "a correr" com
 `modo: voltas`, e o fim do bloco fica no histórico com as voltas, as falhadas, as que encontraram
 outra a correr, os arranques a frio e os pedidos. Cada volta que falha fica nos `erros`, numa frase e
