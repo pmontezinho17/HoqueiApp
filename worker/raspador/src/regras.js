@@ -463,6 +463,21 @@ export function reinicioDoObjecto(ultimo, arranque, em) {
   return { ...ultimo, objecto: arranque, reinicios: (ultimo.reinicios ?? 0) + 1, reinicio: ultimo.reinicio ?? em };
 }
 
+/**
+ * **Uma volta do objecto que outra instância deixou a meio** (22/12/2026). Função pura.
+ *
+ * Com as voltas dentro do objecto, a Cloudflare descarrega-o entre duas voltas, porque fica ~25 s
+ * parado à espera do despertador — e isso é o normal, não um reinício. O `reinicioDoObjecto`, feito
+ * para o contentor que avisava um objecto novo, contou cada uma: medido a 21/12, **377 "reinícios" em
+ * 382 voltas**, e os 30 lugares da lista `erros` ficaram cheios deles, empurrando para fora tudo o que
+ * lá estava antes das 22:33. O que interessa no objecto é outra coisa: a volta que começou noutra
+ * instância e não chegou ao fim (a marca `volta_em_curso` ficou). Devolve o texto do erro, ou `null`.
+ */
+export function voltaInterrompida(emCurso, arranque) {
+  if (!emCurso?.no_objecto || !emCurso.objecto || emCurso.objecto === arranque) return null;
+  return `a volta do objecto que começou às ${String(emCurso.inicio).slice(11, 19)} não acabou: o objecto reiniciou a meio dela, e esta volta corre na instância nova`;
+}
+
 /** quantas falhas de volta o `/estado` guarda: um dia de jogos com problemas cabe lá */
 export const ERROS_MAX = 30;
 
