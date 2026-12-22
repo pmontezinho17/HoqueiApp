@@ -835,6 +835,10 @@ await t('a configuração do ensaio aceita as voltas no objecto e o espaçamento
   assert.equal('no_objecto' in ensaioValido(base), false, 'sem pedir, o ensaio é o do contentor');
   assert.throws(() => ensaioValido({ ...base, intervalo: 5 }), /intervalo/);
   assert.throws(() => ensaioValido({ ...base, intervalo: 0 }), /intervalo/);
+  // o sábado tem 30 jogos: o limite de 20 é só o do plano feito à mão (o primeiro não arrancou por isso)
+  const trinta = Array.from({ length: 30 }, (_, i) => ({ id: i + 1, inicio: '2026-12-22T10:03:00Z', duracao_min: 20 }));
+  assert.equal(ensaioValido({ ...base, jogos: trinta }).jogos.length, 30);
+  assert.throws(() => planoValido({ jogos: trinta }), /1 a 20/, 'o plano à mão continua a 20');
 });
 
 await t('o veredicto reconhece o rasto das avarias novas: a volta a meio, o tecto e o fecho destruído', () => {
