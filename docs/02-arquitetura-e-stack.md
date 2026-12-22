@@ -951,6 +951,33 @@ lugares da lista `erros` encheram-se disso e empurraram para fora tudo o que lá
 só a volta que outra instância deixou a meio (`voltaInterrompida`: a marca `volta_em_curso` ficou),
 e o `teste-objecto.mjs` corre três voltas em três instâncias e exige zero erros.
 
+**O ensaio de avarias com as voltas dentro do objecto (22/12/2026), e o "sábado sintético".** O
+ensaio de 20/12 injecta as avarias no Python do contentor, e por isso o `despertarVoltas` desviava
+qualquer ensaio para as voltas do contentor — o caminho que produção deixa de usar. Visto a 22/12,
+ao listar o que faltava para produção passar. Depois desse dia só voltava a haver jogos a 7/01 (1),
+9/01 (27) e 10/01 (31), e o dono decidiu fechar a passagem com um dia sintético em vez de esperar por
+um verdadeiro. O perfil `sabado` do `scripts/ensaio_avarias.py` (por omissão no "DEV · Ensaio de
+avarias") põe **30 jogos com um pico de 15** em simultâneo — 9/01 tem um pico de 13, 12 deles às 16:30
+—, as voltas dentro do objecto e **o espaçamento de produção, 1 s**. A APL simulada, o balde noutro
+prefixo e as avarias da volta estão em `worker/raspador/src/ensaio.js`, com as mesmas regras que o
+`avarias.py`; os ficheiros soltos que a volta lê semeiam-se no `/comecar`, e o fecho corre no
+contentor com a fonte simulada, como no ensaio de 20/12. Duas avarias mudam, porque nas voltas do
+objecto não há processo: o "processo morto" passa a ser **o objecto a morrer a meio de uma volta**
+(`volta_morre`), e o "ciclo encravado" uma **leitura do R2 que não responde** (`r2_encrava`). O F6, o
+contentor destruído, só se dispara com um fecho a correr.
+
+Preparar o ensaio apanhou dois defeitos antes de acontecerem, e os dois têm teste que falha no código
+antigo:
+
+- **A volta do objecto não tinha tecto.** O `fetch` de cada ficha desiste aos 10 s, mas uma leitura do
+  R2 presa prendia a volta e, com ela, todas as seguintes — a instância espera pela sua própria volta
+  antes de lançar outra. Agora a volta é abandonada aos 120 s (`VOLTA_OBJECTO_TECTO_S`), diz-se nos
+  erros, e **uma volta abandonada não pede mais nada à APL nem escreve no balde**.
+- **Um fecho que falhava esquecia as provas.** O `planoDoFecho` tira-as da lista ao lançar, e um
+  contentor destruído a meio não as devolvia: a tabela e os marcadores ficavam para a ronda da noite.
+  Agora voltam à lista do fecho seguinte, duas vezes (`FECHO_REPETICOES`), e à terceira falha ficam
+  nos erros com o nome das provas.
+
 **O que a vigia de fora vê é o mesmo de antes:** enquanto há jogos, o `/estado` diz "a correr" com
 `modo: voltas`, e o fim do bloco fica no histórico com as voltas, as falhadas, as que encontraram
 outra a correr, os arranques a frio e os pedidos. Cada volta que falha fica nos `erros`, numa frase e

@@ -516,7 +516,10 @@ export const ENSAIO_AVARIAS = 'ensaio-avarias';
 /** quantas linhas o registo do ensaio guarda: uma hora de voltas e pulsos cabe com folga */
 export const REGISTO_MAX = 2000;
 const TIPOS_DE_AVARIA = new Set(['ficha_erro', 'ficha_lenta', 'apl_em_baixo', 'r2_falha', 'morrer', 'encravar',
-  'destruir', 'reiniciar', 'perder_alarme']);
+  'destruir', 'reiniciar', 'perder_alarme',
+  // as do ensaio com as voltas dentro do objecto (22/12/2026, `src/ensaio.js`): sem processo para matar
+  // nem ciclo para encravar, o que morre é o objecto a meio da volta, e o que encrava é uma leitura do R2
+  'volta_morre', 'r2_encrava']);
 
 /** O ambiente da tarefa; no ensaio, com o endereço da instância dele e a configuração. */
 export function ambienteDaTarefa(tarefa, env, ensaio) {
@@ -543,7 +546,16 @@ export function ensaioValido(corpo) {
     }
     return { ...a, ate_min: a.ate_min ?? a.de_min + 1 };
   });
-  return { t0: new Date(t0).toISOString(), jogos, avarias };
+  // **as voltas dentro do objecto** (22/12/2026): o caminho que produção vai usar. Sem isto o ensaio corre
+  // as voltas no contentor, como o de 20/12. O `intervalo` é o espaçamento entre fichas: o de produção
+  // é 1 s, e é ele que diz se 15 jogos à mesma hora cabem numa volta de 30 s
+  const noObjecto = corpo?.no_objecto === true;
+  const intervalo = corpo?.intervalo ?? null;
+  if (intervalo !== null && !(Number.isFinite(intervalo) && intervalo >= 0.5 && intervalo <= 3)) {
+    throw new Error('intervalo: de 0,5 a 3 s');
+  }
+  return { t0: new Date(t0).toISOString(), jogos, avarias,
+    ...(noObjecto && { no_objecto: true }), ...(intervalo !== null && { intervalo }) };
 }
 
 /** Uma linha do registo do ensaio: o que cada volta leu e o que cada pulso disse. */
@@ -608,10 +620,13 @@ export function veredictoDoEnsaio({ config, registo, historico, erros }) {
     r2_falha: (x) => /ficheiros por enviar ao R2/.test(x.erro ?? ''),
     // nas voltas (20/12/2026) o rasto é o erro da volta que a avaria apanhou
     morrer: (x) => (x.tarefa === 'aovivo' && x.estado !== 'acabou') || /saiu com 137/.test(x.erro ?? ''),
-    destruir: (x) => (x.tarefa === 'aovivo' && x.estado !== 'acabou') || /saiu com 137|não correu|contentor novo/.test(x.erro ?? ''),
+    // nas voltas do objecto não há contentor durante os jogos: o que se destrói é o de um fecho
+    destruir: (x) => (x.tarefa === 'aovivo' && x.estado !== 'acabou') || /saiu com 137|não correu|contentor novo|o fecho saiu com/.test(x.erro ?? ''),
     reiniciar: (x) => (x.reinicios ?? 0) > 0 || /reiniciou/.test(x.erro ?? ''),
     perder_alarme: (x) => /despertador/.test(x.erro ?? ''),
     encravar: (x) => (x.fechada_por === 'vigia' && /parado/.test(x.erro ?? '')) || /passou dos/.test(x.erro ?? ''),
+    volta_morre: (x) => (x.reinicios ?? 0) > 0 || /reiniciou a meio|não acabou/.test(x.erro ?? ''),
+    r2_encrava: (x) => /passou dos/.test(x.erro ?? ''),
   };
   const avarias = config.avarias.map((av) => {
     const [de, ate] = janela(av);
@@ -643,6 +658,15 @@ export const VOLTA_MS = 30 * 1000;
 export const VOLTA_TECTO_S = 150;
 /** o da primeira volta de um bloco, que pode trazer a agenda da fonte e a ronda de uma prova */
 export const VOLTA_BLOCO_TECTO_S = 600;
+/**
+ * **O tecto da volta dentro do objecto** (22/12/2026). Até aqui não tinha nenhum: o `fetch` de cada
+ * ficha desiste aos 10 s, mas uma leitura do R2 que não responda prendia a volta, e com ela todas as
+ * seguintes — a instância espera pela sua própria volta antes de lançar outra. Visto a preparar o
+ * ensaio de avarias das voltas no objecto, antes de acontecer. 15 jogos à mesma hora a 1 s (produção)
+ * são ~20 s de volta; a 2 s (DEV), ~35 s. Dois minutos dão folga e cabem no buraco de 240 s que o
+ * ensaio admite a um encravamento.
+ */
+export const VOLTA_OBJECTO_TECTO_S = 120;
 /** sem jogos a decorrer, mas com fichas por pedir à espera do boletim: estas são de 10 em 10 min */
 export const FICHAS_MS = 5 * MIN;
 /** o código com que uma volta sai quando outra ainda tem a árvore (`voltas.OCUPADO`) */
@@ -924,7 +948,30 @@ export function fechoPorFazer(e, automatico) {
     .some((i) => !concluidos.has(i) && (e.tentativas?.[i] ?? 0) < FICHA_TENTATIVAS);
 }
 
-/** O estado depois de um fecho acabar, bem ou mal. Função pura. */
+/**
+ * **Quantas vezes se repete o fecho de uma prova que falhou** (22/12/2026). Até aqui um fecho que
+ * falhasse — o contentor destruído pela plataforma, o `exec` que não correu, o R2 a recusar — esquecia
+ * as provas dele: o `planoDoFecho` tira-as da lista ao lançar, e ninguém as devolvia. A tabela e os
+ * marcadores ficavam para a ronda da noite, horas depois. Visto a ler o código para o ensaio de
+ * avarias das voltas no objecto, antes de acontecer.
+ */
+export const FECHO_REPETICOES = 2;
+
+/**
+ * O estado depois de um fecho acabar, bem ou mal. Função pura. Num fecho que falhou, as provas dele
+ * voltam à lista para o seguinte, até `FECHO_REPETICOES` vezes cada; as que passam disso vêm em
+ * `desistidas` (só então), para o objecto o dizer nos erros e não o guardar, e ficam para a ronda da
+ * noite.
+ */
 export function depoisDoFecho(e, medida) {
-  return { ...e, em_curso: null, concluidos: juntos(e?.concluidos, medida?.concluidos) };
+  const base = { ...e, em_curso: null, concluidos: juntos(e?.concluidos, medida?.concluidos) };
+  const provas = e?.em_curso?.provas ?? [];
+  if ((medida && (medida.codigo ?? 0) === 0) || !provas.length) return base;
+  const repeticoes = { ...(e?.repeticoes ?? {}) };
+  const devolver = [], desistidas = [];
+  for (const p of provas) {
+    if ((repeticoes[p] ?? 0) < FECHO_REPETICOES) { repeticoes[p] = (repeticoes[p] ?? 0) + 1; devolver.push(p); }
+    else desistidas.push(p);
+  }
+  return { ...base, provas: juntos(e?.provas, devolver), repeticoes, ...(desistidas.length && { desistidas }) };
 }

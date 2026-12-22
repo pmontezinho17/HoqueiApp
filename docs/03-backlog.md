@@ -4210,15 +4210,15 @@ DEV e um dia inteiro do DEV igual a produção**.
 
 ### O caminho da recolha (Decisão 9)
 
-| | O quê | Estado a 20/12 |
+| | O quê | Estado a 22/12 |
 |---|---|---|
 | 1, 2a, 3 | um objecto por fonte, voltas curtas de 30 s no DEV, ensaio de avarias | ✅ feitos; **o ensaio 3 passou** |
 | 2b.1 | a volta em JavaScript, igual à de Python byte a byte | ✅ #387 |
-| 2b.2 | a volta dentro do objecto do DEV, sem contentor de pé nos jogos | **#390** — testa-se a 21/12 (2 jogos) |
-| — | o despertador que ficava por marcar depois de um ensaio (21:31 de 20/12) | **#391** |
-| 2b.3 | o fecho de cada prova no contentor, chamado pelo objecto quando um jogo acaba | por fazer; o #390 já diz que provas fecharam |
+| 2b.2 | a volta dentro do objecto do DEV, sem contentor de pé nos jogos | ✅ #390; a 21/12 seguiu 2 jogos, iguais a produção; os reinícios falsos que encheram os erros nessa noite, ✅ #400 |
+| — | o despertador que ficava por marcar depois de um ensaio (21:31 de 20/12) | ✅ #391 |
+| 2b.3 | o fecho de cada prova no contentor, chamado pelo objecto quando um jogo acaba | ✅ #394; a 21/12 os dois fechos correram a tempo, e as duas fichas com boletim vieram à primeira |
 | — | o leitor da ficha em JavaScript sobre as fichas brutas que o DEV guarda (`brutas/` no balde de testes) | por verificar |
-| — | o ensaio de avarias com as voltas no objecto, e um dia inteiro do DEV igual a produção | os primeiros dias cheios são **9 e 10/01/2027** (27 e 32 jogos) |
+| — | o ensaio de avarias com as voltas no objecto, e um dia inteiro do DEV igual a produção | **decisão do dono a 22/12: um sábado sintético** em vez de esperar por 9/01 — o perfil `sabado` do "DEV · Ensaio de avarias" (30 jogos, pico de 15, voltas no objecto a 1 s), mais os dias reais de 21 e 22/12. Construído a 22/12; traz o tecto da volta do objecto e a repetição de um fecho que falha |
 | — | **produção passa para as voltas** | **decisão do dono**, só depois da linha anterior |
 | depois | **um só recolhedor**: uma peça fala com a APL, com a configuração dentro, e entrega aos dois ambientes; e o objecto da FPP | pedido do dono a 20/12; o DEV nunca duplica pedidos à APL |
 

@@ -189,11 +189,13 @@ function proximaHora(agenda, hoje, hm) {
  *   quando a falha é da fonte inteira (rede, tempo esgotado, 429, 5xx) e não só desta página
  * @param {number} p.agora o instante, em ms
  * @param {{ronda?: number, so?: number[]|null, todos?: boolean}} [p.opcoes]
+ * @param {(pagina: string, id: number) => object} [p.lerFicha] o leitor da página; só o ensaio de
+ *   avarias dá outro (`worker/raspador/src/ensaio.js`), porque a APL dele é simulada
  * @returns {Promise<{escritos: Record<string,string>, linhas: Record<string,string>,
  *   pedidos: number, falhados: number, porTipo: Record<string,number>, provasTocadas: number[],
  *   motivos: Record<string,string>}>}
  */
-export async function volta({ ler, pedir, agora, opcoes = {} }) {
+export async function volta({ ler, pedir, agora, opcoes = {}, lerFicha = ficha }) {
   const o = { ...POR_OMISSAO, ronda: 1, so: null, todos: false, ...opcoes };
   const lx = emLisboa(agora);
   const hoje = lx.dia;
@@ -302,7 +304,7 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
       continue;
     }
     try {
-      const fx = ficha(pagina, j.id);
+      const fx = lerFicha(pagina, j.id);
       const alvo = `match/${j.id}.json`;
       const antigoTexto = await actual(alvo);
       const antigo = antigoTexto === null ? {} : lerJson(antigoTexto);

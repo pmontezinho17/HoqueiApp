@@ -50,6 +50,7 @@ function objecto(caso, objectoEnv, contentor = { running: false, destroy: async 
       get: async (k) => structuredClone(guardado.get(k)),
       put: async (k, v) => void guardado.set(k, structuredClone(v)),
       delete: async (k) => void guardado.delete(k),
+      deleteAll: async () => void guardado.clear(),
       getAlarm: async () => null, setAlarm: async () => undefined,
     },
     container: contentor,
@@ -60,6 +61,7 @@ function objecto(caso, objectoEnv, contentor = { running: false, destroy: async 
     OBJECTO: objectoEnv,
     BALDE: {
       get: async (k) => (balde.has(k) ? { text: async () => balde.get(k) } : null),
+      _chaves: () => balde.keys(),
       put: async (k, v, o) => {
         assert.equal(o?.httpMetadata?.contentType, 'application/json; charset=utf-8', `o tipo de ${k}`);
         balde.set(k, v);
@@ -82,8 +84,11 @@ globalThis.fetch = async (url, init) => {
   if (p.falha !== undefined) return new Response('', { status: Number(p.falha) });
   return new Response(bytesDaPagina(p));
 };
-// o espaçamento entre pedidos é a sério no objecto; aqui não se espera por ele
-globalThis.setTimeout = (fn) => { fn(); return 0; };
+// o espaçamento entre pedidos é a sério no objecto; aqui não se espera por ele. Os tempos longos — o
+// tecto da volta (120 s) e o encravamento do ensaio (420 s) — correm mil vezes mais depressa, para o
+// tecto se poder ver a disparar
+const setTimeoutVerdadeiro = globalThis.setTimeout;
+globalThis.setTimeout = (fn, ms = 0) => (ms >= 60000 ? setTimeoutVerdadeiro(fn, ms / 1000) : (fn(), 0));
 const agoraVerdadeiro = Date.now;
 
 const casos = readdirSync(pasta).filter((f) => f.endsWith('.json')).sort();
@@ -222,6 +227,91 @@ for (const f of casos) {
     console.log('  DIFERENTE os reinícios do objecto');
     for (const e of erros) console.log(`       ${e}`);
   } else console.log('  igual  os reinícios do objecto: uma instância nova por volta não é erro; a volta deixada a meio é');
+}
+
+// **O ensaio de avarias com as voltas dentro do objecto** (22/12/2026): semeia os ficheiros soltos
+// debaixo do prefixo dele sem tocar nos do DEV, segue os jogos com a APL simulada sem um único `fetch`,
+// o R2 a recusar deixa o ficheiro por enviar, o fecho leva a configuração do ensaio, um fecho que falha
+// repete-se, e uma leitura do R2 que encrava é abandonada no tecto.
+{
+  const c = JSON.parse(readFileSync(join(pasta, '05-terminou.json'), 'utf8'));
+  const erros = [];
+  const T = Date.parse('2026-12-22T10:00:00Z');
+  const config = { t0: new Date(T).toISOString(), no_objecto: true, intervalo: 1,
+    jogos: [{ id: 1001, inicio: new Date(T + 3 * 60000).toISOString(), duracao_min: 10 },
+      { id: 1002, inicio: new Date(T + 3 * 60000).toISOString(), duracao_min: 10 }],
+    avarias: [{ nome: 'F4', tipo: 'r2_falha', de_min: 4, ate_min: 5, limite_s: 135, jogo: 1002, chave: 'match/1002.json' },
+      { nome: 'F8', tipo: 'r2_encrava', de_min: 16, segundos: 420, limite_s: 240 }] };
+  const prefixo = `ensaio-avarias/2026-12-22T1000/${PREFIXO_DADOS}/`;
+  const envs = [];
+  let execs = 0;
+  const contentor = {
+    running: false, images: { base: 'imagem' },
+    start() { this.running = true; }, setInactivityTimeout: async () => undefined, monitor: async () => undefined,
+    exec: async (cmd, o) => {
+      envs.push(o.env);
+      execs += 1;
+      // o primeiro fecho morre com o contentor destruído (o F6 do ensaio): o `exec` recusa as 120
+      // tentativas do `tentar`; o segundo fecho corre
+      if (execs <= 120) throw new Error('Container is not running');
+      const linha = JSON.stringify({ fecho: { codigo: 0, provas: [50], fichas: [], enviados: [], por_enviar: [], concluidos: [], segundos: 3 } });
+      return { output: async () => ({ exitCode: 0, stdout: new TextEncoder().encode(`${linha}\n`), stderr: new Uint8Array() }) };
+    },
+    destroy: async function () { this.running = false; },
+  };
+  const pendentes = [];
+  const fetchAntes = globalThis.fetch;
+  let fetches = 0;
+  globalThis.fetch = async (url) => { fetches += 1; throw new Error(`o ensaio pediu à rede: ${url}`); };
+  try {
+    Date.now = () => T;
+    const { r, guardado } = objecto(c, 'dev', contentor, pendentes);
+    r.env.CHAVE_RONDAS = 'chave-da-consola';
+    const doDev = await r.env.BALDE.get(`${PREFIXO_DADOS}/agenda.json`).then((o) => o.text());
+    const inicio = await r.comecarEnsaio(config);
+    if (inicio.erro) throw new Error(inicio.erro);
+    if (inicio.semeado?.jogos !== 2) erros.push(`semeou ${inicio.semeado?.jogos} jogos`);
+    const agenda = JSON.parse(await r.env.BALDE.get(`${prefixo}agenda.json`).then((o) => o.text()));
+    const j1 = agenda.jogos.find((j) => j.id === 1001);
+    if (j1.data !== '2026-12-22' || j1.hora !== '10:03' || j1.gc !== null) erros.push(`o 1001 semeado ficou ${JSON.stringify(j1)}`);
+    if (await r.env.BALDE.get(`${PREFIXO_DADOS}/agenda.json`).then((o) => o.text()) !== doDev) erros.push('a agenda do DEV mudou');
+    if (await r.env.BALDE.get(`${prefixo}match/1001.json`)) erros.push('a ficha do 1001 foi copiada, e cada jogo começa sem ela');
+    const volta = async (min) => { Date.now = () => T + min * 60000; await r.voltaNoObjecto([1001, 1002], min === 3.5); await Promise.all(pendentes.splice(0)); };
+    await volta(3.5);
+    await volta(4.5);
+    const reg = guardado.get('registo') ?? [];
+    if (!reg.at(-1)?.por_enviar?.some((k) => k.endsWith('match/1002.json'))) erros.push(`o R2 a recusar não deixou o 1002 por enviar: ${JSON.stringify(reg.at(-1))}`);
+    await volta(5.5);
+    const f2 = await r.env.BALDE.get(`${prefixo}match/1002.json`);
+    if (!f2) erros.push('o 1002 não chegou ao balde do ensaio depois do F4');
+    else if (!/2ª Parte|1ª Parte|Intervalo/.test(await f2.text())) erros.push('a ficha do 1002 não é a simulada');
+    // o fim dos jogos: o fecho lança-se, morre, e repete-se na volta seguinte
+    await volta(13.5);
+    await volta(14);
+    if (execs !== 121) erros.push(`o exec do fecho foi chamado ${execs} vez(es): 120 recusas e uma que corre`);
+    if (!envs.every((e) => e.ENSAIO_AVARIAS && /\/ensaio-avarias$/.test(e.WORKER))) erros.push('o fecho do ensaio não levou a configuração nem a instância dele');
+    if (!(guardado.get('erros') ?? []).some((e) => /não correu/.test(e.erro))) erros.push('o fecho que morreu não ficou nos erros');
+    if (guardado.get('fecho')?.provas?.length) erros.push(`ficaram provas por fechar: ${guardado.get('fecho').provas}`);
+    // uma leitura do R2 que encrava: o tecto abandona a volta
+    const t0 = performance.now();
+    await volta(16.2);
+    if (!(guardado.get('erros') ?? []).some((e) => /passou dos 120 s/.test(e.erro))) erros.push('a volta encravada não foi abandonada no tecto');
+    // o tecto, a mil vezes, é 0,12 s; o encravamento, 0,42 s — a volta tem de sair antes deste
+    if (performance.now() - t0 > 400) erros.push(`o tecto não disparou a tempo (${Math.round(performance.now() - t0)} ms)`);
+    if (guardado.get('volta_em_curso')) erros.push('a volta abandonada ficou marcada como em curso');
+    // nem à consola: os pedidos simulados pareceriam pedidos à APL (a chave da consola está posta)
+    if (fetches) erros.push(`o ensaio fez ${fetches} pedido(s) à rede`);
+    if ([...r.env.BALDE._chaves()].some((k) => k.startsWith(PREFIXO_DADOS) && /match\/100[12]/.test(k) && k !== `${PREFIXO_DADOS}/match/1001.json` && k !== `${PREFIXO_DADOS}/match/1002.json`)) erros.push('o ensaio escreveu fora do prefixo dele');
+  } catch (e) {
+    erros.push(`rebentou: ${e?.stack ?? e}`);
+  } finally {
+    globalThis.fetch = fetchAntes;
+  }
+  if (erros.length) {
+    falhas++;
+    console.log('  DIFERENTE o ensaio com as voltas no objecto');
+    for (const e of erros) console.log(`       ${e}`);
+  } else console.log('  igual  o ensaio com as voltas no objecto: semeado à parte, sem rede, R2 a recusar, fecho repetido, tecto');
 }
 
 Date.now = agoraVerdadeiro;

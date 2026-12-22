@@ -5,12 +5,13 @@ import { terminadosDe, volta as voltaJs } from '../../ficha/src/volta.js';
 import { UA, pedirFicha } from '../../ficha/src/fonte.js';
 import { lerJson } from '../../ficha/src/pyjson.js';
 import { aplicarRemendo, juntarRemendos, remendoEmTexto } from './remendos.js';
+import { baldeDoEnsaio, fichaSimulada, fonteDoEnsaio, prefixoDoEnsaio, semearAgenda } from './ensaio.js';
 import {
   ERROS_MAX, ERRO_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, VIGIA_MS, ambiente, autorizado, corridaMorta, corridaParada, corridaPerdida, decidir, fimPeloAviso, reinicioDoObjecto, voltaInterrompida, erroDaVolta, fimDoExec, vigiar,
   faltaPlano, juntarTerminados, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida,
   ENSAIO_AVARIAS, REGISTO_MAX, ambienteDaTarefa, ensaioValido, linhaDoRegisto, pausaAntesDeRelancar, veredictoDoEnsaio,
-  OBSERVADOR, PREFIXO_DADOS, depoisDoFecho, planoDoFecho, juntarAoObjecto, medidaDoObjecto, registoDoObjecto, resultadoDoObjecto, tirarDoObjecto,
-  despertarDepoisDe, VOLTA_BLOCO_TECTO_S, VOLTA_TECTO_S, blocoDeVoltas, depoisDeOcupada, despertadorPerdido, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta,
+  OBSERVADOR, PREFIXO_DADOS, FECHO_REPETICOES, depoisDoFecho, planoDoFecho, juntarAoObjecto, medidaDoObjecto, registoDoObjecto, resultadoDoObjecto, tirarDoObjecto,
+  despertarDepoisDe, VOLTA_BLOCO_TECTO_S, VOLTA_OBJECTO_TECTO_S, VOLTA_TECTO_S, blocoDeVoltas, depoisDeOcupada, despertadorPerdido, fimDoBloco, primeiraDoBloco, proximaVolta, resultadoDaVolta,
 } from './regras.js';
 
 /**
@@ -411,9 +412,11 @@ export class Raspador extends DurableObject {
     // uma volta desta mesma instância ainda a correr (mais de 30 s): espera-se por ela
     const emCurso = await s.get('volta_em_curso');
     if (emCurso?.objecto === this.arranque) return;
-    // **no DEV, a volta corre aqui dentro, sem contentor** (20/12/2026, passo 2b.2) — menos durante
-    // um ensaio de avarias, que as injecta no Python do contentor, e por isso continua a ensaiar lá
-    if (ambiente(this.env).voltaNoObjecto && this.env.BALDE && !(await s.get('ensaio'))) {
+    // **no DEV, a volta corre aqui dentro, sem contentor** (20/12/2026, passo 2b.2) — e no ensaio de
+    // avarias também, desde 22/12, quando ele o pede (`no_objecto`); o de 20/12 injecta as avarias no
+    // Python do contentor, e por isso continua a ensaiar lá
+    const ensaio = await s.get('ensaio');
+    if (ambiente(this.env).voltaNoObjecto && this.env.BALDE && (!ensaio || ensaio.no_objecto)) {
       await this.voltaNoObjecto(p.jogos, primeiraDoBloco(ultimo));
       return;
     }
@@ -453,31 +456,52 @@ export class Raspador extends DurableObject {
     const n = ((await s.get('voltas_do_objecto')) ?? 0) + 1;
     await s.put('voltas_do_objecto', n);
     const t0 = Date.now();
-    const chave = (k) => `${PREFIXO_DADOS}/${k}`;
+    const ensaio = await s.get('ensaio');
+    const balde = await this.baldeDosDados(ensaio);
+    // **uma volta abandonada não pede mais nada** (22/12/2026): passado o tecto ela continua a correr
+    // em fundo, presa no que a prendeu, e sem isto podia voltar a pedir fichas à APL — ou escrever no
+    // balde por cima da volta seguinte
+    let abandonada = false;
     const ler = async (k) => {
-      const o = await this.env.BALDE.get(chave(k));
+      const o = await balde.get(k);
       return o ? o.text() : null;
     };
+    const fonte = ensaio ? fonteDoEnsaio(ensaio, this.dependenciasDoEnsaio()) : pedirFicha;
+    const intervalo = ensaio?.intervalo ?? a.intervalo;
     // um pedido de cada vez, com o espaçamento do ambiente entre o fim de um e o início do seguinte
     let depois = 0;
     const pedir = async (id) => {
-      const falta = depois + a.intervalo * 1000 - Date.now();
+      const falta = depois + intervalo * 1000 - Date.now();
       if (depois && falta > 0) await new Promise((ok) => setTimeout(ok, falta));
+      if (abandonada) throw Object.assign(new Error('a volta foi abandonada no tecto'), { fonteMal: true });
       try {
-        return await pedirFicha(id);
+        return await fonte(id);
       } finally {
         depois = Date.now();
       }
     };
     let medida;
+    let tecto;
     try {
-      const r = await voltaJs({ ler, pedir, agora: Date.now(),
-        opcoes: { ronda: n, so: a.todos ? null : jogos, todos: a.todos } });
+      const corrida = voltaJs({ ler, pedir, agora: Date.now(), lerFicha: ensaio ? fichaSimulada : undefined,
+        opcoes: { ronda: n, so: a.todos && !ensaio ? null : jogos, todos: a.todos && !ensaio } });
+      // a volta abandonada ainda pode rebentar mais tarde, quando já ninguém espera por ela
+      corrida.catch(() => undefined);
+      const r = await Promise.race([
+        corrida,
+        new Promise((_, nao) => {
+          tecto = setTimeout(() => {
+            abandonada = true;
+            nao(new Error(`a volta do objecto passou dos ${VOLTA_OBJECTO_TECTO_S} s e foi abandonada; a seguinte corre à hora`));
+          }, VOLTA_OBJECTO_TECTO_S * 1000);
+        }),
+      ]);
+      clearTimeout(tecto);
       const porEnviar = [];
       const enviados = [];
       for (const [k, texto] of Object.entries(r.escritos)) {
         try {
-          await this.env.BALDE.put(chave(k), texto, { httpMetadata: { contentType: 'application/json; charset=utf-8' } });
+          await balde.put(k, texto, { httpMetadata: { contentType: 'application/json; charset=utf-8' } });
           enviados.push(k);
         } catch {
           porEnviar.push(k);
@@ -490,6 +514,7 @@ export class Raspador extends DurableObject {
       medida = medidaDoObjecto({ volta: n, r, terminados, porEnviar, segundos: (Date.now() - t0) / 1000, porFazer });
       await this.contarNaConsola(r.porTipo, r.falhados, false);
     } catch (e) {
+      clearTimeout(tecto);
       medida = medidaDoObjecto({ volta: n, segundos: (Date.now() - t0) / 1000,
         erro: { erro: String(e?.message ?? e), onde: 'Worker: volta no objecto' } });
     }
@@ -538,7 +563,8 @@ export class Raspador extends DurableObject {
         await c.setInactivityTimeout(tarefa.inactividade);
         this.ctx.waitUntil(c.monitor().catch(() => undefined));
       }
-      const env = tarefa.ambiente(this.env);
+      // no ensaio de avarias, o fecho fala com a instância dele, com a APL simulada e o prefixo dele
+      const env = ambienteDaTarefa(tarefa, this.env, await s.get('ensaio'));
       const doObjecto = (await s.get('do_objecto')) ?? [];
       if (doObjecto.length) env.DO_OBJECTO = doObjecto.join(',');
       const proc = await tentar(() => c.exec(tarefa.comando(l, this.env),
@@ -559,7 +585,12 @@ export class Raspador extends DurableObject {
     if (medida?.remendos && Object.keys(medida.remendos).length) {
       await s.put('remendos', [...((await s.get('remendos')) ?? []), remendoEmTexto(medida.remendos)]);
     }
-    await s.put('fecho', depoisDoFecho(await s.get('fecho'), medida));
+    // um fecho que falhou devolve as provas dele ao seguinte (`FECHO_REPETICOES`)
+    const { desistidas, ...depois } = depoisDoFecho(await s.get('fecho'), medida);
+    await s.put('fecho', depois);
+    if (desistidas) {
+      await this.anotarErro({ onde: 'Worker: fecho', erro: `o fecho das provas ${desistidas.join(', ')} falhou ${FECHO_REPETICOES + 1} vezes: ficam para a ronda da noite` });
+    }
     await s.put('ultimo_fecho', { em: new Date().toISOString(), provas: l.provas, fichas: l.fichas,
       // `Number`: a medida lê-se com o `lerJson` (pelos decimais dos remendos), e um `NumeroPy` guardado
       // tal e qual saía no `/estado` como {"texto": "3.3"} — visto a 21/12/2026
@@ -581,13 +612,14 @@ export class Raspador extends DurableObject {
     const s = this.ctx.storage;
     const textos = (await s.get('remendos')) ?? [];
     if (!textos.length) return;
+    const balde = await this.baldeDosDados(await s.get('ensaio'));
     const escritos = [];
     for (const [chave, remendo] of Object.entries(juntarRemendos(textos))) {
       try {
-        const o = await this.env.BALDE.get(`${PREFIXO_DADOS}/${chave}`);
+        const o = await balde.get(chave);
         if (!o) continue;
         const novo = aplicarRemendo(chave, await o.text(), remendo);
-        await this.env.BALDE.put(`${PREFIXO_DADOS}/${chave}`, novo, { httpMetadata: { contentType: 'application/json; charset=utf-8' } });
+        await balde.put(chave, novo, { httpMetadata: { contentType: 'application/json; charset=utf-8' } });
         escritos.push(chave);
       } catch (e) {
         // fica para a volta seguinte, e diz-se
@@ -600,11 +632,49 @@ export class Raspador extends DurableObject {
   }
 
   /**
+   * **O balde dos ficheiros que a app lê**, com as chaves relativas a `PREFIXO_DADOS`. No ensaio de
+   * avarias, o mesmo debaixo do prefixo dele e com as avarias do R2 (`ensaio.js`).
+   */
+  async baldeDosDados(ensaio) {
+    const b = this.env.BALDE;
+    if (!ensaio) {
+      return { get: (k) => b.get(`${PREFIXO_DADOS}/${k}`), put: (k, v, o) => b.put(`${PREFIXO_DADOS}/${k}`, v, o) };
+    }
+    return baldeDoEnsaio(b, ensaio, `${prefixoDoEnsaio(ensaio)}${PREFIXO_DADOS}/`, this.dependenciasDoEnsaio());
+  }
+
+  /**
+   * O relógio, a espera e as marcas de "já feita" das avarias de uma vez — guardadas no armazenamento,
+   * para sobreviverem ao objecto que a avaria reinicia. E o reinício: o `sync` antes do `abort`, senão
+   * a marca podia perder-se com a instância e a avaria repetia-se a cada volta da janela.
+   */
+  dependenciasDoEnsaio() {
+    const s = this.ctx.storage;
+    return {
+      agora: () => Date.now(),
+      dormir: (ms) => new Promise((ok) => setTimeout(ok, ms)),
+      umaVez: async (a) => {
+        const feitas = (await s.get('feitas')) ?? [];
+        if (feitas.includes(a.nome)) return false;
+        await s.put('feitas', [...feitas, a.nome]);
+        return true;
+      },
+      abortar: async (a) => {
+        await s.sync?.();
+        this.ctx.abort(`ensaio de avarias: ${a.nome}, o objecto morre a meio da volta`);
+      },
+    };
+  }
+
+  /**
    * Os pedidos das voltas do objecto, na consola, como os do contentor (`registo.registar`): de
    * 10 em 10 min, e no fim do bloco. Uma contagem perdida não pára uma volta — fica no `/estado`.
    */
   async contarNaConsola(porTipo, falhados, forcar) {
     const s = this.ctx.storage;
+    // os pedidos do ensaio de avarias são simulados: na consola pareceriam pedidos à APL (o
+    // `FonteSimulada` do Python também não os regista)
+    if (await s.get('ensaio')) return;
     const a = ambiente(this.env);
     const { acumulado, carga } = registoDoObjecto(await s.get('registo_objecto'), porTipo, falhados, Date.now(), a.ORIGEM_RONDA, forcar);
     await s.put('registo_objecto', acumulado);
@@ -717,9 +787,32 @@ export class Raspador extends DurableObject {
   async comecarEnsaio(corpo) {
     if (this.ctx.container.running) return { erro: 'o contentor do ensaio ainda está a correr: /parar primeiro' };
     const config = ensaioValido(corpo);
+    // **com as voltas no objecto, os ficheiros soltos que a volta lê** (22/12/2026): a agenda do DEV com
+    // os jogos do ensaio marcados para hoje, o `meta.json` e o calendário das provas deles, debaixo do
+    // prefixo do ensaio. Lidos do DEV e nunca escritos lá. O arquivo, para o fecho, semeia-o o contentor
+    // (`avarias.semear`), como no ensaio de 20/12.
+    let semeado = null;
+    if (config.no_objecto) {
+      if (!this.env.BALDE) return { erro: 'o ensaio com as voltas no objecto precisa da ligação BALDE (só o DEV a tem)' };
+      const real = async (k) => (await this.env.BALDE.get(`${PREFIXO_DADOS}/${k}`))?.text() ?? null;
+      const agenda = await real('agenda.json');
+      const meta = await real('meta.json');
+      if (agenda === null || meta === null) return { erro: 'o balde do DEV não tem a agenda ou o meta.json: nada de onde partir' };
+      let s;
+      try { s = semearAgenda(lerJson(agenda), config); } catch (e) { return { erro: String(e?.message ?? e) }; }
+      const destino = `${prefixoDoEnsaio(config)}${PREFIXO_DADOS}/`;
+      const tipo = { httpMetadata: { contentType: 'application/json; charset=utf-8' } };
+      await this.env.BALDE.put(`${destino}agenda.json`, s.texto, tipo);
+      await this.env.BALDE.put(`${destino}meta.json`, meta, tipo);
+      for (const c of s.comps) {
+        const t = await real(`comp/${c}.json`);
+        if (t !== null) await this.env.BALDE.put(`${destino}comp/${c}.json`, t, tipo);
+      }
+      semeado = { prefixo: destino, jogos: s.marcados, provas: s.comps.length };
+    }
     await this.ctx.storage.deleteAll();
     await this.ctx.storage.put('ensaio', config);
-    return { ...(await this.planear(config.jogos)), ensaio: config };
+    return { ...(await this.planear(config.jogos)), ensaio: config, ...(semeado && { semeado }) };
   }
 
   /**

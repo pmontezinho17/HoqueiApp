@@ -6,14 +6,25 @@ name: DEV · Ensaio de avarias
 # tempo sem actualização do que o permitido, e cada avaria com rasto no /estado. A tabela inteira
 # está no `scripts/ensaio_avarias.py`.
 #
-# **Zero pedidos à APL**, e ~50 min de um segundo contentor. Corre numa instância à parte do
-# objecto do DEV, por isso pode correr com o DEV a seguir jogos.
+# **Zero pedidos à APL**. Corre numa instância à parte do objecto do DEV, por isso pode correr com o
+# DEV a seguir jogos.
+#
+# **Dois perfis** (22/12/2026). `sabado`, por omissão: 30 jogos com um pico de 15, as voltas dentro do
+# objecto e o espaçamento de produção — é o caminho que produção vai usar, e o ensaio que a passagem
+# de produção espera. ~75 min, com o contentor só nos fechos. `contentor`: os 3 jogos de 20/12, com as
+# voltas no contentor, ~50 min.
 #
 # **Corre-se antes de cada entrega que toque no ciclo ao vivo** (decisão do dono a 19/12/2026): a
 # do dia 21/12 esperou por ele. Só no DEV: em produção o caminho do ensaio não existe.
 
 on:
   workflow_dispatch:
+    inputs:
+      perfil:
+        description: "sabado (voltas no objecto, 30 jogos) ou contentor (o de 20/12)"
+        type: choice
+        options: [sabado, contentor]
+        default: sabado
 
 concurrency:
   group: ensaio-avarias
@@ -25,7 +36,7 @@ permissions:
 jobs:
   ensaio:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -33,7 +44,8 @@ jobs:
         working-directory: scraper
         env:
           CHAVE_CONTENTOR: ${{ secrets.CHAVE_CONTENTOR }}
-        run: uv run python ../scripts/ensaio_avarias.py --saida ../relatorio.json --registo ../ensaio.log
+          PERFIL: ${{ inputs.perfil }}
+        run: uv run python ../scripts/ensaio_avarias.py --perfil "$PERFIL" --saida ../relatorio.json --registo ../ensaio.log
       - name: O relatório fica guardado
         if: always()
         uses: actions/upload-artifact@v4
