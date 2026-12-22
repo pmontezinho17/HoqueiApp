@@ -266,10 +266,10 @@ export function corridaParada(ultimo, progresso, v, agora) {
  * O plano do piloto ao vivo: os jogos escolhidos, cada um com a hora de início.
  * Recusa-se o que não for isso, em vez de se adivinhar.
  */
-export function planoValido(corpo) {
+export function planoValido(corpo, maximo = 20) {
   const jogos = corpo?.jogos;
-  if (!Array.isArray(jogos) || jogos.length === 0 || jogos.length > 20) {
-    throw new Error('jogos: uma lista de 1 a 20 jogos');
+  if (!Array.isArray(jogos) || jogos.length === 0 || jogos.length > maximo) {
+    throw new Error(`jogos: uma lista de 1 a ${maximo} jogos`);
   }
   return jogos.map((j) => {
     const id = Number(j?.id), inicio = Date.parse(j?.inicio);
@@ -513,6 +513,8 @@ export function erroDaVolta(p, em) {
  * é simulada, e o balde tem outro prefixo. Em produção, o caminho não existe.
  */
 export const ENSAIO_AVARIAS = 'ensaio-avarias';
+/** quantos jogos pode ter um ensaio: o sábado tem 30, e um domingo cheio ~31 */
+export const ENSAIO_JOGOS_MAX = 40;
 /** quantas linhas o registo do ensaio guarda: uma hora de voltas e pulsos cabe com folga */
 export const REGISTO_MAX = 2000;
 const TIPOS_DE_AVARIA = new Set(['ficha_erro', 'ficha_lenta', 'apl_em_baixo', 'r2_falha', 'morrer', 'encravar',
@@ -534,7 +536,10 @@ export function ambienteDaTarefa(tarefa, env, ensaio) {
 export function ensaioValido(corpo) {
   const t0 = Date.parse(corpo?.t0);
   if (Number.isNaN(t0)) throw new Error('t0: a hora de início do ensaio');
-  const jogos = planoValido({ jogos: corpo?.jogos }).map((j, i) => {
+  // até 40 (22/12/2026): o perfil "sábado" tem 30 jogos, e o limite de 20 é o do plano feito à mão
+  // pelo `/aovivo`, do piloto. Os planos da ronda da noite têm o deles, `PLANO_MAX`. O primeiro
+  // ensaio sábado não arrancou por isto, às 18:51
+  const jogos = planoValido({ jogos: corpo?.jogos }, ENSAIO_JOGOS_MAX).map((j, i) => {
     const d = Number(corpo.jogos[i].duracao_min ?? 30);
     if (!(d >= 4 && d <= 120)) throw new Error(`duracao_min do ${j.id}: de 4 a 120`);
     return { ...j, duracao_min: d };
