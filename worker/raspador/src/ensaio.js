@@ -10,7 +10,7 @@
 //
 // **Zero pedidos à APL**: a ficha sai daqui, e não do `fetch`. Funções puras ou com as dependências
 // passadas por quem chama, para o `teste.mjs` as correr sem Cloudflare.
-import { emLisboa } from '../../ficha/src/volta.js';
+import { emLisboa } from '../../ficha/src/lisboa.js';
 import { FICHA_AO_VIVO_MS } from '../../ficha/src/fonte.js';
 import { pyjson } from '../../ficha/src/pyjson.js';
 
