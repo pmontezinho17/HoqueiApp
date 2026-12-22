@@ -52,23 +52,11 @@ export { NumeroPy, lerJson, pyjson };
 
 // ─── o relógio de Lisboa ───
 
-/**
- * O dia, a hora e os minutos desde a meia-noite em Lisboa, de um instante. Os jogos estão marcados
- * em hora de Lisboa, e o Python compara instantes (`datetime.combine(hoje, hora, LISBOA)`); aqui
- * compara-se em minutos do mesmo dia, o que dá o mesmo excepto na noite em que a hora muda — e a
- * essa hora não há jogos.
- */
-export function emLisboa(ms) {
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
-  }).formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
-  return {
-    dia: `${p.year}-${p.month}-${p.day}`,
-    hm: `${p.hour}:${p.minute}`,
-    minutos: Number(p.hour) * 60 + Number(p.minute) + Number(p.second) / 60 + (ms % 1000) / 60000,
-  };
-}
+// num módulo à parte desde 22/12/2026, sem dependências: o ensaio de avarias do Worker precisa dele, e
+// os testes do Worker correm no CI antes de o `npm ci` deste pacote trazer o leitor de HTML
+import { emLisboa } from './lisboa.js';
+
+export { emLisboa };
 
 /** `datetime.strptime(hora[:5], "%H:%M")`, em minutos; `null` se não se lê */
 function minutosDe(hora) {
@@ -189,11 +177,13 @@ function proximaHora(agenda, hoje, hm) {
  *   quando a falha é da fonte inteira (rede, tempo esgotado, 429, 5xx) e não só desta página
  * @param {number} p.agora o instante, em ms
  * @param {{ronda?: number, so?: number[]|null, todos?: boolean}} [p.opcoes]
+ * @param {(pagina: string, id: number) => object} [p.lerFicha] o leitor da página; só o ensaio de
+ *   avarias dá outro (`worker/raspador/src/ensaio.js`), porque a APL dele é simulada
  * @returns {Promise<{escritos: Record<string,string>, linhas: Record<string,string>,
  *   pedidos: number, falhados: number, porTipo: Record<string,number>, provasTocadas: number[],
  *   motivos: Record<string,string>}>}
  */
-export async function volta({ ler, pedir, agora, opcoes = {} }) {
+export async function volta({ ler, pedir, agora, opcoes = {}, lerFicha = ficha }) {
   const o = { ...POR_OMISSAO, ronda: 1, so: null, todos: false, ...opcoes };
   const lx = emLisboa(agora);
   const hoje = lx.dia;
@@ -302,7 +292,7 @@ export async function volta({ ler, pedir, agora, opcoes = {} }) {
       continue;
     }
     try {
-      const fx = ficha(pagina, j.id);
+      const fx = lerFicha(pagina, j.id);
       const alvo = `match/${j.id}.json`;
       const antigoTexto = await actual(alvo);
       const antigo = antigoTexto === null ? {} : lerJson(antigoTexto);

@@ -164,6 +164,27 @@ def test_o_ensaio_recusa_outra_tarefa_e_producao(monkeypatch, capsys):
     assert "só corre no ao vivo do DEV" in capsys.readouterr().out
 
 
+def test_o_fecho_corre_no_ensaio_com_o_balde_e_a_fonte_dele(monkeypatch, capsys):
+    """22/12/2026: com as voltas dentro do objecto, o fecho é a única tarefa do contentor que o ensaio
+    exercita. Sem isto recusava (o objecto dava-o por falhado três vezes), ou — pior — pedia à APL
+    verdadeira o calendário das provas."""
+    monkeypatch.setenv("ENSAIO_AVARIAS", json.dumps(_config()))
+    monkeypatch.delenv("ORIGEM_RONDA", raising=False)
+    do_ensaio = object()
+    preparado = {}
+    monkeypatch.setattr(contentor.r2, "_balde_do_ambiente", lambda: "o balde do DEV")
+    monkeypatch.setattr(avarias, "preparar", lambda cli_, real, config, **k: preparado.update(real=real) or do_ensaio)
+    chamado = {}
+    monkeypatch.setattr(contentor, "fecho", lambda balde, raiz, provas, fichas, **k: chamado.update(balde=balde, provas=provas)
+                        or {"codigo": 0})
+    assert contentor.main(["fecho", "--provas", "50", "--raiz", "/tmp/ensaio-fecho"]) == 0
+    assert preparado["real"] == "o balde do DEV"
+    assert chamado == {"balde": do_ensaio, "provas": [50]}
+    # e em produção continua a recusar
+    monkeypatch.setenv("ORIGEM_RONDA", "producao")
+    assert contentor.main(["fecho", "--provas", "50"]) == 2
+
+
 def test_o_ciclo_verdadeiro_segue_os_jogos_simulados(tmp_path, monkeypatch):
     """O `contentor.aovivo` e o `cli aovivo` de produção contra a fonte simulada: duas voltas a
     meio dos jogos escrevem as duas fichas, dizem quem leram, e o R2 fica no prefixo do ensaio."""

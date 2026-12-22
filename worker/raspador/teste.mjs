@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { aplicarRemendo, juntarRemendos, remendoEmTexto } from './src/remendos.js';
 import { lerJson } from '../ficha/src/pyjson.js';
-import { FECHO_TECTO_S, FICHA_CADA_MS, depoisDoFecho, fechoPorFazer, planoDoFecho } from './src/regras.js';
+import { FECHO_REPETICOES, FECHO_TECTO_S, FICHA_CADA_MS, depoisDoFecho, fechoPorFazer, planoDoFecho } from './src/regras.js';
+import { baldeDoEnsaio, estadoDoJogo, fonteDoEnsaio, prefixoDoEnsaio, semearAgenda } from './src/ensaio.js';
 
 let falhas = 0;
 const t = async (nome, fn) => {
@@ -752,6 +753,113 @@ await t('uma instância nova entre duas voltas do objecto não é um reinício; 
   assert.match(voltaInterrompida({ inicio: '2026-12-21T21:00:00Z', objecto: 'a1', no_objecto: true }, 'b2'), /21:00:00 não acabou/);
   // a marca de uma volta do contentor é do `reinicioDoObjecto`, como antes
   assert.equal(voltaInterrompida({ inicio: '2026-12-21T21:00:00Z', objecto: 'a1' }, 'b2'), null);
+});
+
+// ─── o ensaio de avarias com as voltas dentro do objecto (22/12/2026) ───
+
+await t('o jogo simulado do objecto é o do avarias.py, minuto a minuto (valores tirados do Python a 22/12/2026)', () => {
+  const T = Date.parse('2026-12-22T10:00:00Z');
+  const j = { inicio: new Date(T).toISOString(), duracao_min: 40 };
+  const py = { '-1': [null, 'Jogo sem começar', null, null, [0, 0]], '5.5': [null, '1ª Parte (13:30)', '1ª Parte', '13:30', [1, 0]],
+    '19.5': [null, 'Intervalo', 'Intervalo', null, [4, 3]], '25.25': [null, '2ª Parte (14:45)', '2ª Parte', '14:45', [6, 4]],
+    '39.99': [null, '2ª Parte (0:00)', '2ª Parte', '0:00', [9, 6]], 40: ['Jogo Terminado', 'Jogo Terminado', null, null, [10, 6]],
+    41: ['Jogo Terminado', 'Jogo Terminado', null, null, [10, 6]] };
+  for (const [m, [estado, situacao, periodo, relogio, golos]] of Object.entries(py)) {
+    const e = estadoDoJogo(j, T + Number(m) * 60000);
+    // a única diferença, de propósito: antes do apito o objecto diz "sem começar" (ver `estadoDoJogo`)
+    assert.deepEqual(e, { estado: Number(m) < 0 ? 'Jogo sem começar' : estado, situacao, periodo, relogio, golos }, `ao minuto ${m}`);
+  }
+  assert.equal(prefixoDoEnsaio({ t0: '2026-12-22T10:31:00.000Z' }), 'ensaio-avarias/2026-12-22T1031/', 'o mesmo prefixo que o Python');
+});
+
+await t('a APL simulada: cada avaria na sua janela, do seu jogo, e a morte a meio da volta uma vez só', async () => {
+  const T = Date.parse('2026-12-22T10:00:00Z');
+  const config = { t0: new Date(T).toISOString(), jogos: [{ id: 1, inicio: new Date(T).toISOString(), duracao_min: 40 }, { id: 2, inicio: new Date(T).toISOString(), duracao_min: 40 }],
+    avarias: [{ nome: 'F1', tipo: 'ficha_erro', de_min: 6, ate_min: 8, jogo: 1 }, { nome: 'F2', tipo: 'ficha_lenta', de_min: 9, ate_min: 10, jogo: 2 },
+      { nome: 'F3', tipo: 'apl_em_baixo', de_min: 12, ate_min: 14 }, { nome: 'F5', tipo: 'volta_morre', de_min: 19, ate_min: 20 }] };
+  let agora = T, dormido = 0, abortos = 0;
+  const feitas = new Set();
+  const pedir = fonteDoEnsaio(config, { agora: () => agora, dormir: async (ms) => { dormido += ms; },
+    umaVez: async (a) => !feitas.has(a.nome) && !!feitas.add(a.nome), abortar: async () => { abortos += 1; } });
+  const em = async (min, id) => { agora = T + min * 60000; try { return await pedir(id); } catch (e) { return e; } };
+  assert.equal(JSON.parse(await em(5, 1)).situacao, '1ª Parte (14:00)');
+  const f1 = await em(7, 1);
+  assert.match(f1.message, /HTTP 404/); assert.equal(f1.fonteMal, false);
+  assert.equal(typeof (await em(7, 2)), 'string', 'o F1 é só do jogo 1');
+  const f2 = await em(9.5, 2);
+  assert.match(f2.message, /tempo esgotado/); assert.equal(f2.fonteMal, true); assert.equal(dormido, 10000);
+  assert.equal((await em(13, 1)).fonteMal, true, 'a APL em baixo é de todos');
+  assert.equal(typeof (await em(8, 1)), 'string', 'a janela é [de, ate)');
+  await em(19.1, 1); await em(19.5, 2);
+  assert.equal(abortos, 1, 'o objecto morre uma vez, e não em cada pedido da janela');
+  assert.match((await em(5, 99)).message, /HTTP 404/, 'um jogo fora do ensaio não existe');
+});
+
+await t('o balde do ensaio: tudo debaixo do prefixo, o PUT do F4 recusa, e a leitura do F8 encrava uma vez', async () => {
+  const T = Date.parse('2026-12-22T10:00:00Z');
+  const config = { t0: new Date(T).toISOString(), jogos: [],
+    avarias: [{ nome: 'F4', tipo: 'r2_falha', de_min: 16, ate_min: 17, chave: 'match/3.json' }, { nome: 'F8', tipo: 'r2_encrava', de_min: 35, ate_min: 36, segundos: 420 }] };
+  const real = new Map();
+  let agora = T + 16.5 * 60000, dormido = 0;
+  const feitas = new Set();
+  const b = baldeDoEnsaio({ get: async (k) => real.get(k) ?? null, put: async (k, v) => void real.set(k, v) }, config, 'P/',
+    { agora: () => agora, dormir: async (ms) => { dormido += ms; }, umaVez: async (a) => !feitas.has(a.nome) && !!feitas.add(a.nome) });
+  await assert.rejects(b.put('match/3.json', 'x'), /500 simulado pelo ensaio \(F4\)/);
+  await b.put('match/4.json', 'y');
+  assert.deepEqual([...real.keys()], ['P/match/4.json']);
+  agora = T + 35.2 * 60000;
+  assert.equal(await b.get('match/4.json'), 'y');
+  await b.get('match/4.json');
+  assert.equal(dormido, 420000, 'encrava uma vez');
+});
+
+await t('a semente do ensaio: os jogos marcados para a hora dele em Lisboa, sem resultado nem marca ao vivo', () => {
+  const agenda = { jogos: [{ id: 1, data: '2026-12-20', hora: '15:00', comp: 7, gc: 3, gf: 1, ao_vivo: true, situacao: 'x', periodo: 'y', relogio: 'z' },
+    { id: 2, data: '2026-12-20', hora: '16:00', comp: 7, gc: 0, gf: 0 }, { id: 3, data: '2026-12-21', hora: '17:00', comp: 9, gc: 1, gf: 1 }] };
+  const config = { jogos: [{ id: 1, inicio: '2026-12-22T15:03:00.000Z' }, { id: 3, inicio: '2026-07-01T10:05:00.000Z' }] };
+  const s = semearAgenda(agenda, config);
+  const j = lerJson(s.texto).jogos;
+  assert.deepEqual(j[0], { id: 1, data: '2026-12-22', hora: '15:03', comp: 7, gc: null, gf: null });
+  assert.equal(j[2].hora, '11:05', 'no Verão, Lisboa é UTC+1');
+  assert.deepEqual(j[1], agenda.jogos[1], 'os outros jogos ficam como estavam');
+  assert.deepEqual(s.comps, [7, 9]);
+  assert.ok(!s.texto.includes('\n'), 'a agenda escreve-se compacta, como o Python');
+  assert.throws(() => semearAgenda(agenda, { jogos: [{ id: 1, inicio: config.jogos[0].inicio }, { id: 99, inicio: config.jogos[0].inicio }] }), /só 1 de 2/);
+});
+
+await t('a configuração do ensaio aceita as voltas no objecto e o espaçamento de produção, e recusa o resto', () => {
+  const base = { t0: '2026-12-22T10:00:00Z', jogos: [{ id: 1, inicio: '2026-12-22T10:03:00Z', duracao_min: 20 }] };
+  const c = ensaioValido({ ...base, no_objecto: true, intervalo: 1,
+    avarias: [{ nome: 'F5', tipo: 'volta_morre', de_min: 19, limite_s: 120 }, { nome: 'F8', tipo: 'r2_encrava', de_min: 35, segundos: 420, limite_s: 240 }] });
+  assert.equal(c.no_objecto, true); assert.equal(c.intervalo, 1);
+  assert.equal('no_objecto' in ensaioValido(base), false, 'sem pedir, o ensaio é o do contentor');
+  assert.throws(() => ensaioValido({ ...base, intervalo: 5 }), /intervalo/);
+  assert.throws(() => ensaioValido({ ...base, intervalo: 0 }), /intervalo/);
+});
+
+await t('o veredicto reconhece o rasto das avarias novas: a volta a meio, o tecto e o fecho destruído', () => {
+  const T0 = '2026-12-22T10:00:00.000Z';
+  const em = (min) => new Date(Date.parse(T0) + min * 60000).toISOString();
+  const config = { t0: T0, jogos: [], avarias: [{ nome: 'F5', tipo: 'volta_morre', de_min: 19, limite_s: 120 },
+    { nome: 'F6', tipo: 'destruir', de_min: 25, ate_min: 33, limite_s: 75 }, { nome: 'F8', tipo: 'r2_encrava', de_min: 35, limite_s: 240 }] };
+  const erros = [{ em: em(19.6), erro: 'a volta do objecto que começou às 10:19:10 não acabou: o objecto reiniciou a meio dela' },
+    { em: em(27), erro: 'o exec do fecho não correu: Container is not running' },
+    { em: em(37), erro: 'a volta do objecto passou dos 120 s e foi abandonada; a seguinte corre à hora' }];
+  const v = veredictoDoEnsaio({ config, registo: [], historico: [], erros });
+  assert.deepEqual(v.avarias.map((a) => a.rasto), [true, true, true], JSON.stringify(v.avarias));
+  assert.equal(veredictoDoEnsaio({ config, registo: [], historico: [], erros: [] }).avarias.some((a) => a.rasto), false);
+});
+
+await t('um fecho que falha devolve as provas ao seguinte, duas vezes, e depois desiste e diz quais (22/12/2026)', () => {
+  const emCurso = { vistos: [], ja: [], fins: {}, tentativas: {}, concluidos: [], provas: [9], acabados: [], em_curso: { inicio: 1, provas: [468, 475], fichas: [] } };
+  let e = depoisDoFecho(emCurso, null);
+  assert.deepEqual(e.provas, [9, 468, 475]); assert.equal(e.em_curso, null); assert.equal(e.desistidas, undefined);
+  e = depoisDoFecho({ ...e, provas: [], em_curso: { inicio: 2, provas: [468], fichas: [] } }, { codigo: 1 });
+  assert.deepEqual(e.provas, [468], 'um fecho que saiu com erro também');
+  e = depoisDoFecho({ ...e, provas: [], em_curso: { inicio: 3, provas: [468], fichas: [] } }, undefined);
+  assert.deepEqual(e.provas, [], `à ${FECHO_REPETICOES + 1}.ª falha desiste`);
+  assert.deepEqual(e.desistidas, [468]);
+  assert.deepEqual(depoisDoFecho(emCurso, { codigo: 0, concluidos: [1] }).provas, [9], 'um fecho que correu não devolve nada');
 });
 
 if (falhas) { console.log(`\n${falhas} falha(s)`); process.exit(1); }

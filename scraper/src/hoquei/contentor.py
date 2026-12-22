@@ -915,7 +915,9 @@ def main(argv=None) -> int:
     # balde noutro prefixo. Antes de contar os pedidos, para a contagem apanhar a fonte simulada.
     balde_do_ensaio = None
     if (config := avarias.config_do_ambiente()) is not None:
-        if a.tarefa not in ("aovivo", "volta") or os.environ.get("ORIGEM_RONDA") == "producao":
+        # o `fecho` desde 22/12/2026: com as voltas dentro do objecto, é a única tarefa do contentor
+        # que o ensaio exercita, e sem a APL simulada pedia o calendário verdadeiro das provas
+        if a.tarefa not in ("aovivo", "volta", "fecho") or os.environ.get("ORIGEM_RONDA") == "producao":
             print(json.dumps({a.tarefa: {"codigo": 2, "erro": "o ensaio de avarias só corre no ao vivo do DEV"}}, ensure_ascii=False))
             return 2
         try:
@@ -971,7 +973,7 @@ def main(argv=None) -> int:
             medida = ronda(r2._balde_do_ambiente(), raiz, noite=a.noite)
         elif a.tarefa == "fecho":
             numeros = lambda t: [int(x) for x in t.split(",") if x.strip()]  # noqa: E731
-            medida = fecho(r2._balde_do_ambiente(), raiz, numeros(a.provas), numeros(a.fichas),
+            medida = fecho(balde_do_ensaio or r2._balde_do_ambiente(), raiz, numeros(a.provas), numeros(a.fichas),
                            acabados=numeros(a.acabados), intervalo=a.intervalo)
         elif a.tarefa == "volta":
             # **uma volta só, e sai** (20/12/2026, ver `voltas.py`): o despertador do Worker lança a
