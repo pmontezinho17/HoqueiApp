@@ -110,8 +110,11 @@ def ficha_simulada(html: str, id_jogo: int) -> FichaJogo:
     """O `cli.ficha` do ensaio: a página simulada já é o estado, em JSON."""
     e = json.loads(html)
     gc, gf = e["golos"]
-    return FichaJogo(id=id_jogo, competicao=e.get("prova"), casa=e.get("casa", "CASA"),
-                     fora=e.get("fora", "FORA"), golos_casa=gc, golos_fora=gf,
+    # sem equipas, "", como a ficha verdadeira de um jogo sem convocatória: o ciclo põe-lhe os nomes do
+    # calendário (`cli._nomes_do_calendario`). Era "CASA" e "FORA", e no site do ensaio (23/12/2026)
+    # a ficha de cada jogo dizia "CASA 3 – 2 FORA"
+    return FichaJogo(id=id_jogo, competicao=e.get("prova"), casa=e.get("casa") or "",
+                     fora=e.get("fora") or "", golos_casa=gc, golos_fora=gf,
                      estado=e["estado"], data=datetime.fromisoformat(e["data"]).date(),
                      hora=None, recinto=None, situacao=e["situacao"], periodo=e["periodo"],
                      relogio=e["relogio"])
@@ -257,6 +260,22 @@ def semear(balde_real, balde_ensaio: BaldeDoEnsaio, config: dict, *, estado: str
         if marcados != len(ids):
             raise RuntimeError(f"só {marcados} de {len(ids)} jogos do ensaio estão na agenda do DEV")
         f.write_text(json.dumps(agenda, ensure_ascii=False))
+        # o calendário das provas com a mesma hora e sem resultado (23/12/2026, `semearCalendario` no
+        # `ensaio.js`): sem isto o fecho reescrevia a página da prova com os jogos de hoje na data
+        # verdadeira deles, e o site do ensaio mostrava-os a 9/01 com o resultado ao vivo
+        for c in sorted((destino / "comp").glob("*.json")) if (destino / "comp").is_dir() else []:
+            comp = json.loads(c.read_text())
+            tocou = False
+            for j in comp.get("jogos") or []:
+                cj = ids.get(j.get("id"))
+                if cj is None:
+                    continue
+                inicio = _t(cj["inicio"]).astimezone(LISBOA)
+                j.update(data=inicio.date().isoformat(), hora=inicio.strftime("%H:%M:00"),
+                         golos_casa=None, golos_fora=None, ao_vivo=False)
+                tocou = True
+            if tocou:
+                c.write_text(json.dumps(comp, ensure_ascii=False, indent=1))
         for i in ids:                           # cada jogo do ensaio começa sem ficha
             (destino / "match" / f"{i}.json").unlink(missing_ok=True)
         balde_ensaio.por(estado, fechar(raiz), "application/gzip")

@@ -1,0 +1,78 @@
+name: DEV · Site do ensaio
+# **O site do ensaio, `https://ensaio.hoquei.pages.dev`** — a app do `dev` a mostrar o ensaio de avarias
+# que estiver a correr, para o dono o acompanhar no telemóvel (23/12/2026). Nasceu para a simulação do
+# sábado 9/01/2027 — 27 jogos, 13 ao mesmo tempo — antes de produção passar para as voltas.
+#
+# **É uma excepção consciente à regra de um só site de testes** (AGENTS.md, e o `ramo.yml`): o que essa
+# regra evita é um endereço partilhado por engano e uma cópia de dados a envelhecer. Por isso:
+#
+# - só se publica com o botão, e só a partir do `dev` — nenhum merge o republica;
+# - não tem dados seus: lê os do ensaio mais recente (o `PONTEIRO_DO_ENSAIO`), e o que o ensaio não tem
+#   vem do site de testes (ver `SITE_DO_ENSAIO` no `web/src/lib/v1.js`);
+# - é um site de ramo como o de testes: a mesma porta com a chave, fora dos motores de busca (a
+#   Cloudflare põe `X-Robots-Tag: noindex` em todos os *previews*), e sem service worker;
+# - **apaga-se depois de validado** — está no `docs/03-backlog.md`, com o dia.
+#
+# **Custo para a APL: zero.** Não corre o raspador; o ensaio também não pede nada a ninguém.
+run-name: "DEV · Site do ensaio"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-do-ensaio
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Só a partir do dev
+        if: github.ref_name != 'dev'
+        run: |
+          echo "::error::No Run workflow, escolhe o ramo dev — este site publica o dev e mais nenhum."
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Testes da PWA
+        working-directory: web
+        run: npm ci && npm run check && npx vitest run
+
+      # O nome debaixo do ícone diz onde se está, como o `OK4Sticks.DEV` do site de testes
+      - name: Construir a PWA
+        working-directory: web
+        env:
+          VITE_APP_NOME: OK4Sticks.ENSAIO
+          REVISAO_DE_TESTES: ${{ github.sha }}
+        run: npm run build
+
+      # a mesma versão do wrangler e a mesma pasta que o `ramo.yml` — ver lá o porquê de cada uma
+      - name: Publicar no ramo do ensaio
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: web
+          wranglerVersion: '4.149.0'
+          command: pages deploy build --project-name hoquei --branch ensaio
+
+      - name: Onde ficou
+        run: |
+          {
+            echo "### O site do ensaio está em"
+            echo ""
+            echo "https://ensaio.hoquei.pages.dev"
+            echo ""
+            echo "Mostra o ensaio de avarias mais recente. Produção e o site de testes não foram tocados."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -52,6 +52,8 @@ def test_a_ficha_simulada_le_se_como_uma_ficha():
     f, _ = _fonte(_config(), T0 + timedelta(minutes=10))
     fx = avarias.ficha_simulada(f.jogo(11).html, 11)
     assert fx.periodo == "1ª Parte" and (fx.golos_casa, fx.golos_fora) == (2, 1)
+    # sem nomes, como a ficha verdadeira sem convocatória: o ciclo põe os do calendário
+    assert (fx.casa, fx.fora) == ("", "")
     assert f.pedidos == 1 and f.por_tipo == {"ficha": 1}
 
 
@@ -117,8 +119,12 @@ def _arquivo_do_dev():
         {"id": 12, "data": "2026-12-19", "hora": "16:00", "casa": "C", "fora": "D", "gc": 0, "gf": 0, "comp": 7},
         {"id": 13, "data": "2026-12-19", "hora": "17:00", "casa": "E", "fora": "F", "gc": 2, "gf": 2, "comp": 7},
     ]}
+    comp = {"competicao": "X", "jogos": [
+        {"id": 11, "data": "2026-12-19", "hora": "15:00:00", "golos_casa": 3, "golos_fora": 1, "ao_vivo": False},
+        {"id": 13, "data": "2026-12-19", "hora": "17:00:00", "golos_casa": 2, "golos_fora": 2, "ao_vivo": False},
+    ]}
     return _estado({f"{P}/agenda.json": json.dumps(agenda), f"{P}/match/11.json": "{}",
-                    f"{P}/match/13.json": "{}", f"{P}/meta.json": "{}"})
+                    f"{P}/match/13.json": "{}", f"{P}/meta.json": "{}", f"{P}/comp/7.json": json.dumps(comp)})
 
 
 def test_a_semente_parte_do_arquivo_do_dev_sem_lhe_tocar():
@@ -132,10 +138,15 @@ def test_a_semente_parte_do_arquivo_do_dev_sem_lhe_tocar():
     with tarfile.open(fileobj=io.BytesIO(b.obter(contentor.ESTADO)), mode="r:gz") as t:
         nomes = t.getnames()
         agenda = json.loads(t.extractfile(f"{P}/agenda.json").read())["jogos"]
+        comp = json.loads(t.extractfile(f"{P}/comp/7.json").read())
     assert f"{P}/match/11.json" not in nomes and f"{P}/match/13.json" in nomes
     j11 = next(j for j in agenda if j["id"] == 11)
     assert (j11["data"], j11["hora"], j11["gc"]) == ("2026-12-20", "21:02", None)
     assert next(j for j in agenda if j["id"] == 13)["gc"] == 2     # quem não é do ensaio fica
+    # o calendário da prova também: à hora do ensaio e sem resultado (23/12/2026)
+    c11, c13 = comp["jogos"]
+    assert (c11["data"], c11["hora"], c11["golos_casa"]) == ("2026-12-20", "21:02:00", None)
+    assert (c13["data"], c13["golos_casa"]) == ("2026-12-19", 2)
     # e um contentor relançado não volta a semear por cima do que o anterior escreveu
     assert avarias.semear(real, b, _config(), estado=contentor.ESTADO, prefixo=P,
                           abrir=contentor.abrir, fechar=contentor.fechar) == "já semeado"
