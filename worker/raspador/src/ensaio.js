@@ -16,7 +16,10 @@ import { pyjson } from '../../ficha/src/pyjson.js';
 
 const MIN = 60 * 1000;
 
-/** `avarias.prefixo_do_ensaio`: cada ensaio no seu prefixo do balde de testes, que o site não serve */
+/**
+ * `avarias.prefixo_do_ensaio`: cada ensaio no seu prefixo do balde de testes. O site de testes não o
+ * serve; o site do ensaio serve o do ensaio mais recente, pelo `PONTEIRO_DO_ENSAIO`.
+ */
 export function prefixoDoEnsaio(config) {
   return `ensaio-avarias/${String(config.t0).slice(0, 16).replace(':', '')}/`;
 }
@@ -66,7 +69,10 @@ export function paginaSimulada(jogo, agora) {
  */
 export function fichaSimulada(pagina, id) {
   const e = JSON.parse(pagina);
-  return { id, competicao: e.prova ?? null, casa: e.casa || 'CASA', fora: e.fora || 'FORA',
+  // **sem equipas, `""`, como a ficha verdadeira de um jogo sem convocatória** (23/12/2026): a volta
+  // põe-lhe os nomes do calendário (`nomesDoCalendario`). Era `'CASA'` e `'FORA'`, e no site do
+  // ensaio a ficha de cada jogo dizia "CASA 3 – 2 FORA"
+  return { id, competicao: e.prova ?? null, casa: e.casa || '', fora: e.fora || '',
     golos_casa: e.golos[0], golos_fora: e.golos[1], estado: e.estado, data: e.data, hora: null, recinto: null,
     situacao: e.situacao, periodo: e.periodo, relogio: e.relogio };
 }
@@ -148,4 +154,35 @@ export function semearAgenda(agenda, config) {
   if (marcados !== porId.size) throw new Error(`só ${marcados} de ${porId.size} jogos do ensaio estão na agenda do DEV`);
   // a agenda escreve-se compacta, como o Python a escreve (`json.dumps` sem `indent`)
   return { texto: pyjson(agenda), comps: [...comps].sort((a, b) => a - b), marcados };
+}
+
+/**
+ * **Onde o site do ensaio vai buscar os dados** (23/12/2026): o prefixo do ensaio mais recente, escrito
+ * no balde do DEV por quem o começa. A mesma chave está no `web/src/lib/v1.js`, que a lê; o `teste.mjs`
+ * prova que são iguais.
+ *
+ * Nasceu do pedido do dono para acompanhar na app a simulação de 9/01/2027: sem isto o ensaio escrevia
+ * num prefixo que site nenhum servia, e a prova só se via no relatório.
+ */
+export const PONTEIRO_DO_ENSAIO = 'ensaio-avarias/actual.json';
+
+export function ponteiroDoEnsaio(config) {
+  return { prefixo: prefixoDoEnsaio(config), t0: config.t0, jogos: config.jogos.length };
+}
+
+/**
+ * O calendário de uma prova (`comp/<id>.json`) com os jogos do ensaio à hora dele e sem resultado, como
+ * a agenda do `semearAgenda`. Sem isto, no site do ensaio, a página da prova mostrava os jogos de hoje
+ * na data verdadeira deles (9/01, num ensaio de 23/12), com o resultado ao vivo por cima.
+ */
+export function semearCalendario(comp, config) {
+  const porId = new Map(config.jogos.map((j) => [Number(j.id), j]));
+  for (const j of comp.jogos ?? []) {
+    const c = porId.get(j.id);
+    if (!c) continue;
+    const l = emLisboa(Date.parse(c.inicio));
+    Object.assign(j, { data: l.dia, hora: `${l.hm}:00`, golos_casa: null, golos_fora: null, ao_vivo: false });
+  }
+  // escreve-se como a volta o escreve (`pyjson(..., 1)`)
+  return pyjson(comp, 1);
 }

@@ -151,6 +151,11 @@ conhecimento dela. Isso impõe regras que não são negociáveis por conveniênc
   ramo se chame `dev`**: o que escolhe o ambiente é a flag `--branch` do comando, e esse endereço
   está partilhado e escrito na política de privacidade — não podia mudar com o nome do ramo.
 
+  **Excepção temporária, desde 23/12/2026: `https://ensaio.hoquei.pages.dev`**, pedida pelo dono
+  para acompanhar no telemóvel a simulação do sábado 9/01/2027. É a app do `dev` a mostrar o ensaio
+  de avarias mais recente, publicada só pelo botão "DEV · Site do ensaio" (`ensaio.yml`), sem dados
+  seus, e **apaga-se depois de validado** (`docs/03-backlog.md`, secção do ao vivo à prova de bala).
+
   A 10/10/2026 criei um sítio por funcionalidade e o dono parou-me: *"se temos o site de
   testes, é SÓ neste que eu quero ter as novas funcionalidades"*. Quatro sítios de testes são
   quatro sítios para alguém se enganar a partilhar — que foi exactamente o que aconteceu

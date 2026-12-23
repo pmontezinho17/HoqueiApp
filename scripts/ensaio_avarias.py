@@ -66,6 +66,20 @@ esperar por um verdadeiro.
 
 O F6 só se dispara com um fecho a correr: o guião espera por ele no `/estado` a partir do minuto 25,
 quando os primeiros jogos acabam.
+
+**O perfil "dia", desde 23/12/2026, é um dia verdadeiro** (`--perfil dia --dia 2027-01-09`): os jogos
+desse dia na agenda do DEV, com os nomes e as provas deles, às mesmas horas uns dos outros — o primeiro
+apito 15 min depois de começar —, cada um com a duração do seu escalão (`DURACAO_POR_ESCALAO`). Pedido
+do dono para acompanhar na app, no `https://ensaio.hoquei.pages.dev`, o sábado 9/01/2027 (27 jogos,
+13 ao mesmo tempo) antes de produção passar para as voltas.
+
+- **Limpo por omissão**: o dia como ele vai ser. `--com-avarias` põe por cima as do sábado, deslocadas
+  para o pico (`avarias_no_pico`).
+- `--ritmo 2` encolhe as horas e as durações por igual: o pico fica, e o dia cabe em metade (`--so-mostrar`
+  mostra o horário e o pico sem começar nada).
+- Um jogo marcado às 00:00 é um jogo sem hora, e fica de fora.
+
+    cd scraper && CHAVE_CONTENTOR=… uv run python ../scripts/ensaio_avarias.py --perfil dia --dia 2027-01-09
 """
 from __future__ import annotations
 
@@ -120,6 +134,17 @@ AVARIAS_SABADO = [
 VAGAS_SABADO = [(3, 3, 24), (12, 5, 20), (15, 30, 40)]
 #: o espaçamento entre fichas de produção (`AMBIENTES.producao.intervalo`)
 INTERVALO_PRODUCAO = 1
+
+#: **minutos do apito marcado ao "Jogo Terminado"**, por escalão, para o perfil "dia". Medido só nos
+#: SUB-19, a 20/12/2026: 8 jogos de 75 a 96 min, mediana 83, contados até à primeira leitura com o
+#: jogo terminado (`medicoes/brutas.json` do DEV). Os outros são suposições, a descer com as partes
+#: mais curtas — os Torneios Particulares desse dia deram 70.
+DURACAO_POR_ESCALAO = {"ESCOLARES": 60, "BENJAMINS": 60, "SUB-11": 65, "SUB-13": 70, "SUB-15": 75, "SUB-17": 80,
+                       "SUB-19": 85}
+DURACAO_OUTROS = 85
+#: o primeiro apito do dia, em minutos depois do t0: dá tempo de abrir a app e ver os jogos por começar,
+#: e põe a volta a ler as fichas de antes do jogo, como num dia verdadeiro
+PRIMEIRO_APITO_MIN = 15
 
 
 def pedir(base: str, chave: str, caminho: str, corpo: dict | None = None) -> tuple[int, dict]:
@@ -178,6 +203,82 @@ def configuracao(agora: datetime, escolhidos: list[dict], perfil: str = "content
     return config
 
 
+def jogos_do_dia(dia: str) -> list[dict]:
+    """Os jogos de um dia na agenda do DEV, por hora, sem os de hora desconhecida (00:00)."""
+    with urllib.request.urlopen(urllib.request.Request(AGENDA_DEV, headers={"User-Agent": "hoquei-ensaio-avarias"}),
+                                timeout=30, context=CONTEXTO) as r:
+        agenda = json.load(r)["jogos"]
+    jogos = [j for j in agenda if j.get("data") == dia and j.get("id") and j.get("hora") and j["hora"] != "00:00"]
+    if not jogos:
+        raise SystemExit(f"a agenda do DEV não tem jogos com hora a {dia}")
+    return sorted(jogos, key=lambda j: (j["hora"], j["id"]))
+
+
+def _minutos(hora: str) -> int:
+    h, m = hora.split(":")[:2]
+    return int(h) * 60 + int(m)
+
+
+def avarias_no_pico(jogos: list[dict], t0: datetime) -> list[dict]:
+    """As avarias do sábado, deslocadas para o pico do dia: o F1 aos 6 min do apito com mais jogos a
+    decorrer, e os jogos de "um jogo só" (F1, F2, F4) escolhidos entre os que estão a decorrer. O F6
+    precisa de um fecho a correr: a janela dele passa para quando acaba o primeiro jogo depois do pico."""
+    ini = lambda j: datetime.fromisoformat(j["inicio"])
+    fim = lambda j: ini(j) + timedelta(minutes=j["duracao_min"])
+    a_decorrer = lambda t: [j for j in jogos if ini(j) <= t < fim(j)]
+    pico = max(sorted({ini(j) for j in jogos}), key=lambda t: len(a_decorrer(t + timedelta(seconds=1))))
+    vivos = a_decorrer(pico + timedelta(seconds=1))
+    desvio = (pico - t0).total_seconds() / 60 - 3          # no sábado, o apito dos primeiros é aos 3 min
+    primeiro_fim = min(fim(j) for j in jogos if fim(j) > pico)
+    avarias = []
+    for a in AVARIAS_SABADO:
+        a = dict(a, de_min=round(a["de_min"] + desvio, 2), ate_min=round(a.get("ate_min", a["de_min"] + 1) + desvio, 2))
+        if a["nome"] == "F6":
+            de = round((primeiro_fim - t0).total_seconds() / 60, 2)
+            a.update(de_min=de, ate_min=de + 8)
+        if "jogo" in a:
+            id_jogo = vivos[a["jogo"]]["id"]
+            a["jogo"] = id_jogo
+            if a["tipo"] == "r2_falha":
+                a["chave"] = f"match/{id_jogo}.json"
+        avarias.append(a)
+    return avarias
+
+
+def configuracao_do_dia(agora: datetime, jogos: list[dict], ritmo: float = 1, com_avarias: bool = False) -> dict:
+    """O perfil "dia": os jogos verdadeiros de um dia, às mesmas horas uns dos outros, o primeiro apito
+    `PRIMEIRO_APITO_MIN` depois do t0, e a duração do escalão de cada um. O `ritmo` divide as horas e
+    as durações por igual (mínimo de 4 min, o da validação do Worker)."""
+    t0 = (agora + timedelta(minutes=1)).replace(second=0, microsecond=0)
+    primeiro = _minutos(jogos[0]["hora"])
+    lista = []
+    for j in jogos:
+        apito = PRIMEIRO_APITO_MIN + (_minutos(j["hora"]) - primeiro) / ritmo
+        # sem arredondar ao minuto: a 23/12/2026, a ritmo 2, os 37,5 min de um SUB-15 arredondados para 38
+        # encostavam o fim de oito jogos ao apito de outros dois, e o pico de 10/01 passava de 9 para 11
+        dur = max(4, round(DURACAO_POR_ESCALAO.get(j.get("cat"), DURACAO_OUTROS) / ritmo, 2))
+        lista.append({"id": j["id"], "inicio": (t0 + timedelta(minutes=apito)).isoformat(), "duracao_min": dur})
+    config = {"t0": t0.isoformat(), "jogos": lista, "avarias": avarias_no_pico(lista, t0) if com_avarias else [],
+              "no_objecto": True, "intervalo": INTERVALO_PRODUCAO}
+    return config
+
+
+def mostrar(config: dict) -> None:
+    """O horário do ensaio, minuto a minuto do t0, e o pico: o que se vai ver na app."""
+    t0 = datetime.fromisoformat(config["t0"])
+    ini = lambda j: datetime.fromisoformat(j["inicio"])
+    fim = lambda j: ini(j) + timedelta(minutes=j["duracao_min"])
+    for j in config["jogos"]:
+        print(f"  {j['id']}  apito {hm(ini(j))} UTC (+{(ini(j) - t0).total_seconds() / 60:g} min), {j['duracao_min']} min")
+    marcos = sorted({ini(j) for j in config["jogos"]})
+    pico = max(len([j for j in config["jogos"] if ini(j) <= m < fim(j)]) for m in marcos)
+    ultimo = max(fim(j) for j in config["jogos"])
+    print(f"{len(config['jogos'])} jogos, pico de {pico} ao mesmo tempo, o último acaba às {hm(ultimo)} UTC"
+          f" ({(ultimo - t0).total_seconds() / 3600:.1f} h depois do t0)")
+    for av in config["avarias"]:
+        print(f"  {av['nome']} {av['tipo']:13} aos {av['de_min']:g} min{' (jogo ' + str(av['jogo']) + ')' if 'jogo' in av else ''}")
+
+
 def hm(t: datetime | None = None) -> str:
     return (t or datetime.now(timezone.utc)).strftime("%H:%M:%S")
 
@@ -196,27 +297,43 @@ def main(argv=None) -> int:
     p.add_argument("--saida", default="ensaio-avarias-relatorio.json")
     p.add_argument("--registo", default="ensaio-avarias.log")
     p.add_argument("--parar", action="store_true")
-    p.add_argument("--perfil", choices=["sabado", "contentor"], default="sabado",
+    p.add_argument("--perfil", choices=["sabado", "contentor", "dia"], default="sabado",
                    help="sabado: 30 jogos, as voltas dentro do objecto (o caminho de produção); "
-                        "contentor: os 3 jogos de 20/12, com as voltas no contentor")
+                        "contentor: os 3 jogos de 20/12, com as voltas no contentor; "
+                        "dia: os jogos verdadeiros do --dia, às horas deles")
+    p.add_argument("--dia", default="2027-01-09", help="perfil dia: o dia da agenda do DEV a simular")
+    p.add_argument("--ritmo", type=float, default=1, help="perfil dia: 2 = o dia em metade do tempo")
+    p.add_argument("--com-avarias", action="store_true", help="perfil dia: as avarias do sábado, no pico")
+    p.add_argument("--so-mostrar", action="store_true", help="mostra o horário e as avarias, e não começa nada")
     a = p.parse_args(argv)
     chave = os.environ.get("CHAVE_CONTENTOR")
-    if not chave:
+    if not chave and not a.so_mostrar:
         raise SystemExit("falta CHAVE_CONTENTOR no ambiente")
     if a.parar:
         print(pedir(a.endereco, chave, "/parar", {}))
         return 0
 
-    n = sum(v[0] for v in VAGAS_SABADO) if a.perfil == "sabado" else 3
-    if a.jogos:
-        escolhidos = [{"id": int(x)} for x in a.jogos.split(",")]
-        if len(escolhidos) != n:
-            raise SystemExit(f"o perfil {a.perfil} precisa de {n} jogos, e vieram {len(escolhidos)}")
+    if a.perfil == "dia":
+        if not a.ritmo >= 1:
+            raise SystemExit("--ritmo: 1 ou mais")
+        config = configuracao_do_dia(datetime.now(timezone.utc), jogos_do_dia(a.dia), a.ritmo, a.com_avarias)
     else:
-        escolhidos = jogos_do_dev(n)
-    config = configuracao(datetime.now(timezone.utc), escolhidos, a.perfil)
+        n = sum(v[0] for v in VAGAS_SABADO) if a.perfil == "sabado" else 3
+        if a.jogos:
+            escolhidos = [{"id": int(x)} for x in a.jogos.split(",")]
+            if len(escolhidos) != n:
+                raise SystemExit(f"o perfil {a.perfil} precisa de {n} jogos, e vieram {len(escolhidos)}")
+        else:
+            escolhidos = jogos_do_dev(n)
+        config = configuracao(datetime.now(timezone.utc), escolhidos, a.perfil)
     t0 = datetime.fromisoformat(config["t0"])
+    if a.so_mostrar:
+        mostrar(config)
+        return 0
     with open(a.registo, "a", encoding="utf-8") as reg:
+        if a.perfil == "dia":
+            escrever(reg, f"o dia {a.dia} a ritmo {a.ritmo:g}, {'com' if a.com_avarias else 'sem'} avarias;"
+                          f" acompanha-se em https://ensaio.hoquei.pages.dev")
         escrever(reg, f"ensaio de avarias ({a.perfil}{', voltas no objecto a ' + str(config['intervalo']) + ' s' if config.get('no_objecto') else ''}):"
                       f" t0 {hm(t0)} UTC, {len(config['jogos'])} jogos {[j['id'] for j in config['jogos']]}")
         for av in config["avarias"]:
@@ -229,7 +346,12 @@ def main(argv=None) -> int:
         escrever(reg, f"começou: {r.get('estado')}{' — semeado ' + json.dumps(r['semeado']) if r.get('semeado') else ''}")
 
         feitas: set[str] = set()
-        fim = t0 + timedelta(minutes=100 if a.perfil == "sabado" else 70)
+        if a.perfil == "dia":
+            # o último jogo acaba, e o fecho dele ainda tem de correr
+            fim = max(datetime.fromisoformat(j["inicio"]) + timedelta(minutes=j["duracao_min"])
+                      for j in config["jogos"]) + timedelta(minutes=30)
+        else:
+            fim = t0 + timedelta(minutes=100 if a.perfil == "sabado" else 70)
         relatorio = {}
         e: dict = {}
         while datetime.now(timezone.utc) < fim:

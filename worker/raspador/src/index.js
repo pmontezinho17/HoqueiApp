@@ -5,7 +5,10 @@ import { terminadosDe, volta as voltaJs } from '../../ficha/src/volta.js';
 import { UA, pedirFicha } from '../../ficha/src/fonte.js';
 import { lerJson } from '../../ficha/src/pyjson.js';
 import { aplicarRemendo, juntarRemendos, remendoEmTexto } from './remendos.js';
-import { baldeDoEnsaio, fichaSimulada, fonteDoEnsaio, prefixoDoEnsaio, semearAgenda } from './ensaio.js';
+import {
+  PONTEIRO_DO_ENSAIO, baldeDoEnsaio, fichaSimulada, fonteDoEnsaio, ponteiroDoEnsaio, prefixoDoEnsaio, semearAgenda,
+  semearCalendario,
+} from './ensaio.js';
 import {
   ERROS_MAX, ERRO_MAX, HISTORICO_MAX, PULSO_MS, TAREFAS, VIGIA_MS, ambiente, autorizado, corridaMorta, corridaParada, corridaPerdida, decidir, fimPeloAviso, reinicioDoObjecto, voltaInterrompida, erroDaVolta, fimDoExec, vigiar,
   faltaPlano, juntarTerminados, planoDaCorrida, planoDaRonda, planoValido, resumoDaCorrida,
@@ -806,8 +809,10 @@ export class Raspador extends DurableObject {
       await this.env.BALDE.put(`${destino}meta.json`, meta, tipo);
       for (const c of s.comps) {
         const t = await real(`comp/${c}.json`);
-        if (t !== null) await this.env.BALDE.put(`${destino}comp/${c}.json`, t, tipo);
+        if (t !== null) await this.env.BALDE.put(`${destino}comp/${c}.json`, semearCalendario(lerJson(t), config), tipo);
       }
+      // o site do ensaio passa a servir este ensaio (ver `PONTEIRO_DO_ENSAIO`)
+      await this.env.BALDE.put(PONTEIRO_DO_ENSAIO, JSON.stringify(ponteiroDoEnsaio(config)), tipo);
       semeado = { prefixo: destino, jogos: s.marcados, provas: s.comps.length };
     }
     await this.ctx.storage.deleteAll();
