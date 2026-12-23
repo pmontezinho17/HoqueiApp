@@ -153,7 +153,7 @@ conhecimento dela. Isso impõe regras que não são negociáveis por conveniênc
 
   **Excepção temporária, desde 23/12/2026: `https://ensaio.hoquei.pages.dev`**, pedida pelo dono
   para acompanhar no telemóvel a simulação do sábado 9/01/2027. É a app do `dev` a mostrar o ensaio
-  de avarias mais recente, publicada só pelo botão "DEV · Site do ensaio" (`ensaio.yml`), sem dados
+  de avarias mais recente, publicada pelo "DEV · Site do ensaio" (`ensaio.yml`) só quando esse ficheiro muda no `dev`, sem dados
   seus, e **apaga-se depois de validado** (`docs/03-backlog.md`, secção do ao vivo à prova de bala).
 
   A 10/10/2026 criei um sítio por funcionalidade e o dono parou-me: *"se temos o site de
