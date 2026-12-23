@@ -6,7 +6,8 @@ name: DEV · Site do ensaio
 # **É uma excepção consciente à regra de um só site de testes** (AGENTS.md, e o `ramo.yml`): o que essa
 # regra evita é um endereço partilhado por engano e uma cópia de dados a envelhecer. Por isso:
 #
-# - só se publica com o botão, e só a partir do `dev` — nenhum merge o republica;
+# - só se publica a partir do `dev`, e só quando **este ficheiro** muda lá — nenhum outro merge o
+#   republica, e não precisa: os dados vêm do R2 a cada pedido, o código chega publicado uma vez;
 # - não tem dados seus: lê os do ensaio mais recente (o `PONTEIRO_DO_ENSAIO`), e o que o ensaio não tem
 #   vem do site de testes (ver `SITE_DO_ENSAIO` no `web/src/lib/v1.js`);
 # - é um site de ramo como o de testes: a mesma porta com a chave, fora dos motores de busca (a
@@ -16,7 +17,14 @@ name: DEV · Site do ensaio
 # **Custo para a APL: zero.** Não corre o raspador; o ensaio também não pede nada a ninguém.
 run-name: "DEV · Site do ensaio"
 
+# **Porque é que há um `push` e não só o botão** (23/12/2026): o GitHub só mostra o "Run workflow" de um
+# workflow que exista no ramo por omissão, o `main`, e este só existe no `dev`. Medido no próprio dia: o
+# merge do #404 entrou e o workflow nem aparecia na lista das Actions. Levá-lo ao `main` era mexer em
+# produção por um site temporário; disparar com a mudança deste ficheiro no `dev` não mexe.
 on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/ensaio.yml']
   workflow_dispatch:
 
 permissions:
