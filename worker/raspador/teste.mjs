@@ -853,6 +853,10 @@ await t('a ficha simulada sem equipas fica sem nomes, para a volta lhe pôr os d
   const f = fichaSimulada(paginaSimulada(j, Date.parse('2026-12-23T18:10:00Z')), 5);
   assert.equal(f.casa, ''); assert.equal(f.fora, '');
   assert.equal(f.golos_casa, 2);
+  // a forma do `FichaJogo` do Python, listas incluídas: sem elas a ficha da app abria em branco (24/12)
+  assert.deepEqual(Object.keys(f), ['id', 'competicao', 'casa', 'fora', 'golos_casa', 'golos_fora', 'estado',
+    'data', 'hora', 'recinto', 'arbitros', 'faltas', 'situacao', 'periodo', 'relogio', 'equipas', 'cronologia', 'boletim']);
+  assert.deepEqual([f.equipas, f.cronologia, f.arbitros, f.faltas], [[], [], [], [null, null]]);
 });
 
 await t('a configuração do ensaio aceita as voltas no objecto e o espaçamento de produção, e recusa o resto', () => {
