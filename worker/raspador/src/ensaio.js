@@ -72,9 +72,16 @@ export function fichaSimulada(pagina, id) {
   // **sem equipas, `""`, como a ficha verdadeira de um jogo sem convocatória** (23/12/2026): a volta
   // põe-lhe os nomes do calendário (`nomesDoCalendario`). Era `'CASA'` e `'FORA'`, e no site do
   // ensaio a ficha de cada jogo dizia "CASA 3 – 2 FORA"
+  //
+  // **E com a forma toda, listas vazias incluídas**, pela ordem do `FichaJogo` do Python (24/12/2026): a
+  // ficha de jogo da app percorre `equipas`, `cronologia` e companhia sem perguntar se existem — o
+  // contrato diz que existem —, e no site do ensaio a ficha de cada jogo abria um ecrã em branco com
+  // "e is not iterable" na consola. O `ficha_simulada` do Python nunca teve isto: o `FichaJogo` põe
+  // as listas por omissão.
   return { id, competicao: e.prova ?? null, casa: e.casa || '', fora: e.fora || '',
     golos_casa: e.golos[0], golos_fora: e.golos[1], estado: e.estado, data: e.data, hora: null, recinto: null,
-    situacao: e.situacao, periodo: e.periodo, relogio: e.relogio };
+    arbitros: [], faltas: [null, null], situacao: e.situacao, periodo: e.periodo, relogio: e.relogio,
+    equipas: [], cronologia: [], boletim: null };
 }
 
 /** um erro como o do `pedirFicha` verdadeiro: a frase do motivo, e se a fonte inteira está mal */
