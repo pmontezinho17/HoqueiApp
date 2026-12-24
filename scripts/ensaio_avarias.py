@@ -162,6 +162,12 @@ def pedir(base: str, chave: str, caminho: str, corpo: dict | None = None) -> tup
             return e.code, json.loads(texto)
         except json.JSONDecodeError:
             return e.code, {"erro": texto[:300]}
+    # A rede de quem corre o guião não é a do ensaio: o ensaio corre no objecto, na Cloudflare, e
+    # continua sem nós. A 23/12/2026 o Mac perdeu o DNS às 18:26 UTC e o guião morreu com um
+    # `URLError` a uma hora do fim — o ensaio passou na mesma, mas sem ninguém a registar a última
+    # hora, e num ensaio com avarias as que faltassem ficavam por disparar. Agora regista e segue.
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        return 0, {"erro": f"sem rede deste lado: {e}"}
 
 
 def jogos_do_dev(n: int = 3) -> list[dict]:
