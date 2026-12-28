@@ -1067,12 +1067,13 @@ iguais; a chave de implantação `CHAVE_ESCRITA` também; o site, o contrato `/v
 consola não vêem a GitHub em lado nenhum. Quem lê o repositório hoje por curiosidade deixa de o
 ler — e é essa a intenção.
 
-#### Revisto a 28/12/2026: a GitHub só com código, e o que ainda lá corre
+#### Revisto a 28/12/2026: o que ainda corre na GitHub sem ser código
 
-**A decisão do dono a 28/12/2026:** a GitHub serve só para gerir e versionar o código. *"Tudo o que
-são vigias e acções ou fluxos passam para a Cloudflare."* O CI e as publicações ao fundir ficam: são
-código a ser verificado e entregue. O resto sai **antes** de fechar, e não se fecha para depois
-arrumar.
+**A decisão é a de 30/11/2026**, a desta fase desde o princípio: a GitHub serve só para gerir e
+versionar o código. O dono lembrou-a a 28/12, quando a revisão de 10/12 propunha pôr a vigia a
+correr menos vezes em vez de a tirar de lá: *"tudo o que são vigias e acções ou fluxos passam para a
+Cloudflare."* O CI e as publicações ao fundir ficam: são código a ser verificado e entregue. O resto
+sai **antes** de fechar, e não se fecha para depois arrumar.
 
 **O que ainda corre na GitHub sem ser código**, medido de 14 a 27/12/2026 (670 corridas):
 
@@ -1094,7 +1095,7 @@ observador esteve catorze horas morto com a consola a dizer "tudo em ordem", e o
 `cron` dos Workers. Dentro da Cloudflare separa-se do observador por **outro mecanismo** — o
 despertador de um objecto próprio, e não um `cron` — e o aviso sai por email, e não por uma issue.
 **Fica de fora uma avaria da Cloudflare inteira**, que cala os dois ao mesmo tempo. É um risco
-aceite pela decisão de 28/12, e fica escrito aqui para ninguém o redescobrir.
+aceite pela decisão de 30/11, e fica escrito aqui para ninguém o redescobrir.
 
 **O ruleset precisa do GitHub Pro, e isso muda a tabela de cima.** Num repositório privado de uma
 conta pessoal, o plano grátis não aplica rulesets nem protecção de ramos — e o `main protegido` é o
