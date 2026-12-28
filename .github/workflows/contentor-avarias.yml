@@ -15,7 +15,7 @@ name: DEV · Ensaio de avarias
 # voltas no contentor, ~50 min.
 #
 # **O perfil `dia`** (28/12/2026): os jogos verdadeiros de um dia da agenda do DEV, às horas deles, com
-# o site do ensaio (https://ensaio.hoquei.pages.dev) a mostrá-los. Corria só no portátil, e a 24/12 o
+# o site do ensaio a mostrá-los até 28/12/2026, quando se apagou depois de validado. Corria só no portátil, e a 24/12 o
 # portátil ficou sem rede das 17:15 às 21:43 a meio do 10/01: as três avarias da plataforma (F6, F7, F9),
 # que só acontecem se este script as pedir ao objecto, não aconteceram, e o ensaio não provou nada.
 # Aqui não depende de ninguém ter o computador ligado. **Só a ritmo 2 cabe**: o GitHub corta um job às

@@ -20,11 +20,8 @@
  */
 import {
 	BORDA_SEGUNDOS,
-	PONTEIRO_DO_ENSAIO,
-	SITE_DO_ENSAIO,
 	cabecalhosDoV1,
 	chaveDoV1,
-	chaveNoEnsaio,
 	naoMudou
 } from '../../src/lib/v1.js';
 
@@ -57,28 +54,14 @@ export async function onRequest({ request, env, waitUntil }) {
 	let copia = await cache.match(naBorda);
 
 	if (!copia) {
-		// **no site do ensaio, primeiro o ficheiro do ensaio**, e só depois o do site de testes: o
-		// ensaio só tem o que a volta e o fecho escreveram (a agenda, as fichas, os calendários das
-		// provas dele); as equipas, os clubes e o resto vêm do site de testes. Ver `SITE_DO_ENSAIO`
-		let objecto = null;
-		if (url.hostname === SITE_DO_ENSAIO) {
-			const ponteiro = await env.DADOS_V1.get(PONTEIRO_DO_ENSAIO);
-			let noEnsaio = null;
-			try {
-				noEnsaio = ponteiro ? chaveNoEnsaio(chave, await ponteiro.json()) : null;
-			} catch {
-				/* um ponteiro estragado: servem-se os dados do site de testes */
-			}
-			if (noEnsaio) objecto = await env.DADOS_V1.get(noEnsaio);
-		}
-		const doEnsaio = !!objecto;
-		objecto ??= await env.DADOS_V1.get(chave);
+		const objecto = await env.DADOS_V1.get(chave);
 		if (!objecto) return estatico();
 		const h = new Headers(cabecalhosDoV1(chave));
 		h.set('ETag', objecto.httpEtag);
 		h.set('Last-Modified', objecto.uploaded.toUTCString());
-		// para se ver de onde veio cada ficheiro no site do ensaio, sem abrir o balde
-		h.set('X-Dados', doEnsaio ? 'r2-ensaio' : 'r2');
+		// quem quer saber se o site serve o `/v1` do R2 pergunta por isto (`scripts/aovivo.sh`,
+		// `scraper/src/hoquei/sem_recuar.py`)
+		h.set('X-Dados', 'r2');
 		// o `ReadableStream` dos tipos da Cloudflare e o do DOM são o mesmo objecto em runtime e
 		// tipos diferentes para o TypeScript
 		copia = new Response(/** @type {any} */ (objecto.body), { headers: h });

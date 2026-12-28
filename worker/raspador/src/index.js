@@ -6,7 +6,7 @@ import { UA, pedirFicha } from '../../ficha/src/fonte.js';
 import { lerJson } from '../../ficha/src/pyjson.js';
 import { aplicarRemendo, juntarRemendos, remendoEmTexto } from './remendos.js';
 import {
-  PONTEIRO_DO_ENSAIO, baldeDoEnsaio, fichaSimulada, fonteDoEnsaio, ponteiroDoEnsaio, prefixoDoEnsaio, semearAgenda,
+  baldeDoEnsaio, fichaSimulada, fonteDoEnsaio, prefixoDoEnsaio, semearAgenda,
   semearCalendario,
 } from './ensaio.js';
 import {
@@ -811,8 +811,6 @@ export class Raspador extends DurableObject {
         const t = await real(`comp/${c}.json`);
         if (t !== null) await this.env.BALDE.put(`${destino}comp/${c}.json`, semearCalendario(lerJson(t), config), tipo);
       }
-      // o site do ensaio passa a servir este ensaio (ver `PONTEIRO_DO_ENSAIO`)
-      await this.env.BALDE.put(PONTEIRO_DO_ENSAIO, JSON.stringify(ponteiroDoEnsaio(config)), tipo);
       semeado = { prefixo: destino, jogos: s.marcados, provas: s.comps.length };
     }
     await this.ctx.storage.deleteAll();

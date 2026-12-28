@@ -3,10 +3,8 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
 	BORDA_SEGUNDOS,
-	PONTEIRO_DO_ENSAIO,
 	cabecalhosDoV1,
 	chaveDoV1,
-	chaveNoEnsaio,
 	naoMudou
 } from './v1.js';
 import { onRequest } from '../../functions/v1/[[caminho]].js';
@@ -163,54 +161,26 @@ describe('a Function', () => {
 		expect(await r.text()).toBe('estatico');
 	});
 
-	describe('no site do ensaio', () => {
-		const P = 'ensaio-avarias/2026-12-23T1800/';
-		const env = { ASSETS, DADOS_V1: r2 };
-		const url = (f: string, h = 'ensaio.hoquei.pages.dev') => `https://${h}/v1/aplisboa/2026-27/${f}`;
-		beforeEach(() => {
-			objectos[PONTEIRO_DO_ENSAIO] = JSON.stringify({ prefixo: P });
-			objectos[`${P}v1/aplisboa/2026-27/agenda.json`] = '{"jogos":"do ensaio"}';
-			objectos['v1/aplisboa/2026-27/agenda.json'] = '{"jogos":"do site de testes"}';
-		});
-		afterEach(() => {
-			delete objectos[PONTEIRO_DO_ENSAIO];
-			delete objectos[`${P}v1/aplisboa/2026-27/agenda.json`];
-			delete objectos['v1/aplisboa/2026-27/agenda.json'];
-		});
-
-		it('serve o ficheiro do ensaio que o ponteiro aponta', async () => {
-			const r = await onRequest(contexto(url('agenda.json'), env));
-			expect(await r.text()).toBe('{"jogos":"do ensaio"}');
-			expect(r.headers.get('X-Dados')).toBe('r2-ensaio');
-		});
-
-		it('o que o ensaio não escreveu vem do site de testes', async () => {
-			const r = await onRequest(contexto(url('meta.json'), env));
-			expect(await r.text()).toBe('{"generated_at":"r2"}');
-			expect(r.headers.get('X-Dados')).toBe('r2');
-		});
-
-		it('o site de testes e produção nunca lêem o ensaio', async () => {
-			for (const h of ['testes.hoquei.pages.dev', 'hoquei.pages.dev']) {
-				const r = await onRequest(contexto(url('agenda.json', h), env));
-				expect(await r.text(), h).toBe('{"jogos":"do site de testes"}');
-			}
-		});
-
-		it('um ponteiro estragado, ou fora de ensaio-avarias/, serve o site de testes', async () => {
-			for (const estragado of ['{nao e json', JSON.stringify({ prefixo: 'v1/' }), JSON.stringify({})]) {
+	it('o anfitrião não escolhe os dados: o antigo site do ensaio serve o mesmo que os outros', async () => {
+		// o site do ensaio (23/12 a 28/12/2026) servia o ensaio de avarias mais recente pelo ponteiro
+		// `ensaio-avarias/actual.json`; apagou-se depois de o dono o validar. Com o ponteiro ainda no
+		// balde, nenhum anfitrião pode voltar a lê-lo
+		objectos['ensaio-avarias/actual.json'] = JSON.stringify({ prefixo: 'ensaio-avarias/2026-12-23T1800/' });
+		objectos['ensaio-avarias/2026-12-23T1800/v1/aplisboa/2026-27/agenda.json'] = '{"jogos":"do ensaio"}';
+		objectos['v1/aplisboa/2026-27/agenda.json'] = '{"jogos":"do balde"}';
+		try {
+			for (const h of ['ensaio.hoquei.pages.dev', 'testes.hoquei.pages.dev', 'hoquei.pages.dev']) {
 				guardados.clear();
-				objectos[PONTEIRO_DO_ENSAIO] = estragado;
-				const r = await onRequest(contexto(url('agenda.json'), env));
-				expect(await r.text(), estragado).toBe('{"jogos":"do site de testes"}');
+				const r = await onRequest(
+					contexto(`https://${h}/v1/aplisboa/2026-27/agenda.json`, { ASSETS, DADOS_V1: r2 })
+				);
+				expect(await r.text(), h).toBe('{"jogos":"do balde"}');
+				expect(r.headers.get('X-Dados'), h).toBe('r2');
 			}
-		});
-
-		it('a chave do ensaio só aceita um prefixo de ensaio', () => {
-			expect(chaveNoEnsaio('v1/x.json', { prefixo: P })).toBe(`${P}v1/x.json`);
-			for (const p of [null, {}, { prefixo: 3 }, { prefixo: '../' }, { prefixo: 'ensaio-avarias/../v1/' }]) {
-				expect(chaveNoEnsaio('v1/x.json', p as never)).toBe(null);
-			}
-		});
+		} finally {
+			delete objectos['ensaio-avarias/actual.json'];
+			delete objectos['ensaio-avarias/2026-12-23T1800/v1/aplisboa/2026-27/agenda.json'];
+			delete objectos['v1/aplisboa/2026-27/agenda.json'];
+		}
 	});
 });

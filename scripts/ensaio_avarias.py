@@ -70,8 +70,9 @@ quando os primeiros jogos acabam.
 **O perfil "dia", desde 23/12/2026, é um dia verdadeiro** (`--perfil dia --dia 2027-01-09`): os jogos
 desse dia na agenda do DEV, com os nomes e as provas deles, às mesmas horas uns dos outros — o primeiro
 apito 15 min depois de começar —, cada um com a duração do seu escalão (`DURACAO_POR_ESCALAO`). Pedido
-do dono para acompanhar na app, no `https://ensaio.hoquei.pages.dev`, o sábado 9/01/2027 (27 jogos,
-13 ao mesmo tempo) antes de produção passar para as voltas.
+do dono para acompanhar na app o sábado 9/01/2027 (27 jogos, 13 ao mesmo tempo) antes de produção passar
+para as voltas. O site onde se acompanhava, `ensaio.hoquei.pages.dev`, apagou-se a 28/12/2026 depois de
+validado; o ensaio continua a escrever no seu prefixo do balde do DEV, e lê-se no relatório.
 
 - **Limpo por omissão**: o dia como ele vai ser. `--com-avarias` põe por cima as do sábado, deslocadas
   para o pico (`avarias_no_pico`).
@@ -344,7 +345,7 @@ def main(argv=None) -> int:
     with open(a.registo, "a", encoding="utf-8") as reg:
         if a.perfil == "dia":
             escrever(reg, f"o dia {a.dia} a ritmo {a.ritmo:g}, {'com' if a.com_avarias else 'sem'} avarias;"
-                          f" acompanha-se em https://ensaio.hoquei.pages.dev")
+                          f" prefixo no balde do DEV: ensaio-avarias/<t0>/")
         escrever(reg, f"ensaio de avarias ({a.perfil}{', voltas no objecto a ' + str(config['intervalo']) + ' s' if config.get('no_objecto') else ''}):"
                       f" t0 {hm(t0)} UTC, {len(config['jogos'])} jogos {[j['id'] for j in config['jogos']]}")
         for av in config["avarias"]:
