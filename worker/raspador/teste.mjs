@@ -431,6 +431,45 @@ await t('o veredicto chumba uma avaria sem rasto no /estado, e um jogo que nunca
   assert.equal(semFim.passou, false);
 });
 
+// **as avarias da plataforma: disparadas ou não** (28/12/2026). A 24/12 o portátil ficou sem rede, a F7
+// não chegou ao objecto, e o veredicto deu-lhe rasto com o reinício da F5
+{
+  const NO = { ...ENS, no_objecto: true, avarias: [
+    { nome: 'F5', tipo: 'volta_morre', de_min: 5, ate_min: 6, limite_s: 120 },
+    { nome: 'F7', tipo: 'reiniciar', de_min: 7, ate_min: 8, limite_s: 105 }] };
+  const registo = voltasDe([...normais, 320, 350, 380, 410, 440, 470, 500, 530, 560, 590, 620]);
+  const reinicioDaF5 = { tarefa: 'aovivo', inicio: seg(-60), fim: seg(620), estado: 'acabou', reinicios: 1 };
+  const voltaMorta = { em: seg(310), onde: 'Worker: objecto', erro: 'a volta do objecto que começou às 21:05:00 não acabou: o objecto reiniciou a meio dela' };
+
+  await t('o veredicto: uma avaria da plataforma que não chegou ao objecto chumba como não disparada', () => {
+    const v = veredictoDoEnsaio({ config: NO, registo, historico: [reinicioDaF5], erros: [voltaMorta], plataforma: [] });
+    const f7 = v.avarias.find((a) => a.nome === 'F7');
+    assert.equal(f7.disparada, false);
+    assert.equal(f7.rasto, false);                       // o reinício da F5 não passa pela F7
+    assert.equal(v.avarias.find((a) => a.nome === 'F5').disparada, true);
+    assert.equal(v.passou, false);
+  });
+
+  await t('o veredicto: nas voltas do objecto, a F7 recebida passa, e a prova é a volta seguinte a horas', () => {
+    const plataforma = [{ tipo: 'reiniciar', em: seg(425) }];
+    const v = veredictoDoEnsaio({ config: NO, registo, historico: [reinicioDaF5], erros: [voltaMorta], plataforma });
+    assert.equal(v.passou, true, JSON.stringify(v));
+    assert.match(v.avarias.find((a) => a.nome === 'F7').exemplo, /reinício pedido às 21:07:05/);
+    // fora da janela não conta: um pedido que chegou meia hora depois é outro
+    const tarde = veredictoDoEnsaio({ config: NO, registo, historico: [], erros: [voltaMorta], plataforma: [{ tipo: 'reiniciar', em: seg(1800) }] });
+    assert.equal(tarde.avarias.find((a) => a.nome === 'F7').disparada, false);
+  });
+
+  await t('o veredicto: nas voltas do contentor, a F7 continua a precisar do reinício contado', () => {
+    const CO = { ...NO, no_objecto: undefined };
+    const plataforma = [{ tipo: 'reiniciar', em: seg(425) }];
+    const sem = veredictoDoEnsaio({ config: CO, registo, historico: [], erros: [voltaMorta], plataforma });
+    assert.equal(sem.avarias.find((a) => a.nome === 'F7').rasto, false);
+    const com = veredictoDoEnsaio({ config: CO, registo, historico: [reinicioDaF5], erros: [voltaMorta], plataforma });
+    assert.equal(com.avarias.find((a) => a.nome === 'F7').rasto, true);
+  });
+}
+
 await t('o veredicto não conta como lida uma volta que não conseguiu enviar o jogo ao R2', () => {
   const registo = voltasDe([...normais, 400, 430, 460, 490, 520, 550, 580, 610]);
   registo[3] = linhaDoRegisto(seg(110), { volta: 4, lidos: [7], por_ler: [], por_enviar: ['v1/x/match/7.json'] });
@@ -544,7 +583,8 @@ await t('voltas: o veredicto do ensaio reconhece o rasto das avarias nas voltas'
     { em: seg(80), erro: 'o objecto do Worker reiniciou a meio do bloco (1.º reinício); a volta seguinte correu na instância nova' },
     { em: seg(90), erro: 'a volta passou dos 150 s e foi parada' },
   ];
-  const v = veredictoDoEnsaio({ config: cfg, registo: [], historico: [], erros });
+  // a F7 é da plataforma: só conta se o objecto a recebeu (28/12/2026)
+  const v = veredictoDoEnsaio({ config: cfg, registo: [], historico: [], erros, plataforma: [{ tipo: 'reiniciar', em: seg(75) }] });
   assert.deepEqual(v.avarias.map((a) => a.rasto), [true, true, true]);
 });
 
@@ -564,9 +604,12 @@ await t('o despertador perdido: com plano e sem despertador, ou atrasado, acorda
 await t('o ensaio aceita a avaria do despertador perdido, e reconhece o rasto dela', () => {
   const c = ensaioValido({ t0: '2026-12-20T11:00:00Z', jogos: [{ id: 1, inicio: '2026-12-20T11:03:00Z', duracao_min: 40 }],
     avarias: [{ nome: 'F9', tipo: 'perder_alarme', de_min: 36, limite_s: 150 }] });
-  const v = veredictoDoEnsaio({ config: c, registo: [], historico: [],
-    erros: [{ em: '2026-12-20T11:36:40Z', erro: 'o despertador estava perdido com um plano em curso: marcado outra vez' }] });
+  const erros = [{ em: '2026-12-20T11:36:40Z', erro: 'o despertador estava perdido com um plano em curso: marcado outra vez' }];
+  const v = veredictoDoEnsaio({ config: c, registo: [], historico: [], erros,
+    plataforma: [{ tipo: 'perder_alarme', em: '2026-12-20T11:36:05Z' }] });
   assert.equal(v.avarias[0].rasto, true);
+  // sem o registo da chegada, o mesmo erro não chega: podia ser de outro despertador
+  assert.equal(veredictoDoEnsaio({ config: c, registo: [], historico: [], erros }).avarias[0].disparada, false);
 });
 
 
@@ -881,7 +924,7 @@ await t('o veredicto reconhece o rasto das avarias novas: a volta a meio, o tect
   const erros = [{ em: em(19.6), erro: 'a volta do objecto que começou às 10:19:10 não acabou: o objecto reiniciou a meio dela' },
     { em: em(27), erro: 'o exec do fecho não correu: Container is not running' },
     { em: em(37), erro: 'a volta do objecto passou dos 120 s e foi abandonada; a seguinte corre à hora' }];
-  const v = veredictoDoEnsaio({ config, registo: [], historico: [], erros });
+  const v = veredictoDoEnsaio({ config, registo: [], historico: [], erros, plataforma: [{ tipo: 'destruir', em: em(26) }] });
   assert.deepEqual(v.avarias.map((a) => a.rasto), [true, true, true], JSON.stringify(v.avarias));
   assert.equal(veredictoDoEnsaio({ config, registo: [], historico: [], erros: [] }).avarias.some((a) => a.rasto), false);
 });

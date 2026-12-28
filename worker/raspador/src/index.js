@@ -826,7 +826,12 @@ export class Raspador extends DurableObject {
    * `reiniciar` reinicia este objecto, como uma publicação ou uma mudança de máquina a meio.
    */
   async avaria(tipo) {
-    if (!(await this.ctx.storage.get('ensaio'))) return { erro: 'não há ensaio a correr' };
+    const s = this.ctx.storage;
+    if (!(await s.get('ensaio'))) return { erro: 'não há ensaio a correr' };
+    if (!['destruir', 'perder_alarme', 'reiniciar'].includes(tipo)) return { erro: `avaria desconhecida: ${tipo}` };
+    // **o objecto regista cada uma ao recebê-la** (28/12/2026): é o que deixa o veredicto distinguir uma
+    // avaria que não chegou cá — o portátil sem rede, a 24/12 — de uma que o ciclo não deixou ver
+    await s.put('plataforma', [...((await s.get('plataforma')) ?? []), { tipo, em: new Date().toISOString() }]);
     if (tipo === 'destruir') {
       await this.ctx.container.destroy().catch(() => undefined);
       return { feito: tipo, em: new Date().toISOString() };
@@ -836,21 +841,22 @@ export class Raspador extends DurableObject {
       await this.ctx.storage.deleteAlarm();
       return { feito: tipo, em: new Date().toISOString() };
     }
-    if (tipo === 'reiniciar') {
-      // o `abort` rebenta este pedido também: quem pediu recebe um erro, e isso é o sucesso
-      this.ctx.abort('ensaio de avarias: reinício pedido');
-    }
-    return { erro: `avaria desconhecida: ${tipo}` };
+    // o `abort` rebenta este pedido também: quem pediu recebe um erro, e isso é o sucesso. O `sync`
+    // antes, senão o registo de cima podia perder-se com a instância
+    await s.sync?.();
+    this.ctx.abort('ensaio de avarias: reinício pedido');
+    return { erro: 'o reinício não aconteceu' };
   }
 
   async relatorioDoEnsaio() {
-    const [config, registo, historico, erros, plano, progresso] = await Promise.all([
+    const [config, registo, historico, erros, plano, progresso, plataforma] = await Promise.all([
       this.ctx.storage.get('ensaio'), this.ctx.storage.get('registo'), this.ctx.storage.get('historico'),
-      this.ctx.storage.get('erros'), this.ctx.storage.get('plano'), this.ctx.storage.get('progresso')]);
+      this.ctx.storage.get('erros'), this.ctx.storage.get('plano'), this.ctx.storage.get('progresso'),
+      this.ctx.storage.get('plataforma')]);
     if (!config) return { erro: 'não há ensaio' };
     return { acabou: !!plano?.acabou, terminados: progresso?.terminados ?? [],
-      veredicto: veredictoDoEnsaio({ config, registo, historico, erros }), config,
-      historico: historico ?? [], erros: erros ?? [], registo: registo ?? [] };
+      veredicto: veredictoDoEnsaio({ config, registo, historico, erros, plataforma }), config,
+      historico: historico ?? [], erros: erros ?? [], registo: registo ?? [], plataforma: plataforma ?? [] };
   }
 
   async ultimo() {

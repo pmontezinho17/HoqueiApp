@@ -571,6 +571,14 @@ export function linhaDoRegisto(em, p) {
     ...(p?.fim !== undefined && { fim: p.fim }), ...(p?.terminados && { terminados: p.terminados }) };
 }
 
+/**
+ * **As avarias que o script pede ao objecto** (`/avaria`), e que por isso só acontecem se o pedido lá
+ * chegar. A 24/12/2026 o portátil que corria o ensaio de 10/01 ficou sem rede das 17:15 às 21:43, e as
+ * três não aconteceram: o veredicto dizia "sem rasto", que parecia defeito do ciclo. Agora diz "não
+ * disparada".
+ */
+export const AVARIAS_DA_PLATAFORMA = new Set(['destruir', 'reiniciar', 'perder_alarme']);
+
 /** o buraco que uma volta normal deixa: 30 s de compasso, mais a volta, mais folga */
 export const BURACO_NORMAL_S = 75;
 
@@ -583,7 +591,7 @@ export const BURACO_NORMAL_S = 75;
  * de ter deixado rasto no `/estado`, com o sítio e a hora: uma avaria que só se vê no buraco é uma
  * avaria que ninguém consegue explicar depois.
  */
-export function veredictoDoEnsaio({ config, registo, historico, erros }) {
+export function veredictoDoEnsaio({ config, registo, historico, erros, plataforma }) {
   const t0 = Date.parse(config.t0);
   const janela = (a) => [t0 + a.de_min * MIN, t0 + (a.ate_min ?? a.de_min + 1) * MIN];
   const voltas = (registo ?? []).filter((r) => r.volta !== undefined && r.volta !== null && r.fim === undefined);
@@ -627,7 +635,9 @@ export function veredictoDoEnsaio({ config, registo, historico, erros }) {
     morrer: (x) => (x.tarefa === 'aovivo' && x.estado !== 'acabou') || /saiu com 137/.test(x.erro ?? ''),
     // nas voltas do objecto não há contentor durante os jogos: o que se destrói é o de um fecho
     destruir: (x) => (x.tarefa === 'aovivo' && x.estado !== 'acabou') || /saiu com 137|não correu|contentor novo|o fecho saiu com/.test(x.erro ?? ''),
-    reiniciar: (x) => (x.reinicios ?? 0) > 0 || /reiniciou/.test(x.erro ?? ''),
+    // só nas voltas do contentor: nas do objecto, o contador de reinícios é o das voltas interrompidas,
+    // e o da F5 passava pela F7 (ver `AVARIAS_DA_PLATAFORMA`)
+    reiniciar: (x) => !config.no_objecto && ((x.reinicios ?? 0) > 0 || /reiniciou/.test(x.erro ?? '')),
     perder_alarme: (x) => /despertador/.test(x.erro ?? ''),
     encravar: (x) => (x.fechada_por === 'vigia' && /parado/.test(x.erro ?? '')) || /passou dos/.test(x.erro ?? ''),
     volta_morre: (x) => (x.reinicios ?? 0) > 0 || /reiniciou a meio|não acabou/.test(x.erro ?? ''),
@@ -635,10 +645,25 @@ export function veredictoDoEnsaio({ config, registo, historico, erros }) {
   };
   const avarias = config.avarias.map((av) => {
     const [de, ate] = janela(av);
+    // **disparada**: as da plataforma só acontecem se o pedido do script chegar ao objecto, e ele
+    // regista-as ao recebê-las. As outras dispara-as o próprio objecto, na janela delas
+    const recebida = AVARIAS_DA_PLATAFORMA.has(av.tipo)
+      ? (plataforma ?? []).find((p) => p.tipo === av.tipo && Date.parse(p.em) >= de - 30 * 1000 && Date.parse(p.em) <= ate + MIN)
+      : null;
+    const disparada = !AVARIAS_DA_PLATAFORMA.has(av.tipo) || !!recebida;
+    if (av.tipo === 'reiniciar' && config.no_objecto) {
+      // **nas voltas do objecto, um reinício entre voltas não deixa rasto, e não é defeito** (28/12/2026):
+      // a Cloudflare descarrega o objecto entre quase todas as voltas (377 em 382, medido a 21/12), e uma
+      // instância nova é o normal. A prova é a volta seguinte a horas, que os buracos dos jogos já medem;
+      // o rasto é o registo do pedido. Até 28/12 contava aqui o reinício da F5, e a F7 do ensaio de 24/12
+      // "deixou rasto" sem o script a ter conseguido disparar
+      return { nome: av.nome, tipo: av.tipo, disparada, rasto: disparada,
+        exemplo: recebida ? `reinício pedido às ${String(recebida.em).slice(11, 19)}; a volta seguinte é medida nos buracos` : null };
+    }
     // o rasto de um reinício só se escreve quando a corrida acaba: procura-se até ao fim do ensaio
     const ateRasto = av.tipo === 'reiniciar' ? Infinity : ate + 10 * MIN;
     const achado = rasto(de - 30 * 1000, ateRasto, ESPERADO[av.tipo] ?? (() => false));
-    return { nome: av.nome, tipo: av.tipo, rasto: achado.length > 0,
+    return { nome: av.nome, tipo: av.tipo, disparada, rasto: disparada && achado.length > 0,
       exemplo: achado[0] ? (achado[0].erro ?? achado[0].estado ?? null) : null };
   });
   const parados = (registo ?? []).filter((r) => typeof r.parado_s === 'number' && !config.avarias.some((av) => {
@@ -647,7 +672,7 @@ export function veredictoDoEnsaio({ config, registo, historico, erros }) {
   })).map((r) => r.parado_s);
   const apl = (erros ?? []).filter((e) => /não pede nada à APL/.test(e.erro ?? ''));
   return {
-    passou: jogos.every((j) => j.ok) && avarias.every((a) => a.rasto) && apl.length === 0,
+    passou: jogos.every((j) => j.ok) && avarias.every((a) => a.disparada && a.rasto) && apl.length === 0,
     jogos, avarias,
     // o maior "parado" de um pulso fora do encravamento: diz quanto se pode apertar o `PARADO_S`
     parado_max_s: parados.length ? Math.max(...parados) : null,

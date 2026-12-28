@@ -80,6 +80,11 @@ do dono para acompanhar na app, no `https://ensaio.hoquei.pages.dev`, o sábado 
 - Um jogo marcado às 00:00 é um jogo sem hora, e fica de fora.
 
     cd scraper && CHAVE_CONTENTOR=… uv run python ../scripts/ensaio_avarias.py --perfil dia --dia 2027-01-09
+
+**Corre-se no "DEV · Ensaio de avarias", e não no portátil** (28/12/2026). As avarias da plataforma — F6,
+F7 e F9 — só acontecem se este script as pedir; a 24/12 o portátil ficou sem rede a meio do 10/01 e
+nenhuma aconteceu. Desde então o objecto regista cada uma ao recebê-la, e o veredicto diz "não
+disparada" em vez de "sem rasto".
 """
 from __future__ import annotations
 
@@ -410,6 +415,10 @@ def main(argv=None) -> int:
                           f"{j['voltas_que_o_leram']} voltas; pior buraco {b['s']} s de {str(b['de'])[11:19]} "
                           f"a {str(b['ate'])[11:19]} (permitido {b['permitido_s']} s, {b['culpa'] or 'sem avaria'})")
         for av in v.get("avarias", []):
+            # `disparada` desde 28/12/2026: as da plataforma só acontecem se o pedido daqui chegar lá
+            if av.get("disparada") is False:
+                escrever(reg, f"  {av['nome']} {av['tipo']}: NÃO DISPARADA — o pedido daqui não chegou ao objecto")
+                continue
             escrever(reg, f"  {av['nome']} {av['tipo']}: rasto no /estado {'sim' if av['rasto'] else 'NÃO'}"
                           f"{' — ' + str(av['exemplo'])[:160] if av['exemplo'] else ''}")
         escrever(reg, f"  maior parado fora do encravamento: {v.get('parado_max_s')} s; "
