@@ -1067,6 +1067,60 @@ iguais; a chave de implantação `CHAVE_ESCRITA` também; o site, o contrato `/v
 consola não vêem a GitHub em lado nenhum. Quem lê o repositório hoje por curiosidade deixa de o
 ler — e é essa a intenção.
 
+#### Revisto a 28/12/2026: a GitHub só com código, e o que ainda lá corre
+
+**A decisão do dono a 28/12/2026:** a GitHub serve só para gerir e versionar o código. *"Tudo o que
+são vigias e acções ou fluxos passam para a Cloudflare."* O CI e as publicações ao fundir ficam: são
+código a ser verificado e entregue. O resto sai **antes** de fechar, e não se fecha para depois
+arrumar.
+
+**O que ainda corre na GitHub sem ser código**, medido de 14 a 27/12/2026 (670 corridas):
+
+| | workflow | quem o lança | o que faz hoje | corridas em 14 dias |
+|---|---|---|---|---|
+| 1 | "PRODUÇÃO · Vigia do observador" (`vigia.yml`) | `cron` de 15 em 15 min, das 7 às 22 | vê se o observador está calado, acorda-o, e abre uma issue | 41 (de ~900 marcadas: a GitHub salta-as num repositório público) |
+| 2 | "PRODUÇÃO · Aviso da cadeia" (`aviso.yml`) | o observador | abre a issue de aviso | 83 |
+| 3 | `saude.yml` | o `/contar` que falha, e cada publicação | pergunta ao site se está bem | — |
+| 4 | "PRODUÇÃO · Arquivar as sugestões" (`sugestoes.yml`) | `cron` diário | copia a D1 para o repositório privado das sugestões | 14 |
+| 5 | "PRODUÇÃO · Dados e publicação" (`dados.yml`), as rondas | o relógio, ~44 por semana | com `DADOS_NO_CONTENTOR=sim`, só a fotografia do dia; as outras rondas saem sem fazer nada | 94 |
+| 6 | "PRODUÇÃO · Jogos ao vivo" (`aovivo.yml`) | o relógio, de 10 em 10 min com jogos | nada: o job é saltado desde a troca de 13/12 | 249 |
+| 7 | "DEV · Site de testes", finalidade "ligas nacionais ao vivo" (`ramo.yml`) | ele próprio, de 6 em 6 h | o ao vivo das ligas nacionais no site de testes | — |
+
+O 6 e as rondas vazias do 5 apagam-se no relógio: não há nada para levar. O 1 a 4 e a fotografia
+do dia passam para Workers ou para o objecto. O 7 é do ao vivo nacional, e vai com ele.
+
+**A vigia, e o risco que fica.** O 1 foi posto **fora** da Cloudflare de propósito: a 09/10/2026 o
+observador esteve catorze horas morto com a consola a dizer "tudo em ordem", e o que falhou foram os
+`cron` dos Workers. Dentro da Cloudflare separa-se do observador por **outro mecanismo** — o
+despertador de um objecto próprio, e não um `cron` — e o aviso sai por email, e não por uma issue.
+**Fica de fora uma avaria da Cloudflare inteira**, que cala os dois ao mesmo tempo. É um risco
+aceite pela decisão de 28/12, e fica escrito aqui para ninguém o redescobrir.
+
+**O ruleset precisa do GitHub Pro, e isso muda a tabela de cima.** Num repositório privado de uma
+conta pessoal, o plano grátis não aplica rulesets nem protecção de ramos — e o `main protegido` é o
+que obriga a PR e aos checks `scraper` e `web` (`docs/10-processo.md`). O Pro deixa de ser "folga
+comprada" e passa a ser a condição para o `main` continuar protegido. Isto é o que a documentação da
+GitHub diz; confirma-se nas definições no dia, antes do clique.
+
+**Os minutos, com o 1 a 7 fora:** ficam o CI (dois jobs por commit e por PR) e as publicações ao
+fundir. De 14 a 27/12 isso foi a maior parte das ~1 190 corridas-minuto facturáveis — um limite
+superior, porque conta os jobs saltados do 6, que a GitHub não factura. O ensaio de avarias de 5 h
+gasta 300 minutos, mas é temporário.
+
+**O que mudou desde 10/12 na lista das adaptações:**
+- os `User-Agent` (2) já foram feitos a 10/12, e o `scraper/tests/test_agente.py` impede que voltem;
+  os exemplos com `curl` do `docs/11-ligas-nacionais.md` ainda apontam para o repositório;
+- o diário de rondas do observador (1) está parado desde 13/12, quando as rondas passaram para o
+  contentor: o painel já mostra dados velhos, e apaga-se em vez de se mudar para o R2;
+- **o texto (4) é mais do que o `LICENSE` e o `README`**: a página de privacidade, que é vista na
+  app, diz que o registo público de uma alteração feita a partir de uma sugestão fica no HoqueiApp;
+  e o mesmo está no `AGENTS.md`, no `sugestoes.yml`, no `scripts/sugestao_para_registo.mjs`, nos
+  READMEs do observador e do relógio, no `docs/10-processo.md` e em comentários. A página de
+  privacidade vai pelo `dev` e pela entrega de segunda, como qualquer texto mostrado.
+
+**A ordem:** produção nas voltas → os fluxos 1 a 7 na Cloudflare → os textos e o painel → o Pro →
+o clique em Settings, pelo dono.
+
 ## Contrato de dados (v1)
 
 Ficheiros estáticos, versionados por caminho para nunca quebrar clientes antigos:
