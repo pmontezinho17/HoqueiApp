@@ -129,6 +129,13 @@ conhecimento dela. Isso impõe regras que não são negociáveis por conveniênc
 - **Sem interruptores como mecanismo de entrega.** Decisão do dono a 17/10/2026: *"não quero que
   esteja deployed em produtivo mas com o tal switch de ativo ou inativo, pois isso pode ter algum
   impacto"*. As bandeiras ficam só onde já estavam.
+- **Desde a troca de 13/12/2026, os dados de produção são do contentor da Cloudflare**, e não
+  das Actions (`docs/02`, "Fase 2 em produção — a troca"). Com a variável `DADOS_NO_CONTENTOR` a
+  `sim`, o `dados.yml` só publica o site quando o código muda e o `aovivo.yml` não corre; o estado
+  vive no arquivo `estado/v1.tar.gz` do balde, e **a árvore `web/static/v1` do git deixou de ser a
+  mais nova**. Quem fizer alguma coisa que parta dela — uma ronda, uma publicação que envie dados ao
+  balde — põe dados velhos por cima dos novos. As regras abaixo que falam do publicador, dos dois
+  publicadores e dos commits "Dados:" descrevem as Actions, que ficam como caminho de volta.
 - **Os dados não esperam pela segunda, e não é escolha nossa.** O publicador corre entre 2 e 14
   vezes por dia e o que leva é o resultado do jogo das 21:00. Uma publicação do Pages é atómica e
   inteira — não há como actualizar um ficheiro de dados sem reenviar o site e o código que esteja
@@ -143,6 +150,11 @@ conhecimento dela. Isso impõe regras que não são negociáveis por conveniênc
   ficheiro e não na memória de quem trabalha. **O endereço continua a dizer `testes` embora o
   ramo se chame `dev`**: o que escolhe o ambiente é a flag `--branch` do comando, e esse endereço
   está partilhado e escrito na política de privacidade — não podia mudar com o nome do ramo.
+
+  **Excepção temporária, desde 23/12/2026: `https://ensaio.hoquei.pages.dev`**, pedida pelo dono
+  para acompanhar no telemóvel a simulação do sábado 9/01/2027. É a app do `dev` a mostrar o ensaio
+  de avarias mais recente, publicada pelo "DEV · Site do ensaio" (`ensaio.yml`) só quando esse ficheiro muda no `dev`, sem dados
+  seus, e **apaga-se depois de validado** (`docs/03-backlog.md`, secção do ao vivo à prova de bala).
 
   A 10/10/2026 criei um sítio por funcionalidade e o dono parou-me: *"se temos o site de
   testes, é SÓ neste que eu quero ter as novas funcionalidades"*. Quatro sítios de testes são

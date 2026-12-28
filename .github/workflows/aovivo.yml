@@ -36,6 +36,11 @@ permissions:
 
 jobs:
   seguir:
+    # **Desde a troca de 13/12/2026 o ao vivo é do contentor** (docs/02, "A fase 2 em produção"):
+    # com `DADOS_NO_CONTENTOR` a `sim` este ciclo não corre, porque parte da árvore do git, que
+    # deixou de ser a mais nova. O relógio pode continuar a lançá-lo; sai sem gastar runner. A
+    # rede é o "ao vivo de emergência" do "PRODUÇÃO · Contentor — troca e emergência".
+    if: vars.DADOS_NO_CONTENTOR != 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 310     # 300 de ciclo + margem para o build inicial (máx. da GitHub: 360)
     steps:

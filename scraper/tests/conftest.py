@@ -20,6 +20,44 @@ def pytest_collection_modifyitems(config, items):
 AMOSTRAS = pathlib.Path(__file__).resolve().parent.parent.parent / "data-samples" / "paginas"
 
 
+@pytest.fixture(autouse=True)
+def _sem_rede(monkeypatch):
+    """**Nenhum teste fala com a rede — e agora é a suite que o garante, não quem escreve o teste.**
+
+    A 17/12/2026, ao acrescentar a leitura da agenda da fonte ao contentor, quatro testes antigos
+    passaram a chegar a ela sem ninguém dar por isso — o caminho novo corria com o leitor por
+    omissão, que é o verdadeiro — e fizeram **até 4 pedidos reais à APL**, um por teste, antes de
+    falharem por outra razão. Os testes que precisam de HTTP usam o `httpx.MockTransport`, que não passa por aqui.
+    """
+    import httpx
+
+    def recusar(self, request, *a, **k):
+        raise AssertionError(f"um teste tentou ir à rede: {request.url}")
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", recusar)
+
+
+@pytest.fixture(autouse=True)
+def _emblemas_sem_rede(monkeypatch):
+    """**Os emblemas dos testes são um quadrado fixo, e não um pedido que falha.**
+
+    O `publicar` descarrega os emblemas em falta por `cli._buscar_emblema`, que espera 1 s antes
+    de cada um (o compasso da fonte) e vai à APL. Antes de 17/12/2026 os testes da ronda faziam
+    esses pedidos de verdade, a cada corrida do CI; com o `_sem_rede` passaram a falhar — mas só
+    depois do segundo de espera, emblema a emblema, ronda a ronda. Medido a 18/12: o trabalho
+    `scraper` do CI passou de 1–2 min para **13 min** a partir do PR #342, e no portátil a suite
+    ficou mais de 10 min parada no `test_ronda`. Aqui o emblema vem logo, sem rede e sem espera.
+    """
+    import io
+
+    from PIL import Image
+
+    from hoquei import cli
+
+    b = io.BytesIO()
+    Image.new("RGBA", (4, 4), (0, 0, 0, 255)).save(b, format="PNG")
+    monkeypatch.setattr(cli, "_buscar_emblema", lambda url, intervalo=1.0: b.getvalue())
+
+
 def _ler(nome: str) -> str:
     # as páginas ?seccion= vêm em UTF-8 (só o partido.asp é que é cp1252)
     return (AMOSTRAS / nome).read_bytes().decode("utf-8")

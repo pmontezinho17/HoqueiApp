@@ -70,7 +70,8 @@ V1_FPP = "/v1/fpp/2026-27"
 #: Onde está a cópia que esta publicação levou. Os dois publicadores correm a partir da raiz do
 #: repositório, e é por ela que se sabe se a FPP foi no envio.
 ARVORE_FPP = pathlib.Path(__file__).resolve().parent.parent / "web/static" / V1_FPP.lstrip("/")
-UA = "hoqueiAPP-verificacao (github.com/pmontezinho17/HoqueiApp)"
+# O contacto é o site e não o repositório, desde 10/12/2026 — ver `scraper/src/hoquei/agente.py`.
+UA = "hoqueiAPP-verificacao (+https://hoquei.pages.dev)"
 
 #: Três tentativas, com um segundo de intervalo. Um soluço de rede não é uma avaria do site, e
 #: uma ronda vermelha por causa de um soluço ensina a ignorar rondas vermelhas.

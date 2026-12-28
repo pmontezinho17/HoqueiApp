@@ -453,6 +453,72 @@ def test_a_tabela_da_fonte_falhar_nao_salta_a_competicao(tmp_path, monkeypatch):
     assert [(j["golos_casa"], j["golos_fora"]) for j in d["jogos"]] == [(1, 0)]
 
 
+class _FonteComTabela(_FonteContadora):
+    """Conta os pedidos à classificação e responde com a página gravada."""
+
+    def seccao(self, *_, **__):
+        from conftest import _ler
+        type(self).tabelas_pedidas += 1
+        return types.SimpleNamespace(html=_ler("apl-classificacao-432.html"))
+
+
+class TestATabelaSoDepoisDoUltimoJogoDaProva:
+    """**A5** (17/12/2026): a tabela da fonte pede-se quando acaba o último jogo da prova nesse dia,
+    e não a cada jogo que fecha — ver `leituras.tabela_agora`."""
+
+    NOME = "CAMP. REG. SUB-13 - 1ª FASE - SERIE A"
+    PUBLICADA = [{"nome": None, "linhas": [{"equipa": "A", "pontos": 3}]}]
+
+    def _preparar(self, tmp_path, outro_estado):
+        jogo, outro = _jogo(0.2), _jogo(-2.0, id=8888)            # o outro é daqui a duas horas
+        _agenda_com(tmp_path, jogo, outro)
+        if outro_estado:
+            (tmp_path / "match" / "8888.json").write_text(json.dumps({"estado": outro_estado}))
+        return _comp(tmp_path, self.NOME, self.PUBLICADA, [
+            {"id": ID, "casa": "A", "fora": "B", "golos_casa": None, "golos_fora": None,
+             "grupo": None, "data": jogo["data"], "hora": jogo["hora"]},
+            {"id": 8888, "casa": "C", "fora": "D", "golos_casa": None, "golos_fora": None,
+             "grupo": None, "data": outro["data"], "hora": outro["hora"]}])
+
+    def _fechar(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(cli, "Fonte", _FonteComTabela)
+        monkeypatch.setattr(cli, "ficha",
+                            lambda _h, _i: _ficha("Jogo Terminado", None, None, "Jogo Terminado", 2, 1))
+        assert cli.comando_aovivo(_args(tmp_path)) == 0
+
+    def test_com_outro_jogo_da_prova_por_jogar_hoje_espera(self, tmp_path, monkeypatch):
+        alvo = self._preparar(tmp_path, None)
+        self._fechar(tmp_path, monkeypatch)
+        d = json.loads(alvo.read_text())
+        assert _FonteComTabela.tabelas_pedidas == 0
+        assert d["classificacao"] == self.PUBLICADA
+        assert cli.TABELA_DEPOIS_DO_ULTIMO not in d, "sem tabela nova não há marca"
+        assert d["jogos"][0]["golos_casa"] == 2, "o resultado entra na mesma"
+
+    def test_o_ultimo_jogo_da_prova_pede_a_tabela_uma_vez_e_marca(self, tmp_path, monkeypatch):
+        alvo = self._preparar(tmp_path, "Jogo Terminado")
+        self._fechar(tmp_path, monkeypatch)
+        d = json.loads(alvo.read_text())
+        assert _FonteComTabela.tabelas_pedidas == 1
+        assert d["classificacao"] != self.PUBLICADA
+        assert d[cli.TABELA_DEPOIS_DO_ULTIMO] == AGORA.date().isoformat()
+
+    def test_um_jogo_adiado_da_mesma_prova_nao_prende_a_tabela(self, tmp_path, monkeypatch):
+        self._preparar(tmp_path, "Jogo Adiado")
+        self._fechar(tmp_path, monkeypatch)
+        assert _FonteComTabela.tabelas_pedidas == 1
+
+    def test_uma_tabela_que_falha_nao_marca(self, tmp_path, monkeypatch):
+        """Sem a marca, a ronda da noite pede-a — é a rede desta regra."""
+        alvo = self._preparar(tmp_path, "Jogo Terminado")
+        monkeypatch.setattr(cli, "Fonte", _FonteContadora)
+        monkeypatch.setattr(cli, "ficha",
+                            lambda _h, _i: _ficha("Jogo Terminado", None, None, "Jogo Terminado", 2, 1))
+        assert cli.comando_aovivo(_args(tmp_path)) == 0
+        assert _FonteContadora.tabelas_pedidas == 1
+        assert cli.TABELA_DEPOIS_DO_ULTIMO not in json.loads(alvo.read_text())
+
+
 class TestContextoDaFicha:
     """
     O escalão, a série e a jornada numa ficha criada **por esta ronda** (08/10/2026).
@@ -736,7 +802,7 @@ class TestSoOsJogosEscolhidos:
         feitas = self._fonte(monkeypatch)
         _agenda(tmp_path)
         assert cli.comando_aovivo(_args(tmp_path, so_jogos=f"1,{ID}", intervalo=2.0)) == 0
-        assert feitas == [{"intervalo": 2.0}]
+        assert feitas == [{"intervalo": 2.0, "tentativas": 1, "timeout": 10.0}]
         assert json.loads((tmp_path / "agenda.json").read_text())["jogos"][0]["ao_vivo"] is True
 
     def test_sem_lista_segue_todos_ao_compasso_de_sempre(self, tmp_path, monkeypatch):
@@ -744,7 +810,7 @@ class TestSoOsJogosEscolhidos:
         feitas = self._fonte(monkeypatch)
         _agenda(tmp_path)
         assert cli.comando_aovivo(_args(tmp_path)) == 0
-        assert feitas == [{"intervalo": 1.0}]
+        assert feitas == [{"intervalo": 1.0, "tentativas": 1, "timeout": 10.0}]
 
 
 # ── O pré-jogo de 5 em 5 minutos (06/12/2026) ────────────────────────────────────────────────
@@ -927,3 +993,108 @@ def test_o_ciclo_ao_vivo_tambem_escreve_as_tabelas_incompletas(tmp_path, monkeyp
     _correr(tmp_path, _ficha(None, "2ª Parte", "7:42", "2ª Parte (7:42)", 2, 1), monkeypatch)
     meta = json.loads((tmp_path / "meta.json").read_text())
     assert meta["tabelas_incompletas"] == [{"id": COMP, "nome": "P", "faltam": ["B"]}]
+
+
+class TestORegistoDoIntervalo:
+    """A medição do intervalo por escalão (14/12/2026): o ciclo escreve a hora a que vê um jogo entrar
+    e sair do intervalo, com a ficha que já pediu — 0 pedidos a mais."""
+
+    def _volta(self, tmp_path, monkeypatch, periodo, situacao):
+        registo = tmp_path / "medicoes" / "intervalos.jsonl"
+        monkeypatch.setattr(cli, "Fonte", _FonteFalsa)
+        monkeypatch.setattr(cli, "ficha", lambda _h, _i: _ficha(None, periodo, None, situacao, 2, 1))
+        assert cli.comando_aovivo(_args(tmp_path, registo_intervalos=str(registo))) == 0
+        return registo
+
+    def test_regista_a_entrada_e_a_saida_e_nada_entre_elas(self, tmp_path, monkeypatch):
+        _agenda(tmp_path)
+        self._volta(tmp_path, monkeypatch, "1ª Parte", "1ª Parte (0:12)")
+        self._volta(tmp_path, monkeypatch, "Intervalo", "Intervalo")
+        self._volta(tmp_path, monkeypatch, "Intervalo", "Intervalo")
+        registo = self._volta(tmp_path, monkeypatch, "2ª Parte", "2ª Parte (24:50)")
+        linhas = [json.loads(l) for l in registo.read_text().splitlines()]
+        assert [l["evento"] for l in linhas] == ["entrou", "saiu"]
+        assert {l["escalao"] for l in linhas} == {"SUB-15"}
+        assert all(l["id"] == ID for l in linhas)
+
+    def test_sem_a_opcao_nao_escreve_nada(self, tmp_path, monkeypatch):
+        _agenda(tmp_path)
+        monkeypatch.setattr(cli, "Fonte", _FonteFalsa)
+        monkeypatch.setattr(cli, "ficha", lambda _h, _i: _ficha(None, "Intervalo", None, "Intervalo", 2, 1))
+        assert cli.comando_aovivo(_args(tmp_path)) == 0
+        assert not (tmp_path / "medicoes").exists()
+
+
+# ─── uma ficha que falha não leva a volta com ela (19/12/2026) ──────────────────────────────
+
+def _dois_jogos(tmp_path: pathlib.Path) -> pathlib.Path:
+    _agenda(tmp_path)
+    agenda = json.loads((tmp_path / "agenda.json").read_text())
+    primeiro = {**agenda["jogos"][0], "id": 1, "casa": "C", "fora": "D"}
+    agenda["jogos"].insert(0, primeiro)
+    (tmp_path / "agenda.json").write_text(json.dumps(agenda))
+    return tmp_path
+
+
+def _fonte_que_falha_no(id_mau: int, causa: Exception):
+    class Falha(_FonteFalsa):
+        def jogo(self, id_jogo):
+            self.pedidos += 1
+            if id_jogo == id_mau:
+                raise RuntimeError(f"falhou: jogo {id_jogo}") from causa
+            return types.SimpleNamespace(html="")
+    return Falha
+
+
+def _linhas(capsys) -> dict:
+    return dict(l.split("=", 1) for l in capsys.readouterr().out.splitlines() if "=" in l)
+
+
+def test_uma_ficha_que_falha_nao_impede_os_outros_jogos(tmp_path, monkeypatch, capsys):
+    """Até 19/12 a primeira ficha que falhasse rebentava o comando: o segundo jogo ficava sem
+    resultado e a agenda não se escrevia. Uma página que não existe é só dessa página."""
+    import httpx
+    _dois_jogos(tmp_path)
+    nao_ha = httpx.HTTPStatusError("HTTP 404", request=httpx.Request("GET", "x"),
+                                   response=httpx.Response(404))
+    monkeypatch.setattr(cli, "Fonte", _fonte_que_falha_no(1, nao_ha))
+    monkeypatch.setattr(cli, "ficha", lambda _h, _i: _ficha(None, "2ª Parte", "7:42", "2ª Parte (7:42)", 2, 1))
+    assert cli.comando_aovivo(_args(tmp_path)) == 0
+    linhas = _linhas(capsys)
+    jogos = {j["id"]: j for j in json.loads((tmp_path / "agenda.json").read_text())["jogos"]}
+    assert (jogos[ID]["gc"], jogos[ID]["gf"]) == (2, 1)
+    assert linhas["por_ler"] == "1"
+    # o que não se leu continua aberto: o ciclo não se desliga por causa dele
+    assert int(linhas["a_decorrer"]) == 2
+
+
+def test_com_a_apl_em_baixo_nao_se_pede_o_resto_da_volta(tmp_path, monkeypatch, capsys):
+    import httpx
+    _dois_jogos(tmp_path)
+    fontes = []
+    Falha = _fonte_que_falha_no(1, httpx.ConnectTimeout("tempo esgotado"))
+
+    class Espia(Falha):
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            fontes.append(self)
+    monkeypatch.setattr(cli, "Fonte", Espia)
+    monkeypatch.setattr(cli, "ficha", lambda _h, _i: _ficha(None, "2ª Parte", "7:42", "2ª Parte (7:42)", 2, 1))
+    assert cli.comando_aovivo(_args(tmp_path)) == 0
+    assert fontes[0].pedidos == 1
+    linhas = _linhas(capsys)
+    assert linhas["por_ler"] == f"1,{ID}" and int(linhas["a_decorrer"]) == 2
+
+
+def test_o_resultado_que_ficou_para_tras_na_agenda_corrige_se_com_a_ficha_igual(tmp_path, monkeypatch):
+    """Uma volta que rebentou depois de escrever o ficheiro do jogo e antes da agenda deixava a
+    lista — e a tabela calculada — com o resultado velho, e a volta seguinte, com a ficha igual,
+    nunca o corrigia."""
+    fx = _ficha(None, "2ª Parte", "7:42", "2ª Parte (7:42)", 2, 1)
+    _correr(tmp_path, fx, monkeypatch)
+    # a agenda volta ao que estava antes do golo, como se a volta tivesse rebentado
+    agenda = json.loads((tmp_path / "agenda.json").read_text())
+    agenda["jogos"][0].update(gc=1, gf=1)
+    (tmp_path / "agenda.json").write_text(json.dumps(agenda))
+    j = _correr(tmp_path, fx, monkeypatch)
+    assert (j["gc"], j["gf"]) == (2, 1)

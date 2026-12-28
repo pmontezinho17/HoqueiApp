@@ -41,6 +41,9 @@ GRAVADAS = {
     "calendario": "apl-calendario-432.html",
     "clasificacion": "apl-classificacao-432.html",
     "ficha": "apl-ficha-seniores-terminado.html",
+    # a agenda da fonte (17/12/2026): o `publicar` não a pede, mas a noite do contentor sim, e um
+    # ensaio que um dia a corra não deve rebentar por falta de página
+    "agenda": "apl-agenda-2026-12-16.html",
 }
 
 

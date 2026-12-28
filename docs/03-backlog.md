@@ -62,7 +62,7 @@
 | C8 | Botão para arquivar sugestões sem esperar pelas 07:20 | could | XS | aberto — hoje é `gh workflow run sugestoes.yml` |
 | C9 | O site de testes com dados seus, lidos pelo raspador do `dev`, sem depender do `main` — pedido do dono a 30/10 | must | M | 🟡 30/10 no `dev` — os dados do site de testes vivem no R2 e só mudam no botão do `ramo.yml`, com o raspador do `dev`: seis finalidades, cada uma com o custo à APL (ronda ~40, Mérito ~120, tudo do zero ~560). Só no botão e arranque por cópia de produção, uma vez, por escolha do dono. Critério: o dono testa um campo novo dos dados no site de testes sem nada ir ao `main` |
 | R1 | Fechar o `workers.dev` do observador com ligação de serviço (fecha a B9.27) | must | S | aberto — ver "Um review externo" |
-| R2 | `ruff check` no CI, e corrigir os 5 nomes indefinidos do `comando_despejar` | must | S | aberto |
+| R2 | `ruff check` no CI, e corrigir os 5 nomes indefinidos do `comando_despejar` | must | S | 🟡 **17/12** — os 5 nomes corrigidos e o `despejar` com um teste que o corre sobre as amostras (`test_despejar.py`); estava partido desde 30/09, e o `ruff --select F821` passa a 0. Falta o `ruff` no CI |
 | R3 | `diaDeLisboa()` partilhado, em vez de `toISOString()` em 7 ficheiros da interface | should | S | ✅ **17/10** — e eu tinha-o despriorizado por "adormecido"; o dono apanhou-o às 00:48 |
 | R3.1 | A **hora** de um jogo também é de Lisboa: `instanteDeLisboa()` no "a decorrer", no ritmo de refrescar e no link do Google Calendar | must | XS | **no `dev` desde 31/10, sai com a 1.10** — o #137 passou do `main` para o `dev` para o dono o testar no site de testes ainda em UTC−5. Com ele foi o #143: fora do fuso de Lisboa, a hora local em destaque e a de Portugal por baixo, com `PT`. Apanhado nesse dia: com o telemóvel 5 h atrás de Lisboa, a secção "A decorrer agora" não aparecia com seis jogos marcados ao vivo. O R3 corrigiu o dia e deixou a hora |
 | R4 | Página de privacidade: tirar as duas frases que deixaram de ser verdade | must | XS | ✅ **16/10** — e a correcção ficou escrita na própria página, à vista, em vez de apagada |
@@ -4129,6 +4129,131 @@ solo. Proposta: uma revisão cruzada, com o Codex só de leitura, ao PR semanal 
 número), estado (`produção` ou `só no dev`) e esforço. Uma corrida por semana, na entrega de
 segunda-feira. **Por decidir pelo dono.**
 
+## As leituras à APL passam a seguir os jogos, e não o relógio (16–17/12/2026)
+
+O dono, a 15/12: *"se fosse um humano a fazer isto, só quereria ver o resultado das tabelas de um
+escalão após todos os jogos desse escalão terem terminado"*. A análise por cenários está na
+conversa desse dia, e o que conta dela é isto: **depois de arrumadas as rondas, o ciclo ao vivo é
+~95% dos pedidos**, e as rondas completas a horas fixas eram quase todo o desperdício que sobrava.
+
+**Decidido pelo dono a 16/12/2026:**
+
+| | decisão |
+|---|---|
+| tabela | uma por prova, **depois do último jogo dela nesse dia** — e não no fim do dia: custam o mesmo (1 pedido por prova que jogou) e a primeira fica certa mais cedo |
+| cadência ao vivo | **30 s**, como está |
+| a ronda ao meio-dia | **não**: em vez dela, **1 pedido à agenda da fonte no início de cada bloco de jogos**. Medido: nas 200 versões da agenda de 01/10 a 13/12 (1 264 jogos), depois da ronda da noite, 1 jogo entrou no próprio dia, 2 saíram, 0 mudaram de hora |
+| a agenda da fonte | pode gastar-se um pedido a testá-la. Feito a 16/12, 23:45: **funciona** — 50 jogos de sete dias, de 17 provas, num pedido. O "não serve para nada" de 18/09 está corrigido em `docs/01` |
+
+**Os itens, por ordem:**
+
+| ID | o quê | critério de aceitação | estado |
+|---|---|---|---|
+| A1 | o ciclo ao vivo sobrevive a uma volta que falha, e o erro fica escrito | uma excepção numa volta não acaba a corrida; o `/estado` mostra o erro, o sítio e a hora | ✅ PR #340 para o `main`, 17/12 |
+| A2 | ler a agenda da fonte e compará-la com a nossa | `parsers/agenda.py` e `agenda_da_fonte.py`, testados sobre a página real de 16/12 | ✅ PR #341, 17/12 |
+| A3 | a agenda no início de cada bloco de jogos | 1 pedido; um jogo que entrou ou mudou de hora hoje entra no plano; um que sumiu pede o calendário da prova dele, e só esse | ✅ no `dev`, 17/12 — `contentor.inicio_do_bloco`; o plano novo segue para o despertador (`planoDaCorrida`) |
+| A4 | a ronda da noite lê a agenda em vez dos 65 calendários | os calendários só das provas que a comparação aponta, e todos na varredura de segunda-feira; com a agenda vazia ou estranha lêem-se todos, como hoje | ✅ no `dev`, 17/12 — `leituras.da_noite` e `publicar --calendarios`; cada leitura fica em `medicoes/agenda_da_fonte.jsonl` |
+| A5 | a tabela de cada prova depois do último jogo dela no dia, e não nas rondas | 1 pedido por prova que jogou; nenhuma ronda completa durante o dia | ✅ no `dev`, 17/12 — `comp/<id>.json` ganha a chave `tabela_depois_do_ultimo_jogo` |
+| A6 | depois do jogo, só a ficha até o boletim chegar | no máximo 4 pedidos por jogo, de 10 em 10 min; sai a ronda completa de 40 min depois | ✅ no `dev`, 17/12 — o `cli fichas`, e não um `publicar` (ver `docs/02`) |
+| A7 | o intervalo por escalão | a regra sai de 2–3 fins-de-semana de medição ("medir os intervalos") | a medir desde 14/12 |
+| A8 | o planeador como função pura, com os quatro cenários como testes que contam pedidos | 1 jogo ≈ 105; 4 a horas diferentes ≈ 410; domingo de 27 ≈ 2 650; dia sem jogos = 1 | ✅ no `dev`, 17/12 — `leituras.custo_do_dia`: 100, 397, 2 638 e 1, fixados em `test_leituras.py` |
+
+Cada um vai ao `dev` com o ensaio antes e depois, e a produção só depois de validado no site de
+testes. **A3 a A6 e A8 foram juntos ao `dev` a 17/12**, num só PR, porque partilham a mesma peça —
+ler calendários do disco —, provada por um teste que publica a árvore inteira dos dois modos e
+compara ficheiro a ficheiro. O que se mede no site de testes: os pedidos da noite num dia em que a
+agenda bate (o esperado é 1, mais fichas e tabelas que a noite reveja), o registo
+`medicoes/agenda_da_fonte.jsonl` contra os jogos que de facto mudaram, e quantos jogos ficam
+`sem_boletim` ao fim das quatro fichas. Pelas contas de 16/12 não fica pronto para a entrega de 21/12, e entre o Natal e 09/01 quase
+não há jogos: a entrega proposta é a do início de janeiro.
+
+**Adiado por decisão do dono a 17/12/2026 — o aviso da cadeia fora da GitHub.** O observador já
+corre na Cloudflare; só a última perna, a notificação, é uma issue aberta pelo "PRODUÇÃO · Aviso da
+cadeia", porque a atribuição era a única forma gratuita de lhe chegar um email (secção de 09/10,
+acima). A proposta era um Web Push do Worker para a consola instalada no telemóvel dele, e o
+observador a vigiar o sinal de vida do contentor em vez da idade dos dados — dos 7 alertas de 14 a
+16/12, só 2 eram paragens a sério. Resposta: *"deixa as notificações para outra altura"*.
+
+## Uma ficha de outro dia não é o resultado do jogo (17/12/2026)
+
+A 11/12/2026 o 10121 (CRIAR-T GD–SC TORRES, sub-13, 21:00) tinha na APL a ficha de quando
+estivera marcado, **01/12 às 11:00, "Jogo Terminado" 0–0** — um jogo adiado cuja ficha ficou. O
+calendário da APL dava o mesmo 0–0. Três efeitos: a agenda mostrou 0–0 antes do apito, o ciclo ao
+vivo nunca o pediu (julgava-o terminado) e o planeador do modo automático deixou-o fora do plano.
+O 3–2 verdadeiro só entrou na ronda das 23:30.
+
+**Medido a 17/12** nas 67 versões diárias da agenda de 01/10 a 13/12: dois casos, o 9817 (ficha de
+08/11, jogo a 18/11) e o 10121. Os dois com a ficha **anterior** ao jogo, 0–0, e o jogo por vir;
+nenhum resultado verdadeiro com o calendário mudado depois do jogo. Daí a regra, em
+`modelos.ficha_de_outro_dia`: **ficha anterior ao dia do jogo, e o jogo hoje ou mais tarde** — passado
+o dia, uma ficha que a APL não actualize volta a contar, em vez de esconder um resultado para
+sempre. Aplica-se em três sítios, todos a zero pedidos:
+
+| onde | o quê |
+|---|---|
+| a ronda (`_sem_resultado_de_outro_dia`) | o calendário perde o resultado **antes** de a decisão da tabela o ver, e só se for o da ficha guardada — um resultado diferente é o jogo já jogado, e a ficha nova pede-se |
+| o ciclo ao vivo | a ficha guardada conta como "sem começar" (a cadência de um jogo por começar, não a de um a decorrer); uma ficha terminada de outro dia que a APL ainda sirva não se escreve, e o jogo fica aberto — **excepto** se o vimos a decorrer: não sabemos se a APL muda a data quando a mesa abre a ficha ou só no fim |
+| o planeador (`contentor._terminados`) | só conta como terminado o jogo cuja ficha é do dia dele |
+
+## O ao vivo à prova de bala — feito e por fazer (escrito a 20/12/2026)
+
+**Porque é que esta secção existe.** De 16 a 20/12/2026 decidiu-se e mudou-se tanto no ciclo ao vivo
+que o que faltava passou a viver só na conversa — e o dono, a 20/12: *"esta a chegar aquela altura em
+que foi decidido e alterado tanta coisa, que me esqueço do que colocámos em backlog"*. O **desenho**
+está na Decisão 9 do [02-arquitetura-e-stack.md](02-arquitetura-e-stack.md); aqui fica **o que falta,
+por ordem**, e quem decide o quê.
+
+O pedido que manda nisto é o de 19/12: o ao vivo tem de ser *"BULLET-PROOF"* — nenhum jogo a meio sem
+actualizações, nenhum jogo que não aparece a começar, nenhuma classificação mal calculada. E a regra
+que o acompanha: **nenhuma mudança ao ciclo ao vivo vai a produção sem o ensaio de avarias passar no
+DEV e um dia inteiro do DEV igual a produção**.
+
+### O caminho da recolha (Decisão 9)
+
+| | O quê | Estado a 22/12 |
+|---|---|---|
+| 1, 2a, 3 | um objecto por fonte, voltas curtas de 30 s no DEV, ensaio de avarias | ✅ feitos; **o ensaio 3 passou** |
+| 2b.1 | a volta em JavaScript, igual à de Python byte a byte | ✅ #387 |
+| 2b.2 | a volta dentro do objecto do DEV, sem contentor de pé nos jogos | ✅ #390; a 21/12 seguiu 2 jogos, iguais a produção; os reinícios falsos que encheram os erros nessa noite, ✅ #400 |
+| — | o despertador que ficava por marcar depois de um ensaio (21:31 de 20/12) | ✅ #391 |
+| 2b.3 | o fecho de cada prova no contentor, chamado pelo objecto quando um jogo acaba | ✅ #394; a 21/12 os dois fechos correram a tempo, e as duas fichas com boletim vieram à primeira |
+| — | o leitor da ficha em JavaScript sobre as fichas brutas que o DEV guarda (`brutas/` no balde de testes) | ✅ 23/12: **19 fichas reais, tudo igual** ao leitor de Python — 11 a meio (intervalo, 2.ª parte) e 8 terminadas, com 269 eventos de cronologia, equipas e boletim (`scripts/fichas_esperadas.py` + `worker/ficha/teste.mjs`). Uma alteração de um golo num ficheiro esperado deu "1 de 8 diferente(s)": o teste tem dentes. Limite: desde 21/12 a volta do objecto já não guarda fichas brutas, e por isso não há amostras mais recentes |
+| — | o ensaio de avarias com as voltas no objecto, e um dia inteiro do DEV igual a produção | ✅ **o ensaio 5 passou** a 22/12 (perfil `sabado`, 30 jogos, as 9 avarias com rasto, 0 pedidos à APL); o pior buraco foi 62 s de 75 permitidos, numa volta que leu as fichas de antes do jogo de todos os que ainda não tinham começado, antes de qualquer avaria. ✅ **o dia 22/12 do DEV igual a produção**: os jogos 10346 e 10203, as tabelas e os marcadores iguais; as únicas diferenças eram esperadas — o `tabela_depois_do_ultimo_jogo` (só existe no `dev`) e as horas de 10507 e 10458, que a regra A4 só traz na varredura de segunda |
+| — | **a simulação do dia verdadeiro, no site do ensaio** | pedido do dono a 23/12, antes de produção passar: o perfil `dia` do ensaio repete os jogos de 9/01/2027 (27, pico de 13) às mesmas horas uns dos outros, com os nomes e as provas deles, e o dono acompanha em `https://ensaio.hoquei.pages.dev` (publicado pelo "DEV · Site do ensaio" quando o `ensaio.yml` muda no `dev`). Primeiro limpo, depois com as avarias no pico, depois 10/01 (30 jogos, pico de 9). Limite: a ficha simulada só traz resultado, estado e relógio — sem cronologia, jogadores nem boletim. **Depois de validado, apaga-se o site do ensaio**: o `ensaio.yml`, o `SITE_DO_ENSAIO` na Function e o *deployment* do ramo `ensaio` no painel do Pages. **Corridas, todas a ritmo 2 e com 0 pedidos à APL:** 09/01 limpo (23/12) passou — 27/27 terminados, pior buraco 43 s. 09/01 com avarias (24/12) deu "passou" — 27/27, pior buraco 44 s, e uma publicação do contentor a meio (13:40, o #407 fundido durante o ensaio) sem buraco nenhum —, **mas a F7 não ficou provada**: o veredicto deu-lhe o rasto do reinício da F5, e a F7 não deixou linha nenhuma. 10/01 com avarias (24/12) não passou: o portátil ficou sem rede das 17:15 às 21:43, e F6, F7 e F9 não aconteceram; o resto — 30/30 terminados, pior buraco 39 s, F1 a F5 e F8 com rasto — correu bem sozinho. A 28/12 o objecto passou a registar as avarias da plataforma ao recebê-las, e o veredicto diz "não disparada" e já não confunde a F7 com a F5. Falta repetir o 10/01 com avarias. O texto da porta do site do ensaio diz "site de testes" e "resultados parados": fica errado até se apagar o site |
+| — | **produção passa para as voltas** | **decisão do dono**, só depois da linha anterior |
+| depois | **um só recolhedor**: uma peça fala com a APL, com a configuração dentro, e entrega aos dois ambientes; e o objecto da FPP | pedido do dono a 20/12; o DEV nunca duplica pedidos à APL |
+
+**O modo automático do DEV fica ligado** desde 20/12, por decisão do dono, para testar o #390 com
+jogos. O preço é a APL receber em duplicado os jogos que o DEV segue — até ao recolhedor único, é a
+única coisa nesta tabela que custa pedidos a mais. A proposta é desligá-lo quando o dia igual a
+produção estiver medido; quem decide é o dono.
+
+### O que o dia 20/12 mostrou, e ficou resolvido ou registado
+
+- O contentor do DEV morreu no tecto das 6 h (16:38, saída 137, ~47 s sem voltas). **Deixa de
+  importar com o #390**: nas voltas do objecto o contentor não está de pé.
+- Duas "fichas por ler" no DEV (14:45 e 15:01), recuperadas na volta seguinte, **sem motivo
+  registado**. O #390 passa a guardar o motivo de cada uma.
+- Em produção, o ciclo longo pára ~3,5 min em cada ronda depois dos jogos e 10 min a cada 5 h de
+  bloco — é o que as voltas curtas vêm resolver, e a comparação do dia mede-o.
+
+### A entrega para produção
+
+O `dev` estava **273 commits à frente** do `main` a 20/12, e a entrega de 21/12 estava à espera do
+ensaio de avarias (passou) e do dia igual a produção (por medir). **Se ela sai, e com o quê, é
+decisão do dono.** O código das voltas no objecto vai nela adormecido: o `wrangler.producao.toml`
+não liga o balde.
+
+### Fora do ao vivo, para não se perder
+
+- **O grupo "Já, a seguir" da auditoria de 29/11** (secção acima): F4, F1, U1, F7, T13.
+- **PRs parados**: #316 (o repositório fecha-se), #192 (catálogo de componentes), #178 (a previsão
+  do pré-jogo, em rascunho) e quatro do dependabot.
+- **As ideias de melhor custo-valor**: I1, alertas de mudança de hora ou pavilhão, que não custa um
+  pedido à APL; I5, Web Push, que muda a política de privacidade.
+- **[00-onde-retomar.md](00-onde-retomar.md) está parado em 13/10/2026** e diz coisas que já não são
+  verdade. Reescrevê-lo quando o ao vivo assentar.
+
 ## Próximo incremento (revisto a 05/10/2026)
 
 A lista que estava aqui — publicar no Cloudflare, ecrã de equipa, quadro de marcadores,
@@ -4150,7 +4275,7 @@ O que falta, por ordem de valor e não de esforço:
 **A ordem importa mais do que a lista.** O 1 muda o que vale a pena fazer a seguir; tudo o
 resto é adivinhar o que as pessoas vão precisar.
 
-**À frente de tudo isto está o grupo "Já, a seguir" da auditoria de 29/11** (secção acima).
+**À frente de tudo isto está o ao vivo à prova de bala** (secção acima, de 20/12/2026), e depois o grupo "Já, a seguir" da auditoria de 29/11 (secção acima).
 O R1 que se lê a seguir fechou-se nesse dia, como T3.
 
 **À frente de tudo isto estão o R4 e o R1**, do review externo de 16/10 — uma promessa de

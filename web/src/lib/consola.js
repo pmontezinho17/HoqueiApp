@@ -113,13 +113,14 @@ const diaCurto = (d) => {
 };
 
 /**
- * Os quatro tipos de pedido que a fonte serve, com a cor de cada um.
+ * Os tipos de pedido que a fonte serve, com a cor de cada um (eram quatro; o emblema e a agenda
+ * vieram depois).
  *
  * Paleta categórica da referência do `dataviz`, validada com o `validate_palette.js` nos dois
- * temas: as quatro passam a banda de luminosidade, o piso de croma, a separação para
- * daltonismo (pior par ΔE 9,1 em protanopia) e o piso de visão normal (ΔE 22,9). No tema
- * claro duas delas ficam abaixo de 3:1 contra a superfície — e é por isso que o gráfico leva
- * **legenda com os valores e uma tabela de totais ao lado**, que é a compensação que o método
+ * temas: todas passam a banda de luminosidade, o piso de croma, a separação para
+ * daltonismo entre vizinhas (pior par ΔE 9,1 em protanopia) e o piso de visão normal (ΔE 22,9).
+ * No tema claro três delas (classificação, ficha e agenda) ficam abaixo de 3:1 contra a
+ * superfície — e é por isso que o gráfico leva **legenda com os valores e uma tabela de totais ao lado**, que é a compensação que o método
  * exige e não uma opção.
  *
  * A ordem é fixa: um tipo que desapareça num dia não faz os outros mudarem de cor.
@@ -131,7 +132,14 @@ const TIPOS = [
 	{ chave: 'ficha', nome: 'ficha de um jogo', claro: '#eda100', escuro: '#c98500' },
 	// desde 17/11/2026: os emblemas são pedidos ao mesmo servidor e não se contavam
 	// e são raros: só entram na legenda nos dias em que houve algum
-	{ chave: 'emblema', nome: 'emblema de um clube', claro: '#8b5cf6', escuro: '#9d74f7', raro: true }
+	{ chave: 'emblema', nome: 'emblema de um clube', claro: '#8b5cf6', escuro: '#9d74f7', raro: true },
+	// desde 17/12/2026: 1 pedido à agenda da fonte à noite e no início de cada bloco de jogos, que
+	// decide que calendários se lêem (ver `scraper/src/hoquei/leituras.py`). No fim da ordem, para
+	// não mudar a cor de ninguém; validado com o `validate_palette.js` nos dois temas, em pares
+	// vizinhos. Em todos os pares, o magenta escuro fica a ΔE 3,4 do verde da classificação em
+	// deuteranopia — só se tocam numa hora sem fichas nem emblemas, e a legenda leva os valores.
+	// `raro` como o emblema: os dias antes de 17/12 não ganham um "agenda 0" na legenda
+	{ chave: 'agenda', nome: 'agenda da fonte', claro: '#ee7fac', escuro: '#e24d8b', raro: true }
 ];
 
 /**
@@ -817,7 +825,7 @@ export function pagina({
    --borda:#e3e6ea; --borda2:#eef0f3;
    --bem:#0a7d54; --mal:#c2410c; --barra:#0a7d54;
    --t-competiciones:#2a78d6; --t-calendario:#eb6834; --t-clasificacion:#1baf7a;
-   --t-ficha:#eda100; --t-emblema:#8b5cf6;
+   --t-ficha:#eda100; --t-emblema:#8b5cf6; --t-agenda:#ee7fac;
    --t-jogos_do_dia:#0e8f9a; --t-pagina_jogo:#64748b; --t-timeline:#d0266f;
    /* quem volta em tom calmo, quem é novo em destaque: o crescimento é o que se quer ver */
    --e-volta:#9fb3c8; --e-novos:#0a7d54;
@@ -827,10 +835,10 @@ export function pagina({
      --fundo:#0f1115; --cartao:#181b21; --texto:#e8eaed; --texto2:#b6bcc5; --suave:#868d98;
      --borda:#272b33; --borda2:#1f232a;
      --bem:#34d399; --mal:#fb923c; --barra:#34d399;
-     /* os mesmos quatro tons, re-escalados para a superfície escura e validados contra ela —
+     /* os mesmos tons, re-escalados para a superfície escura e validados contra ela —
         não é uma inversão automática */
      --t-competiciones:#3987e5; --t-calendario:#d95926; --t-clasificacion:#199e70;
-     --t-ficha:#c98500; --t-emblema:#9d74f7;
+     --t-ficha:#c98500; --t-emblema:#9d74f7; --t-agenda:#e24d8b;
      --t-jogos_do_dia:#22b3bf; --t-pagina_jogo:#8b95a5; --t-timeline:#ec4f93;
      --e-volta:#53657a; --e-novos:#34d399;
    }
@@ -840,7 +848,7 @@ export function pagina({
    --borda:#272b33; --borda2:#1f232a;
    --bem:#34d399; --mal:#fb923c; --barra:#34d399;
    --t-competiciones:#3987e5; --t-calendario:#d95926; --t-clasificacion:#199e70;
-   --t-ficha:#c98500; --t-emblema:#9d74f7;
+   --t-ficha:#c98500; --t-emblema:#9d74f7; --t-agenda:#e24d8b;
    --t-jogos_do_dia:#22b3bf; --t-pagina_jogo:#8b95a5; --t-timeline:#ec4f93;
    --e-volta:#53657a; --e-novos:#34d399;
  }

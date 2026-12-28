@@ -203,7 +203,15 @@ def test_a_epoca_bate_com_o_motor_das_tabelas(publicado):
                     linha.jogos, linha.vitorias, linha.empates, linha.derrotas,
                     linha.golos_marcados, linha.golos_sofridos), chave
                 comparadas += 1
-    assert comparadas >= 20, f"só {comparadas} equipas comparadas — a amostra encolheu?"
+    # **A amostra encolhe com a época, e isso não é defeito.** Era `>= 20`, e a 13/12/2026 parou
+    # todas as rondas de produção desde as 18:00: das 119 equipas com jogos por disputar, as que
+    # só jogaram numa prova passaram de 33 (12/12, 22:04) para 12 (13/12, 16:04), porque nesse
+    # fim-de-semana começaram as segundas provas e a regra acima deixa-as de fora de propósito.
+    # Um teste que depende do calendário não pode travar a ronda que traz o calendário — é o
+    # 11/10/2026 outra vez. Fica a razão: comparar pelo menos uma, enquanto houver alguma.
+    elegiveis = [k for k in epocas if len(provas_de.get(k, ())) == 1]
+    assert comparadas > 0 or not elegiveis, (
+        f"{len(elegiveis)} equipas numa só prova e nenhuma comparada — o motor ou o pré-jogo mudou")
 
 
 def test_todos_os_jogos_por_disputar_oficiais_tem_prejogo(publicado):

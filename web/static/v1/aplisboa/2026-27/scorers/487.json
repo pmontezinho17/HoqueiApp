@@ -1,7 +1,20 @@
 {
  "competicao_id": 487,
- "jogos_considerados": 4,
+ "jogos_considerados": 5,
  "jogadores": [
+  {
+   "nome": "AFONSO DEODATO",
+   "equipa": "CD MAFRA",
+   "jogos": 3,
+   "numero": "14",
+   "golos": 3,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 1,
+   "azuis": 1,
+   "vermelhos": 0
+  },
   {
    "nome": "RAFAEL RODRIGUES",
    "equipa": "HC LOURINHÃ",
@@ -20,19 +33,6 @@
    "equipa": "HC LOURINHÃ",
    "jogos": 1,
    "numero": "13",
-   "golos": 2,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "AFONSO DEODATO",
-   "equipa": "CD MAFRA",
-   "jogos": 2,
-   "numero": "26",
    "golos": 2,
    "assistencias": 0,
    "defesas": 0,
@@ -94,6 +94,45 @@
    "vermelhos": 0
   },
   {
+   "nome": "RODRIGO GARRANCHO",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 4,
+   "numero": "3",
+   "golos": 2,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "BALTASAR PELIZ",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 3,
+   "numero": "7",
+   "golos": 1,
+   "assistencias": 2,
+   "defesas": 0,
+   "pontos": 3,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "MARIA ROCHA",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 4,
+   "numero": "6",
+   "golos": 1,
+   "assistencias": 1,
+   "defesas": 0,
+   "pontos": 2,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "DIOGO POTIER",
    "equipa": "CD PAÇO ARCOS B",
    "jogos": 1,
@@ -120,23 +159,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "RODRIGO GARRANCHO",
-   "equipa": "CD PAÇO ARCOS B",
-   "jogos": 3,
-   "numero": "3",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "DAVID LEU",
-   "equipa": "CD PAÇO ARCOS B",
+   "nome": "MARTIM TORRÃO",
+   "equipa": "HC LOURINHÃ",
    "jogos": 1,
-   "numero": "2",
+   "numero": "99",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -146,10 +172,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "MARTIM TORRÃO",
-   "equipa": "HC LOURINHÃ",
+   "nome": "MIGUEL PACHECO",
+   "equipa": "CD MAFRA",
    "jogos": 1,
-   "numero": "99",
+   "numero": "23",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -198,19 +224,6 @@
    "vermelhos": 0
   },
   {
-   "nome": "RODRIGO ROUPA",
-   "equipa": "CD PAÇO ARCOS B",
-   "jogos": 1,
-   "numero": "5",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "VALENTIM MARTINS",
    "equipa": "HC LOURINHÃ",
    "jogos": 1,
@@ -224,10 +237,23 @@
    "vermelhos": 0
   },
   {
-   "nome": "BALTASAR PELIZ",
+   "nome": "VICENTE CRAVEIRO",
+   "equipa": "CD MAFRA",
+   "jogos": 1,
+   "numero": "8",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DAVID LEU",
    "equipa": "CD PAÇO ARCOS B",
    "jogos": 2,
-   "numero": "7",
+   "numero": "2",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -237,86 +263,8 @@
    "vermelhos": 0
   },
   {
-   "nome": "BENEDITA AMORIM",
-   "equipa": "CD MAFRA",
-   "jogos": 2,
-   "numero": "14",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "CONTANCA CESAR",
-   "equipa": "CD MAFRA",
-   "jogos": 2,
-   "numero": "10",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "ELIO NUNES",
-   "equipa": "CD MAFRA",
-   "jogos": 2,
-   "numero": "3",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "HENRIQUE JANEIRO",
-   "equipa": "CD MAFRA",
-   "jogos": 2,
-   "numero": "25",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "LUAN LUCENA",
-   "equipa": "CD MAFRA",
-   "jogos": 2,
-   "numero": "20",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "LUCAS ESTALAGEM",
-   "equipa": "CD MAFRA",
-   "jogos": 2,
-   "numero": "17",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "NATANAEL PRAZERES",
-   "equipa": "CD MAFRA",
+   "nome": "RODRIGO ROUPA",
+   "equipa": "CD PAÇO ARCOS B",
    "jogos": 2,
    "numero": "5",
    "golos": 0,
@@ -367,10 +315,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "ANTÓNIO CORREIA",
-   "equipa": "CD PAÇO ARCOS B",
+   "nome": "ANTÓNIO GARCIA",
+   "equipa": "HC LOURINHÃ",
    "jogos": 3,
-   "numero": "5",
+   "numero": "41",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -380,10 +328,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "ANTÓNIO GARCIA",
-   "equipa": "HC LOURINHÃ",
+   "nome": "BENEDITA AMORIM",
+   "equipa": "CD MAFRA",
    "jogos": 3,
-   "numero": "41",
+   "numero": "17",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -406,10 +354,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "FELIPE RODRIGUES",
-   "equipa": "CD PAÇO ARCOS B",
+   "nome": "CONTANCA CESAR",
+   "equipa": "CD MAFRA",
    "jogos": 3,
-   "numero": "11",
+   "numero": "21",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -419,10 +367,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "FILIPE SANTOS",
-   "equipa": "CD PAÇO ARCOS B",
+   "nome": "ELIO NUNES",
+   "equipa": "CD MAFRA",
    "jogos": 3,
-   "numero": "10",
+   "numero": "3",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -432,10 +380,36 @@
    "vermelhos": 0
   },
   {
-   "nome": "MARIA ROCHA",
-   "equipa": "CD PAÇO ARCOS B",
+   "nome": "HENRIQUE JANEIRO",
+   "equipa": "CD MAFRA",
    "jogos": 3,
-   "numero": "6",
+   "numero": "25",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "LUAN LUCENA",
+   "equipa": "CD MAFRA",
+   "jogos": 3,
+   "numero": "20",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "LUCAS ESTALAGEM",
+   "equipa": "CD MAFRA",
+   "jogos": 3,
+   "numero": "26",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -456,13 +430,65 @@
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
+  },
+  {
+   "nome": "NATANAEL PRAZERES",
+   "equipa": "CD MAFRA",
+   "jogos": 3,
+   "numero": "5",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "ANTÓNIO CORREIA",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 4,
+   "numero": "4",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "FELIPE RODRIGUES",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 4,
+   "numero": "11",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "FILIPE SANTOS",
+   "equipa": "CD PAÇO ARCOS B",
+   "jogos": 4,
+   "numero": "10",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
   }
  ],
  "tem_defesas": false,
  "defesas_por_equipa": [
   {
    "equipa": "CD PAÇO ARCOS B",
-   "contra": 1,
+   "contra": 2,
    "defendidos": 0
   },
   {

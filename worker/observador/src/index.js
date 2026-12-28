@@ -36,7 +36,8 @@
 
 
 const BASE = 'https://hoquei.pages.dev/v1/aplisboa/2026-27';
-const UA = 'hoqueiAPP-observador/1.0 (+https://github.com/pmontezinho17/HoqueiApp)';
+// O contacto é o site e não o repositório, desde 10/12/2026 — ver `scraper/src/hoquei/agente.py`.
+const UA = 'hoqueiAPP-observador/1.0 (+https://hoquei.pages.dev)';
 
 /** `sv-SE` dá "2026-10-08 19:30": ISO sem montar a data campo a campo, e com o fuso certo. */
 export function emLisboa(quando = new Date()) {

@@ -12,7 +12,10 @@ name: DEV · Ensaio do contentor
 
 on:
   pull_request:
-    paths: ['contentor/**', 'scraper/**', 'worker/raspador/**', '.github/workflows/contentor.yml']
+    paths: ['contentor/**', 'scraper/**', 'worker/raspador/**', 'worker/ficha/**',
+            'data-samples/fichas-esperadas/**', 'data-samples/voltas-esperadas/**',
+            'scripts/fichas_esperadas.py', 'scripts/voltas_esperadas.py',
+            'data-samples/remendos-esperados.json', 'scripts/remendos_esperados.py', '.github/workflows/contentor.yml']
   workflow_dispatch:
 
 permissions:
@@ -58,6 +61,16 @@ jobs:
       - name: Testes do Worker do contentor
         working-directory: worker/raspador
         run: node teste.mjs
+      # o leitor da ficha e a volta em JavaScript têm de dar o mesmo que os de Python (Decisão 9 no
+      # docs/02): a ficha campo a campo, e a volta byte a byte nos ficheiros que escreve
+      - name: O leitor da ficha e a volta em JavaScript dão o mesmo que os de Python
+        working-directory: worker/ficha
+        run: npm ci --no-audit --no-fund && node teste.mjs && node teste-volta.mjs
+
+      # e o objecto do DEV a usá-la de ponta a ponta: o balde, a APL e o /estado (passo 2b.2)
+      - name: A volta dentro do objecto dá o mesmo que a de Python
+        working-directory: worker/raspador
+        run: node teste-objecto.mjs
       - name: O Worker do contentor constrói-se (sem publicar)
         working-directory: worker/raspador
         run: npx --yes wrangler@4.150.0 deploy --dry-run --outdir "$RUNNER_TEMP/raspador"

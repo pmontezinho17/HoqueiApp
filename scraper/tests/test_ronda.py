@@ -101,7 +101,7 @@ def correr(tmp_path, monkeypatch):
     competicoes_reais = cli.competicoes
 
     def _correr(*, filtrar: bool, hoje: dt.date, destino: pathlib.Path | None = None,
-                rever: bool = False):
+                rever: bool = False, **extra):
         destino = destino or tmp_path / "v1"
         fonte = FonteFalsa()
         monkeypatch.setattr(cli, "Fonte", lambda *a, **k: fonte)
@@ -116,7 +116,10 @@ def correr(tmp_path, monkeypatch):
             lambda: dt.datetime.combine(hoje, dt.time(14, 0), tzinfo=dt.timezone.utc))
         with open("/dev/null", "w") as mudo:
             monkeypatch.setattr(cli.sys, "stderr", mudo)
-            cli.comando_publicar(_args(destino, rever))
+            args = _args(destino, rever)
+            for k, v in extra.items():
+                setattr(args, k, v)
+            cli.comando_publicar(args)
         return fonte, destino
     return _correr
 
@@ -392,3 +395,132 @@ def test_o_botao_do_site_de_testes_rele_so_o_que_se_pediu():
     assert not _pedido_a_reler("merito", 9988, False)
     assert _pedido_a_reler("9988, 9989", 9989, False)
     assert not _pedido_a_reler("9988", 99880, True)
+
+
+class TestOsCalendariosDoDisco:
+    """**A ronda da noite lê a agenda da fonte, e não os 65 calendários** (17/12/2026, A4 em
+    `docs/03-backlog.md`). Os calendários das provas que a agenda não aponta vêm do
+    `comp/<id>.json` que já publicámos — ver `cli._calendario_do_disco` e `leituras.py`.
+
+    O que torna isto seguro é uma propriedade só, e é a primeira classe de testes: **sem nada
+    mudado na fonte, um calendário do disco publica exactamente o que publicaria o da página.**
+    Se não publicasse, poupar o pedido mudava a app — e isso não dava erro nenhum.
+    """
+
+    #: os ficheiros que a app lê. Ficam de fora o `meta.json`, que diz, e bem, quantos pedidos cada
+    #: ronda fez, e o diário das rondas, que tem a hora de cada uma e não é publicado
+    def _publicado(self, destino: pathlib.Path) -> dict[str, str]:
+        return {str(f.relative_to(destino)): f.read_text()
+                for f in sorted(destino.rglob("*"))
+                if f.is_file() and f.name != "meta.json" and f.relative_to(destino).parts[0] != "rondas"}
+
+    def test_do_disco_publica_o_mesmo_que_da_fonte(self, correr, tmp_path):
+        da_fonte, do_disco = tmp_path / "fonte", tmp_path / "disco"
+        correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=da_fonte)
+        correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=do_disco)
+        correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=da_fonte)
+        fonte, _ = correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=do_disco,
+                          calendarios="nenhum", competicoes_do_disco=True)
+        assert fonte.por_tipo["calendario"] == 0 and fonte.por_tipo["competiciones"] == 0
+        a, b = self._publicado(da_fonte), self._publicado(do_disco)
+        assert a.keys() == b.keys()
+        diferentes = [k for k in a if a[k] != b[k]]
+        assert diferentes == [], diferentes[:5]
+        meta = json.loads((do_disco / "meta.json").read_text())
+        assert meta["calendarios_do_disco"] == PROVAS_NO_TESTE
+
+    def test_le_so_os_calendarios_pedidos(self, correr, tmp_path):
+        destino = tmp_path / "v1"
+        correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=destino)
+        uma = json.loads((destino / "competitions.json").read_text())["competicoes"][1]["id"]
+        fonte, _ = correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=destino,
+                          calendarios=str(uma), competicoes_do_disco=True)
+        assert fonte.por_tipo["calendario"] == 1
+        assert json.loads((destino / "meta.json").read_text())["calendarios_do_disco"] == PROVAS_NO_TESTE - 1
+
+    def test_uma_prova_sem_ficheiro_pede_se(self, correr, tmp_path):
+        """Em dúvida, pede-se: sem cópia publicada, não há disco de onde ler."""
+        destino = tmp_path / "v1"
+        correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=destino)
+        primeira = sorted((destino / "comp").glob("*.json"))[0]
+        primeira.unlink()
+        fonte, _ = correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=destino,
+                          calendarios="nenhum", competicoes_do_disco=True)
+        assert fonte.por_tipo["calendario"] == 1
+        assert primeira.exists()
+
+    def test_sem_lista_em_disco_pede_se_a_lista(self, correr, tmp_path):
+        destino = tmp_path / "v1"
+        correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=destino)
+        (destino / "competitions.json").unlink()
+        fonte, _ = correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=destino,
+                          calendarios="nenhum", competicoes_do_disco=True)
+        # a época vem do `--id-temp` deste teste; sem ele seria mais um
+        assert fonte.por_tipo["competiciones"] == 1
+
+    def test_sem_tabelas_nao_pede_nenhuma(self, correr, tmp_path):
+        destino = tmp_path / "v1"
+        correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=destino)
+        antes = {f.name: json.loads(f.read_text())["classificacao"] for f in (destino / "comp").glob("*.json")}
+        fonte, _ = correr(filtrar=True, hoje=SEGUNDA_DA_VARREDURA, destino=destino,
+                          calendarios="nenhum", competicoes_do_disco=True, tabelas="nenhuma")
+        assert fonte.por_tipo["clasificacion"] == 0, "nem na segunda-feira, quando se pede assim"
+        depois = {f.name: json.loads(f.read_text())["classificacao"] for f in (destino / "comp").glob("*.json")}
+        assert depois == antes, "saltar o pedido não pode apagar a tabela que havia"
+
+    def test_so_reler_pede_so_as_fichas_pedidas(self, correr, tmp_path):
+        """A ficha depois do jogo (A6): um pedido por jogo, e nada mais."""
+        destino = tmp_path / "v1"
+        correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=destino)
+        um = int(sorted((destino / "match").glob("*.json"))[0].stem)
+        # a `FonteFalsa` dá o mesmo calendário a todas as provas, por isso o mesmo jogo está nas
+        # quatro; na fonte verdadeira um jogo é de uma prova só
+        com_ele = sum(1 for f in (destino / "comp").glob("*.json")
+                      if any(j["id"] == um for j in json.loads(f.read_text())["jogos"]))
+        fonte, _ = correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=destino,
+                          calendarios="nenhum", competicoes_do_disco=True, tabelas="nenhuma",
+                          fichas="so-reler", reler=str(um))
+        assert dict(fonte.por_tipo) == {"ficha": com_ele}
+
+
+class TestATabelaDepoisDoUltimoJogo:
+    """O ciclo ao vivo pede a tabela quando acaba o último jogo de uma prova, e marca-o no
+    `comp/<id>.json` (`cli.TABELA_DEPOIS_DO_ULTIMO`); a ronda da noite já não a pede outra vez."""
+
+    def _com_jogo_hoje(self, destino, hoje, marca):
+        f = sorted((destino / "comp").glob("*.json"))[0]
+        d = json.loads(f.read_text())
+        d["jogos"][0]["data"] = hoje.isoformat()
+        d["jogos"][0]["golos_casa"], d["jogos"][0]["golos_fora"] = 3, 2
+        if marca:
+            d[cli.TABELA_DEPOIS_DO_ULTIMO] = marca
+        f.write_text(json.dumps(d))
+        return f
+
+    def test_a_marca_de_hoje_poupa_a_tabela_a_noite(self, correr, tmp_path):
+        destino = tmp_path / "v1"
+        correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=destino)
+        f = self._com_jogo_hoje(destino, QUARTA_SEM_JOGOS, QUARTA_SEM_JOGOS.isoformat())
+        fonte, _ = correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=destino,
+                          calendarios="nenhum", competicoes_do_disco=True)
+        assert fonte.por_tipo["clasificacion"] == 0
+        assert json.loads(f.read_text())[cli.TABELA_DEPOIS_DO_ULTIMO] == QUARTA_SEM_JOGOS.isoformat(), \
+            "a marca tem de sobreviver à ronda que reaproveitou a tabela"
+
+    def test_sem_marca_pede_se(self, correr, tmp_path):
+        destino = tmp_path / "v1"
+        correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=destino)
+        self._com_jogo_hoje(destino, QUARTA_SEM_JOGOS, None)
+        fonte, _ = correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=destino,
+                          calendarios="nenhum", competicoes_do_disco=True)
+        assert fonte.por_tipo["clasificacion"] == 1
+
+    def test_uma_marca_de_ontem_nao_conta(self, correr, tmp_path):
+        destino = tmp_path / "v1"
+        correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=destino)
+        f = self._com_jogo_hoje(destino, QUARTA_SEM_JOGOS, "2026-10-06")
+        fonte, _ = correr(filtrar=True, hoje=QUARTA_SEM_JOGOS, destino=destino,
+                          calendarios="nenhum", competicoes_do_disco=True)
+        assert fonte.por_tipo["clasificacion"] == 1
+        assert cli.TABELA_DEPOIS_DO_ULTIMO not in json.loads(f.read_text()), \
+            "uma tabela nova apaga a marca: ela diz respeito à que estava"

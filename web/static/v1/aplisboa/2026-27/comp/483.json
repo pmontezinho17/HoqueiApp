@@ -150,8 +150,8 @@
    "hora": "18:30:00",
    "casa": "CACO",
    "fora": "A STUART HCM A",
-   "golos_casa": null,
-   "golos_fora": null,
+   "golos_casa": 1,
+   "golos_fora": 2,
    "recinto": "PAV.C.A.C.OURIQUE",
    "ao_vivo": false
   },
@@ -234,29 +234,29 @@
      "posicao": 3,
      "equipa": "CACO",
      "logo": "/intranet/logos/26.png",
-     "jogos": 4,
+     "jogos": 5,
      "vitorias": 1,
      "empates": 0,
-     "derrotas": 3,
-     "golos_marcados": 1,
-     "golos_sofridos": 23,
-     "diferenca": -22,
-     "racio": 0.04,
+     "derrotas": 4,
+     "golos_marcados": 2,
+     "golos_sofridos": 25,
+     "diferenca": -23,
+     "racio": 0.08,
      "pontos": 3
     },
     {
      "posicao": 4,
      "equipa": "A STUART HCM A",
      "logo": "/intranet/logos/10.png",
-     "jogos": 4,
-     "vitorias": 0,
+     "jogos": 5,
+     "vitorias": 1,
      "empates": 0,
      "derrotas": 4,
-     "golos_marcados": 5,
-     "golos_sofridos": 37,
-     "diferenca": -32,
-     "racio": 0.14,
-     "pontos": 0
+     "golos_marcados": 7,
+     "golos_sofridos": 38,
+     "diferenca": -31,
+     "racio": 0.18,
+     "pontos": 3
     }
    ]
   }

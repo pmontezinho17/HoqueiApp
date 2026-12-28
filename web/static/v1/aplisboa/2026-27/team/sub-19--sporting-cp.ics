@@ -15,9 +15,9 @@ DTSTART:20261213T163000Z
 DTEND:20261213T180000Z
 SUMMARY:🏑 Sub-19 🏑 HC Turquel vs Sporting CP
 LOCATION:Hockey club Turquel
-DESCRIPTION:HC Turquel vs Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE · Sér
- ie E · SUB-19\nPAV. HC TURQUEL\nhttps://hoquei.pages.dev/jogo/10344\nDado
- s da Associação de Patinagem de Lisboa. Site não oficial.
+DESCRIPTION:HC Turquel 2–3 Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE · S
+ érie E · SUB-19\nPAV. HC TURQUEL\nhttps://hoquei.pages.dev/jogo/10344\nD
+ ados da Associação de Patinagem de Lisboa. Site não oficial.
 URL:https://hoquei.pages.dev/jogo/10344
 END:VEVENT
 BEGIN:VEVENT
@@ -70,9 +70,9 @@ URL:https://hoquei.pages.dev/jogo/10353
 END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10356@hoquei.pages.dev
-DTSTAMP:20270124T000000Z
-DTSTART:20270124T000000Z
-DTEND:20270124T013000Z
+DTSTAMP:20270123T000000Z
+DTSTART:20270123T170000Z
+DTEND:20270123T183000Z
 SUMMARY:🏑 Sub-19 🏑 UF Entroncamento vs Sporting CP
 LOCATION:Pavilhão Albano Mateus
 DESCRIPTION:UF Entroncamento vs Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE 
@@ -108,8 +108,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jogo-10368@hoquei.pages.dev
 DTSTAMP:20270214T000000Z
-DTSTART:20270214T000000Z
-DTEND:20270214T013000Z
+DTSTART:20270214T170000Z
+DTEND:20270214T183000Z
 SUMMARY:🏑 Sub-19 🏑 AD Oeiras vs Sporting CP
 LOCATION:Sports Association of Oeiras
 DESCRIPTION:AD Oeiras vs Sporting CP\nCAMP. REG. SUB-19 - 2ª FASE · Séri

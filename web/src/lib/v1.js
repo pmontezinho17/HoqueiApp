@@ -73,3 +73,35 @@ export function naoMudou(pedida, etiqueta) {
 	const limpa = (/** @type {string} */ e) => e.trim().replace(/^W\//, '');
 	return pedida.split(',').map(limpa).includes(limpa(etiqueta));
 }
+
+/**
+ * **O site do ensaio** (23/12/2026): `ensaio.hoquei.pages.dev`, a mesma app do `dev`, a servir os
+ * dados do ensaio de avarias mais recente em vez dos do site de testes.
+ *
+ * Existe porque o dono quis acompanhar no telemóvel a simulação do sábado 9/01/2027 — 27 jogos, 13 ao
+ * mesmo tempo — antes de produção passar para as voltas, e não só ler o relatório no fim. É uma
+ * **excepção consciente** à regra de um só site de testes (AGENTS.md): o que essa regra evitava era um
+ * endereço partilhado por engano e dados a envelhecer, e por isso este não vai para lado nenhum, não
+ * tem dados seus (lê os do ensaio, e o resto os do site de testes), e apaga-se depois de validado.
+ *
+ * O ensaio escreve no balde do DEV debaixo de `ensaio-avarias/<t0>/` — que é o mesmo balde que o
+ * site de testes lê, pela mesma ligação `DADOS_V1` dos *previews*. Quem o começa escreve o prefixo
+ * no `PONTEIRO_DO_ENSAIO` (`worker/raspador/src/ensaio.js`, a mesma chave, provada no `teste.mjs`).
+ */
+export const SITE_DO_ENSAIO = 'ensaio.hoquei.pages.dev';
+export const PONTEIRO_DO_ENSAIO = 'ensaio-avarias/actual.json';
+
+/**
+ * A chave de um ficheiro de dados no ensaio que o ponteiro aponta, ou `null` sem ponteiro válido.
+ * Só se aceita um prefixo debaixo de `ensaio-avarias/`: um ponteiro estragado não pode fazer o site
+ * servir outra parte do balde.
+ *
+ * @param {string} chave  a chave normal (`v1/aplisboa/2026-27/agenda.json`)
+ * @param {{ prefixo?: unknown } | null | undefined} ponteiro  o `PONTEIRO_DO_ENSAIO`, lido
+ * @returns {string | null}
+ */
+export function chaveNoEnsaio(chave, ponteiro) {
+	const p = ponteiro?.prefixo;
+	if (typeof p !== 'string' || !/^ensaio-avarias\/[0-9T-]+\/$/.test(p)) return null;
+	return `${p}${chave}`;
+}

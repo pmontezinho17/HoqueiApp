@@ -195,10 +195,10 @@ app quando o código muda. As rondas de dados e os ciclos ao vivo saem todos —
 pode acontecer"*. O desenho dos leitores do ao vivo nacional (observações, fusão, escalonador) é a
 Decisão 7, da sessão dos seniores; esta é a infraestrutura por baixo dela.
 
-| fase | o quê | estado |
+| fase | o quê | estado (revisto a 12/12/2026) |
 |---|---|---|
-| 1 | **Os dados no R2**: cada escritor envia só os ficheiros que mudou, e o `/v1` é servido do R2 por uma Function no mesmo endereço | em curso (30/11) |
-| 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions. Piloto no site de testes; um VPS na UE é a saída se o contentor não aguentar | 2a e 2b feitas (04/12); 2c em curso |
+| 1 | **Os dados no R2**: cada escritor envia só os ficheiros que mudou, e o `/v1` é servido do R2 por uma Function no mesmo endereço | **feita**: o site de testes lê do balde dele desde 04/12, e **produção desde 11/12/2026 às 18:25** (#319) |
+| 2 | **O raspador num contentor da Cloudflare** (Containers, no Workers Paid), lançado pelo relógio; a ronda e o ao vivo da APL saem das Actions | **feita em DEV**: a ronda do site de testes corre no contentor (04/12), o piloto ao vivo correu sem erros (05–06/12 e 08/12), o modo automático planeou da agenda (10/12). **Em produção, por construir** — ver "A fase 2 em produção" |
 | 3 | **Os dados saem do git**: acabam os commits "Dados:"; o R2 é a fonte, a fotografia diária o histórico, e os testes lêem uma fotografia datada (T9 da auditoria de 29/11) | por fazer |
 | 4 | **A GitHub só com o CI e a app**: os segredos de produção num ambiente `producao` preso ao `main` (T2), e o **repositório fecha-se** (decisão do dono a 10/12/2026) | por fazer |
 
@@ -206,6 +206,78 @@ Decisão 7, da sessão dos seniores; esta é a infraestrutura por baixo dela.
 Function, e a regra do `AGENTS.md` foi reescrita no mesmo commit; os dados saem do git; e no
 fim-de-semana de 5–6/12, com o contentor por fazer, o ao vivo continua nas Actions, mais leve —
 com a fase 1 feita, cada volta envia meia dúzia de ficheiros em vez de reenviar o site.
+
+### A migração de produção — o calendário (revisto a 12/12/2026)
+
+**Porque existe.** A 10/12/2026 o dono disse que sentia que andávamos em círculos, e tinha razão:
+de 04/12 a 10/12 todos os PRs foram para o DEV ou à volta dele, e nenhum aproximou produção
+das fases 1 e 2. No mesmo dia: *"por mim avançava já hoje com tudo"*. A 11/12 a fase 1 foi a
+produção, uma semana antes do que este calendário dizia.
+
+**A 11/12 o dono perguntou se íamos fazer mais testes à mesma coisa, e a resposta foi não.** O
+que o DEV podia provar já provou: a ronda, o ao vivo até ao apito final e o plano tirado da agenda.
+O que falta — muitos jogos ao mesmo tempo, um dia inteiro sem ninguém, o contentor a morrer a meio
+— só se prova a correr, e prova-se em produção **com as Actions de rede**, e não com um segundo
+leitor da APL no DEV a duplicar os pedidos.
+
+| quando | o quê | quem |
+|---|---|---|
+| 11/12 (sex) | **A fase 1 em produção** (#319): o balde, a semente (2453 ficheiros), a ligação `DADOS_V1`. **Feito** | dono e eu |
+| 12–13/12 (62 jogos) | O primeiro fim-de-semana de produção a ler do R2. Sábado às 18:00: 35 jogos, 1720 pedidos à APL, 0 falhados, o ao vivo a chegar ao balde num segundo | — |
+| 13/12 (dom, depois dos jogos) | **A troca**, antecipada pelo dono a 12/12 para haver a segunda para testar: o contentor de produção publicado (#324), o arquivo semeado a partir do `main`, o modo automático ligado às 22:43, as Actions caladas pela variável `DADOS_NO_CONTENTOR`. **Feito** — ver "Fase 2 em produção — a troca" | dono e eu |
+| 14–18/12 (1 jogo/dia) | **A semana de prova**, com a rede de emergência nas Actions; e os cortes nos pedidos das rondas que a troca pôs à vista (124 pedidos numa ronda uma hora depois de outra de 112) | eu; o dono valida |
+| 19–20/12 (21 jogos) | **Primeiro fim-de-semana com o ao vivo fora das Actions**, com a ronda de emergência nas Actions pronta a correr do mesmo arquivo | — |
+| 23/12 a 08/01 (0 jogos) | **A fase 3 por inteiro** (os testes lêem uma fotografia datada, o `/v1` sai do build do site) **e a 4** (o ambiente `producao`, o repositório fechado, #316) | eu, com o dono a validar no fim |
+| 09–10/01 (59 jogos) | Primeiro fim-de-semana inteiro na arquitectura nova | — |
+
+### A fase 2 em produção — o desenho (12/12/2026)
+
+**A fase 2 e o princípio da fase 3 vão juntas, e não há maneira de as separar.** Hoje o estado de
+produção vive no git: o ciclo ao vivo e as rondas partem da árvore commitada e commitam o que
+mudou. O contentor não tem disco que fique; parte de um arquivo no balde e volta a guardá-lo, como
+no site de testes. No dia em que o contentor passar a escrever, a árvore do git deixa de ser a
+mais nova — e qualquer coisa que parta dela, uma ronda nas Actions ou uma publicação que envie o
+pré-jogo ao R2, **põe dados velhos por cima dos novos**. Foi o defeito de 29/11, e o de 05/12 no
+site de testes. Por isso, na troca, quem parte do git deixa de escrever no balde, e os commits
+"Dados:" acabam.
+
+**As peças, uma por PR:**
+
+1. **Um Worker por ambiente, com o mesmo código.** O `worker/raspador` ganha um ambiente
+   `producao` no `wrangler.toml`: o Worker `ok4sticks-raspador`, o objecto `producao` na UE, o
+   balde `ok4sticks-dados`, a origem `producao` na consola, e o ao vivo a um pedido por segundo e
+   com todos os jogos do plano. O de DEV fica como está: balde de testes, meio pedido por segundo,
+   e só os jogos escolhidos. O que muda entre os dois vem do ambiente, e não de constantes no
+   código.
+2. **"PRODUÇÃO · Publicar o contentor"**, a partir do `main`, como o relógio desde 16/10. **Recusa
+   publicar com o contentor a correr**, porque publicar interrompe-o: no DEV isso era uma regra
+   escrita; em produção é o jogo de alguém.
+3. **A semente do arquivo:** uma opção do "Dados" que faz o `estado/v1.tar.gz` do balde de
+   produção a partir da árvore commitada — 0 pedidos à APL. Corre-se uma vez, na troca, depois da
+   última ronda das Actions. Fica fora do `v1/`, e por isso a Function nunca o serve.
+4. **A ronda de emergência nas Actions, do mesmo arquivo.** O mesmo `hoquei.contentor`, a correr
+   num runner da GitHub em vez de na Cloudflare: lê o arquivo do balde, faz a ronda ou o ao vivo, e
+   guarda-o. **Antes de começar, desliga o modo automático e cancela o plano do contentor**, para
+   nunca haver dois escritores. É a rede do primeiro fim-de-semana, e lança-se à mão ou pelo
+   relógio quando o contentor não der sinal.
+5. **A troca no relógio:** uma variável diz-lhe se as rondas e o ao vivo são das Actions ou do
+   contentor. Com o contentor, o relógio deixa de lançar o `dados.yml` e o `aovivo.yml`, e passa a
+   vigiar: se um jogo estiver sem resultado ou o contentor sem dar sinal, avisa e lança a ronda de
+   emergência. **Voltar atrás é mudar a variável** — com um passo antes: o arquivo do balde volta
+   ao git num commit, para as Actions partirem do estado mais novo.
+6. **O "Dados" depois da troca** fica com o que não depende dos dados: publicar o site quando o
+   código muda, sem enviar nada ao R2. A fotografia diária passa para a ronda da noite do
+   contentor, que tem o arquivo.
+
+**O que a troca muda na APL.** As rondas da grelha (de 2 em 2 h ao fim-de-semana, de 6 em 6 h à
+semana) dão lugar ao desenho que o dono pediu a 06/12: uma ronda às 23:30, o ao vivo de cada jogo
+e uma ronda 40 min depois de cada bloco. Num dia com um jogo às 14:00 a grelha pedia ~700; o
+contentor pede ~210 a 250 (estimado a 06/12). O ao vivo é o mesmo: um pedido por segundo, uma
+ficha por jogo a decorrer de 30 em 30 s.
+
+**Os dois segredos novos, do dono:** a `CHAVE_CONTENTOR_PRODUCAO`, que lança o Worker de produção
+e não é a do DEV; e nada mais — a chave do balde de produção já existe (`R2_CHAVE_ID`,
+`R2_CHAVE_SEGREDO`), e a da Cloudflare para os Workers também (`CLOUDFLARE_TOKEN_CONTENTOR`).
 
 ### Fase 1 — como funciona
 
@@ -267,10 +339,14 @@ Actions a publicar o site.
    no `dev` que publique — uma ligação nova só vale a partir da publicação seguinte. Valida o dono.
 5. **Produção, quando o DEV estiver validado:** o balde `ok4sticks-dados` e uma chave só para ele,
    guardada como `R2_CHAVE_ID` e `R2_CHAVE_SEGREDO` — os nomes que a ronda e o ciclo ao vivo de
-   produção já lêem. Depois a semente: o balde de produção enche-se com o que está no ar (`enviar --tudo`), num
-   dia sem jogos.
+   produção já lêem. Depois a semente, num dia sem jogos: o "Dados" com **Só publicar** e **Encher
+   o balde do R2** ligados envia-lhe os dados commitados (`enviar --tudo`), 0 pedidos à fonte.
+   **Feito a 11/12/2026:** 2453 ficheiros em 162 s, 0 falhas.
 6. **Produção:** ligação `DADOS_V1` → `ok4sticks-dados` no ambiente **Production**, e uma publicação.
-   O `verificar_producao.py` confirma; o `X-Dados: r2` no `meta.json` é o sinal.
+   O `verificar_producao.py` confirma; o `X-Dados: r2` no `meta.json` é o sinal. **Feito a
+   11/12/2026, às 18:25:** `X-Dados: r2`, a agenda e as tabelas iguais byte a byte às commitadas, as
+   8 verificações a passar. O código foi ao `main` fora da entrega de segunda, no #319, por decisão
+   do dono a 10/12: *"por mim avançava já hoje com tudo"*.
 
 ### Fase 2 — o que se mediu antes de escolher o contentor (etapa 2a, 03/12/2026)
 
@@ -448,7 +524,9 @@ no site de testes **antes** de tocar no relógio de produção.
   agenda da noite acertou em 691 de 692 jogos — um mudou de dia, e 6 foram adiados, que o
   pré-jogo de 5 em 5 min (B9.34) larga sozinho.
 - **O ao vivo de cada jogo** é o que já era: o despertador acorda 30 min antes e lança o contentor.
-- **Uma ronda 40 min depois do último jogo de cada bloco**, dentro da mesma corrida, e nunca mais
+- ~~**Uma ronda 40 min depois do último jogo de cada bloco**~~ — **substituída a 17/12/2026** pela
+  ficha de cada jogo até ao boletim e pela tabela depois do último jogo da prova (secção "As
+  leituras seguem os jogos", abaixo). O que se segue é o desenho de 06/12: dentro da mesma corrida, e nunca mais
   de 2 h depois do primeiro. É ela que traz a classificação, o boletim e os jogos que não se
   seguiram. Dois jogos às 14:00 e um às 14:30 dão **uma** ronda, às ~16:10, e não três.
 - **Os terminados acumulam-se entre avisos**, e o `fim` de uma corrida antiga já não passa para a
@@ -471,6 +549,476 @@ mexe no raspador de produção. Faz-se depois de a medição dizer que o desenho
 decidir: uma leitura da APL, e o que se reparte entre ambientes é a página lida e não o JSON, para
 cada um a interpretar com o seu código — senão o site de testes voltava a depender do raspador de
 produção, que é o que o dono recusou a 30/10/2026.
+
+### Fase 2 em produção — a troca (domingo, 13/12/2026, depois dos jogos)
+
+**A data é do dono, a 12/12/2026:** *"no decorrer da próxima semana temos 1 jogo em cada dia (à
+exceção de sexta), e se fizermos o deploy no domingo após os jogos, temos a segunda-feira para
+testar a nova solução, e corrigi-la durante a semana com poucos jogos"*. O desenho e as razões
+estão na secção "A fase 2 em produção — o desenho (12/12/2026)", acima; aqui ficam as peças e
+a ordem da troca.
+
+**Feita a 13/12/2026, às 22:43**, e a primeira ronda do contentor correu às 23:30 com código 0:
+124 pedidos, 111 MiB, o plano com o jogo de segunda, e o site a servir o que ela escreveu
+(`X-Dados: r2`). Antes da troca apareceu um bloqueio que não estava no guião: as rondas das 18:00,
+20:00 e 22:00 tinham abortado num teste do pré-jogo preso a um número (#328), e o git estava nos
+dados das 16:04. Semear assim punha o contentor a arrancar de um estado velho; corrigiu-se o teste,
+correu-se uma ronda à mão, e só depois se semeou.
+
+**A rede fica até ao fim da semana de 14/12**, por decisão do dono a 13/12: *"no final da semana se
+tudo estiver a correr bem, tiramos a rede"*.
+
+**A fase 2 e o princípio da fase 3 vão juntas.** No dia em que o contentor escreve, a árvore do git
+deixa de ser a mais nova, e quem partir dela põe dados velhos por cima dos novos. Por isso, na
+troca, as rondas e o ao vivo das Actions calam-se, e os commits "Dados:" acabam.
+
+| peça | onde |
+|---|---|
+| O Worker `ok4sticks-raspador`, com o balde de produção, a origem `producao` e o ao vivo de todos os jogos a um pedido por segundo | `worker/raspador/wrangler.producao.toml`, `AMBIENTES` em `src/regras.js` |
+| Quem o publica, a partir do `main`, e recusa com o contentor a trabalhar | "PRODUÇÃO · Publicar o contentor" (`contentor-producao.yml`) |
+| A semente do arquivo, a emergência nas Actions e o caminho de volta | "PRODUÇÃO · Contentor — troca e emergência" (`contentor-troca.yml`), e `semear`/`trazer` no `hoquei.contentor` |
+| O interruptor | a variável do repositório `DADOS_NO_CONTENTOR`: a `sim`, o `dados.yml` não pede, não comita e não escreve no balde, e o `aovivo.yml` não corre |
+
+**A troca, por esta ordem**, depois da ronda das 22:00 e antes das 23:30:
+
+1. **O dono** cria o segredo `CHAVE_CONTENTOR_PRODUCAO`, e funde a 1.15 e este PR. O push publica o
+   site ("Só publicar", 0 pedidos), o observador e o contentor de produção, que corre o ensaio
+   (0 pedidos, não escreve no balde). As três corridas têm de ficar verdes.
+2. **O dono** põe a variável `DADOS_NO_CONTENTOR` a `sim` (Settings → Secrets and variables →
+   Actions → Variables). A partir daqui as Actions não escrevem.
+3. "Troca e emergência" → **semear o arquivo a partir do git**. Recusa com uma ronda das Actions a
+   correr ou em fila, confirmada pelo id e perguntada 3 vezes (ver abaixo, 17/12). 0 pedidos.
+4. "Troca e emergência" → **ligar o contentor**. Recusa sem a variável a `sim`.
+5. **A prova**, às 23:30: o `/estado` do contentor com a ronda `codigo 0` no histórico e o plano com o
+   jogo de segunda; o `meta.json` do site com o `generated_at` dessa ronda; a consola a contar os
+   pedidos com a origem `producao`.
+
+**Voltar às Actions:** "troca e emergência" → **desligar o contentor**, depois **trazer o arquivo de
+volta ao git** (comita no `main` o estado mais novo), e a variável a `nao`. A ronda seguinte das
+Actions parte dele.
+
+**A rede do primeiro fim-de-semana:** a **ronda de emergência** e o **ao vivo de emergência**, nas
+Actions, a partir do mesmo arquivo. Desligam primeiro o contentor, para nunca haver dois escritores.
+O observador continua a vigiar a idade dos dados e os jogos sem resultado, como antes, e é ele que
+avisa.
+
+**O que fica para depois da troca:** o relógio continua a lançar o `dados.yml` e o `aovivo.yml`
+nas horas de sempre — saem sem pedir nada, e o `dados.yml` das 23:30 tira a fotografia do dia a
+partir do arquivo do balde. Ensiná-lo a vigiar o contentor e a lançar a emergência sozinho é a peça
+seguinte, com a semana de poucos jogos para a fazer.
+
+**A medição do intervalo por escalão (desde 14/12/2026).** Ao intervalo o ciclo ao vivo pede a
+ficha de 30 em 30 s, como em tempo de jogo, e o dono propôs deixar de pedir e voltar um ou dois
+minutos antes do fim — com o tempo de cada escalão, porque varia. A ficha não guarda a hora do
+intervalo, por isso o ciclo passou a escrevê-la no arquivo privado do contentor
+(`medicoes/intervalos.jsonl`, ver `hoquei.intervalos`), 0 pedidos. Lê-se com "troca e emergência" →
+**medir os intervalos**, que dá a mediana por escalão. Foi ao `main` sem esperar pela entrega de
+21/12, por decisão do dono a 14/12: entre o Natal e 09/01 quase não há jogos, e a medição só
+começaria em janeiro.
+
+**Uma volta que falha não pára o ciclo, e o erro fica onde se lê (desde 16/12/2026).** Na noite de
+16/12 o ciclo ao vivo do contentor parou duas vezes, ~10 min de cada, com 3 e 2 jogos a decorrer: nas
+Actions cada volta era um processo e uma falha só atrasava a seguinte, e no contentor são todas o
+mesmo processo — uma excepção numa volta acabava com a corrida. E **não se soube porquê**: o erro da
+primeira ficou só no registo `ultimo` do Worker, que a corrida seguinte apagou, e a segunda morreu sem
+o Worker receber o fim do `exec` e não deixou linha nenhuma no histórico. Desde então:
+
+| onde | o que fica |
+|---|---|
+| o ciclo (`contentor.aovivo`) | uma volta que falha regista-se e o ciclo continua; só desiste ao fim de `FALHAS_SEGUIDAS_MAX` (10, 5 min) seguidas, com código 1, e o despertador relança |
+| `medicoes/erros.jsonl`, no arquivo | cada falha com a hora, a volta, o sítio do nosso código e o rasto inteiro |
+| o `/estado` do Worker | `erros`: as últimas 30 voltas que falharam; e no `historico` cada corrida com `erro`, `onde` e `motivo` |
+| corrida perdida | quando a seguinte arranca e a anterior ainda diz "a correr", fica no histórico como "sem registo do fim", com o último aviso dela |
+| "ver o estado" | o resumo do "PRODUÇÃO · Contentor — troca e emergência" mostra tudo isto em tabelas (`scripts/estado_do_contentor.py`) |
+
+**O fim do `exec` perde-se quase sempre, e a corrida passa a fechar-se pelo aviso final (18/12/2026).**
+Na noite de 17/12, das 5 corridas do ao vivo — 2 em produção, 3 no DEV —, **4 ficaram "sem registo do
+fim"**: o contentor correu, escreveu e mandou avisos de 30 em 30 s até ao fim, mas a promessa do `exec`
+no Worker nunca resolveu, e com ela perderam-se os pedidos, os tipos e o início do bloco, que só iam na
+última linha do `stdout`. Não começou com o A1 de 16/12: a corrida das 21:17 dessa noite, antes dele,
+já se tinha perdido assim — o A1 só a tornou visível. A documentação da Cloudflare, lida a 18/12, diz
+que um Durable Object pode reiniciar por actualização do runtime ou por decisão de onde o alojar, que o
+`waitUntil` e o `monitor()` só o seguram 15 min, e que uma promessa em memória não sobrevive ao
+reinício; cada aviso volta a acordá-lo, por isso o resto continua a funcionar. Por isso:
+
+| onde | o que muda |
+|---|---|
+| o aviso final (`contentor.aovivo`) | leva a medida inteira, com os pedidos, os tipos e a memória |
+| o Worker (`fimPeloAviso`) | fecha a corrida com ele, como se o `exec` tivesse acabado — `fechada_por: "aviso final"` —, e o fim do `exec`, se ainda chegar, encontra-a fechada e não a repete |
+| o Worker (`reinicioDoObjecto`) | cada instância do objecto tem um `arranque`; um aviso que chega a outra conta um reinício, e o histórico diz quantos houve e quando foi o primeiro. É a medição que falta para saber a causa |
+
+**O que se mediu a 19/12/2026, e o que muda.** O aviso final e o contador de reinícios não apanharam
+nada no sábado, e foi isso que mostrou o caminho: as 6 corridas do ao vivo desse dia morreram **todas
+ao minuto exacto** em que a ronda depois dos jogos arrancava — o fim de um jogo mais 40 min (10:54,
+12:11, 14:48, 17:23, 19:28 e 20:30, contra a última escrita de cada jogo no arquivo). Essa ronda corre
+dentro do ciclo e passa 2 a 3 min sem avisar o Worker. O contentor desapareceu (0 instâncias vivas no
+`wrangler containers list`), sem fim do `exec`, sem aviso final e sem linha no `erros.jsonl`, e o
+despertador de 10 em 10 min só o relançou 12 a 21 min depois: **13 dos 19 jogos do dia** tiveram esse
+buraco, a meio ou no apito inicial. Nenhuma corrida do ao vivo em produção acabou bem desde 13/12.
+
+A causa mais provável está na documentação da Cloudflare, lida nesse dia: cada instância do objecto
+tem o seu tempo de inactividade, uma instância nova "starts without one", e "without a timeout,
+Cloudflare stops the container shortly after the Durable Object becomes inactive". Um objecto sem
+pedidos durante a ronda era despejado e levava o contentor. **Não está provado** — a falta de memória
+na mesma ronda explica as mesmas horas, embora o ciclo do DEV meça 70 MiB e uma ronda sozinha 64 MiB
+num `lite` de 256 MiB. Por isso a correcção não aposta numa das duas:
+
+| | o quê | o que cobre |
+|---|---|---|
+| pulso | o contentor manda `POST /pulso` de 30 em 30 s, num fio à parte, com há quantos segundos o ciclo não pede nada à fonte nem acaba uma volta (`parado_s`) | o objecto nunca fica sem pedidos |
+| construtor | uma instância nova, com o contentor de pé, repõe o tempo de inactividade e o `monitor()` | reinícios por publicação ou actualização do runtime |
+| vigia | o despertador acorda **de minuto a minuto** enquanto o ao vivo corre (`vigiar`, em `regras.js`): sem aviso nem pulso há 150 s, ou com `parado_s` acima de 300, pára o contentor, deixa a linha "parada pelo vigia" com o motivo e relança-o logo | **qualquer** morte ou encravamento, seja qual for a causa: o buraco passa de 12–21 min a 3–4 |
+| despertador | um `alarm()` que lança erro guarda-o na lista `erros` e volta a marcar-se | a Cloudflare desiste de um alarme ao fim de 6 erros, e o dia de jogos acabava ali |
+| aviso final | também quando o ciclo rebenta com uma excepção | a corrida não fica "a correr" |
+| fim tardio | o fim de um `exec` antigo já não escreve por cima da corrida nova nem destrói o contentor dela | o vigia relança, e o fim da corrida velha pode chegar depois |
+| corrida morta | o `/estado` e o despertador fecham uma corrida "a correr" que já não tem contentor (`corridaMorta`) | a 19/12 uma corrida morta havia 3 h bloqueou a publicação da reparação; há sete guardas que lêem esse estado |
+| uma ficha não leva a volta | no `cli aovivo`, uma ficha que falha fica para a volta seguinte e os outros jogos seguem; com a APL em baixo (rede, 429, 5xx) o resto da volta não se pede; 1 tentativa e 10 s por ficha em vez de 3 e 30 s; e uma ficha igual com a agenda atrasada corrige a agenda e o calendário | até 19/12 a primeira ficha que falhasse rebentava o comando: os jogos seguintes ficavam parados, e o resultado de um jogo já escrito ficava novo na ficha e velho na lista e na tabela calculada até à noite. No `scripts/aovivo.sh` das Actions, a saída sem `a_decorrer=` dava o dia por acabado |
+| R2 igual ao arquivo | no arranque de cada corrida do ao vivo e no fim de cada ronda, o que falta ou difere no R2 envia-se (`reconciliar`, por md5, sem apagar nada); e o ao vivo volta a tentar na volta seguinte o que não conseguiu enviar | até 19/12 um envio que falhasse nunca mais se repetia — a volta seguinte já via o ficheiro no retrato —, e o site ficava com uma tabela velha ou um jogo "a decorrer" até à próxima jornada. 0 pedidos à APL; ~3 listagens ao R2 |
+| plano de amanhã | uma ronda que falha deixa o plano tirado da agenda que já estava no arquivo (0 pedidos), a ronda manda-o também pelo aviso final e leva o pulso, e às 07:00 UTC o Worker repete a ronda da noite **só** se nenhuma entregou plano nas últimas 12 h (`faltaPlano`) | até 19/12 uma ronda da noite falhada deixava o plano de ontem, e o dia seguinte inteiro ficava sem ao vivo, sem aviso. Custo: 0 pedidos nos dias normais; nos outros, os de uma ronda da noite (1 a ~80) |
+| relançar já | uma corrida do ao vivo que trabalhou e acabou — processo morto, 10 voltas a falhar, o tecto das 5 h — relança-se logo; a pausa de 10 min fica só para a que saiu nos primeiros 3 min (`pausaAntesDeRelancar`) | até 20/12 qualquer fim esperava 10 min, com jogos a decorrer; visto a ler o código para o ensaio de avarias |
+| o que cada volta fez | o `cli aovivo` diz quem leu (`lidos=`), e cada aviso de volta leva também o que o R2 recusou (`por_enviar`), que fica nos `erros` do `/estado` com o sítio | sem isto, um jogo parado e um ficheiro por enviar só se viam a olhar para o site |
+
+No `dev` a ronda depois dos jogos já não existe (A6), mas há outros passos longos dentro do ciclo: o
+início do bloco, quando a agenda mudou e pede uma ronda (A3), e a tabela depois do último jogo de uma
+prova, que é um `publicar` a partir do disco — 4 a 16 s no portátil, dezenas de segundos num `lite`
+(A5). As 2 corridas do DEV que se perderam a 17/12 não se mediram ao minuto, e por isso não se afirma
+que foram estes passos; o pulso cobre-os de qualquer maneira.
+
+**O ensaio de avarias (20/12/2026).** O que está acima diz o que cada peça faz; não prova que o
+conjunto aguenta. Por decisão do dono a 19/12, nenhuma entrega que toque no ciclo ao vivo sai do
+`dev` sem passar o "DEV · Ensaio de avarias" (`scripts/ensaio_avarias.py`, que tem a linha do tempo
+e os limites). É o ciclo verdadeiro — o objecto do Worker, o despertador, o vigia, o contentor, o
+`contentor.aovivo` e o `cli aovivo` — numa segunda instância do objecto do DEV (`ENSAIO_AVARIAS`),
+com três diferenças, todas em `scraper/src/hoquei/avarias.py`: a APL é simulada (zero pedidos, e o
+contentor recusa qualquer pedido ao anfitrião dela), o balde tem o prefixo `ensaio-avarias/`, e há
+oito avarias marcadas ao minuto. O veredicto (`veredictoDoEnsaio`) mede, jogo a jogo, o tempo entre
+duas voltas que o leram e enviaram, e exige que cada avaria tenha deixado rasto no `/estado`.
+Desde 28/12/2026 exige também que as avarias da plataforma (destruir, reiniciar, perder o despertador)
+tenham chegado ao objecto, que as regista ao recebê-las: a 24/12 o portátil que corria o ensaio
+ficou sem rede e nenhuma aconteceu, e a F7 "deixou rasto" com o reinício da F5. Nas voltas do objecto
+um reinício entre voltas não deixa rasto, e não é defeito — a Cloudflare descarrega o objecto entre
+quase todas (377 em 382, medido a 21/12) —, por isso a prova da F7 é a volta seguinte a horas.
+
+O que não reproduz, e fica escrito: a APL verdadeira (as fichas simuladas são JSON, e não a página
+da fonte), a memória de um dia inteiro (o ensaio dura ~50 min), e o despejo do objecto pela
+Cloudflare — o `reiniciar` é um `ctx.abort()`, que é o mais parecido que se pode pedir.
+
+**E um limite conhecido: os emblemas novos.** Um clube que apareça pela primeira vez traz o
+emblema para o arquivo do balde, mas os emblemas são ficheiros do site, e o site só os leva quando
+o Pages é publicado a partir do git — que já não os tem. Até à fase 3 servir os emblemas do balde,
+um emblema novo fica pelo emblema por omissão. Acontece poucas vezes por época.
+
+### As leituras seguem os jogos, e não o relógio (17/12/2026)
+
+**Pedido do dono a 15/12/2026:** *"quero tornar esta aplicação leve como uma pena"*. As regras são
+as do item A em `docs/03-backlog.md` ("As leituras à APL passam a seguir os jogos"), e vivem em
+`scraper/src/hoquei/leituras.py`, uma função pura cada:
+
+| quando | o que se pede | antes |
+|---|---|---|
+| à noite (23:30) | **1** pedido à agenda da fonte; os calendários só das provas em que ela difere da nossa | os 65 calendários: 77 a 79 pedidos |
+| segunda-feira à noite, ou agenda que não se lê ou vem estranha | tudo, como antes | — |
+| no início de cada bloco de jogos | **1** pedido à agenda; o calendário só das provas com mudanças **hoje** | nada |
+| quando acaba o último jogo de uma prova no dia | **1** pedido à tabela dela | uma tabela por jogo terminado |
+| depois de cada jogo | a ficha de 10 em 10 min até chegar o boletim, **4 no máximo** | uma ronda completa 40 min depois do bloco, ~60 a 77 pedidos |
+
+Pelas contas de `leituras.custo_do_dia`: um dia sem jogos custa **1** pedido; um jogo, 100; quatro a
+horas diferentes, 397; um domingo de 27 jogos em 17 provas, 2 638 — dos quais ~2 565 são o ciclo ao
+vivo, que não mudou. São contas de um modelo e não uma medição: a medição faz-se no site de testes.
+
+**A peça que tudo isto pede é o `publicar` ler calendários do disco** (`--calendarios`,
+`--competicoes-do-disco`): reconstrói-se o `Calendario` a partir do `comp/<id>.json` publicado,
+incluindo os emblemas, que voltam ao endereço da fonte. Provado por um teste que publica a árvore
+inteira dos dois modos e compara todos os ficheiros da app — iguais, byte a byte.
+
+**Porque é que a ficha depois do jogo não é um `publicar`.** Medido a 17/12/2026, no portátil, sobre
+a árvore real (64 provas, 977 fichas): um `publicar` com tudo do disco e **um** pedido gastou 1,5 a
+4,5 s de CPU e 4 a 16 s de parede, a reescrever tudo. A instância do ciclo ao vivo é a `lite`, 1/16 de
+vCPU: seriam dezenas de segundos parado a cada ficha, com o relógio do ao vivo a correr. Por isso há
+um comando próprio, o `cli fichas`, que pede só as fichas dadas e reescreve só o que elas tocam (o
+jogo, o Mérito da prova e a agenda).
+
+**O que fica escrito, para se ver depois se a agenda falhou alguma coisa:** cada leitura dela, com o
+que mudou e o que se decidiu ler, vai para `medicoes/agenda_da_fonte.jsonl` no arquivo do balde. No
+histórico do `/estado` cada corrida diz a leitura (`leitura`, `calendarios`, `inicio_do_bloco`), as
+`fichas_depois_dos_jogos` e os jogos que ficaram `sem_boletim` — e o "ver o estado" mostra-o numa
+coluna "leituras". Uma agenda que falha fica também em `medicoes/erros.jsonl`, com o rasto.
+
+**Para testar a noite no site de testes sem ligar o automático**, o "DEV · Ronda no contentor" tem
+a caixa **noite** (17/12/2026): corre a ronda das 23:30 à mão. Ligar o automático num dia de jogos
+punha o DEV a seguir os jogos também, ~100 pedidos a mais à APL por jogo.
+
+**E as guardas dos botões do DEV passaram a ver o contentor de produção** (17/12/2026). Desde a
+troca de 13/12 o ao vivo de produção corre no contentor, e as guardas do "DEV · Ronda no contentor"
+e do "DEV · Site de testes" só olhavam para o `aovivo.yml` das Actions: durante um jogo, um clique
+no DEV passava, e a APL recebia dois pedidos por segundo. Agora lêem o `/estado` de produção
+(`scripts/producao_a_pedir.py`, 0 pedidos à APL): o ao vivo recusa, uma ronda faz esperar, e um
+estado que não se lê recusa também — em dúvida, não se pede.
+
+**E a pergunta "há uma corrida das Actions a correr?" deixou de confiar na lista da GitHub**
+(17/12/2026). O primeiro "semear" de 13/12 foi recusado às 22:40:28 por "dados.yml: 1 a correr",
+quando a última corrida do `dados.yml` tinha acabado às 22:33:25 e nenhuma outra começou antes das
+23:30: a lista filtrada por estado atrasou-se uns 7 minutos, e a mesma pergunta 65 s depois deu 0.
+As guardas do "troca e emergência", do "DEV · Ronda no contentor" e do "DEV · Site de testes"
+perguntam agora por `scripts/corridas_a_correr.py`: cada corrida que a lista dá como a correr
+confirma-se pelo id, pergunta-se 3 vezes de 10 em 10 s antes de recusar, e a recusa diz qual
+corrida, o estado, desde quando e o endereço. Não sabemos qual era a corrida de 13/12, porque a
+guarda de então só escrevia a contagem.
+
+**E a suite deixou de poder ir à rede.** Ao ligar isto, quatro testes antigos chegaram ao leitor
+verdadeiro da agenda e fizeram **até 4 pedidos reais à APL**, um por teste — pelo menos um
+respondeu, porque o teste chegou ao passo seguinte —, antes de falharem por outra razão. Desde
+17/12 o `conftest.py` recusa qualquer pedido HTTP fora de um `MockTransport`.
+
+## Decisão 9 — O ao vivo em voltas curtas, e um só recolhedor (20/12/2026, a construir no DEV)
+
+**O que o dono pediu**, com as palavras dele: *"de 30 em 30 segundos vou acordando e vou ao saco
+apanhar uma peça. se essa peça já for igual a uma que eu já coloquei no meu tabuleiro descarto. caso
+contrário, substituo apenas essa peça, e volto a dormir"*. E antes disso, no mesmo dia: um só
+componente fala com a APL, com a configuração do que pede, quando e quantas vezes, e entrega aos
+ambientes — o DEV deixa de duplicar os pedidos.
+
+**Porque é que o ciclo longo acabou.** O ensaio de avarias de 20/12/2026 reiniciou o objecto do
+Worker a meio do ciclo ao vivo: o processo de horas morreu, o contentor ficou de pé e calado, e os
+três jogos ficaram **307 s** sem se actualizar. Um Durable Object reinicia quando a Cloudflare quer
+(publicações, mudança de máquina), no plano pago como no grátis; um processo de 5 h preso a ele vai
+morrer a meio. Cada correcção desde 16/12 — o pulso, o vigia, o aviso final, a corrida morta — tapou
+um sintoma disto, e o ensaio mostrou o seguinte.
+
+**O desenho:**
+
+| | |
+|---|---|
+| quem acorda | o despertador do Durable Object, de 30 em 30 s enquanto há jogos no plano |
+| o que faz | uma volta: uma ficha por jogo a decorrer, em fila, ao ritmo do ambiente; troca só os ficheiros que mudaram; sai |
+| onde vive o estado | no R2 (o arquivo e os ficheiros), e o da corrente de voltas em `medicoes/voltas.json` dentro do arquivo |
+| um reinício do objecto | perde no máximo a volta em curso: o despertador seguinte já estava marcado **antes** de ela correr |
+| uma volta que encrava | o `timeout` do sistema mata-a aos 150 s (600 s na primeira do bloco, que pode trazer a agenda da fonte) |
+| duas voltas ao mesmo tempo | não: um trinco do sistema na árvore; a segunda sai logo, sem pedir nada (`voltas.OCUPADO`) |
+| quantos objectos | **um por fonte**: um para a APL, e um para a FPP quando os séniores entrarem. Não um por jogo: a regra de 1 pedido/s é da fonte, e não de quem pede; quinze objectos a acordar no mesmo segundo eram quinze pedidos de uma vez, e os golos não chegavam mais cedo |
+| mais de ~25 jogos ao mesmo tempo | a volta estica para lá dos 30 s; nada parte. Jogos ao intervalo e por começar lêem-se menos vezes; na FPP há a página de jogos em directo (`data-samples/paginas/fpp-direto-*`), que diz numa leitura que fichas mudaram |
+
+**Primeira etapa, só no DEV (20/12/2026):** a volta é o mesmo `cli aovivo` de Python, chamado por
+`exec` num contentor que fica de pé entre voltas a dormir — o custo à APL é o mesmo do ciclo longo,
+uma ficha por jogo a decorrer. Produção fica no ciclo longo (`AMBIENTES.producao.voltas: false`) até
+as voltas passarem o ensaio de avarias, com o reinício do objecto incluído. A segunda etapa leva a
+leitura da ficha para JavaScript, dentro do próprio objecto e sem contentor no ao vivo, com um teste
+que exige o mesmo resultado do leitor de Python em todas as fichas gravadas; e a terceira faz deste
+objecto o recolhedor dos dois ambientes.
+
+**O leitor da ficha em JavaScript (segunda etapa, começada a 20/12/2026)** vive em `worker/ficha/`,
+fora do `worker/raspador/` que os publicadores constroem, e ainda não entra em Worker nenhum. É a
+tradução do `parsers/jogo.py` e do `boletim.py`, função a função; não melhora nada, porque dois
+leitores só são seguros se derem o mesmo. O `scripts/fichas_esperadas.py` grava em
+`data-samples/fichas-esperadas/` o que o leitor de Python tira de cada ficha da APL; um teste do
+raspador exige que esses ficheiros sejam o que o Python dá hoje, e o `worker/ficha/teste.mjs` exige
+que o de JavaScript dê exactamente o mesmo, campo a campo. Mudar um dos leitores sem o outro parte o
+CI de um dos lados. A árvore constrói-se com o `parse5`, que segue as regras do HTML5 como o `lexbor`
+por baixo do `selectolax`: a APL fecha mais `</div>` do que abre antes do boletim, e o
+`node-html-parser`, experimentado primeiro, perdia o boletim em 3 das 5 fichas. As 5 fichas gravadas
+são pouco — nenhuma a decorrer com relógio, nenhuma ao intervalo —, e por isso o DEV guarda as fichas
+brutas das voltas (`brutas/` no R2): o mesmo teste corre sobre elas com
+`node teste.mjs PASTA_HTML PASTA_JSON`.
+
+**A volta dentro do objecto (passo 2b, decidido a 20/12/2026).** O dono perguntou porque é que o
+contentor tinha de estar ligado durante os jogos, e a resposta é que deixa de ter: o objecto passa
+a fazer a volta ele próprio. **O objecto só pede fichas à APL** — uma por jogo a decorrer, como
+hoje — e com o que cada ficha traz escreve os três ficheiros que a app lê para esse jogo: a ficha
+(`match/<id>.json`), a lista do dia (`agenda.json`) e a linha do calendário da prova
+(`comp/<id>.json`), mais o `meta.json`. A agenda e o calendário custam zero pedidos; vão no mesmo
+passo porque são ecrãs diferentes da app, e escrever só a ficha deixava a lista do dia com o
+resultado velho. **O fecho de cada jogo fica no contentor** — a tabela da fonte depois do último
+jogo da prova, a nossa tabela calculada, os marcadores e o boletim —, que o objecto liga uns minutos
+quando um jogo acaba. Foi a opção do dono ("apenas o essencial") contra a de passar a volta toda
+para JavaScript: ~300 linhas em vez de ~1000, ao preço de o contentor arrancar no fim de cada jogo.
+
+Por partes, cada uma no DEV antes da seguinte:
+
+| | |
+|---|---|
+| 2b.1 | as regras da volta em JavaScript, sem rede nem R2: `worker/ficha/src/volta.js` |
+| 2b.2 | a volta no objecto do DEV, a escrever no R2, sem contentor nos directos |
+| 2b.3 | o fecho de cada jogo, no contentor, ligado pelo objecto |
+| depois | o ensaio de avarias e um dia inteiro igual à produção; só então se fala em produção |
+
+**2b.1 (20/12/2026).** A volta em JavaScript é a tradução do `comando_aovivo`, pela mesma ordem e
+com os mesmos contadores, e **escreve o mesmo que a de Python, byte a byte** — o objecto decide se
+troca um ficheiro comparando o texto, e uma vírgula a mais era uma escrita a cada 30 s em cada jogo.
+O `scripts/voltas_esperadas.py` corre o `cli aovivo` verdadeiro com uma fonte falsa, que responde
+com as fichas de `data-samples/paginas/` (às vezes com o estado trocado, para fazer de um jogo
+terminado um a decorrer ou ao intervalo), e grava doze casos em `data-samples/voltas-esperadas/`:
+a primeira ficha, nada mudou, um golo, o intervalo, o apito final, a APL em baixo, uma ficha que dá
+404, a ficha de outro dia, a cadência antes do apito, o jogo atrasado, o Mérito que fica e o
+`--so-jogos` do DEV. O `worker/ficha/teste-volta.mjs` exige os mesmos ficheiros e as mesmas linhas, e
+o `scraper/tests/test_voltas_esperadas.py` exige que os casos sejam o que o Python dá hoje. Nenhum
+caso fecha uma prova, de propósito: aí o Python pede a tabela, e isso é do contentor. Verificado que
+o teste morde: tirar a regra do Mérito, mudar a cadência para 5 em 5 min, mudar um separador do
+JSON ou um contador do `a_decorrer` faz falhar entre 1 e 7 dos 12 casos.
+
+**Quem é a verdade, com dois escritores.** Hoje é o arquivo (`estado/v1.tar.gz`): o contentor parte
+dele e reenvia para o R2 tudo o que lá estiver diferente. Com o objecto a escrever directamente no
+R2, uma ronda que partisse do arquivo punha por cima as fichas velhas — os resultados andavam para
+trás. Por isso o 2b.2 traz a regra: **o objecto guarda a lista do que escreveu desde o último
+arquivo, e qualquer tarefa do contentor começa por ir buscar esses ficheiros ao R2**; só então
+trabalha e guarda o arquivo, e a lista esvazia.
+
+**2b.2 (20/12/2026, à noite).** No DEV, a volta corre dentro do objecto (`voltaNoObjecto` no
+`worker/raspador/src/index.js`), com o `AMBIENTES.dev.voltaNoObjecto` e a ligação `BALDE` ao balde
+do site de testes — **que só o `wrangler.toml` do DEV tem**. Produção constrói o mesmo `index.js`, mas
+sem o balde ligado não tem onde escrever: o código vai lá dentro adormecido, e é isso que deixa a
+segunda-feira levar o `dev` sem levar a mudança. O que mudou, peça a peça:
+
+- **A ida à APL** é o `worker/ficha/src/fonte.js`: o mesmo `User-Agent` do raspador, 10 s de espera e
+  sem repetir (a volta seguinte é a repetição), as mesmas respostas a contar como "a APL está mal", e
+  um descodificador de Windows-1252 escrito à mão, porque a documentação dos Workers não promete o
+  `TextDecoder` além do UTF-8. Entre duas fichas, o espaçamento do ambiente (2 s no DEV).
+- **O custo para a APL é o mesmo da volta do contentor**: uma ficha por jogo a decorrer em cada volta
+  de 30 s. Não se acrescenta pedido nenhum; tira-se o contentor de seis horas de pé para isto.
+- **A mesma medida.** A volta do objecto deixa a medida que a do contentor deixava
+  (`medidaDoObjecto`), e o resto do Worker — o bloco, o `/estado`, os erros, o despertador — não
+  distingue uma da outra. Com uma melhoria pedida pelas duas "fichas por ler" desta tarde (14:45 e
+  15:01), que só diziam o número do jogo: **cada ficha que fica por ler leva o motivo** ("tempo
+  esgotado aos 10 s", "HTTP 503").
+- **Os pedidos contam na consola** como os do contentor, de 10 em 10 min e no fim do bloco, e não a
+  cada volta: uma linha por volta eram ~2 900 envios por dia ao observador.
+- **A lista do objecto** (`do_objecto` no armazenamento dele): cada tarefa do contentor recebe-a em
+  `DO_OBJECTO` e começa por trazer esses ficheiros do balde (`contentor.trazer_do_objecto`); quando a
+  ronda guarda um arquivo que os leva, saem da lista — só esses, e não o que uma volta tenha escrito
+  entretanto. O teste que o prova é o de uma ronda com a ficha a 0–0 no arquivo e 5–2 no balde: sem
+  o `trazer`, o 0–0 voltava ao balde.
+- **Um bloco de voltas aberto conta como ocupado**, com ou sem contentor: a ronda das 23:30 espera
+  pelo fim dele, como esperava pelo contentor.
+- **O ensaio de avarias continua no contentor**: as avarias são injectadas no Python, e durante um
+  ensaio o objecto devolve as voltas ao contentor.
+
+O que **ainda não** faz, e fica para o 2b.3: o fecho de cada prova (a tabela da fonte, a nossa, os
+marcadores, o boletim) e a ronda do início do bloco. Até lá, no DEV, isso chega com a ronda da
+noite. A medida já diz que provas fecharam em cada volta (`provas_a_fechar`), que é por onde o 2b.3
+vai começar.
+
+**Como se sabe que funciona.** O `worker/raspador/teste-objecto.mjs` corre o `Raspador` verdadeiro, com
+um balde, um armazenamento e uma APL de mentira, sobre os doze casos do 2b.1: os ficheiros que ficam
+no balde são os do Python byte a byte, e o `/estado` diz o mesmo. Não há esbuild nem miniflare no
+projecto: um gancho de módulos do Node troca o `cloudflare:workers` por uma classe vazia. O teste
+morde: um descodificador em UTF-8 faz falhar 8 casos, e esquecer a lista do objecto faz falhar 7.
+
+**E os doze casos tinham um buraco, que se viu nessa mesma noite.** Nenhum tinha decimais, e 36 dos
+57 calendários publicados a 20/12/2026 têm-nos — o `racio` da classificação, `2.75` ou `0.0`. O
+`pyjson` só sabia escrever inteiros: com o #390 no `dev`, a volta do objecto rebentava em cada jogo
+dessas provas ao reescrever o calendário, e os quatro jogos de 21 e 22/12 eram todos de provas assim.
+Visto a ler os ficheiros verdadeiros para o 2b.3, antes de haver jogos. A correcção guarda o texto
+de cada decimal como o Python o escreveu (`lerJson`, `NumeroPy`): converter não chegava, porque o
+JavaScript lê `0.0` como `0` e escreve `1e-07` como `1e-7`. Os casos passam a ter decimais nos
+quatro feitios, e **os 68 ficheiros verdadeiros desse dia** (65 calendários, a agenda, o meta e as
+competições), lidos e reescritos, saem iguais byte a byte. A lição é a do anti-oco: casos feitos à
+mão provam o que se lembrou de pôr neles; os ficheiros verdadeiros provam o resto.
+
+**2b.3 (20/12/2026, à noite) — o fecho de cada jogo, no contentor, chamado pelo objecto.** Quando
+uma volta vê acabar um jogo que tinha visto a decorrer, o objecto arranca o contentor para o
+`hoquei.contentor fecho`: a tabela da fonte se foi o último jogo da prova hoje, a nossa tabela e os
+marcadores (`cli fechar`, que é o fim do `comando_aovivo` tirado para uma função, `_fechar_provas`);
+e de 10 em 10 min, quatro vezes no máximo, a ficha à espera do boletim (`cli fichas`), só no modo
+automático, como no contentor. As contas de quando — o jogo visto e depois acabado, o que já vinha
+acabado do início do bloco, a cadência do boletim, um fecho de cada vez, o fecho perdido ao fim de
+10 min — são o `planoDoFecho`, função pura. O bloco não acaba enquanto faltar fechar alguma coisa.
+
+**Decisão do dono, nesse dia: os marcadores só no fim do jogo.** No ciclo longo refaziam-se a cada
+volta com golos; agora refazem-se no fecho. Durante o jogo, a ficha e o resultado continuam ao vivo.
+Custo para a APL: o mesmo de antes — uma tabela por prova depois do último jogo dela, onde a fonte
+publica, e as fichas do boletim. Custo de contentor: alguns minutos por jogo acabado, em vez de horas.
+
+**Dois escritores ao mesmo tempo, e nenhum apaga o outro.** Enquanto o fecho corre, as voltas
+continuam e escrevem o calendário da prova, a agenda e o `meta.json`. O fecho **não envia** estes
+três: devolve os campos que mudou neles (`contentor.remendos`: no calendário, tudo menos os `jogos`;
+na agenda, os campos de cada jogo; no meta, só as `tabelas_incompletas`), e é o objecto que os aplica
+ao que está no balde antes da volta seguinte (`worker/raspador/src/remendos.js`). O que é só do fecho
+— marcadores, Mérito, as fichas dos jogos acabados — vai directo ao balde, e as chaves entram na lista
+do objecto. **O fecho não guarda o arquivo**: as voltas escrevem durante ele, e um arquivo guardado
+ali ficava para trás; guarda-o a ronda, que corre sozinha. Os remendos guardam-se **em texto** no
+objecto, porque o armazenamento copia os valores e a cópia de um decimal perdia a forma (`0.0`).
+
+**Como se sabe.** O `scripts/remendos_esperados.py` grava em `data-samples/remendos-esperados.json` o
+ficheiro antes, a linha que o contentor escreve e o ficheiro que o Python escreveria — com decimais
+nos três feitios que partem —, e o `teste.mjs` exige o mesmo texto do objecto, byte a byte. O
+`teste-objecto.mjs` faz o caminho inteiro com o `Raspador` verdadeiro: uma volta vê o jogo acabar,
+o fecho lança-se num contentor de mentira, e a volta seguinte deixa no balde o calendário com o
+resultado da volta e a tabela do fecho por cima. Morde: sem aplicar os remendos, com os remendos
+guardados em objecto, ou com o contentor a enviar os ficheiros partilhados, falha.
+
+**O primeiro dia, 21/12/2026: os dois fechos correram, e os reinícios não eram.** O 10099 acabou
+perto das 21:04 e os marcadores da prova foram escritos às 21:05:08; a ficha com o boletim, às 21:15:19,
+à primeira tentativa. O 10182: 22:47:02 e 22:57:12. Os dados dos dois jogos ficaram iguais aos de
+produção. Mas o `/estado` do DEV contou **377 reinícios em 382 voltas**: a Cloudflare descarrega o
+objecto entre duas voltas, porque fica ~25 s parado à espera do despertador, e o `reinicioDoObjecto`
+— feito para o contentor, que avisava um objecto novo — viu em cada volta uma instância nova. Os 30
+lugares da lista `erros` encheram-se disso e empurraram para fora tudo o que lá estava antes das
+22:33, isto é, um erro verdadeiro dessa noite não se teria visto. Agora, nas voltas do objecto, conta
+só a volta que outra instância deixou a meio (`voltaInterrompida`: a marca `volta_em_curso` ficou),
+e o `teste-objecto.mjs` corre três voltas em três instâncias e exige zero erros.
+
+**O ensaio de avarias com as voltas dentro do objecto (22/12/2026), e o "sábado sintético".** O
+ensaio de 20/12 injecta as avarias no Python do contentor, e por isso o `despertarVoltas` desviava
+qualquer ensaio para as voltas do contentor — o caminho que produção deixa de usar. Visto a 22/12,
+ao listar o que faltava para produção passar. Depois desse dia só voltava a haver jogos a 7/01 (1),
+9/01 (27) e 10/01 (31), e o dono decidiu fechar a passagem com um dia sintético em vez de esperar por
+um verdadeiro. O perfil `sabado` do `scripts/ensaio_avarias.py` (por omissão no "DEV · Ensaio de
+avarias") põe **30 jogos com um pico de 15** em simultâneo — 9/01 tem um pico de 13, 12 deles às 16:30
+—, as voltas dentro do objecto e **o espaçamento de produção, 1 s**. A APL simulada, o balde noutro
+prefixo e as avarias da volta estão em `worker/raspador/src/ensaio.js`, com as mesmas regras que o
+`avarias.py`; os ficheiros soltos que a volta lê semeiam-se no `/comecar`, e o fecho corre no
+contentor com a fonte simulada, como no ensaio de 20/12. Duas avarias mudam, porque nas voltas do
+objecto não há processo: o "processo morto" passa a ser **o objecto a morrer a meio de uma volta**
+(`volta_morre`), e o "ciclo encravado" uma **leitura do R2 que não responde** (`r2_encrava`). O F6, o
+contentor destruído, só se dispara com um fecho a correr.
+
+Preparar o ensaio apanhou dois defeitos antes de acontecerem, e os dois têm teste que falha no código
+antigo:
+
+- **A volta do objecto não tinha tecto.** O `fetch` de cada ficha desiste aos 10 s, mas uma leitura do
+  R2 presa prendia a volta e, com ela, todas as seguintes — a instância espera pela sua própria volta
+  antes de lançar outra. Agora a volta é abandonada aos 120 s (`VOLTA_OBJECTO_TECTO_S`), diz-se nos
+  erros, e **uma volta abandonada não pede mais nada à APL nem escreve no balde**.
+- **Um fecho que falhava esquecia as provas.** O `planoDoFecho` tira-as da lista ao lançar, e um
+  contentor destruído a meio não as devolvia: a tabela e os marcadores ficavam para a ronda da noite.
+  Agora voltam à lista do fecho seguinte, duas vezes (`FECHO_REPETICOES`), e à terceira falha ficam
+  nos erros com o nome das provas.
+
+**O que a vigia de fora vê é o mesmo de antes:** enquanto há jogos, o `/estado` diz "a correr" com
+`modo: voltas`, e o fim do bloco fica no histórico com as voltas, as falhadas, as que encontraram
+outra a correr, os arranques a frio e os pedidos. Cada volta que falha fica nos `erros`, numa frase e
+com o sítio: o `timeout`, o processo morto, o `exec` recusado, o contentor que já não estava de pé a
+meio do bloco, e o reinício do objecto.
+
+**O reinício do objecto custa uma volta, e não mais.** Quando o objecto reinicia a meio de uma volta,
+o `exec` morre com a instância velha mas o processo continua no contentor, com o trinco; a volta
+seguinte, já na instância nova, pode encontrá-lo e sair com 75. Até 20/12/2026 esperava então o
+compasso inteiro: no ensaio de avarias desse dia o reinício pedido (F7) deixou os jogos **110 s** sem
+leitura, com 105 permitidos. Agora repete aos 5 s (`depoisDeOcupada`), sem pedidos à APL — o trinco é
+a primeira coisa que a volta vê. Uma publicação do Worker a meio de um bloco é o mesmo reinício,
+cerca de 5 min depois do deploy: no mesmo ensaio, a das 11:17 custou **84 s** sem leitura às 11:23.
+
+**O despertador vigiado** (20/12/2026, tarde). Nas voltas é o despertador que faz tudo, e um que se
+perdesse deixava os jogos parados até à ronda das 07:00 ou das 23:30 — visto a ler o código, antes de
+acontecer. O DEV tem um `cron` de minuto a minuto que o marca outra vez se faltar ou estiver mais de
+90 s atrasado (`despertadorPerdido`), e o ensaio de avarias tem o F9 para o provar. Custo: uma
+invocação do Worker por minuto, nenhum pedido à APL.
+
+**E a rede apanhou um caso a sério na mesma noite.** Às 21:31 de 20/12/2026 o bloco do DEV acabou,
+correu o ensaio que a publicação das 20:55 tinha deixado para depois, e no fim dele o objecto ficou
+sem despertador com o plano ainda aberto: o fim de uma tarefa só marcava o despertador quando a
+tarefa era o ao vivo. O `cron` remarcou-o um minuto depois. **Produção não tem esse `cron`**, e lá o
+objecto dormia até às 07:00. Agora o fim de qualquer tarefa marca-o sempre que há alguma coisa por
+fazer (`despertarDepoisDe`).
+
+**As fichas brutas** (20/12/2026, tarde). Cada volta do DEV guarda a ficha da APL tal como veio — a
+primeira de cada jogo, uma de 3 em 3 min quando mudou, e a do fim — em
+`brutas/aplisboa/partido/<id>/` no balde de testes, fora do `v1/` que o site serve. **Zero pedidos a
+mais**: é a página que a volta já pediu. É com elas que o leitor em JavaScript da segunda etapa se
+compara com o de Python, em todos os estados de um jogo, e não só nas cinco fichas da APL em
+`data-samples/`. Os nomes que lá estão são os mesmos que já publicamos.
+
+**A publicação a meio de um bloco** não interrompe as voltas: o ensaio do "DEV · Publicar o
+contentor" fica para o fim do bloco, e o passo diz que ficou adiado.
 
 ### Fase 4 — o repositório fecha-se (decisão do dono a 10/12/2026)
 
@@ -530,7 +1078,10 @@ Ficheiros estáticos, versionados por caminho para nunca quebrar clientes antigo
 /v1/{tenant}/{season}/comp/{id}.json      → calendário + classificação da competição
                                             (`classificacao` é a da fonte;
                                              `classificacao_calculada` é a nossa, e só existe
-                                             onde a fonte não publica nenhuma)
+                                             onde a fonte não publica nenhuma). Desde
+                                            17/12/2026, `tabela_depois_do_ultimo_jogo`: o dia
+                                            em que a tabela se leu depois do último jogo da
+                                            prova — é do raspador, a app não a lê
 /v1/{tenant}/{season}/match/{id}.json     → ficha de jogo: cabeçalho, estatística por
                                             jogador, cronologia e boletim oficial; nos
                                             Escolares e Benjamins, `em_pista` — quem jogou

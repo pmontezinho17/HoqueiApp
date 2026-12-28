@@ -24,6 +24,20 @@
    "nome": "SC TORRES",
    "jogadores": [
     {
+     "numero": "10",
+     "nome": "VASCO GOMES",
+     "titular": true,
+     "golos": 0,
+     "assistencias": 0,
+     "defesas": 0,
+     "penalidades": "0/0",
+     "livres_diretos": "0/0",
+     "cartoes_amarelos": 0,
+     "cartoes_azuis": 0,
+     "cartoes_vermelhos": 0,
+     "papel": null
+    },
+    {
      "numero": "2",
      "nome": "MIGUEL TAVARES",
      "titular": true,
@@ -125,20 +139,6 @@
      "numero": "9",
      "nome": "RODRIGO PEDRO",
      "titular": false,
-     "golos": 0,
-     "assistencias": 0,
-     "defesas": 0,
-     "penalidades": "0/0",
-     "livres_diretos": "0/0",
-     "cartoes_amarelos": 0,
-     "cartoes_azuis": 0,
-     "cartoes_vermelhos": 0,
-     "papel": null
-    },
-    {
-     "numero": "10",
-     "nome": "VASCO GOMES",
-     "titular": true,
      "golos": 0,
      "assistencias": 0,
      "defesas": 0,
@@ -633,8 +633,8 @@
    "participantes": 9,
    "completa": false,
    "bonificacao": 10,
-   "penalizacao": -5,
-   "total": 5,
+   "penalizacao": -1,
+   "total": 9,
    "parcelas": [
     {
      "regra": "3.1",
@@ -650,11 +650,6 @@
      "regra": "4.1.2",
      "texto": "só um guarda-redes",
      "pontos": -1
-    },
-    {
-     "regra": "4.1.6",
-     "texto": "1 fizeram as quatro meias partes",
-     "pontos": -4
     }
    ],
    "avisos": []
@@ -683,14 +678,32 @@
    "avisos": []
   }
  ],
+ "merito_revisto": "2026-12-12",
  "em_pista": [
   {
    "equipa": "SC TORRES",
    "atletas": [
     {
+     "numero": "10",
+     "nome": "VASCO GOMES",
+     "gr": true,
+     "marcas": [
+      "X",
+      "X",
+      "X",
+      "X"
+     ],
+     "golos": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
      "numero": "2",
      "nome": "MIGUEL TAVARES",
-     "gr": true,
+     "gr": false,
      "marcas": [
       "X",
       "",
@@ -815,23 +828,6 @@
       "X",
       "X",
       ""
-     ],
-     "golos": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "numero": "10",
-     "nome": "VASCO GOMES",
-     "gr": false,
-     "marcas": [
-      "X",
-      "X",
-      "X",
-      "X"
      ],
      "golos": [
       0,

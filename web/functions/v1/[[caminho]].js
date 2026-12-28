@@ -18,7 +18,15 @@
  * e $0,30 por milhão a mais. **No plano grátis isto não pode ir a produção**: são 100 000 por dia,
  * e esgotá-los faz a Cloudflare servir só os estáticos, que foi a queda de 13/10/2026.
  */
-import { BORDA_SEGUNDOS, cabecalhosDoV1, chaveDoV1, naoMudou } from '../../src/lib/v1.js';
+import {
+	BORDA_SEGUNDOS,
+	PONTEIRO_DO_ENSAIO,
+	SITE_DO_ENSAIO,
+	cabecalhosDoV1,
+	chaveDoV1,
+	chaveNoEnsaio,
+	naoMudou
+} from '../../src/lib/v1.js';
 
 /**
  * @param {{ request: Request,
@@ -49,12 +57,28 @@ export async function onRequest({ request, env, waitUntil }) {
 	let copia = await cache.match(naBorda);
 
 	if (!copia) {
-		const objecto = await env.DADOS_V1.get(chave);
+		// **no site do ensaio, primeiro o ficheiro do ensaio**, e só depois o do site de testes: o
+		// ensaio só tem o que a volta e o fecho escreveram (a agenda, as fichas, os calendários das
+		// provas dele); as equipas, os clubes e o resto vêm do site de testes. Ver `SITE_DO_ENSAIO`
+		let objecto = null;
+		if (url.hostname === SITE_DO_ENSAIO) {
+			const ponteiro = await env.DADOS_V1.get(PONTEIRO_DO_ENSAIO);
+			let noEnsaio = null;
+			try {
+				noEnsaio = ponteiro ? chaveNoEnsaio(chave, await ponteiro.json()) : null;
+			} catch {
+				/* um ponteiro estragado: servem-se os dados do site de testes */
+			}
+			if (noEnsaio) objecto = await env.DADOS_V1.get(noEnsaio);
+		}
+		const doEnsaio = !!objecto;
+		objecto ??= await env.DADOS_V1.get(chave);
 		if (!objecto) return estatico();
 		const h = new Headers(cabecalhosDoV1(chave));
 		h.set('ETag', objecto.httpEtag);
 		h.set('Last-Modified', objecto.uploaded.toUTCString());
-		h.set('X-Dados', 'r2');
+		// para se ver de onde veio cada ficheiro no site do ensaio, sem abrir o balde
+		h.set('X-Dados', doEnsaio ? 'r2-ensaio' : 'r2');
 		// o `ReadableStream` dos tipos da Cloudflare e o do DOM são o mesmo objecto em runtime e
 		// tipos diferentes para o TypeScript
 		copia = new Response(/** @type {any} */ (objecto.body), { headers: h });

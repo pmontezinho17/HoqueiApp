@@ -1,11 +1,11 @@
 {
  "competicao_id": 469,
- "jogos_considerados": 7,
+ "jogos_considerados": 9,
  "jogadores": [
   {
    "nome": "MANUEL CAPELA",
    "equipa": "AD OEIRAS A",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "4",
    "golos": 7,
    "assistencias": 1,
@@ -16,12 +16,12 @@
    "vermelhos": 0
   },
   {
-   "nome": "TOMÁS DUARTE",
-   "equipa": "AD OEIRAS A",
+   "nome": "BERNARDO COSTA",
+   "equipa": "SL BENFICA",
    "jogos": 4,
-   "numero": "2",
-   "golos": 4,
-   "assistencias": 2,
+   "numero": "4",
+   "golos": 6,
+   "assistencias": 0,
    "defesas": 0,
    "pontos": 6,
    "amarelos": 0,
@@ -29,9 +29,35 @@
    "vermelhos": 0
   },
   {
-   "nome": "JOÃO OLIVEIRA",
+   "nome": "TOMÁS DUARTE",
+   "equipa": "AD OEIRAS A",
+   "jogos": 5,
+   "numero": "2",
+   "golos": 5,
+   "assistencias": 2,
+   "defesas": 0,
+   "pontos": 7,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "SIMÃO MORAIS",
    "equipa": "SL BENFICA",
    "jogos": 3,
+   "numero": "7",
+   "golos": 4,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 4,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "JOÃO OLIVEIRA",
+   "equipa": "SL BENFICA",
+   "jogos": 4,
    "numero": "5",
    "golos": 3,
    "assistencias": 1,
@@ -44,7 +70,7 @@
   {
    "nome": "RODRIGO LEITE",
    "equipa": "S ALENQUER BENFICA",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "97",
    "golos": 3,
    "assistencias": 1,
@@ -55,10 +81,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "SIMÃO MORAIS",
+   "nome": "VICENTE CARVALHO",
    "equipa": "SL BENFICA",
-   "jogos": 2,
-   "numero": "7",
+   "jogos": 3,
+   "numero": "2",
    "golos": 3,
    "assistencias": 0,
    "defesas": 0,
@@ -68,10 +94,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "BERNARDO COSTA",
-   "equipa": "SL BENFICA",
-   "jogos": 3,
-   "numero": "4",
+   "nome": "SEBASTIÃO PILÃO",
+   "equipa": "PAREDE FC A",
+   "jogos": 4,
+   "numero": "2",
    "golos": 3,
    "assistencias": 0,
    "defesas": 0,
@@ -83,12 +109,38 @@
   {
    "nome": "XAVIER MARTINS",
    "equipa": "S ALENQUER BENFICA",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "21",
    "golos": 3,
    "assistencias": 0,
    "defesas": 0,
    "pontos": 3,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
+   "nome": "GUILHERME BARREIROS",
+   "equipa": "AD OEIRAS A",
+   "jogos": 5,
+   "numero": "6",
+   "golos": 2,
+   "assistencias": 3,
+   "defesas": 0,
+   "pontos": 5,
+   "amarelos": 0,
+   "azuis": 1,
+   "vermelhos": 0
+  },
+  {
+   "nome": "DIEGO ALEXANDRE",
+   "equipa": "SL BENFICA",
+   "jogos": 3,
+   "numero": "3",
+   "golos": 2,
+   "assistencias": 2,
+   "defesas": 0,
+   "pontos": 4,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -107,22 +159,9 @@
    "vermelhos": 0
   },
   {
-   "nome": "DIEGO ALEXANDRE",
-   "equipa": "SL BENFICA",
-   "jogos": 2,
-   "numero": "3",
-   "golos": 2,
-   "assistencias": 1,
-   "defesas": 0,
-   "pontos": 3,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
    "nome": "DIOGO PINHO",
    "equipa": "AD OEIRAS A",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "7",
    "golos": 2,
    "assistencias": 1,
@@ -135,7 +174,7 @@
   {
    "nome": "XAVIER LOPES",
    "equipa": "AD OEIRAS A",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "5",
    "golos": 2,
    "assistencias": 1,
@@ -146,10 +185,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "SEBASTIÃO PILÃO",
-   "equipa": "PAREDE FC A",
-   "jogos": 3,
-   "numero": "2",
+   "nome": "GIL MARTINS",
+   "equipa": "S ALENQUER BENFICA",
+   "jogos": 5,
+   "numero": "60",
    "golos": 2,
    "assistencias": 0,
    "defesas": 0,
@@ -159,8 +198,8 @@
    "vermelhos": 0
   },
   {
-   "nome": "GUILHERME BARREIROS",
-   "equipa": "AD OEIRAS A",
+   "nome": "LOURENÇO HELIODORO",
+   "equipa": "SL BENFICA",
    "jogos": 4,
    "numero": "6",
    "golos": 1,
@@ -168,44 +207,18 @@
    "defesas": 0,
    "pontos": 4,
    "amarelos": 0,
-   "azuis": 1,
-   "vermelhos": 0
-  },
-  {
-   "nome": "LOURENÇO HELIODORO",
-   "equipa": "SL BENFICA",
-   "jogos": 3,
-   "numero": "6",
-   "golos": 1,
-   "assistencias": 2,
-   "defesas": 0,
-   "pontos": 3,
-   "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
   },
   {
    "nome": "HENRIQUE DANIEL",
    "equipa": "SL BENFICA",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "8",
    "golos": 1,
-   "assistencias": 1,
+   "assistencias": 2,
    "defesas": 0,
-   "pontos": 2,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "VICENTE CARVALHO",
-   "equipa": "SL BENFICA",
-   "jogos": 2,
-   "numero": "3",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
+   "pontos": 3,
    "amarelos": 0,
    "azuis": 0,
    "vermelhos": 0
@@ -226,7 +239,7 @@
   {
    "nome": "ANA SEGADÃES",
    "equipa": "PAREDE FC A",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "4",
    "golos": 1,
    "assistencias": 0,
@@ -239,7 +252,7 @@
   {
    "nome": "CARLOTA SEABRA",
    "equipa": "PAREDE FC A",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "31",
    "golos": 1,
    "assistencias": 0,
@@ -252,7 +265,7 @@
   {
    "nome": "ISABELA PILÃO",
    "equipa": "PAREDE FC A",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "89",
    "golos": 1,
    "assistencias": 0,
@@ -265,7 +278,7 @@
   {
    "nome": "SANTIAGO CARVALHO",
    "equipa": "S ALENQUER BENFICA",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "24",
    "golos": 1,
    "assistencias": 0,
@@ -278,21 +291,8 @@
   {
    "nome": "AFONSO BICA",
    "equipa": "S ALENQUER BENFICA",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "71",
-   "golos": 1,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 1,
-   "amarelos": 0,
-   "azuis": 0,
-   "vermelhos": 0
-  },
-  {
-   "nome": "GIL MARTINS",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 4,
-   "numero": "60",
    "golos": 1,
    "assistencias": 0,
    "defesas": 0,
@@ -304,7 +304,7 @@
   {
    "nome": "GUILHERME AMORIM",
    "equipa": "AD OEIRAS A",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "8",
    "golos": 1,
    "assistencias": 0,
@@ -317,7 +317,7 @@
   {
    "nome": "MATEUS BERNARDO",
    "equipa": "SL BENFICA",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "9",
    "golos": 0,
    "assistencias": 1,
@@ -330,7 +330,7 @@
   {
    "nome": "SALVADOR MONTEZINHO",
    "equipa": "PAREDE FC A",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "94",
    "golos": 0,
    "assistencias": 1,
@@ -343,7 +343,7 @@
   {
    "nome": "CONSTANÇA COSTA",
    "equipa": "AD OEIRAS A",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "3",
    "golos": 0,
    "assistencias": 1,
@@ -356,7 +356,7 @@
   {
    "nome": "MAXÍM DANILIS",
    "equipa": "S ALENQUER BENFICA",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "13",
    "golos": 0,
    "assistencias": 1,
@@ -364,19 +364,6 @@
    "pontos": 1,
    "amarelos": 0,
    "azuis": 1,
-   "vermelhos": 0
-  },
-  {
-   "nome": "FRANCISCO SALDANHA",
-   "equipa": "S ALENQUER BENFICA",
-   "jogos": 1,
-   "numero": "57",
-   "golos": 0,
-   "assistencias": 0,
-   "defesas": 0,
-   "pontos": 0,
-   "amarelos": 0,
-   "azuis": 0,
    "vermelhos": 0
   },
   {
@@ -406,10 +393,10 @@
    "vermelhos": 0
   },
   {
-   "nome": "LOURENÇO RODRIGUES",
-   "equipa": "AD OEIRAS A",
+   "nome": "FRANCISCO SALDANHA",
+   "equipa": "S ALENQUER BENFICA",
    "jogos": 2,
-   "numero": "1",
+   "numero": "57",
    "golos": 0,
    "assistencias": 0,
    "defesas": 0,
@@ -445,9 +432,22 @@
    "vermelhos": 0
   },
   {
+   "nome": "LOURENÇO RODRIGUES",
+   "equipa": "AD OEIRAS A",
+   "jogos": 3,
+   "numero": "1",
+   "golos": 0,
+   "assistencias": 0,
+   "defesas": 0,
+   "pontos": 0,
+   "amarelos": 0,
+   "azuis": 0,
+   "vermelhos": 0
+  },
+  {
    "nome": "AFONSO LOUREIRO",
    "equipa": "SL BENFICA",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "1",
    "golos": 0,
    "assistencias": 0,
@@ -460,7 +460,7 @@
   {
    "nome": "LOURENÇO FILIPE",
    "equipa": "PAREDE FC A",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "99",
    "golos": 0,
    "assistencias": 0,
@@ -473,7 +473,7 @@
   {
    "nome": "LOURENÇO SANTOS",
    "equipa": "SL BENFICA",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "10",
    "golos": 0,
    "assistencias": 0,
@@ -486,7 +486,7 @@
   {
    "nome": "SALVADOR GOMES",
    "equipa": "S ALENQUER BENFICA",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "93",
    "golos": 0,
    "assistencias": 0,
@@ -499,7 +499,7 @@
   {
    "nome": "SALVADOR RAMOS",
    "equipa": "PAREDE FC A",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "47",
    "golos": 0,
    "assistencias": 0,
@@ -512,7 +512,7 @@
   {
    "nome": "SIMÃO LOPES",
    "equipa": "PAREDE FC A",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "1",
    "golos": 0,
    "assistencias": 0,
@@ -525,7 +525,7 @@
   {
    "nome": "VICENTE ROCHA",
    "equipa": "PAREDE FC A",
-   "jogos": 3,
+   "jogos": 4,
    "numero": "77",
    "golos": 0,
    "assistencias": 0,
@@ -538,7 +538,7 @@
   {
    "nome": "AFONSO SILVA",
    "equipa": "S ALENQUER BENFICA",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "8",
    "golos": 0,
    "assistencias": 0,
@@ -551,7 +551,7 @@
   {
    "nome": "DINIS MATOS",
    "equipa": "AD OEIRAS A",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "10",
    "golos": 0,
    "assistencias": 0,
@@ -564,7 +564,7 @@
   {
    "nome": "JOSÉ VICENTE",
    "equipa": "S ALENQUER BENFICA",
-   "jogos": 4,
+   "jogos": 5,
    "numero": "16",
    "golos": 0,
    "assistencias": 0,
