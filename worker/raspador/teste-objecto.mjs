@@ -301,6 +301,14 @@ for (const f of casos) {
     if (guardado.get('volta_em_curso')) erros.push('a volta abandonada ficou marcada como em curso');
     // nem à consola: os pedidos simulados pareceriam pedidos à APL (a chave da consola está posta)
     if (fetches) erros.push(`o ensaio fez ${fetches} pedido(s) à rede`);
+    // as avarias da plataforma ficam registadas ao chegar ao objecto, e o relatório leva-as
+    // (28/12/2026); uma desconhecida não fica
+    const destruida = await r.avaria('destruir');
+    if (destruida.feito !== 'destruir') erros.push(`o destruir respondeu ${JSON.stringify(destruida)}`);
+    if (!(await r.avaria('nada')).erro) erros.push('uma avaria desconhecida não deu erro');
+    const recebidas = guardado.get('plataforma') ?? [];
+    if (recebidas.length !== 1 || recebidas[0].tipo !== 'destruir' || !recebidas[0].em) erros.push(`as avarias recebidas ficaram ${JSON.stringify(recebidas)}`);
+    if ((await r.relatorioDoEnsaio()).plataforma?.[0]?.tipo !== 'destruir') erros.push('o relatório não leva as avarias recebidas');
     if ([...r.env.BALDE._chaves()].some((k) => k.startsWith(PREFIXO_DADOS) && /match\/100[12]/.test(k) && k !== `${PREFIXO_DADOS}/match/1001.json` && k !== `${PREFIXO_DADOS}/match/1002.json`)) erros.push('o ensaio escreveu fora do prefixo dele');
   } catch (e) {
     erros.push(`rebentou: ${e?.stack ?? e}`);
@@ -311,7 +319,7 @@ for (const f of casos) {
     falhas++;
     console.log('  DIFERENTE o ensaio com as voltas no objecto');
     for (const e of erros) console.log(`       ${e}`);
-  } else console.log('  igual  o ensaio com as voltas no objecto: semeado à parte, sem rede, R2 a recusar, fecho repetido, tecto');
+  } else console.log('  igual  o ensaio com as voltas no objecto: semeado à parte, sem rede, R2 a recusar, fecho repetido, tecto, avarias recebidas');
 }
 
 Date.now = agoraVerdadeiro;

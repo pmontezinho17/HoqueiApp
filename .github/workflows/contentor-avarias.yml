@@ -14,6 +14,13 @@ name: DEV · Ensaio de avarias
 # de produção espera. ~75 min, com o contentor só nos fechos. `contentor`: os 3 jogos de 20/12, com as
 # voltas no contentor, ~50 min.
 #
+# **O perfil `dia`** (28/12/2026): os jogos verdadeiros de um dia da agenda do DEV, às horas deles, com
+# o site do ensaio (https://ensaio.hoquei.pages.dev) a mostrá-los. Corria só no portátil, e a 24/12 o
+# portátil ficou sem rede das 17:15 às 21:43 a meio do 10/01: as três avarias da plataforma (F6, F7, F9),
+# que só acontecem se este script as pedir ao objecto, não aconteceram, e o ensaio não provou nada.
+# Aqui não depende de ninguém ter o computador ligado. **Só a ritmo 2 cabe**: o GitHub corta um job às
+# 6 h, e um dia a ritmo 1 chega às 10 h.
+#
 # **Corre-se antes de cada entrega que toque no ciclo ao vivo** (decisão do dono a 19/12/2026): a
 # do dia 21/12 esperou por ele. Só no DEV: em produção o caminho do ensaio não existe.
 
@@ -21,10 +28,18 @@ on:
   workflow_dispatch:
     inputs:
       perfil:
-        description: "sabado (voltas no objecto, 30 jogos) ou contentor (o de 20/12)"
+        description: "sabado (voltas no objecto, 30 jogos), contentor (o de 20/12) ou dia (um dia verdadeiro)"
         type: choice
-        options: [sabado, contentor]
+        options: [sabado, contentor, dia]
         default: sabado
+      dia:
+        description: "perfil dia: o dia da agenda do DEV (AAAA-MM-DD)"
+        type: string
+        default: "2027-01-10"
+      com_avarias:
+        description: "perfil dia: com as avarias no pico"
+        type: boolean
+        default: true
 
 concurrency:
   group: ensaio-avarias
@@ -36,7 +51,8 @@ permissions:
 jobs:
   ensaio:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # o dia de 10/01 a ritmo 2 são 4 h 50 de jogos, mais 30 min para o último fecho
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -45,7 +61,16 @@ jobs:
         env:
           CHAVE_CONTENTOR: ${{ secrets.CHAVE_CONTENTOR }}
           PERFIL: ${{ inputs.perfil }}
-        run: uv run python ../scripts/ensaio_avarias.py --perfil "$PERFIL" --saida ../relatorio.json --registo ../ensaio.log
+          DIA: ${{ inputs.dia }}
+          COM_AVARIAS: ${{ inputs.com_avarias }}
+        run: |
+          extra=""
+          if [ "$PERFIL" = dia ]; then
+            extra="--dia $DIA --ritmo 2"
+            if [ "$COM_AVARIAS" = true ]; then extra="$extra --com-avarias"; fi
+          fi
+          # o `$extra` sem aspas, de propósito: são palavras separadas, e o dia é AAAA-MM-DD
+          uv run python ../scripts/ensaio_avarias.py --perfil "$PERFIL" $extra --saida ../relatorio.json --registo ../ensaio.log
       - name: O relatório fica guardado
         if: always()
         uses: actions/upload-artifact@v4

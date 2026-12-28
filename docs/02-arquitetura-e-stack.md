@@ -693,6 +693,11 @@ com três diferenças, todas em `scraper/src/hoquei/avarias.py`: a APL é simula
 contentor recusa qualquer pedido ao anfitrião dela), o balde tem o prefixo `ensaio-avarias/`, e há
 oito avarias marcadas ao minuto. O veredicto (`veredictoDoEnsaio`) mede, jogo a jogo, o tempo entre
 duas voltas que o leram e enviaram, e exige que cada avaria tenha deixado rasto no `/estado`.
+Desde 28/12/2026 exige também que as avarias da plataforma (destruir, reiniciar, perder o despertador)
+tenham chegado ao objecto, que as regista ao recebê-las: a 24/12 o portátil que corria o ensaio
+ficou sem rede e nenhuma aconteceu, e a F7 "deixou rasto" com o reinício da F5. Nas voltas do objecto
+um reinício entre voltas não deixa rasto, e não é defeito — a Cloudflare descarrega o objecto entre
+quase todas (377 em 382, medido a 21/12) —, por isso a prova da F7 é a volta seguinte a horas.
 
 O que não reproduz, e fica escrito: a APL verdadeira (as fichas simuladas são JSON, e não a página
 da fonte), a memória de um dia inteiro (o ensaio dura ~50 min), e o despejo do objecto pela
