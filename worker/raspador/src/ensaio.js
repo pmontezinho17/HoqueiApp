@@ -17,8 +17,8 @@ import { pyjson } from '../../ficha/src/pyjson.js';
 const MIN = 60 * 1000;
 
 /**
- * `avarias.prefixo_do_ensaio`: cada ensaio no seu prefixo do balde de testes. O site de testes não o
- * serve; o site do ensaio serve o do ensaio mais recente, pelo `PONTEIRO_DO_ENSAIO`.
+ * `avarias.prefixo_do_ensaio`: cada ensaio no seu prefixo do balde de testes, que nenhum site serve. De
+ * 23/12 a 28/12/2026 houve um site do ensaio que servia o mais recente; apagou-se depois de validado.
  */
 export function prefixoDoEnsaio(config) {
   return `ensaio-avarias/${String(config.t0).slice(0, 16).replace(':', '')}/`;
@@ -161,20 +161,6 @@ export function semearAgenda(agenda, config) {
   if (marcados !== porId.size) throw new Error(`só ${marcados} de ${porId.size} jogos do ensaio estão na agenda do DEV`);
   // a agenda escreve-se compacta, como o Python a escreve (`json.dumps` sem `indent`)
   return { texto: pyjson(agenda), comps: [...comps].sort((a, b) => a - b), marcados };
-}
-
-/**
- * **Onde o site do ensaio vai buscar os dados** (23/12/2026): o prefixo do ensaio mais recente, escrito
- * no balde do DEV por quem o começa. A mesma chave está no `web/src/lib/v1.js`, que a lê; o `teste.mjs`
- * prova que são iguais.
- *
- * Nasceu do pedido do dono para acompanhar na app a simulação de 9/01/2027: sem isto o ensaio escrevia
- * num prefixo que site nenhum servia, e a prova só se via no relatório.
- */
-export const PONTEIRO_DO_ENSAIO = 'ensaio-avarias/actual.json';
-
-export function ponteiroDoEnsaio(config) {
-  return { prefixo: prefixoDoEnsaio(config), t0: config.t0, jogos: config.jogos.length };
 }
 
 /**

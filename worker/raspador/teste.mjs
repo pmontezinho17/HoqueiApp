@@ -7,9 +7,8 @@ import { readFileSync } from 'node:fs';
 import { aplicarRemendo, juntarRemendos, remendoEmTexto } from './src/remendos.js';
 import { lerJson } from '../ficha/src/pyjson.js';
 import { FECHO_REPETICOES, FECHO_TECTO_S, FICHA_CADA_MS, depoisDoFecho, fechoPorFazer, planoDoFecho } from './src/regras.js';
-import { PONTEIRO_DO_ENSAIO, baldeDoEnsaio, estadoDoJogo, fichaSimulada, fonteDoEnsaio, paginaSimulada, ponteiroDoEnsaio, prefixoDoEnsaio,
+import { baldeDoEnsaio, estadoDoJogo, fichaSimulada, fonteDoEnsaio, paginaSimulada, prefixoDoEnsaio,
   semearAgenda, semearCalendario } from './src/ensaio.js';
-import { PONTEIRO_DO_ENSAIO as PONTEIRO_DO_SITE, chaveNoEnsaio } from '../../web/src/lib/v1.js';
 
 let falhas = 0;
 const t = async (nome, fn) => {
@@ -880,15 +879,6 @@ await t('o calendário semeado: os jogos do ensaio à hora dele, sem resultado; 
   assert.deepEqual(j[0], { id: 1, data: '2026-12-23', hora: '18:15:00', golos_casa: null, golos_fora: null, ao_vivo: false });
   assert.deepEqual(j[1], comp.jogos[1]);
   assert.ok(texto.includes('\n'), 'escreve-se como a volta, com uma indentação');
-});
-
-await t('o site do ensaio: o ponteiro diz o prefixo, e a chave é a mesma dos dois lados', () => {
-  const config = { t0: '2026-12-23T18:00:00.000Z', jogos: [{ id: 1 }, { id: 2 }] };
-  assert.equal(PONTEIRO_DO_ENSAIO, PONTEIRO_DO_SITE, 'quem escreve e quem lê o ponteiro usam a mesma chave');
-  const p = ponteiroDoEnsaio(config);
-  assert.deepEqual(p, { prefixo: 'ensaio-avarias/2026-12-23T1800/', t0: config.t0, jogos: 2 });
-  // o que a volta escreve (`baldeDosDados`: prefixo + `v1/aplisboa/2026-27/` + chave) é o que o site pede
-  assert.equal(chaveNoEnsaio('v1/aplisboa/2026-27/agenda.json', p), 'ensaio-avarias/2026-12-23T1800/v1/aplisboa/2026-27/agenda.json');
 });
 
 await t('a ficha simulada sem equipas fica sem nomes, para a volta lhe pôr os do calendário', () => {
