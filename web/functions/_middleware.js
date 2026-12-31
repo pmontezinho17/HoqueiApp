@@ -51,6 +51,7 @@
 
 import { ehSiteDeRamo, paraProducao } from '../src/lib/ambiente.js';
 import { COOKIE, MARCA, porta } from '../src/lib/portaTestes.js';
+import { nomeDoRobo } from '../src/lib/aparelho.js';
 
 /** 1 em quantos pedidos de dados se contam. Ver "o tecto que obriga a amostragem". */
 export const AMOSTRA = 10;
@@ -161,8 +162,46 @@ export function deUmSiteDeRamo(pedido) {
  */
 export function oQueContar(pedido, sorteio = Math.random) {
 	if (pedido.method !== 'GET') return null;
-	if (NOSSO.test(pedido.headers.get('User-Agent') ?? '')) return null;
+	const agente = pedido.headers.get('User-Agent') ?? '';
+	if (NOSSO.test(agente)) return null;
+	// os robôs contam-se à parte, no `roboQueVisita` — a 29/12/2026 foram 1 534 das páginas de
+	// jogo abertas nesse dia
+	if (nomeDoRobo(agente)) return null;
 	if (deUmSiteDeRamo(pedido)) return null;
+	return ecraDaNavegacao(pedido);
+}
+
+/**
+ * **Que robô abriu uma página**, para a tabela `robo`. `null` quando não é um robô, ou quando
+ * o pedido não é a abertura de uma página.
+ *
+ * Pedido pelo dono a 31/12/2026, depois do pico de 28 e 29/12: *"queria era tentar perceber
+ * que pico foi esse"*. Não se conseguiu — o `User-Agent` não se guarda, e os registos das Pages
+ * Functions só se vêem em directo. Da próxima vez fica o nome que o robô dá a si próprio, por
+ * dia, e mais nada. É o nome de um programa e não diz nada sobre pessoa nenhuma; as pessoas
+ * continuam a ficar só com o rótulo do `tipoDeAparelho`.
+ *
+ * Só páginas, e não dados nem o `/contar`: é a mesma porta do contador de ecrãs, e assim cada
+ * página que um robô pede conta uma vez.
+ *
+ * @param {Request} pedido
+ * @returns {string | null}
+ */
+export function roboQueVisita(pedido) {
+	if (pedido.method !== 'GET') return null;
+	const agente = pedido.headers.get('User-Agent') ?? '';
+	if (NOSSO.test(agente)) return null;
+	const nome = nomeDoRobo(agente);
+	if (!nome || deUmSiteDeRamo(pedido)) return null;
+	return ecraDaNavegacao(pedido) ? nome : null;
+}
+
+/**
+ * O ecrã aberto, se o pedido é a abertura de uma página; senão `null`.
+ * @param {Request} pedido
+ * @returns {string | null}
+ */
+function ecraDaNavegacao(pedido) {
 	const caminho = new URL(pedido.url).pathname;
 
 	// **O `/v1/*` já não passa por aqui, e o contador de "aberturas" morreu com isso.**
@@ -238,18 +277,9 @@ export function oQueFazerNoRamo(pedido, chaveBoa) {
 	return chaveBoa ? 'porta' : 'porta-sem-chave';
 }
 
-/**
- * O que **não** é uma pessoa a abrir o site.
- *
- * O número que o dono quer saber é "quantas pessoas ainda batem no endereço errado", e uma
- * contagem que inclua as verificações feitas com `curl` responde outra pergunta. Já me
- * aconteceu: as seis chamadas que fiz a confirmar que a porta estava de pé teriam entrado
- * no total, e o número diria "ainda há gente" quando era eu.
- *
- * Deliberadamente curto. Não é segurança — ninguém está a tentar inflar isto — é só tirar do
- * caminho o que de certeza não é um telemóvel.
- */
-const NAO_E_GENTE = /curl|wget|bot\b|crawler|spider|headless|python-|node-fetch|monitor/i;
+// O que **não** é uma pessoa a abrir o site é o `nomeDoRobo` do `aparelho.js`. Esta porta teve
+// a sua própria lista até 31/12/2026 — a única que existia, e que os contadores de aparelhos e
+// de ecrãs não usavam. Ver lá o pico que isso custou.
 
 /**
  * O nome do ramo, para a tabela. `testes.hoquei.pages.dev` → `testes`.
@@ -280,7 +310,9 @@ export function ramoDe(anfitriao) {
 function contarNaPorta({ env, waitUntil }, ramo, evento, agente = '') {
 	const bd = env?.DADOS;
 	if (!bd) return;        // sem ligação no ambiente de Preview: a porta funciona sem contar
-	if (!agente || NAO_E_GENTE.test(agente)) return;
+	// O número que o dono quer saber é "quantas pessoas ainda batem no endereço errado", e as
+	// verificações feitas com `curl` respondem outra pergunta.
+	if (nomeDoRobo(agente)) return;
 	waitUntil(
 		(async () => {
 			try {
@@ -379,6 +411,25 @@ export async function onRequest(contexto) {
 
 	const bd = env?.DADOS;
 	const conta = bd ? oQueContar(request) : null;
+	const robo = bd && !conta ? roboQueVisita(request) : null;
+
+	if (bd && robo) {
+		waitUntil(
+			(async () => {
+				try {
+					await bd
+						.prepare(
+							`INSERT INTO robo (dia, nome, n) VALUES (?, ?, 1)
+							 ON CONFLICT (dia, nome) DO UPDATE SET n = n + 1`
+						)
+						.bind(diaDeLisboa(), robo)
+						.run();
+				} catch {
+					// sem a tabela, ou com a base ocupada: perde-se um robô, e a página já saiu
+				}
+			})()
+		);
+	}
 
 	if (bd && conta) {
 		waitUntil(

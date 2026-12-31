@@ -17,6 +17,9 @@ import { onRequestGet as ler } from '../../functions/contagens.js';
  * sempre: um servidor local a mão prova uma vez e não protege o próximo que passar aqui.
  */
 
+const TELEMOVEL =
+	'Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36';
+
 /** Um D1 de mentira que guarda o que lhe mandaram, e nada mais. */
 function d1Falso({ atira = false } = {}) {
 	/** @type {{ sql: string; valores: unknown[] }[]} */
@@ -53,7 +56,10 @@ function contexto(url: string, env: unknown, cabecalhos: Record<string, string> 
 	const esperas: Promise<unknown>[] = [];
 	return {
 		pedido: {
-			request: new Request(`https://hoquei.pages.dev${url}`, { headers: cabecalhos }),
+			// um telemóvel a sério por omissão: sem `User-Agent` é robô desde 31/12/2026
+			request: new Request(`https://hoquei.pages.dev${url}`, {
+				headers: { 'User-Agent': TELEMOVEL, ...cabecalhos }
+			}),
 			env: env as { DADOS?: import('@cloudflare/workers-types').D1Database },
 			next: async () => new Response('ok'),
 			waitUntil: (p: Promise<unknown>) => void esperas.push(p)
@@ -233,12 +239,49 @@ describe('o tipo de aparelho entra na mesma escrita', () => {
 			for (const v of e.valores) expect(String(v)).not.toContain('AppleWebKit');
 	});
 
-	it('sem User-Agent grava `outro` em vez de falhar', async () => {
+	it('sem User-Agent não conta nada, em vez de gravar `outro`', async () => {
+		// Gravava `outro` até 31/12/2026. Todos os browsers mandam o cabeçalho; quem não o manda
+		// é um programa — ver o pico de 29/12 no `nomeDoRobo`.
 		const bd = d1Falso();
-		const { pedido, acabar } = contexto('/contar?novo=0', { DADOS: bd });
-		await contar(pedido);
+		const { pedido, acabar } = contexto('/contar?novo=0', { DADOS: bd }, { 'User-Agent': '' });
+		const r = await contar(pedido);
 		await acabar();
-		const linha = bd.escritas.find((e) => /INSERT INTO aparelho_tipo/.test(e.sql));
-		expect(linha!.valores[1]).toBe('outro');
+		expect(r.status).toBe(204);
+		expect(bd.escritas).toHaveLength(0);
+	});
+});
+
+/**
+ * **O pico de 29/12/2026, no próprio contador.** 925 dos 995 "aparelhos" desse dia eram um
+ * indexador, e as sessões subiram com eles (1 025). Um robô responde 204 como toda a gente —
+ * não se lhe diz nada — e não escreve em tabela nenhuma.
+ */
+describe('o /contar não conta robôs', () => {
+	const BING =
+		'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0 Safari/537.36';
+
+	for (const url of ['/contar?novo=1', '/contar?novo=0', '/contar?sessao=1'])
+		it(`${url} com um robô não escreve`, async () => {
+			const bd = d1Falso();
+			const { pedido, acabar } = contexto(url, { DADOS: bd }, { 'User-Agent': BING });
+			const r = await contar(pedido);
+			await acabar();
+			expect(r.status).toBe(204);
+			expect(bd.escritas).toHaveLength(0);
+		});
+
+	it('e uma página aberta por um robô escreve na tabela robo, não na visita', async () => {
+		const bd = d1Falso();
+		const { pedido, acabar } = contexto(
+			'/jogo/123',
+			{ DADOS: bd },
+			{ 'User-Agent': BING, 'Sec-Fetch-Mode': 'navigate' }
+		);
+		const r = await onRequest(pedido);
+		await acabar();
+		expect(r.status).toBe(200);
+		expect(bd.escritas).toHaveLength(1);
+		expect(bd.escritas[0].sql).toMatch(/INSERT INTO robo .*ON CONFLICT \(dia, nome\) DO UPDATE SET n = n \+ 1/s);
+		expect(bd.escritas[0].valores[1]).toBe('bingbot');
 	});
 });

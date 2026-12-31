@@ -197,8 +197,10 @@
 		<strong>Desde 21 de outubro de 2026 guardamos mais uma coisa: o tipo de aparelho.</strong>
 		Quando o teu telemóvel avisa que abriu a aplicação, lemos o <em>User-Agent</em> — o
 		cabeçalho que todos os browsers mandam a dizer em que sistema correm — e guardamos dele
-		<strong>uma de quatro palavras</strong>: <code>ios</code>, <code>android</code>,
-		<code>computador</code> ou <code>outro</code>. O que fica guardado é uma contagem por dia:
+		<strong>uma de três palavras</strong>: <code>ios</code>, <code>android</code> ou
+		<code>computador</code>. Até 31 de dezembro de 2026 havia uma quarta, <code>outro</code>,
+		para o que não diz em que sistema corre — ver abaixo os robôs. O que fica guardado é uma
+		contagem por dia:
 		<em>"a 21 de outubro, 47 iPhones"</em>. A cadeia do <em>User-Agent</em> em si
 		<strong>não</strong> se guarda, e continua a não haver IP nem identificador nenhum — nada
 		disto liga uma visita a outra.
@@ -206,8 +208,18 @@
 	<p class="nota">
 		Dois avisos sobre esse número, porque um número mal explicado é pior do que nenhum. O
 		<strong>iPad conta como computador</strong>: desde o iPadOS 13 o Safari do iPad
-		anuncia-se como um Mac, e não temos como os distinguir. E <code>outro</code> são
-		televisões, consolas e tudo o que não reconhecemos — não é uma categoria de pessoas.
+		anuncia-se como um Mac, e não temos como os distinguir.
+	</p>
+	<p>
+		<strong>Os robôs não contam como pessoas, e deles guardamos o nome.</strong> Motores de
+		busca e outros programas abrem as páginas sozinhos — a 29 de dezembro de 2026 um deles
+		abriu mais de mil e fez parecer que tinham chegado novecentas pessoas. Desde 31 de
+		dezembro, um pedido que se anuncia como robô (<code>googlebot</code>,
+		<code>bingbot</code>...) ou que não diz em que sistema corre fica fora das contagens
+		acima. O que guardamos dele é <strong>o nome que o próprio programa anuncia</strong> e
+		quantas páginas abriu por dia: <em>"a 29 de dezembro, bingbot, 1 500 páginas"</em>. É o
+		nome de um programa, não diz nada sobre pessoa nenhuma, e a cadeia do
+		<em>User-Agent</em> continua a não se guardar.
 	</p>
 	<p class="nota">
 		Os números ficam guardados <strong>120 dias</strong> e apagam-se sozinhos. São
