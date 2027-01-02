@@ -1357,6 +1357,37 @@ def _ficha_completa(pagina: str, jogo_id: int, *, prova_nome: str, casa: str | N
     return dados, mudou
 
 
+def _merito_com_nomes_do_calendario(ficha: dict, jogo: dict | None) -> list[dict]:
+    """O Mérito de um jogo, com as equipas escritas como o **calendário** as escreve.
+
+    A tabela do Mérito soma por nome, e o nome vem do boletim; a classificação, as páginas de
+    equipa e o aviso de boletim em falta vêm do calendário. Quando a fonte escreve a mesma
+    equipa de duas maneiras, a tabela parte-a em duas. Apanhado a 02/01/2027 pelo teste
+    `semBoletim` do web, que impediu o site de testes de publicar: nos Benjamins Nível I Série A
+    (prova 465) a APL passou a chamar `FSE/AJ SALESIANA A` à `FSE/AJ SALESIANA` a meio da época.
+    Os boletins 10025 e 10029, relidos depois disso, traziam o `A`; os dez anteriores não. A
+    tabela mostrava a mesma equipa com 11 jogos e com 2, e o aviso do jogo sem boletim deixava
+    de nomear o CACO A porque as contas já não batiam.
+
+    **Troca-se por jogo, não por semelhança.** O jogo sabe quem é a casa e quem é a fora nos
+    dois sítios, e é isso que liga um nome ao outro — sem adivinhar que `X` e `X A` são o mesmo
+    clube, que numa série com `X A` e `X B` estaria errado. Sem o jogo no calendário, ou com as
+    duas equipas da ficha com o mesmo nome, fica como a ficha diz.
+    """
+    merito = ficha.get("merito") or []
+    if not jogo:
+        return merito
+    troca = {}
+    if ficha.get("casa") != ficha.get("fora"):
+        for lado in ("casa", "fora"):
+            antes, depois = ficha.get(lado), jogo.get(lado)
+            if antes and depois and antes != depois:
+                troca[antes] = depois
+    if not troca:
+        return merito
+    return [{**m, "equipa": troca.get(m.get("equipa"), m.get("equipa"))} for m in merito]
+
+
 def _escrever_merito(destino: pathlib.Path, prova_id: int, nome: str, fichas: list[dict],
                      agenda_por_id: dict[int, dict]) -> None:
     """O `merito/<id>.json` de uma prova, e o resumo de cada jogo na agenda.
@@ -1378,7 +1409,8 @@ def _escrever_merito(destino: pathlib.Path, prova_id: int, nome: str, fichas: li
         # incompleta nessa medida, e quem a lê tem direito a saber quanto
         "jogos_sem_boletim": len(fichas) - len(com_merito),
         "linhas": [para_dicionario(l) for l in escalonar(
-            m for f in com_merito for m in f["merito"])],
+            m for f in com_merito
+            for m in _merito_com_nomes_do_calendario(f, agenda_por_id.get(f.get("id"))))],
     }, ensure_ascii=False, indent=1))
 
 
