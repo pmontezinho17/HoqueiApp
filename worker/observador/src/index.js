@@ -212,7 +212,7 @@ async function avisar(env, antes, agora, dia) {
 					? `- **os dados têm ${agora.dados_com_minutos} min** e há ${agora.a_decorrer} jogo(s) na janela`
 					: null,
 				'',
-				`Consola: ${env.CONSOLA ?? 'https://hoquei-observador.torneiopa.workers.dev/'}`,
+				`Consola: ${env.CONSOLA ?? 'https://hoquei-observador.ok4sticks.workers.dev/'}`,
 				'',
 				'_Composto pelo `worker/observador` e aberto pelo `aviso.yml`. Fecha-se sozinha_',
 				'_quando voltar a verde._'
@@ -1076,8 +1076,8 @@ export default {
 		const dia = url.searchParams.get('dia') ?? emLisboa().dia;
 
 		// **Só `/api`, desde 09/10/2026: a página saiu daqui.** Vive agora no site, em
-		// `hoquei.pages.dev/consola`, porque o endereço deste Worker carrega o `torneiopa` de
-		// uma aplicação anterior do dono e a Cloudflare dá um subdomínio `workers.dev` por
+		// `hoquei.pages.dev/consola`, porque o endereço deste Worker carregava o `torneiopa` de
+		// uma aplicação anterior do dono (até janeiro de 2027; agora é `ok4sticks`) e a Cloudflare dá um subdomínio `workers.dev` por
 		// conta. O que fica aqui é tudo o que é medição; o que foi para lá é só desenho.
 		//
 		// Devolve a consola inteira numa resposta, e não só o relatório. A alternativa era a
