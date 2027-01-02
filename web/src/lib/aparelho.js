@@ -75,3 +75,82 @@ export function tipoDeAparelho(ua) {
 	if (/windows|macintosh|mac os x|cros|x11|linux/.test(s)) return 'computador';
 	return 'outro';
 }
+
+/**
+ * **Se isto é um robô, o nome que ele dá a si próprio; se é uma pessoa, `null`.**
+ *
+ * ## Porque é que isto existe
+ *
+ * A 29/12/2026 a consola disse **995 aparelhos, 940 pela primeira vez** — o normal destes dias
+ * eram 70 a 76. O dono viu *"quase 1000 novas pessoas"*. Não eram: **925 eram `outro`**, todos
+ * novos, uma sessão cada, 864 deles entre a 01:00 e as 04:00, e 1 534 páginas de jogo abertas
+ * uma vez cada. No dia 28 tinha havido uma primeira leva, às 22:00: 129 `outro` e 100
+ * "computadores" contra 1 a 6 num dia normal. Gente real nesses dois dias: os ~70 de sempre.
+ * Um indexador a percorrer o site, com o JavaScript a correr e a memória limpa a cada página.
+ *
+ * Os contadores só excluíam os **nossos** agentes. Havia uma lista de "não é gente" no
+ * `_middleware.js`, mas só servia a porta dos sites de ramo. Esta função é essa lista, num
+ * sítio só, e os três contadores — aparelhos, sessões e ecrãs — passam a usá-la.
+ *
+ * ## As duas regras
+ *
+ * 1. **Anuncia-se como robô**: `Googlebot`, `bingbot`, `GPTBot`, `ClaudeBot`, `AhrefsBot`,
+ *    `HeadlessChrome`, `curl`... Guarda-se esse nome, que é o de um programa e não o de uma
+ *    pessoa.
+ * 2. **Não diz em que sistema corre.** Todos os browsers de pessoas dizem iPhone, Android,
+ *    Windows, Mac ou Linux; o que fica em `outro` não é um telemóvel. Medido em 66 dias de
+ *    contador: **1 056 `outro`, dos quais 1 054 a 28 e 29/12**. O preço de deixar de os contar
+ *    como gente é, portanto, perto de zero — duas visitas em dois meses, que podiam ser uma
+ *    consola ou uma televisão.
+ *
+ * `cubot` fica de fora da regra 1 de propósito: é uma marca de telemóveis Android, e o modelo
+ * aparece no `User-Agent` (`Android 10; CUBOT X30`).
+ *
+ * Não é segurança: um robô que se disfarce de iPhone passa. É só não contar como pessoa o que
+ * de certeza não é.
+ *
+ * @param {string | null | undefined} ua
+ * @returns {string | null}
+ */
+export function nomeDoRobo(ua) {
+	const s = (ua ?? '').trim();
+	if (!s) return 'sem-user-agent';
+	const baixo = s.toLowerCase();
+
+	const anunciado = baixo.match(/([a-z][a-z0-9_-]*?(?:bot|crawler|spider|slurp))(?![a-z])/);
+	if (anunciado && anunciado[1] !== 'cubot') return limparNome(anunciado[1]);
+
+	// estes trazem um sistema no `User-Agent` e por isso não caem na regra 2
+	const conhecido = baixo.match(
+		/(headlesschrome|phantomjs|lighthouse|python-[a-z]+|node-fetch|curl|wget|[a-z-]*monitor[a-z-]*)/
+	);
+	if (conhecido) return limparNome(conhecido[1]);
+
+	if (tipoDeAparelho(s) === 'outro') return limparNome(produtoDe(baixo));
+	return null;
+}
+
+/**
+ * O nome de quem não se anunciou: o que vem depois de `compatible;`, senão o primeiro item
+ * entre parênteses de um `Mozilla/5.0 (...)`, senão o primeiro produto. `Mozilla` sozinho não
+ * diz nada — todos os browsers o dizem desde os anos 90.
+ *
+ * @param {string} baixo
+ */
+function produtoDe(baixo) {
+	const compativel = baixo.match(/compatible;\s*([^;/)\s]+)/);
+	if (compativel) return compativel[1];
+	const parenteses = baixo.match(/^mozilla\/[\d.]+\s*\(([^;)]+)/);
+	if (parenteses) return parenteses[1];
+	return baixo.split(/[/\s;(]/)[0];
+}
+
+/**
+ * Cortado e limpo porque entra numa chave primária e vem de fora: um `User-Agent` inventado
+ * não pode escrever uma chave de 2 KB nem caracteres que estraguem a consola.
+ *
+ * @param {string} nome
+ */
+function limparNome(nome) {
+	return nome.replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'desconhecido';
+}

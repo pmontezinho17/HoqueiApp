@@ -287,8 +287,36 @@ async function lerPeriodo(env, params) {
 		const ent = {};
 		for (const r of aparelhos.results ?? []) ent[r.dia] = { aparelhos: r.total, novos: r.novos };
 		for (const r of tipos.results ?? []) (ent[r.dia] ??= {})[r.tipo] = r.n;
-		return { ...periodoPedido(params, hoje, primeiro), primeiro, ent };
+		const periodo = { ...periodoPedido(params, hoje, primeiro), primeiro, ent };
+		return { ...periodo, robos: await lerRobos(env.DADOS, periodo.de, periodo.ate) };
 	} catch {
 		return null;
+	}
+}
+
+/**
+ * Os robôs do período, os que mais páginas abriram primeiro. Ver a tabela `robo` no
+ * `dados/esquema.sql`.
+ *
+ * **Fora da `batch` de cima, de propósito.** A tabela nasceu a 31/12/2026 e tem de ser criada
+ * à mão nas duas bases; se o código chegar primeiro, uma `batch` com ela lá dentro falhava
+ * inteira e a consola perdia o gráfico dos aparelhos por causa de uma linha de robôs.
+ *
+ * @param {import("@cloudflare/workers-types").D1Database} bd
+ * @param {string} de
+ * @param {string} ate
+ * @returns {Promise<{ nome: string, n: number }[]>}
+ */
+async function lerRobos(bd, de, ate) {
+	try {
+		const r = await bd
+			.prepare(
+				'SELECT nome, SUM(n) AS n FROM robo WHERE dia BETWEEN ? AND ? GROUP BY nome ORDER BY n DESC LIMIT 8'
+			)
+			.bind(de, ate)
+			.all();
+		return /** @type {{ nome: string, n: number }[]} */ (r.results ?? []);
+	} catch {
+		return [];
 	}
 }

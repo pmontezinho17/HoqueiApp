@@ -2214,6 +2214,36 @@ de custo, sem margem — um `.com` ronda os 10,50 USD/ano. Os `.tk`/`.ml` do Fre
 ser registados; grátis a sério só restam subdomínios de terceiros como `eu.org`, com aprovação
 lenta e um nome que ninguém diz ao telefone num pavilhão.
 
+### P11.5 — o pico de 28 e 29/12/2026 era um robô, e os contadores passam a separá-los
+
+A consola disse **995 aparelhos, 940 pela primeira vez** a 29/12; o dono viu *"quase 1000 novas
+pessoas"*. Lido na D1 de produção a 30/12: **925 eram `outro`**, todos novos, uma sessão cada,
+864 entre a 01:00 e as 04:00, com 1 534 páginas de jogo abertas. A 28/12, às 22:00, uma primeira
+leva: 129 `outro` e 100 "computadores" (o normal são 1 a 6). Gente real nos dois dias: os ~70 de
+sempre — Android 33 e 37, iPhone 31 e 33. A APL não sentiu nada (77 pedidos a 29/12, o normal):
+a app não fala com a fonte, e um robô a percorrê-la também não.
+
+**Não se soube que robô foi.** O `User-Agent` não se guarda, os registos das Pages Functions só se
+vêem em directo e as métricas do painel são totais. O perfil é o de um indexador que corre o
+JavaScript (cada página uma vez, memória limpa); o `bingbot` encaixa, porque não diz o sistema e
+cai em `outro`, mas é hipótese.
+
+**O que mudou a 31/12/2026, a pedido do dono:** o `nomeDoRobo` (`web/src/lib/aparelho.js`) decide
+o que é robô — anuncia-se como tal, ou não diz em que sistema corre — e os três contadores
+(aparelhos, sessões, ecrãs) deixam-no de fora. As páginas que um robô abre contam-se na tabela
+nova `robo`, pelo nome que ele dá a si próprio, e a consola mostra-os por baixo das barras. A
+`/privacidade` diz isto no mesmo commit. Os números de 28 e 29/12 ficam como estão na base.
+
+**Cuidados de segurança na Cloudflare, avaliados no mesmo dia:** no `pages.dev` só corre o
+Browser Integrity Check, que não se desliga e não trava um indexador bem comportado. WAF, limites
+por IP, Bot Fight Mode e o bloqueio de bots de IA são do domínio, e o `pages.dev` não é nosso —
+exigem um domínio próprio. O Access fecharia a app a toda a gente. Ficou por decidir o
+`robots.txt` contra os crawlers de IA.
+
+**Falta um passo à mão antes de ir a produção:** criar a tabela `robo` na `ok4sticks-dados`
+(`dados/esquema.sql`). Na de testes já existe, desde 31/12. Sem ela o código não parte — perde a
+linha dos robôs e mais nada.
+
 ### P11.9 — o que estava no ⋮, e onde ficou
 
 O ⋮ era um link directo para `/mais`, e `/mais` tinha cinco blocos: ficha técnica dos dados,

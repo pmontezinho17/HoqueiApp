@@ -78,7 +78,8 @@
  * O período da vista de utilizadores, lido da base de dados pela Function — ver `periodo.js`.
  * `null` quando não houve base de dados, e aí ficam os sete dias do observador.
  * @typedef {{ de: string, ate: string, atalho: string | null, primeiro: string | null,
- *             ent: Record<string, Record<string, number>> }} Periodo
+ *             ent: Record<string, Record<string, number>>,
+ *             robos?: { nome: string, n: number }[] }} Periodo
  */
 
 import { ATALHOS, diasEntre, resumoDoPeriodo } from './periodo.js';
@@ -572,6 +573,21 @@ function resumoHtml(r) {
     <b>${r.novos}</b> pela primeira vez · média <b>${r.media}</b> por dia${
 		r.pico ? ` · o dia mais forte foi ${esc(diaCurto(r.pico.dia))}, com <b>${r.pico.aparelhos}</b>` : ''
 	}</p>${tipos}`;
+}
+
+/**
+ * Os robôs do período, numa linha. **Não entram em nenhum número acima** — desde 31/12/2026 o
+ * contador deixa-os de fora, e esta linha existe para que um pico como o de 29/12 se explique
+ * olhando para a consola, em vez de ficar sem resposta. Páginas e não aparelhos: um robô não
+ * tem aparelho, e cada página que pede conta uma.
+ *
+ * @param {{ nome: string, n: number }[]} robos
+ */
+export function robosHtml(robos) {
+	return `
+    <p class="vazio">Robôs no período, fora destes números — páginas abertas: ${robos
+		.map((r) => `${esc(r.nome)} <b>${r.n}</b>`)
+		.join(' · ')}.</p>`;
 }
 
 /** @param {{ dia: string, semDados: boolean, aparelhos: number, novos: number,
@@ -1466,7 +1482,7 @@ export function pagina({
       aparelho de hoje é o mesmo de ontem.${
 			serie.length > comDados.length ? ' Travessão = anterior a este contador.' : ''
 		}
-    </p>
+    </p>${periodo?.robos?.length ? robosHtml(periodo.robos) : ''}
   </section>`
 	}
 </div>

@@ -309,11 +309,31 @@ CREATE TABLE IF NOT EXISTS porta (
 --
 --   tipo   'ios' | 'android' | 'computador' | 'outro'   — ver `web/src/lib/aparelho.ts`
 --
--- O `outro` não é lixo: são televisões, consolas e robôs que executem JavaScript. Se crescer, é
--- sinal de que a lista de padrões envelheceu.
+-- O `outro` deixou de se escrever a 31/12/2026: o que não diz em que sistema corre passou a
+-- contar como robô, na tabela `robo` abaixo. Medido nesse dia: dos 1 056 `outro` em 66 dias,
+-- 1 054 eram o indexador de 28 e 29/12. As linhas antigas ficam como estão.
 CREATE TABLE IF NOT EXISTS aparelho_tipo (
   dia  TEXT NOT NULL,
   tipo TEXT NOT NULL,
   n    INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (dia, tipo)
+);
+
+
+-- Que robôs abriram páginas, por dia, com o nome que eles próprios anunciam: `bingbot`,
+-- `googlebot`, `gptbot`. Pedido pelo dono a 31/12/2026, depois de um indexador ter feito de
+-- ~70 aparelhos 995 a 29/12 sem se conseguir saber qual — o `User-Agent` não se guarda e os
+-- registos das Pages Functions não ficam.
+--
+-- **Não é sobre pessoas.** Só entra aqui quem o `nomeDoRobo` (`web/src/lib/aparelho.js`) diz
+-- que não é um browser de pessoa; para esses o que se guarda continua a ser o rótulo do
+-- `aparelho_tipo`. O nome é cortado a 40 caracteres e limpo, porque vem de fora e entra numa
+-- chave primária. Quem escreve é o `_middleware.js`, uma linha por página pedida.
+--
+-- Tabela nova, pela mesma razão do `aparelho_tipo`: cria-se nas duas bases sem tocar em nada.
+CREATE TABLE IF NOT EXISTS robo (
+  dia  TEXT NOT NULL,
+  nome TEXT NOT NULL,
+  n    INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (dia, nome)
 );

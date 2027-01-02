@@ -170,6 +170,12 @@ export const NOVIDADES: Novidade[] = [
 				texto:
 					'Por baixo dos dias há agora um botão por liga — Todos, APL, Placard, Feminino, 2.ª e 3.ª Divisão e Sub-23 —, cada um com quantos jogos tem nesse dia. Ao lado escolhes o escalão na APL, ou a zona numa liga nacional.'
 			},
+			{
+				tipo: 'corrigido',
+				titulo: '🤖 Os robôs já não contam como pessoas',
+				texto:
+					'No fim de dezembro um motor de busca abriu mais de mil páginas da app numa noite e fez parecer que tinham chegado novecentas pessoas. Agora os programas que se anunciam como robôs, ou que não dizem em que aparelho correm, ficam fora das contagens. Deles guardamos só o nome que o próprio programa anuncia, e a página de privacidade explica-o.'
+			},
 		]
 	},
 	{

@@ -1,9 +1,16 @@
 import { describe, expect, it } from 'vitest';
 // JavaScript puro e tipado por JSDoc: é o próprio ficheiro que corre na Cloudflare
-import { AMOSTRA, ecraDe, oQueContar } from '../../functions/_middleware.js';
+import { AMOSTRA, ecraDe, oQueContar, roboQueVisita } from '../../functions/_middleware.js';
 
+// Um telemóvel a sério por omissão: desde 31/12/2026 um pedido sem `User-Agent` é um robô e
+// não conta — ver o `nomeDoRobo` no `aparelho.js`.
+const TELEMOVEL =
+	'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148';
 const pedido = (url: string, cabecalhos: Record<string, string> = {}, method = 'GET') =>
-	new Request(`https://hoquei.pages.dev${url}`, { method, headers: cabecalhos });
+	new Request(`https://hoquei.pages.dev${url}`, {
+		method,
+		headers: { 'User-Agent': TELEMOVEL, ...cabecalhos }
+	});
 
 const navegacao = (url: string) => pedido(url, { 'Sec-Fetch-Mode': 'navigate' });
 
@@ -105,15 +112,24 @@ describe('os nossos próprios agentes não contam', () => {
 
 	it('um telemóvel a sério continua a contar', () => {
 		expect(nosso('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)')).toBe('/clube');
-		// e sem User-Agent nenhum também conta: não se presume que seja nosso
-		expect(nosso('')).toBe('/clube');
+		// Sem User-Agent nenhum contava até 31/12/2026 — "não se presume que seja nosso". Não é
+		// nosso, mas também não é um browser: todos o mandam. Passou a ser um robô.
+		expect(nosso('')).toBe(null);
 	});
 
 	it('o prefixo é o que manda, e não o nome inteiro', () => {
 		// um agente nosso que ainda não exista, com o mesmo prefixo, já fica de fora
 		expect(nosso('hoqueiAPP-qualquer-coisa-nova/9')).toBe(null);
-		// e um agente de fora que mencione o nome no fim não é nosso
-		expect(nosso('AlgumBot/1.0 (compatible; hoqueiAPP)')).toBe('/clube');
+		// e um agente de fora que mencione o nome no fim não é nosso — e desde 31/12/2026 também
+		// não conta, mas por ser robô, o que se vê no `roboQueVisita`
+		expect(nosso('AlgumBot/1.0 (compatible; hoqueiAPP)')).toBe(null);
+		expect(
+			roboQueVisita(
+				new Request('https://hoquei.pages.dev/clube', {
+					headers: { 'User-Agent': 'AlgumBot/1.0 (compatible; hoqueiAPP)', 'Sec-Fetch-Mode': 'navigate' }
+				})
+			)
+		).toBe('algumbot');
 	});
 
 	it('as navegações de um agente nosso também não contam', () => {
@@ -147,5 +163,54 @@ describe('os caminhos que não são a aplicação', () => {
 		// nasceu a 09/10 e ficou de fora da lista nesse dia: ia tudo para "outros"
 		expect(ecraDe('/ajuda')).toBe('/ajuda');
 		expect(oQueContar(navegacao('/ajuda'))).toBe('/ajuda');
+	});
+});
+
+/**
+ * **O pico de 28 e 29/12/2026.** A consola disse 995 aparelhos, 940 novos; eram ~70 pessoas e
+ * um indexador: 925 `outro`, todos novos, 1 534 páginas de jogo. Os robôs deixam de contar
+ * como ecrãs e passam a contar-se à parte, pelo nome que dão a si próprios.
+ */
+describe('os robôs não contam como ecrãs, e ficam com o nome', () => {
+	const de = (ua: string, url = '/jogo/123') =>
+		new Request(`https://hoquei.pages.dev${url}`, {
+			headers: { 'User-Agent': ua, 'Sec-Fetch-Mode': 'navigate' }
+		});
+	const BING =
+		'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0 Safari/537.36';
+	const GOOGLE =
+		'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
+
+	it('um robô que se anuncia não abre ecrã nenhum, mas fica registado', () => {
+		expect(oQueContar(de(BING))).toBe(null);
+		expect(roboQueVisita(de(BING))).toBe('bingbot');
+		// o Googlebot diz que é Android; sem a regra do nome, contava como telemóvel
+		expect(oQueContar(de(GOOGLE))).toBe(null);
+		expect(roboQueVisita(de(GOOGLE))).toBe('googlebot');
+	});
+
+	it('o que não diz em que sistema corre também é robô', () => {
+		expect(oQueContar(de('SomeCrawlerish/1.0'))).toBe(null);
+		expect(roboQueVisita(de('Mozilla/5.0 (compatible; Qualquer/1.0)'))).toBe('qualquer');
+	});
+
+	it('uma pessoa conta como ecrã e não como robô', () => {
+		expect(oQueContar(de(TELEMOVEL))).toBe('/jogo');
+		expect(roboQueVisita(de(TELEMOVEL))).toBe(null);
+	});
+
+	it('só páginas: um robô a pedir dados ou a consola não se regista', () => {
+		expect(roboQueVisita(de(BING, '/consola'))).toBe(null);
+		expect(
+			roboQueVisita(
+				new Request('https://hoquei.pages.dev/v1/aplisboa/2026-27/agenda.json', {
+					headers: { 'User-Agent': BING }
+				})
+			)
+		).toBe(null);
+	});
+
+	it('os nossos agentes não são robôs de fora: não se registam', () => {
+		expect(roboQueVisita(de('hoqueiAPP-observador/1.0 (+https://hoquei.pages.dev)'))).toBe(null);
 	});
 });

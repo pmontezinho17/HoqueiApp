@@ -104,9 +104,16 @@ describe('a política de privacidade declara os cabeçalhos que lemos', () => {
 		expect(pagina).toMatch(/User-Agent/);
 	});
 
-	it('e diz o que guarda dele: um de quatro rótulos, não a cadeia', () => {
-		for (const palavra of ['ios', 'android', 'computador', 'outro'])
+	it('e diz o que guarda dele: um de três rótulos, ou o nome de um robô, não a cadeia', () => {
+		for (const palavra of ['ios', 'android', 'computador'])
 			expect(pagina.toLowerCase()).toContain(palavra);
+		// desde 31/12/2026 o contador guarda o nome que um robô dá a si próprio — ver a tabela
+		// `robo` no `dados/esquema.sql`; se o código o escreve, a página tem de o dizer
+		const middleware = readFileSync(
+			new URL('../../functions/_middleware.js', import.meta.url),
+			'utf-8'
+		);
+		if (/INSERT INTO robo/.test(middleware)) expect(pagina).toMatch(/nome que o próprio programa anuncia/);
 		// a promessa que distingue isto de rastreio: a cadeia não fica
 		expect(pagina).toMatch(/não<\/strong>\s*se guarda|não.{0,20}se guarda/s);
 	});

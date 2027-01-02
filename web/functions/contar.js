@@ -1,4 +1,4 @@
-import { tipoDeAparelho } from '../src/lib/aparelho.js';
+import { nomeDoRobo, tipoDeAparelho } from '../src/lib/aparelho.js';
 
 /**
  * O contador de aparelhos distintos por dia.
@@ -90,6 +90,11 @@ export async function onRequestGet({ request, env, waitUntil }) {
 	// pode é ficar registada como gente. Ver o `NOSSO` acima.
 	const agente = request.headers.get('User-Agent') ?? '';
 	if (NOSSO.test(agente)) return resposta;
+	// **Nem robôs**, desde 31/12/2026: a 29/12 um indexador fez de 70 aparelhos 995 — ver o
+	// `nomeDoRobo`. Antes das sessões, porque também as inflacionava (1 025 nesse dia). O nome
+	// dele não se guarda aqui: guarda-o o `_middleware.js`, que vê a página que o robô pediu,
+	// e contá-lo nos dois sítios era contá-lo duas vezes.
+	if (nomeDoRobo(agente)) return resposta;
 
 	const parametros = new URL(request.url).searchParams;
 
