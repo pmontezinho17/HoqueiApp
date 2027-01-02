@@ -187,7 +187,7 @@ crypto.subtle.timingSafeEqual ??= (a, b) => a.byteLength === b.byteLength && a.e
 {
 	const env = { CHAVE_RONDAS: 'segredo' };
 	const de = (endereco, cabecalhos = {}) => new Request(endereco, { headers: cabecalhos });
-	const fora = 'https://hoquei-observador.torneiopa.workers.dev/verificar-aviso';
+	const fora = 'https://hoquei-observador.ok4sticks.workers.dev/verificar-aviso';
 
 	assert.strictEqual(await podeAgir(de('https://observador/observar'), env), true,
 		'a ligação de serviço do relógio entra sem chave');

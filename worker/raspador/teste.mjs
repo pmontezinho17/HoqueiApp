@@ -72,7 +72,7 @@ await t('no DEV o ao vivo segue só os jogos escolhidos, a meio ritmo, e leva a 
   const a = TAREFAS.aovivo.ambiente({ ...DEV, CHAVE: 'k' });
   assert.equal(a.CHAVE, 'k');
   assert.equal(a.R2_BALDE, 'ok4sticks-dados-testes');
-  assert.equal(a.WORKER, 'https://ok4sticks-raspador-dev.torneiopa.workers.dev');
+  assert.equal(a.WORKER, 'https://ok4sticks-raspador-dev.ok4sticks.workers.dev');
   // horas de vida, e não os 30 min do ensaio
   assert.ok(TAREFAS.aovivo.tecto >= 5 * 3600 && TAREFAS.ensaio.tecto <= 1800);
 });
@@ -175,7 +175,7 @@ await t('em produção: o balde de produção, a origem producao, todos os jogos
   const a = TAREFAS.aovivo.ambiente({ ...PRODUCAO, CHAVE: 'k' });
   assert.equal(a.R2_BALDE, 'ok4sticks-dados');
   assert.equal(a.ORIGEM_RONDA, 'producao');
-  assert.equal(a.WORKER, 'https://ok4sticks-raspador.torneiopa.workers.dev');
+  assert.equal(a.WORKER, 'https://ok4sticks-raspador.ok4sticks.workers.dev');
   const c = TAREFAS.aovivo.comando({ jogos: [7], rondas: true }, PRODUCAO);
   assert.deepEqual(c.slice(-5), ['7', '--intervalo', '1', '--todos', '--rondas']);
   assert.equal(TAREFAS.ronda.ambiente(PRODUCAO).R2_BALDE, 'ok4sticks-dados');

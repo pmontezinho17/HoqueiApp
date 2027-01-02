@@ -3,7 +3,7 @@
  *
  * ## Porque é que mudou de casa
  *
- * Esteve no Worker observador, cujo endereço é `…torneiopa.workers.dev`. O `torneiopa` é o
+ * Esteve no Worker observador, cujo endereço era `…torneiopa.workers.dev` até janeiro de 2027. O `torneiopa` era o
  * subdomínio de uma aplicação anterior do dono, e a Cloudflare dá **um** subdomínio
  * `workers.dev` por conta — não um por projecto. As saídas reais eram uma segunda conta, que
  * partia as ligações por elas serem por conta, ou um domínio próprio, que está adiado
@@ -43,7 +43,7 @@
  */
 
 /** O endereço do `/api`. Em `vars` para não ficar escrito em dois sítios quando mudar. */
-const OBSERVADOR = 'https://hoquei-observador.torneiopa.workers.dev';
+const OBSERVADOR = 'https://hoquei-observador.ok4sticks.workers.dev';
 
 /** Onde o browser guarda a chave da consola. Enumerada na `/privacidade`. */
 const GUARDADA = 'ok4sticks:consola:chave';

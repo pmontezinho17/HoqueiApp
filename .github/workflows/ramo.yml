@@ -217,7 +217,7 @@ jobs:
         # pedidos do botão pesam-lhe tanto como os outros. Aparecem à parte, como "botão do
         # site de testes" — ver `registo.py`.
         env:
-          OBSERVADOR: https://hoquei-observador.torneiopa.workers.dev
+          OBSERVADOR: https://hoquei-observador.ok4sticks.workers.dev
           CHAVE_RONDAS: ${{ secrets.CHAVE_RONDAS }}
           ORIGEM_RONDA: testes
         run: |

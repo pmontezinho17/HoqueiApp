@@ -63,11 +63,11 @@ const BASE = { PATH: '/usr/local/bin:/usr/bin:/bin', LANG: 'C.UTF-8', HOME: '/tm
 export const AMBIENTES = {
   dev: {
     R2_BALDE: 'ok4sticks-dados-testes', ORIGEM_RONDA: 'testes', intervalo: 2, todos: false,
-    ENDERECO: 'https://ok4sticks-raspador-dev.torneiopa.workers.dev',
+    ENDERECO: 'https://ok4sticks-raspador-dev.ok4sticks.workers.dev',
   },
   producao: {
     R2_BALDE: 'ok4sticks-dados', ORIGEM_RONDA: 'producao', intervalo: 1, todos: true,
-    ENDERECO: 'https://ok4sticks-raspador.torneiopa.workers.dev',
+    ENDERECO: 'https://ok4sticks-raspador.ok4sticks.workers.dev',
   },
 };
 
@@ -85,7 +85,7 @@ const DA_FONTE = (env) => {
     ...BASE,
     R2_CONTA: env.R2_CONTA, R2_CHAVE_ID: env.R2_CHAVE_ID, R2_CHAVE_SEGREDO: env.R2_CHAVE_SEGREDO,
     R2_BALDE: a.R2_BALDE,
-    OBSERVADOR: 'https://hoquei-observador.torneiopa.workers.dev',
+    OBSERVADOR: 'https://hoquei-observador.ok4sticks.workers.dev',
     CHAVE_RONDAS: env.CHAVE_RONDAS, ORIGEM_RONDA: a.ORIGEM_RONDA,
   };
 };

@@ -68,7 +68,7 @@ jobs:
       - name: O relógio publicado responde
         run: |
           set -euo pipefail
-          resposta=$(curl -sS --max-time 20 "https://hoquei-relogio.torneiopa.workers.dev/?producao")
+          resposta=$(curl -sS --max-time 20 "https://hoquei-relogio.ok4sticks.workers.dev/?producao")
           echo "$resposta"
           echo "$resposta" | grep -q '"sonda"' || {
             echo "::error::o relógio publicado não respondeu à sonda — ver a resposta acima"

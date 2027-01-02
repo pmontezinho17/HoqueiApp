@@ -2,8 +2,8 @@
  * A consola, desenhada para um ecrã de PC.
  *
  * **Vive no `web/` e é servida pelo site**, em `hoquei.pages.dev/consola`, desde 09/10/2026.
- * Esteve no Worker observador até aí, e o endereço dele é `…torneiopa.workers.dev` — o
- * `torneiopa` é o subdomínio de uma aplicação anterior do dono, e a Cloudflare dá **um**
+ * Esteve no Worker observador até aí, e o endereço dele era `…torneiopa.workers.dev` — o
+ * `torneiopa` era o subdomínio de uma aplicação anterior do dono, até janeiro de 2027, e a Cloudflare dá **um**
  * subdomínio `workers.dev` por conta, não um por projecto. Em vez de uma segunda conta — que
  * partia as ligações, porque elas são por conta — a página mudou de casa.
  *

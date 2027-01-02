@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 30
     env:
       TEM_CHAVES: ${{ secrets.CLOUDFLARE_TOKEN_CONTENTOR != '' && secrets.CHAVE_CONTENTOR_PRODUCAO != '' && secrets.R2_CHAVE_ID != '' }}
-      ENDERECO: https://ok4sticks-raspador.torneiopa.workers.dev
+      ENDERECO: https://ok4sticks-raspador.ok4sticks.workers.dev
     steps:
       - name: Os segredos existem
         if: env.TEM_CHAVES != 'true'

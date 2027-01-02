@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      ENDERECO: https://ok4sticks-raspador-dev.torneiopa.workers.dev
+      ENDERECO: https://ok4sticks-raspador-dev.ok4sticks.workers.dev
       # os valores escritos no botão entram por variáveis e nunca dentro do `run`: um `${{ }}`
       # no meio do shell deixava um texto escrito no campo correr como comando
       ACCAO: ${{ inputs.accao }}
