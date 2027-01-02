@@ -242,7 +242,7 @@ jobs:
         if: steps.origem.outputs.pede == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          ENDERECO: https://ok4sticks-raspador.torneiopa.workers.dev
+          ENDERECO: https://ok4sticks-raspador.ok4sticks.workers.dev
           CHAVE: ${{ secrets.CHAVE_CONTENTOR_PRODUCAO }}
         run: |
           set -euo pipefail
@@ -290,7 +290,7 @@ jobs:
         # pedidos do botão pesam-lhe tanto como os outros. Aparecem à parte, como "botão do
         # site de testes" — ver `registo.py`.
         env:
-          OBSERVADOR: https://hoquei-observador.torneiopa.workers.dev
+          OBSERVADOR: https://hoquei-observador.ok4sticks.workers.dev
           CHAVE_RONDAS: ${{ secrets.CHAVE_RONDAS }}
           ORIGEM_RONDA: testes
         run: |
@@ -311,7 +311,7 @@ jobs:
         if: steps.origem.outputs.pede == 'true' && steps.origem.outputs.fonte == 'fpp'
         working-directory: scraper
         env:
-          OBSERVADOR: https://hoquei-observador.torneiopa.workers.dev
+          OBSERVADOR: https://hoquei-observador.ok4sticks.workers.dev
           CHAVE_RONDAS: ${{ secrets.CHAVE_RONDAS }}
           ORIGEM_RONDA: testes
         run: >-
@@ -357,7 +357,7 @@ jobs:
           CHAVE: ${{ secrets.CHAVE_CONTENTOR }}
         run: |
           e=$(curl -sS --max-time 20 -H "Authorization: Bearer $CHAVE" \
-            https://ok4sticks-raspador-dev.torneiopa.workers.dev/estado || true)
+            https://ok4sticks-raspador-dev.ok4sticks.workers.dev/estado || true)
           case "$e" in
             *'"estado":"a correr"'*)
               echo "::warning::O contentor está a escrever no balde: os dados ficam como ele os deixou, e publica-se só o código."
@@ -457,7 +457,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           GH_TOKEN: ${{ github.token }}
-          OBSERVADOR: https://hoquei-observador.torneiopa.workers.dev
+          OBSERVADOR: https://hoquei-observador.ok4sticks.workers.dev
           CHAVE_RONDAS: ${{ secrets.CHAVE_RONDAS }}
           ORIGEM_RONDA: testes
           MINUTOS: 320

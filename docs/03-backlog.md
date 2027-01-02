@@ -1646,6 +1646,16 @@ o `torneiopa` é o subdomínio de uma aplicação anterior do dono. A Cloudflare
 subdomínio `workers.dev` por conta, não um por projecto. As saídas eram uma segunda conta — que
 partia as ligações, porque elas são por conta — ou um domínio próprio, adiado (B9.27).
 
+**Em janeiro de 2027 o subdomínio da conta passou de `torneiopa` a `ok4sticks`**, a pedido do
+dono: os Workers de todos os projectos estavam debaixo do nome do torneio. A app não é
+afectada — no telemóvel nunca se fala com um `workers.dev`, só com o `hoquei.pages.dev` —, mas o
+ciclo ao vivo, os dados, o observador, o relógio e a consola sim, e o nome estava escrito em 20
+ficheiros. A troca foi num dia sem jogos, por esta ordem: a troca no painel, o merge dos dois PRs
+(`dev` e `main`, as mesmas linhas, porque os workflows agendados correm do `main`) e a
+republicação dos dois raspadores, porque o contentor chama o Worker pelo endereço que o
+`regras.js` lhe passa. O `subdominio-workers.test.ts` recusa qualquer outro subdomínio num
+ficheiro novo. Os endereços antigos citados neste backlog ficam como estavam: são registo.
+
 ### Como ficou dividido, e porquê
 
 | onde | o que |

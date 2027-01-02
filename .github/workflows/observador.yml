@@ -58,7 +58,7 @@ jobs:
       - name: O observador publicado responde
         run: |
           set -euo pipefail
-          base=https://hoquei-observador.torneiopa.workers.dev
+          base=https://hoquei-observador.ok4sticks.workers.dev
           curl -sS --max-time 20 "$base/" | grep -q '"contagem"' || {
             echo "::error::o /api não traz o campo contagem — o observador publicado é o antigo"
             exit 1

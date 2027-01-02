@@ -73,7 +73,7 @@ jobs:
           R2_CHAVE_SEGREDO: ${{ secrets.R2_CHAVE_SEGREDO }}
           R2_BALDE: ok4sticks-dados
           # Quem este ciclo acorda a cada ronda, além de publicar — ver o fim do `aovivo.sh`.
-          OBSERVADOR: https://hoquei-observador.torneiopa.workers.dev
+          OBSERVADOR: https://hoquei-observador.ok4sticks.workers.dev
           # e a quem cada ronda diz o que pediu à APL, mesmo sem golos — ver `registo.py`
           CHAVE_RONDAS: ${{ secrets.CHAVE_RONDAS }}
           ORIGEM_RONDA: aovivo
