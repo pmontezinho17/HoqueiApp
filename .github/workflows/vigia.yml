@@ -36,7 +36,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  OBSERVADOR: https://hoquei-observador.torneiopa.workers.dev
+  OBSERVADOR: https://hoquei-observador.ok4sticks.workers.dev
   # Acima disto o silêncio é avaria. O relógio acorda o observador de dez em dez minutos, e o
   # ciclo ao vivo de trinta em trinta segundos: vinte minutos são duas firadas perdidas.
   LIMITE_MIN: 20

@@ -311,7 +311,7 @@ jobs:
         # Quem pede à APL di-lo ao observador, publique ou não — ver `scraper/src/hoquei/
         # registo.py` e o B9.31. Sem o segredo, o raspador não envia nada e corre igual.
         env:
-          OBSERVADOR: https://hoquei-observador.torneiopa.workers.dev
+          OBSERVADOR: https://hoquei-observador.ok4sticks.workers.dev
           CHAVE_RONDAS: ${{ secrets.CHAVE_RONDAS }}
           ORIGEM_RONDA: producao
         # O `--rever-boletins` só na ronda das 00:30: volta a pedir, uma vez por dia, os jogos
@@ -352,7 +352,7 @@ jobs:
         continue-on-error: true
         working-directory: scraper
         env:
-          OBSERVADOR: https://hoquei-observador.torneiopa.workers.dev
+          OBSERVADOR: https://hoquei-observador.ok4sticks.workers.dev
           CHAVE_RONDAS: ${{ secrets.CHAVE_RONDAS }}
           ORIGEM_RONDA: producao
         run: >-

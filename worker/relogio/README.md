@@ -157,7 +157,7 @@ nada:
 Para provar que o token tem permissão para lançar workflows, **sem lançar nenhum**:
 
 ```bash
-curl -s "https://hoquei-relogio.torneiopa.workers.dev/?verificar" | python3 -m json.tool
+curl -s "https://hoquei-relogio.ok4sticks.workers.dev/?verificar" | python3 -m json.tool
 ```
 
 Pede o disparo sobre um ramo que não existe. Sem permissão, a GitHub responde 403 antes de

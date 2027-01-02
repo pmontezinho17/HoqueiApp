@@ -105,7 +105,7 @@ try:
 except ImportError:
     CONTEXTO = ssl.create_default_context()
 
-DEV = "https://ok4sticks-raspador-dev.torneiopa.workers.dev"
+DEV = "https://ok4sticks-raspador-dev.ok4sticks.workers.dev"
 AGENDA_DEV = "https://testes.hoquei.pages.dev/v1/aplisboa/2026-27/agenda.json"
 CAMINHO = "/ensaio-avarias"
 

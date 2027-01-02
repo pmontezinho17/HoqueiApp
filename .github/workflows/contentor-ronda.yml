@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      ENDERECO: https://ok4sticks-raspador-dev.torneiopa.workers.dev
+      ENDERECO: https://ok4sticks-raspador-dev.ok4sticks.workers.dev
     steps:
       - name: Só a partir do dev
         if: github.ref_name != 'dev'
@@ -58,7 +58,7 @@ jobs:
       - name: Ninguém mais a pedir à APL
         env:
           GH_TOKEN: ${{ github.token }}
-          ENDERECO: https://ok4sticks-raspador.torneiopa.workers.dev
+          ENDERECO: https://ok4sticks-raspador.ok4sticks.workers.dev
           CHAVE: ${{ secrets.CHAVE_CONTENTOR_PRODUCAO }}
         run: |
           set -euo pipefail
