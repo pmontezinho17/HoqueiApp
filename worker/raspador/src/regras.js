@@ -63,7 +63,7 @@ const BASE = { PATH: '/usr/local/bin:/usr/bin:/bin', LANG: 'C.UTF-8', HOME: '/tm
 export const AMBIENTES = {
   dev: {
     R2_BALDE: 'ok4sticks-dados-testes', ORIGEM_RONDA: 'testes', intervalo: 2, todos: false,
-    ENDERECO: 'https://ok4sticks-raspador-dev.torneiopa.workers.dev',
+    ENDERECO: 'https://ok4sticks-raspador-dev.ok4sticks.workers.dev',
     // **o ao vivo em voltas curtas** (20/12/2026, ver `TAREFAS.volta`): só no DEV até passar o
     // ensaio de avarias; produção continua no ciclo longo
     voltas: true,
@@ -73,7 +73,7 @@ export const AMBIENTES = {
   },
   producao: {
     R2_BALDE: 'ok4sticks-dados', ORIGEM_RONDA: 'producao', intervalo: 1, todos: true,
-    ENDERECO: 'https://ok4sticks-raspador.torneiopa.workers.dev',
+    ENDERECO: 'https://ok4sticks-raspador.ok4sticks.workers.dev',
     voltas: false,
     voltaNoObjecto: false,
   },
@@ -87,7 +87,7 @@ export function ambiente(env) {
 }
 
 /** A consola: é a ela que se diz quantos pedidos se fizeram à APL (`scraper/src/hoquei/registo.py`). */
-export const OBSERVADOR = 'https://hoquei-observador.torneiopa.workers.dev';
+export const OBSERVADOR = 'https://hoquei-observador.ok4sticks.workers.dev';
 
 /** O que a ronda e o ao vivo levam: a chave do balde deste ambiente e a da consola. */
 const DA_FONTE = (env) => {

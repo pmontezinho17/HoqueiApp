@@ -24,7 +24,7 @@ cronómetro, como a 03/10/2026.
 ## A consola
 
 **A página saiu daqui a 09/10/2026.** Vive em `hoquei.pages.dev/consola`, servida pelo site,
-porque o endereço deste Worker carrega o `torneiopa` de uma aplicação anterior do dono e a
+porque o endereço deste Worker carregava o `torneiopa` de uma aplicação anterior do dono (até janeiro de 2027, quando a conta passou a `ok4sticks`) e a
 Cloudflare dá um subdomínio `workers.dev` por conta, não um por projecto. O desenho está em
 `web/src/lib/consola.js` e quem o serve é `web/functions/consola.js`.
 
@@ -75,7 +75,7 @@ Pelo botão **ensaiar o aviso** da consola, que chega cá pela ligação de serv
 terminal, com a chave das rondas:
 
 ```bash
-curl -s -H "Authorization: Bearer $CHAVE_RONDAS" https://hoquei-observador.torneiopa.workers.dev/verificar-aviso
+curl -s -H "Authorization: Bearer $CHAVE_RONDAS" https://hoquei-observador.ok4sticks.workers.dev/verificar-aviso
 ```
 
 Abre uma issue com etiqueta `teste` e fecha-a logo, pelo mesmo caminho do aviso a sério.
